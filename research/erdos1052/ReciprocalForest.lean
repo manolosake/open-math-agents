@@ -21,7 +21,7 @@ open scoped BigOperators
 
 def weight (q : ℕ) : ℚ := 1 / (q : ℚ)
 
-private theorem finite_geometric (E : Finset ℕ) : (∑ k ∈ E, (1/2 : ℚ)^k) ≤ 2 := by
+theorem finite_geometric (E : Finset ℕ) : (∑ k ∈ E, (1/2 : ℚ)^k) ≤ 2 := by
   let n := E.sup id + 1
   have sub : E ⊆ Finset.range n := by
     intro x hx

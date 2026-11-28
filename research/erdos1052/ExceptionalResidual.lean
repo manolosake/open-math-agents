@@ -14,12 +14,12 @@ open scoped BigOperators
 set_option maxRecDepth 64000
 set_option maxHeartbeats 6000000
 
-private def grow (c n : ℕ) (D : Finset ℕ) : List ℕ → Bool
+def grow (c n : ℕ) (D : Finset ℕ) : List ℕ → Bool
   | [] => true
   | q :: qs => trialPrime q && decide (q ≠ 2 ∧ ¬q ∣ c ∧ q ∣ n*shifts D) &&
       grow c n (insert q D) qs
 
-private theorem grow_sound {a c K : ℕ} {S D : Finset ℕ} {qs : List ℕ}
+theorem grow_sound {a c K : ℕ} {S D : Finset ℕ} {qs : List ℕ}
     (H : Completion a c S) (hK : K ∣ 2^a+1) (hD : D ⊆ S)
     (h : grow c (K*sigma c) D qs = true) : qs.toFinset ⊆ S := by
   induction qs generalizing D with
@@ -30,7 +30,7 @@ private theorem grow_sound {a c K : ℕ} {S D : Finset ℕ} {qs : List ℕ}
     have hm := seed_forced_prime H hD hK (trialPrime_sound hq) h2 hc hv
     simpa only [List.toFinset_cons] using Finset.insert_subset hm (ih (Finset.insert_subset hm hD) hn)
 
-private theorem sigma_from_factors {c : ℕ} (fs : List ℕ)
+theorem sigma_from_factors {c : ℕ} (fs : List ℕ)
     (hprod : fs.prod = c) (hp : fs.all trialPrime = true) :
     sigma c = ∏ q ∈ fs.toFinset, (1 + q ^ fs.count q) := by
   have perm := Nat.primeFactorsList_unique hprod
@@ -64,6 +64,29 @@ structure Residual (a : ℕ) (T : Finset ℕ) : Prop where
   shift_dvd : shifts T ∣ 2^a * supportProd (insert 349 T)
   balance : (2^a+1) * 2^40 * shifts T = 2^a * (349*fermatSeed 5) * supportProd T
 
+/-- Cancel the factors of an arbitrary known subset of a balancing support. -/
+theorem strip_forced_balance {a c n d : ℕ} {D S : Finset ℕ} (H : Completion a c S)
+    (hd : D ⊆ S) (eqn : n*(2*c*supportProd D) = d*(sigma c*shifts D)) :
+    (2^a+1)*n*shifts (S \ D) = 2^a*d*supportProd (S \ D) := by
+  let T := S \ D
+  have hs : shifts T * shifts D = shifts S := Finset.prod_sdiff hd
+  have hp : supportProd T * supportProd D = supportProd S := Finset.prod_sdiff hd
+  let F := sigma c * shifts D
+  let P := 2*c*supportProd D
+  have hF : 0 < F := by
+    apply Nat.mul_pos <;> apply Finset.prod_pos <;> intros <;> omega
+  have base : (2^a+1)*F*shifts T = 2^a*P*supportProd T := by
+    calc
+      _ = (2^a+1)*sigma c*(shifts T*shifts D) := by dsimp [F]; ring
+      _ = 2*(2^a*c)*supportProd S := hs ▸ H.balance
+      _ = _ := by rw [← hp]; dsimp [P]; ring
+  have eqn' : n*P = d*F := eqn
+  apply Nat.eq_of_mul_eq_mul_left hF
+  calc
+    _ = n*((2^a+1)*F*shifts T) := by ring
+    _ = 2^a*(n*P)*supportProd T := by rw [base]; ring
+    _ = _ := by rw [eqn']; ring
+
 private theorem strip_core {a c : ℕ} {S : Finset ℕ} (H : Completion a c S)
     (hK : fermatSeed 5 ∣ 2^a+1) (qs : List ℕ)
     (grow_ok : grow c (fermatSeed 5*sigma c) ∅ qs = true)
@@ -77,24 +100,8 @@ private theorem strip_core {a c : ℕ} {S : Finset ℕ} (H : Completion a c S)
   have hd : D ⊆ S := grow_sound H hK (Finset.empty_subset _) grow_ok
   have sub : T ⊆ S := Finset.sdiff_subset
   have ha : 349 ∉ T := fun h => (H.primes _ (sub h)).2 h349
-  have hs : shifts T * shifts D = shifts S := Finset.prod_sdiff hd
-  have hp : supportProd T * supportProd D = supportProd S := Finset.prod_sdiff hd
-  let F := sigma c * shifts D
-  let P := 2*c*supportProd D
-  have hF : 0 < F := by
-    apply Nat.mul_pos <;> apply Finset.prod_pos <;> intros <;> omega
-  have base : (2^a+1)*F*shifts T = 2^a*P*supportProd T := by
-    calc
-      _ = (2^a+1)*sigma c*(shifts T*shifts D) := by dsimp [F]; ring
-      _ = 2*(2^a*c)*supportProd S := hs ▸ H.balance
-      _ = _ := by rw [← hp]; dsimp [P]; ring
-  have eqn' : 2^40*P = (349*fermatSeed 5)*F := eqn
-  have clean : (2^a+1)*2^40*shifts T = 2^a*(349*fermatSeed 5)*supportProd T := by
-    apply Nat.eq_of_mul_eq_mul_left hF
-    calc
-      _ = 2^40*((2^a+1)*F*shifts T) := by ring
-      _ = 2^a*(2^40*P)*supportProd T := by rw [base]; ring
-      _ = _ := by rw [eqn']; ring
+  have clean : (2^a+1)*2^40*shifts T = 2^a*(349*fermatSeed 5)*supportProd T :=
+    strip_forced_balance H hd eqn
   obtain ⟨u, hu⟩ := hK
   have can : (u*2^40)*shifts T = 2^a*349*supportProd T := by
     apply Nat.eq_of_mul_eq_mul_left (show 0 < fermatSeed 5 by decide)

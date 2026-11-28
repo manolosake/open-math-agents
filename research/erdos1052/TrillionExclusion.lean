@@ -35,7 +35,7 @@ private theorem val_of_simple_support {R : Finset ℕ} (hR : ∀ q ∈ R, Nat.Pr
   rw [Nat.factorization_mul (by positivity) hn]
   simp [Finsupp.add_apply, Nat.prime_two.factorization_pow, Ne.symm h2, hprod]
 
-private theorem odd_factor_of_shift {q : ℕ} (hnot : ¬∃ k : ℕ, 1+q = 2^k) :
+theorem odd_factor_of_shift {q : ℕ} (hnot : ¬∃ k : ℕ, 1+q = 2^k) :
     ∃ p : ℕ, Nat.Prime p ∧ p ≠ 2 ∧ p ∣ 1+q := by
   let b := ordCompl[2] (1+q)
   have hb : b ≠ 1 := by
@@ -50,7 +50,7 @@ private theorem odd_factor_of_shift {q : ℕ} (hnot : ¬∃ k : ℕ, 1+q = 2^k) 
   rintro rfl
   exact Nat.not_dvd_ordCompl Nat.prime_two (by omega : 1+q ≠ 0) hpb
 
-private theorem child_size {q p : ℕ} (pr : q.Prime) (hodd : q ≠ 2) (pp : p.Prime)
+theorem child_size {q p : ℕ} (pr : q.Prime) (hodd : q ≠ 2) (pp : p.Prime)
     (hp : p ≠ 2) (hdiv : p ∣ 1+q) : 2*p ≤ 1+q := by
   obtain ⟨x,hx⟩ := pr.odd_of_ne_two hodd
   have heven : 2 ∣ 1+q := ⟨x+1, by omega⟩
