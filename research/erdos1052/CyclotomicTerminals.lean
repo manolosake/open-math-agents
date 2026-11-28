@@ -17,7 +17,7 @@ namespace Erdos1052.ForcedCore
 
 open Polynomial
 
-private noncomputable def cyclotomicAtTwo (d : ℕ) : ℕ := ((cyclotomic d ℤ).eval 2).natAbs
+noncomputable def cyclotomicAtTwo (d : ℕ) : ℕ := ((cyclotomic d ℤ).eval 2).natAbs
 
 private theorem full_cyclotomic_product {a : ℕ} (ha : 0<a) :
     (∏ d ∈ a.divisors, cyclotomicAtTwo d) = 2^a-1 := by
@@ -32,7 +32,7 @@ private theorem full_cyclotomic_product {a : ℕ} (ha : 0<a) :
       (map_prod Int.natAbsHom (fun d => (cyclotomic d ℤ).eval 2) a.divisors).symm
     _ = _ := by rw [hc,Int.natAbs_natCast]
 
-private theorem seed_cyclotomic_product {a : ℕ} (ha : 0<a) :
+theorem seed_cyclotomic_product {a : ℕ} (ha : 0<a) :
     (∏ d ∈ (2*a).divisors \ a.divisors, cyclotomicAtTwo d) = 2^a+1 := by
   have sub := Nat.divisors_subset_of_dvd (by positivity : 2*a ≠ 0) (dvd_mul_left a 2)
   have eq := Finset.prod_sdiff (f := cyclotomicAtTwo) sub
@@ -63,24 +63,26 @@ theorem new_exponent_divisors_le_seed_factors {a : ℕ} (ha : 0<a) :
       oddFactorCount_pos_of_odd (big d hd) ((exponent_seed_odd ha).of_dvd_nat (div d hd))
     _ = _ := by rw [← oddFactorCount_prod D _ (fun d hd => (big d hd).le.trans' (by decide : 0<1)),eq]
 
+theorem oddpart_divisor_gives_index {s m d : ℕ} (odd : Odd m) (hd : d ∈ m.divisors) :
+    2^(s+1)*d ∈ (2*(2^s*m)).divisors \ (2^s*m).divisors := by
+  obtain ⟨div,hm⟩ := Nat.mem_divisors.mp hd
+  apply Finset.mem_sdiff.mpr
+  constructor
+  · apply Nat.mem_divisors.mpr
+    refine ⟨?_,by positivity⟩
+    have e : 2*(2^s*m)=2^(s+1)*m := by rw [pow_succ]; ring
+    rw [e]
+    exact Nat.mul_dvd_mul_left _ div
+  · intro ht
+    have top : 2^(s+1) ∣ 2^s*m := (dvd_mul_right (2^(s+1)) d).trans (Nat.mem_divisors.mp ht).1
+    rw [pow_succ] at top
+    exact odd.not_two_dvd_nat (Nat.dvd_of_mul_dvd_mul_left (by positivity : 0<(2:ℕ)^s) top)
+
 private theorem oddpart_divisor_card_le_new {s m : ℕ} (odd : Odd m) :
     m.divisors.card ≤ ((2*(2^s*m)).divisors \ (2^s*m).divisors).card := by
   classical
-  let f (d : ℕ) := 2^(s+1)*d
-  apply Finset.card_le_card_of_injOn f
-  · intro d hd
-    obtain ⟨div,hm⟩ := Nat.mem_divisors.mp hd
-    apply Finset.mem_sdiff.mpr
-    constructor
-    · apply Nat.mem_divisors.mpr
-      refine ⟨?_,by positivity⟩
-      have e : 2*(2^s*m)=2^(s+1)*m := by rw [pow_succ]; ring
-      rw [e]
-      exact Nat.mul_dvd_mul_left _ div
-    · intro ht
-      have top : 2^(s+1) ∣ 2^s*m := (dvd_mul_right (2^(s+1)) d).trans (Nat.mem_divisors.mp ht).1
-      rw [pow_succ] at top
-      exact odd.not_two_dvd_nat (Nat.dvd_of_mul_dvd_mul_left (by positivity : 0<(2:ℕ)^s) top)
+  apply Finset.card_le_card_of_injOn (fun d => 2^(s+1)*d)
+  · exact fun _ hd => oddpart_divisor_gives_index odd hd
   · intro d _ e _ h
     exact Nat.mul_left_cancel (by positivity : 0<(2:ℕ)^(s+1)) h
 
