@@ -27,15 +27,20 @@ private theorem small_exponent {q k : ℕ} (hp : q.Prime) (he : 1+q=2^k)
   by_contra! hn
   interval_cases k <;> norm_num at he <;> omega
 
-private theorem loss_sum (L : Finset ℕ) (pr : ∀ q ∈ L, Nat.Prime q)
-    (form : ∀ q ∈ L, ∃ k : ℕ, 1+q=2^k) (large : ∀ q ∈ L, q ∉ smallMersennes) :
-    (∑ q ∈ L, loss q) ≤ 1/256 := by
+private theorem loss_sum (L : Finset ℕ) (K : ℕ)
+    (form : ∀ q ∈ L, ∃ k : ℕ, 1+q=2^k) (large : ∀ q ∈ L, 2^K ≤ 1+q) :
+    (∑ q ∈ L, loss q) ≤ 4/(2:ℚ)^K := by
   classical
   let exp (q : ℕ) := if h : q ∈ L then Classical.choose (form q h) else 0
   have eqn (q : ℕ) (hq : q ∈ L) : 1+q=2^(exp q) := by
     simpa [exp, hq] using Classical.choose_spec (form q hq)
-  have ge (q : ℕ) (hq : q ∈ L) := small_exponent (pr q hq) (eqn q hq) (large q hq)
-  let f (q : ℕ) := exp q - 10
+  have ge (q : ℕ) (hq : q ∈ L) : K ≤ exp q := by
+    by_contra! ht
+    have hh := Nat.pow_lt_pow_right (by decide : 1 < 2) ht
+    have he := eqn q hq
+    have hl := large q hq
+    omega
+  let f (q : ℕ) := exp q - K
   have inj : Set.InjOn f (L : Set ℕ) := by
     intro q hq r hr h
     have h₁ := ge q hq
@@ -45,18 +50,18 @@ private theorem loss_sum (L : Finset ℕ) (pr : ∀ q ∈ L, Nat.Prime q)
     have hr' := eqn r hr
     rw [he] at hq'
     omega
-  have val (q : ℕ) (hq : q ∈ L) : loss q = (1/512 : ℚ)*(1/2 : ℚ)^(f q) := by
+  have val (q : ℕ) (hq : q ∈ L) : loss q = (2/(2:ℚ)^K)*(1/2 : ℚ)^(f q) := by
     have he : (q:ℚ)+1 = (2:ℚ)^(exp q) := by
       rw [add_comm]
       exact_mod_cast eqn q hq
-    have hk : exp q = 10 + f q := by have h := ge q hq; dsimp [f]; omega
+    have hk : exp q = K + f q := by have h := ge q hq; dsimp [f]; omega
     rw [loss, he, hk, pow_add, div_pow, one_pow]
-    norm_num
-    ring
+    field_simp
   calc
-    _ = ∑ q ∈ L, (1/512 : ℚ)*(1/2 : ℚ)^(f q) := Finset.sum_congr rfl val
-    _ = (1/512 : ℚ)*∑ k ∈ L.image f, (1/2 : ℚ)^k := by rw [Finset.sum_image inj, Finset.mul_sum]
-    _ ≤ _ := by linarith [finite_geometric (L.image f)]
+    _ = ∑ q ∈ L, (2/(2:ℚ)^K)*(1/2 : ℚ)^(f q) := Finset.sum_congr rfl val
+    _ = (2/(2:ℚ)^K)*∑ k ∈ L.image f, (1/2 : ℚ)^k := by rw [Finset.sum_image inj, Finset.mul_sum]
+    _ ≤ (2/(2:ℚ)^K)*2 := mul_le_mul_of_nonneg_left (finite_geometric (L.image f)) (by positivity)
+    _ = _ := by ring
 
 private theorem complement_product (L : Finset ℕ) (hpos : ∀ q ∈ L, 2 ≤ q) :
     1 - ∑ q ∈ L, loss q ≤ ∏ q ∈ L, (1-loss q) := by
@@ -74,12 +79,14 @@ private theorem complement_product (L : Finset ℕ) (hpos : ∀ q ∈ L, 2 ≤ q
     have h := mul_le_mul_of_nonneg_left ht (sub_nonneg.mpr hu)
     nlinarith [mul_nonneg hv hs]
 
-theorem large_terminal_product (L : Finset ℕ) (pr : ∀ q ∈ L, Nat.Prime q)
-    (form : ∀ q ∈ L, ∃ k : ℕ, 1+q=2^k) (large : ∀ q ∈ L, q ∉ smallMersennes) :
-    (∏ q ∈ L, terminalFactor q) ≤ 256/255 := by
-  have hsum := loss_sum L pr form large
+/-- For terminal primes above a binary cutoff, this bound tends to one
+independently of the cardinality of the support. -/
+theorem terminal_cutoff_product (L : Finset ℕ) (K : ℕ) (pr : ∀ q ∈ L, Nat.Prime q)
+    (form : ∀ q ∈ L, ∃ k : ℕ, 1+q=2^k) (large : ∀ q ∈ L, 2^K ≤ 1+q) :
+    (∏ q ∈ L, terminalFactor q)*(1-4/(2:ℚ)^K) ≤ 1 := by
+  have hsum := loss_sum L K form large
   have hprod := complement_product L (fun q hq => (pr q hq).two_le)
-  have hlow : (255/256 : ℚ) ≤ ∏ q ∈ L, (1-loss q) := by linarith
+  have hlow : 1-4/(2:ℚ)^K ≤ ∏ q ∈ L, (1-loss q) := by linarith
   have hpos (q : ℕ) (hq : q ∈ L) : 0 ≤ terminalFactor q := by
     have hn : (2:ℚ) ≤ q := by exact_mod_cast (pr q hq).two_le
     exact div_nonneg (by positivity) (by linarith)
@@ -92,7 +99,17 @@ theorem large_terminal_product (L : Finset ℕ) (pr : ∀ q ∈ L, Nat.Prime q)
     field_simp [show (q:ℚ)-1 ≠ 0 by linarith, show (q:ℚ)+1 ≠ 0 by linarith]
     ring
   have h := mul_le_mul_of_nonneg_left hlow (Finset.prod_nonneg hpos)
-  rw [heq] at h
+  rwa [heq] at h
+
+theorem large_terminal_product (L : Finset ℕ) (pr : ∀ q ∈ L, Nat.Prime q)
+    (form : ∀ q ∈ L, ∃ k : ℕ, 1+q=2^k) (large : ∀ q ∈ L, q ∉ smallMersennes) :
+    (∏ q ∈ L, terminalFactor q) ≤ 256/255 := by
+  have h := terminal_cutoff_product L 10 pr form (by
+    intro q hq
+    obtain ⟨k,hk⟩ := form q hq
+    rw [hk]
+    exact Nat.pow_le_pow_right (by decide) (small_exponent (pr q hq) hk (large q hq)))
+  norm_num at h
   linarith
 
 /-- A finite restriction on the four small primes gives an explicit bound
