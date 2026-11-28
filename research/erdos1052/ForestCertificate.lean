@@ -25,6 +25,33 @@ theorem abundance_times_support {T : Finset ℕ} (pos : ∀ q ∈ T, 0 < q) :
   field_simp
   ring
 
+theorem residual_gap_false {a b C L : ℕ} {T : Finset ℕ} {U : ℚ} (hC : 0 < C)
+    (pos : ∀ q ∈ T, 0 < q) (hlo : (L:ℚ) ≤ 2^a)
+    (hpu : (∏ q ∈ T, abundance q) ≤ U)
+    (eqn : (2^a+1)*2^b*shifts T = 2^a*C*supportProd T)
+    (gap : ((L:ℚ)+1)*2^b*U < L*(C:ℚ)) : False := by
+  let P := ∏ q ∈ T, abundance q
+  have hnat : 0 < supportProd T := Finset.prod_pos fun q hq => pos q hq
+  have hpos : 0 < (supportProd T : ℚ) := by exact_mod_cast hnat
+  have he : ((2:ℚ)^a+1)*2^b*(shifts T : ℚ) = 2^a*(C:ℚ)*(supportProd T:ℚ) := by
+    exact_mod_cast eqn
+  have hquot : ((2:ℚ)^a+1)*2^b*P = 2^a*(C:ℚ) := by
+    apply mul_right_cancel₀ hpos.ne'
+    rw [mul_assoc, abundance_times_support (fun q h => pos q h)]
+    exact he
+  let V := (2:ℚ)^b*U
+  have hg : (L+1)*V < L*(C:ℚ) := by simpa only [V, mul_assoc] using gap
+  have hcp : (0:ℚ)<C := by exact_mod_cast hC
+  have hCV : 0 ≤ (C:ℚ)-V := by
+    by_contra! h
+    have hL : (0:ℚ) ≤ L := by positivity
+    nlinarith [mul_nonneg hL (show 0 ≤ V-(C:ℚ) by linarith)]
+  have hbound : (2:ℚ)^a*C ≤ (2^a+1)*V := by
+    rw [← hquot]
+    simpa only [V, mul_assoc] using
+      mul_le_mul_of_nonneg_left hpu (show (0:ℚ) ≤ (2^a+1)*2^b by positivity)
+  nlinarith [mul_nonneg (sub_nonneg.mpr hlo) hCV]
+
 private theorem gap_impossible {a b C : ℕ} {T A : Finset ℕ} (hC : 0 < C) (ha : 5 ≤ a)
     (pr : ∀ q ∈ T, q.Prime ∧ q ≠ 2) (hA : ∀ q ∈ A, 2 ≤ q)
     (cover : ∀ q ∈ T, q ∈ smallMersennes → q ∈ A)
@@ -39,25 +66,8 @@ private theorem gap_impossible {a b C : ℕ} {T A : Finset ℕ} (hC : 0 < C) (ha
   have hpu : P ≤ U := hf.trans (by
     dsimp [U]; rw [mul_assoc]
     exact mul_le_mul_of_nonneg_left ht (zero_le_one.trans (factorWeight_ge_one C)))
-  have hnat : 0 < supportProd T := Finset.prod_pos fun q hq => (pr q hq).1.pos
-  have hpos : 0 < (supportProd T : ℚ) := by exact_mod_cast hnat
-  have he : ((2:ℚ)^a+1)*2^b*(shifts T : ℚ) = 2^a*(C:ℚ)*(supportProd T:ℚ) := by
-    exact_mod_cast eqn
-  have hquot : ((2:ℚ)^a+1)*2^b*P = 2^a*(C:ℚ) := by
-    apply mul_right_cancel₀ hpos.ne'
-    rw [mul_assoc, abundance_times_support (fun q h => (pr q h).1.pos)]
-    exact he
-  have h32 : (32:ℚ) ≤ 2^a := by
-    exact_mod_cast (Nat.pow_le_pow_right (by decide : 0 < 2) ha : 32 ≤ 2^a)
-  let V := (2:ℚ)^b*U
-  have hg : 33*V < 32*(C:ℚ) := by simpa only [V, U, mul_assoc] using gap
-  have hcp : (0:ℚ)<C := by exact_mod_cast hC
-  have hCV : 0 ≤ (C:ℚ)-V := by linarith
-  have hbound : (2:ℚ)^a*C ≤ (2^a+1)*V := by
-    rw [← hquot]
-    simpa only [V, mul_assoc] using
-      mul_le_mul_of_nonneg_left hpu (show (0:ℚ) ≤ (2^a+1)*2^b by positivity)
-  nlinarith [mul_nonneg (sub_nonneg.mpr h32) hCV]
+  apply residual_gap_false (L := 32) hC (fun q h => (pr q h).1.pos) ?_ hpu eqn (by convert gap using 1 <;> norm_num [U])
+  exact_mod_cast (Nat.pow_le_pow_right (by decide : 0 < 2) ha : 32 ≤ 2^a)
 
 structure ForestCertificate where
   core : ℕ

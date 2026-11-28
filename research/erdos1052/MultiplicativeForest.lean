@@ -1,4 +1,5 @@
 import research.erdos1052.TrillionExclusion
+import research.erdos1052.PrimeWeightProduct
 
 /-!
 # A finite multiplicative bound for a residual unitary-perfect support
@@ -18,7 +19,7 @@ open scoped BigOperators
 
 def potential (p : ℕ) : ℚ := if 2 < p then (p:ℚ)/((p:ℚ)-1) else 1
 
-def factorWeight (n : ℕ) : ℚ := (n.primeFactorsList.map potential).prod
+def factorWeight (n : ℕ) : ℚ := primeWeightProduct potential n
 
 def abundance (q : ℕ) : ℚ := ((q:ℚ)+1)/q
 
@@ -32,42 +33,24 @@ theorem potential_ge_one (p : ℕ) : 1 ≤ potential p := by
     linarith
   · rfl
 
-theorem factorWeight_ge_one (n : ℕ) : 1 ≤ factorWeight n := by
-  unfold factorWeight
-  induction n.primeFactorsList with
-  | nil => simp
-  | cons p xs ih =>
-    simp only [List.map_cons, List.prod_cons]
-    exact one_le_mul_of_one_le_of_one_le (potential_ge_one p) ih
+theorem factorWeight_ge_one (n : ℕ) : 1 ≤ factorWeight n :=
+  primeWeightProduct.ge_one potential potential_ge_one n
 
 theorem factorWeight_mul {x y : ℕ} (hx : x ≠ 0) (hy : y ≠ 0) :
-    factorWeight (x*y) = factorWeight x * factorWeight y := by
-  have h := ((Nat.perm_primeFactorsList_mul hx hy).map potential).prod_eq
-  simpa [factorWeight] using h
+    factorWeight (x*y) = factorWeight x * factorWeight y :=
+  primeWeightProduct.mul potential hx hy
 
 theorem factorWeight_dvd {x y : ℕ} (hy : y ≠ 0) (hd : x ∣ y) :
-    factorWeight x ≤ factorWeight y := by
-  obtain ⟨k,rfl⟩ := hd
-  rw [factorWeight_mul (left_ne_zero_of_mul hy) (right_ne_zero_of_mul hy)]
-  exact le_mul_of_one_le_right (zero_le_one.trans (factorWeight_ge_one x)) (factorWeight_ge_one k)
+    factorWeight x ≤ factorWeight y :=
+  primeWeightProduct.mono_dvd potential potential_ge_one hy hd
 
-theorem factorWeight_prime {p : ℕ} (hp : Nat.Prime p) : factorWeight p = potential p := by
-  simp [factorWeight, Nat.primeFactorsList_prime hp]
+theorem factorWeight_prime {p : ℕ} (hp : Nat.Prime p) : factorWeight p = potential p :=
+  primeWeightProduct.prime potential hp
 
-theorem factorWeight_two_pow (a : ℕ) : factorWeight (2^a) = 1 := by
-  simp [factorWeight, Nat.prime_two.primeFactorsList_pow, potential]
+theorem factorWeight_two_pow (a : ℕ) : factorWeight (2^a) = 1 :=
+  primeWeightProduct.two_pow potential (by decide) a
 
-private theorem factorWeight_prod (T : Finset ℕ) (f : ℕ → ℕ)
-    (hp : ∀ q ∈ T, 0 < f q) :
-    factorWeight (∏ q ∈ T, f q) = ∏ q ∈ T, factorWeight (f q) := by
-  induction T using Finset.induction_on with
-  | empty => simp [factorWeight]
-  | @insert q T hq ih =>
-    have hpos (p : ℕ) (h : p ∈ T) := hp p (Finset.mem_insert_of_mem h)
-    rw [Finset.prod_insert hq, Finset.prod_insert hq,
-      factorWeight_mul (hp q (Finset.mem_insert_self ..)).ne' (Finset.prod_pos hpos).ne', ih hpos]
-
-private theorem charge_eq {q : ℕ} (h : 2 < q) :
+theorem charge_eq {q : ℕ} (h : 2 < q) :
     abundance q * potential q = terminalFactor q := by
   have hq : (2:ℚ) < q := by exact_mod_cast h
   simp only [abundance, potential, if_pos h, terminalFactor]
@@ -101,6 +84,48 @@ theorem mem_terminalSet {T : Finset ℕ} {q : ℕ} :
   classical
   simp [terminalSet]
 
+/-- Any prime potential compatible with the nonterminal shifts gives a residual bound.
+The weights of the Mersenne terminals are counted separately. -/
+theorem weighted_residual_majorant (w : ℕ → ℚ) (hw : ∀ n, 1 ≤ w n) (hw2 : w 2 = 1)
+    {a C : ℕ} {T : Finset ℕ} (hc : C ≠ 0) (hp : ∀ q ∈ T, Nat.Prime q ∧ q ≠ 2)
+    (hd : shifts T ∣ 2^a*C*supportProd T)
+    (hnon : ∀ q ∈ T, (¬∃ k : ℕ, 1+q = 2^k) →
+      abundance q*w q ≤ primeWeightProduct w (1+q)) :
+    (∏ q ∈ T, abundance q) ≤ primeWeightProduct w C *
+      ∏ q ∈ terminalSet T, (abundance q*w q) := by
+  classical
+  let W := ∏ q ∈ T, w q
+  have hW : 0 < W := Finset.prod_pos fun q _ => zero_lt_one.trans_le (hw q)
+  let L := T.filter fun q => ∃ k : ℕ, 1+q=2^k
+  let Z := ∏ q ∈ L, (abundance q*w q)
+  have pos (q : ℕ) : 0 ≤ abundance q*w q :=
+    mul_nonneg (by unfold abundance; positivity) (zero_le_one.trans (hw q))
+  have hz : 0 ≤ Z := Finset.prod_nonneg fun q _ => pos q
+  have point (q : ℕ) (hq : q ∈ T) :
+      abundance q*w q ≤ primeWeightProduct w (1+q) *
+        (if (∃ k : ℕ, 1+q=2^k) then abundance q*w q else 1) := by
+    by_cases hf : ∃ k : ℕ, 1+q=2^k
+    · rw [if_pos hf]
+      exact le_mul_of_one_le_left (pos q) (primeWeightProduct.ge_one w hw _)
+    · simpa [hf] using hnon q hq hf
+  have hpoint := Finset.prod_le_prod (s := T) (fun q _ => pos q) point
+  rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib, ← Finset.prod_filter] at hpoint
+  have hsh := primeWeightProduct.prod w T (fun q => 1+q) (by intros; omega)
+  have hsup := primeWeightProduct.prod w T (fun q => q) (fun q hq => (hp q hq).1.pos)
+  have hpr : primeWeightProduct w (supportProd T) = W := by
+    refine hsup.trans (Finset.prod_congr rfl ?_)
+    exact fun q hq => primeWeightProduct.prime w (hp q hq).1
+  have hn : supportProd T ≠ 0 := (Finset.prod_pos fun q hq => (hp q hq).1.pos).ne'
+  have upper := primeWeightProduct.mono_dvd w hw (mul_ne_zero (mul_ne_zero (by positivity) hc) hn) hd
+  rw [primeWeightProduct.mul w (mul_ne_zero (by positivity) hc) hn, primeWeightProduct.mul w (by positivity) hc,
+    primeWeightProduct.two_pow w hw2, one_mul, hpr] at upper
+  change (∏ q ∈ T, abundance q)*W ≤ (∏ q ∈ T, primeWeightProduct w (1+q))*Z at hpoint
+  rw [← hsh] at hpoint
+  have final := hpoint.trans (mul_le_mul_of_nonneg_right upper hz)
+  have hcancel : (∏ q ∈ T, abundance q)*W ≤ (primeWeightProduct w C*Z)*W := by
+    simpa only [mul_right_comm (primeWeightProduct w C) W Z] using final
+  exact le_of_mul_le_mul_right hcancel hW
+
 /-- A bound for any residual divisor C, with all its prime powers counted.
 Only the actual Mersenne terminals of T enter the product. -/
 theorem residual_product_majorant {a C : ℕ} {T : Finset ℕ} (hc : C ≠ 0)
@@ -108,45 +133,11 @@ theorem residual_product_majorant {a C : ℕ} {T : Finset ℕ} (hc : C ≠ 0)
     (hd : shifts T ∣ 2^a*C*supportProd T) :
     (∏ q ∈ T, abundance q) ≤ factorWeight C *
       ∏ q ∈ terminalSet T, terminalFactor q := by
-  classical
-  let W := ∏ q ∈ T, potential q
-  have hW : 0 < W := Finset.prod_pos fun q _ => zero_lt_one.trans_le (potential_ge_one q)
-  let L := T.filter fun q => ∃ k : ℕ, 1+q=2^k
-  let Z := ∏ q ∈ L, terminalFactor q
-  have hz : 0 ≤ Z := by
-    apply Finset.prod_nonneg
-    intro q hq
-    have hq2 := (hp q (Finset.mem_filter.mp hq).1).1.two_le
-    have hl : (2:ℚ) ≤ q := by exact_mod_cast hq2
-    exact div_nonneg (by positivity) (by linarith)
-  have point (q : ℕ) (hq : q ∈ T) :
-      abundance q * potential q ≤ factorWeight (1+q) *
-        (if (∃ k : ℕ, 1+q = 2^k) then terminalFactor q else 1) := by
-    by_cases hf : ∃ k : ℕ, 1+q=2^k
-    · rw [if_pos hf, charge_eq (by have h := (hp q hq).1.two_le; have h' := (hp q hq).2; omega)]
-      have hle := factorWeight_ge_one (1+q)
-      have hq2 : (2:ℚ) ≤ q := by exact_mod_cast (hp q hq).1.two_le
-      exact le_mul_of_one_le_left (div_nonneg (by positivity) (by linarith)) hle
-    · simpa [hf] using nonterminal_charge (hp q hq).1 (hp q hq).2 hf
-  have hpoint := Finset.prod_le_prod (s := T)
-    (f := fun q => abundance q*potential q)
-    (fun q hq => mul_nonneg (by unfold abundance; positivity)
-      (zero_le_one.trans (potential_ge_one q))) point
-  rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib, ← Finset.prod_filter] at hpoint
-  have hsh := factorWeight_prod T (fun q => 1+q) (by intros; omega)
-  have hsup := factorWeight_prod T (fun q => q) (fun q hq => (hp q hq).1.pos)
-  have hpr : factorWeight (supportProd T) = W := by
-    refine hsup.trans (Finset.prod_congr rfl ?_)
-    exact fun q hq => factorWeight_prime (hp q hq).1
-  have hn : supportProd T ≠ 0 := (Finset.prod_pos fun q hq => (hp q hq).1.pos).ne'
-  have upper := factorWeight_dvd (mul_ne_zero (mul_ne_zero (by positivity) hc) hn) hd
-  rw [factorWeight_mul (mul_ne_zero (by positivity) hc) hn, factorWeight_mul (by positivity) hc,
-    factorWeight_two_pow, one_mul, hpr] at upper
-  change (∏ q ∈ T, abundance q)*W ≤ (∏ q ∈ T, factorWeight (1+q))*Z at hpoint
-  rw [← hsh] at hpoint
-  have final := hpoint.trans (mul_le_mul_of_nonneg_right upper hz)
-  have hcancel : (∏ q ∈ T, abundance q)*W ≤ (factorWeight C*Z)*W := by
-    simpa only [mul_right_comm (factorWeight C) W Z] using final
-  exact (le_of_mul_le_mul_right hcancel hW)
+  have h := weighted_residual_majorant potential potential_ge_one (by decide) hc hp hd
+    (fun q hq => nonterminal_charge (hp q hq).1 (hp q hq).2)
+  refine h.trans_eq (congrArg (fun z : ℚ => factorWeight C*z) (Finset.prod_congr rfl ?_))
+  intro q hq
+  have hm := hp q (mem_terminalSet.mp hq).1
+  exact charge_eq (by have ht := hm.1.two_le; have h2 := hm.2; omega)
 
 end Erdos1052.ForcedCore
