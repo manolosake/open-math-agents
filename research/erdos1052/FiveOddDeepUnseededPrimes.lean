@@ -34,14 +34,12 @@ theorem five_odd_deep_small_unseeded {a e : ℕ} (odd : Odd a) (no3 : ¬3∣a) (
   · exact odd_binary_blocked_by_negative_even_power (m:=2538) (by decide +kernel) (by decide) odd (by decide)
   · exact odd_binary_blocked_by_period (m:=13) (by decide +kernel) (by decide) (by decide)
 
-theorem five_odd_deep_small_supplied {a e : ℕ} {P : Finset ℕ}
-    (prime : ∀ p∈P, p.Prime ∧ p≠2)
-    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1)) = 2^(a+1)*5^e*(∏ p∈P,p))
-    (odd : Odd a) (no3 : ¬3∣a) (deep : 2^9∣e) :
-    ∀ p∈oddDeepUnseededPrimes, p∈P → ∃ r∈P, p<r ∧ p∣r+1 := by
-  intro p hp mem
+theorem five_simple_supplier_from_seed_exclusion {a e p : ℕ} {P : Finset ℕ}
+    (prime : ∀ q∈P, q.Prime ∧ q≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ q∈P,(q+1)) = 2^(a+1)*5^e*(∏ q∈P,q))
+    (mem : p∈P) (nb : ¬p∣2^a+1) (nf : ¬p∣1+5^e) :
+    ∃ r∈P, p<r ∧ p∣r+1 := by
   have pData := prime p mem
-  obtain ⟨nb,nf⟩ := five_odd_deep_small_unseeded odd no3 deep p hp
   have lhs : p ∣ (2^a+1)*(1+5^e)*(∏ q∈P,(q+1)) := by
     rw [balance]
     exact (Finset.dvd_prod_of_mem (fun q=>q) mem).mul_left _
@@ -52,6 +50,15 @@ theorem five_odd_deep_small_supplied {a e : ℕ} {P : Finset ℕ}
     pData.1 pData.2 (prime r hr).1 (prime r hr).2 edge
   have lo := pData.1.two_le
   exact ⟨r,hr,by omega,edge⟩
+
+theorem five_odd_deep_small_supplied {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P, p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1)) = 2^(a+1)*5^e*(∏ p∈P,p))
+    (odd : Odd a) (no3 : ¬3∣a) (deep : 2^9∣e) :
+    ∀ p∈oddDeepUnseededPrimes, p∈P → ∃ r∈P, p<r ∧ p∣r+1 := by
+  intro p hp mem
+  obtain ⟨nb,nf⟩ := five_odd_deep_small_unseeded odd no3 deep p hp
+  exact five_simple_supplier_from_seed_exclusion prime balance mem nb nf
 
 set_option maxRecDepth 12000 in
 theorem five_odd_deep_high499_absent997 {a e : ℕ} {P : Finset ℕ}
