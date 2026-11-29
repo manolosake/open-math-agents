@@ -75,12 +75,14 @@ theorem directed_profile_charge_at {q p r : ℕ} {special : Finset ℕ} {edge : 
     _ ≤ _ := cap
 
 set_option maxRecDepth 16000 in
-theorem five_odd_four_high1459_excludes_with_charges {a e missing cut : ℕ} {P : Finset ℕ} {rows : List ParentWeight} {special : Finset ℕ}
+theorem five_odd_four_high1459_excludes_with_charges_sized {a e missing cut iMax jCount minA : ℕ} {tail : ℚ} {P : Finset ℕ} {rows : List ParentWeight} {special : Finset ℕ}
     (cutMin : 2≤cut)
     (checked : directedProfileOK special (oddFourHigh1459Edge missing) rows = true)
     (slotCap : ∀ s∈oddFourHigh1459Slots, abundance s.2*profileWeight rows s.2≤profileWeight rows s.1)
-    (gap : (1+1/(2:ℚ)^20)*(1+1/(5:ℚ)^284)*((abundance 3*profileWeight rows 3)*
-      directedRootRectangleAt cut (oddFourHigh1459KeepAt missing cut) rows/(1-directedRootTailLoss)) < 2)
+    (iMin : 2 ≤ iMax) (jMin : 1 ≤ jCount) (tailBound : directedRootTailFactor iMax jCount≤tail)
+    (aLower : minA≤a)
+    (gap : (1+1/(2:ℚ)^minA)*(1+1/(5:ℚ)^284)*((abundance 3*profileWeight rows 3)*
+      directedRootRectangleSizedAt iMax jCount cut (oddFourHigh1459KeepAt missing cut) rows*tail) < 2)
     (prime : ∀ p∈P,p.Prime ∧ p≠2)
     (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
     (odd : Odd a) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
@@ -219,7 +221,34 @@ theorem five_odd_four_high1459_excludes_with_charges {a e missing cut : ℕ} {P 
       have same := unique q (prime _ hq).1 (prime _ hq).2 (eq ▸ s5) p hp s.2 mem dp (eq ▸ sd)
       rw [same,←eq]
       exact slotCap s hs
-  exact five_directed_balance_excludes_at cutMin checked gap prime balance minimum emin keep permit chargeSpecial
+  exact five_directed_balance_excludes_sized_at iMin jMin tailBound cutMin checked gap prime balance aLower emin keep permit chargeSpecial
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_high1459_excludes_with_charges {a e missing cut : ℕ} {P : Finset ℕ} {rows : List ParentWeight} {special : Finset ℕ}
+    (cutMin : 2≤cut)
+    (checked : directedProfileOK special (oddFourHigh1459Edge missing) rows = true)
+    (slotCap : ∀ s∈oddFourHigh1459Slots, abundance s.2*profileWeight rows s.2≤profileWeight rows s.1)
+    (gap : (1+1/(2:ℚ)^20)*(1+1/(5:ℚ)^284)*((abundance 3*profileWeight rows 3)*
+      directedRootRectangleAt cut (oddFourHigh1459KeepAt missing cut) rows/(1-directedRootTailLoss)) < 2)
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (odd : Odd a) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
+    (four : e%8=4) (core : oddFourCore⊆P) (no313 : ∀ p∈P,¬313∣p+1)
+    (p997 : 997∈P) (p1459 : 1459∈P)
+    (source127 : ∃ p∈P,127∣p+1 ∧ 2539≤p)
+    (source997 : ∃ p∈P,∃ k : ℕ, p+1=997*k ∧ k%6=2 ∧ 121633≤p)
+    (source1459 : ∃ p∈P,1459∣p+1 ∧ 29179≤p)
+    (mp : missing.Prime) (m2 : missing≠2) (m5 : missing≠5) (absent : missing∉P)
+    (charge1249 : ∀ p∈P, 1249∣p+1 → 24979≤p → abundance p*profileWeight rows p≤profileWeight rows 1249)
+    (charge1459 : ∀ p∈P, 1459∣p+1 → 29179≤p → abundance p*profileWeight rows p≤profileWeight rows 1459)
+    (chargeExtra : ∀ p∈P, ∀ q∈P, q∈special → q∉oddFourHigh1459Special → q∣1+p →
+      abundance p*profileWeight rows p≤profileWeight rows q) : False := by
+  refine five_odd_four_high1459_excludes_with_charges_sized
+    (iMax:=20) (jCount:=9) (tail:=1/(1-directedRootTailLoss))
+    cutMin checked slotCap (by decide) (by decide) directedRootTailFactor_legacy_le minimum ?_ prime balance
+    odd no2mod3 minimum emin four core no313 p997 p1459 source127 source997 source1459 mp m2 m5 absent
+    charge1249 charge1459 chargeExtra
+  simpa only [directedRootRectangleAt,div_eq_mul_inv,one_div,one_mul] using gap
 
 set_option maxRecDepth 16000 in
 theorem five_odd_four_high1459_excludes_with {a e missing cut : ℕ} {P : Finset ℕ} {rows : List ParentWeight} {special : Finset ℕ}

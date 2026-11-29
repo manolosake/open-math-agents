@@ -46,8 +46,11 @@ def directedRootFactorAt (cutoff : ℕ) (rows : List ParentWeight) (i j : ℕ) :
 def directedRootFilteredFactorAt (cutoff : ℕ) (keep : ℕ → Bool) (rows : List ParentWeight) (i j : ℕ) : ℚ :=
   if keep (2^i*5^j-1) then directedRootFactorAt cutoff rows i j else 1
 
+def directedRootRectangleSizedAt (iMax jCount cutoff : ℕ) (keep : ℕ → Bool) (rows : List ParentWeight) : ℚ :=
+  ∏ i ∈ Finset.Icc 1 iMax, ∏ j ∈ Finset.range jCount, directedRootFilteredFactorAt cutoff keep rows i j
+
 def directedRootRectangleAt (cutoff : ℕ) (keep : ℕ → Bool) (rows : List ParentWeight) : ℚ :=
-  ∏ i ∈ Finset.Icc 1 20, ∏ j ∈ Finset.range 9, directedRootFilteredFactorAt cutoff keep rows i j
+  directedRootRectangleSizedAt 20 9 cutoff keep rows
 
 variable {seeded : Finset ℕ} {allowed keep : ℕ → Bool} {rows : List ParentWeight}
 
@@ -126,16 +129,16 @@ private theorem rootWeight_le_filtered (checked : seededProfileOK seeded allowed
   rw [show 2^k*5^j-1=q by omega, kept, if_pos rfl]
   exact rootWeight_le_factor checked hq hq2 ho he
 
-private theorem rectangle_root_product (factor : ℕ → ℕ → ℚ)
+private theorem rectangle_root_product {iMax jCount : ℕ} (factor : ℕ → ℕ → ℚ)
     (factor_ge : ∀ i j, 1 ≤ factor i j)
     (factor_cap : ∀ {q k j}, q.Prime → q ≠ 2 → keep q = true →
       Odd (k+j) → q+1=2^k*5^j → rootWeight rows q ≤ factor k j)
     (checked : seededProfileOK seeded allowed rows = true) (S : Finset ℕ) (K J : ℕ → ℕ)
     (hp : ∀ q ∈ S, q.Prime ∧ q ≠ 2)
     (kept : ∀ q ∈ S, keep q = true)
-    (index : ∀ q ∈ S, 1 ≤ K q ∧ K q ≤ 20 ∧ J q < 9 ∧
+    (index : ∀ q ∈ S, 1 ≤ K q ∧ K q ≤ iMax ∧ J q < jCount ∧
       Odd (K q + J q) ∧ q+1=2^(K q)*5^(J q)) :
-    ∏ q ∈ S, rootWeight rows q ≤ ∏ i ∈ Finset.Icc 1 20, ∏ j ∈ Finset.range 9, factor i j := by
+    ∏ q ∈ S, rootWeight rows q ≤ ∏ i ∈ Finset.Icc 1 iMax, ∏ j ∈ Finset.range jCount, factor i j := by
   classical
   let key (q : ℕ) := (K q, J q)
   let F (x : ℕ × ℕ) := factor x.1 x.2
@@ -146,7 +149,7 @@ private theorem rectangle_root_product (factor : ℕ → ℕ → ℚ)
     have e := (index q hq).2.2.2.2
     rw [hk, hj, ← (index r hr).2.2.2.2] at e
     omega
-  have sub : S.image key ⊆ (Finset.Icc 1 20) ×ˢ (Finset.range 9) := by
+  have sub : S.image key ⊆ (Finset.Icc 1 iMax) ×ˢ (Finset.range jCount) := by
     intro x hx
     obtain ⟨q,hq,rfl⟩ := Finset.mem_image.mp hx
     exact Finset.mem_product.mpr ⟨Finset.mem_Icc.mpr ⟨(index q hq).1, (index q hq).2.1⟩,
@@ -156,21 +159,21 @@ private theorem rectangle_root_product (factor : ℕ → ℕ → ℚ)
       (fun q hq => factor_cap (hp q hq).1 (hp q hq).2 (kept q hq)
         (index q hq).2.2.2.1 (index q hq).2.2.2.2)
     _ = ∏ x ∈ S.image key, F x := (Finset.prod_image inj).symm
-    _ ≤ ∏ x ∈ (Finset.Icc 1 20) ×ˢ (Finset.range 9), F x :=
+    _ ≤ ∏ x ∈ (Finset.Icc 1 iMax) ×ˢ (Finset.range jCount), F x :=
       Finset.prod_le_prod_of_subset_of_one_le sub
         (fun x _ => zero_le_one.trans (factor_ge x.1 x.2)) (fun x _ _ => factor_ge x.1 x.2)
     _ = _ := Finset.prod_product _ _ F
 
-private def fiberCap (j : ℕ) : ℚ :=
-  let u : ℕ := 2^20*5^j
+private def fiberCap (iMax j : ℕ) : ℚ :=
+  let u : ℕ := 2^iMax*5^j
   (u : ℚ)/((u : ℚ)-2)
 
-private theorem large_first_index_product (checked : seededProfileOK seeded allowed rows = true) (S : Finset ℕ) (K J : ℕ → ℕ)
+private theorem large_first_index_product {iMax jCount : ℕ} (iMin : 2 ≤ iMax) (checked : seededProfileOK seeded allowed rows = true) (S : Finset ℕ) (K J : ℕ → ℕ)
     (hp : ∀ q ∈ S, 2 < q)
-    (index : ∀ q ∈ S, 20 < K q ∧ J q < 9 ∧ q+1=2^(K q)*5^(J q)) :
-    ∏ q ∈ S, rootWeight rows q ≤ ∏ j ∈ Finset.range 9, fiberCap j := by
+    (index : ∀ q ∈ S, iMax < K q ∧ J q < jCount ∧ q+1=2^(K q)*5^(J q)) :
+    ∏ q ∈ S, rootWeight rows q ≤ ∏ j ∈ Finset.range jCount, fiberCap iMax j := by
   classical
-  rw [← Finset.prod_fiberwise_of_maps_to (t := Finset.range 9) (g := J)
+  rw [← Finset.prod_fiberwise_of_maps_to (t := Finset.range jCount) (g := J)
     (fun q hq => Finset.mem_range.mpr (index q hq).2.1) (rootWeight rows)]
   refine Finset.prod_le_prod (fun j _ => Finset.prod_nonneg fun q _ => rootWeight_nonneg checked q) ?_
   intro j _
@@ -179,21 +182,27 @@ private theorem large_first_index_product (checked : seededProfileOK seeded allo
   calc
     _ ≤ ∏ q ∈ T, terminalFactor q := Finset.prod_le_prod (fun q _ => rootWeight_nonneg checked q)
       (fun q hq => rootWeight_le checked (hp q (sub hq)))
-    _ ≤ fiberCap j := by
+    _ ≤ fiberCap iMax j := by
       have hpow : 1 ≤ (5 : ℕ)^j := Nat.one_le_pow _ _ (by decide)
-      apply fiber_bound (u := 2^20*5^j) (by omega)
+      have htwo : 4 ≤ (2 : ℕ)^iMax := by exact (Nat.pow_le_pow_right (by decide : 0<2) iMin : (2:ℕ)^2≤2^iMax)
+      have hu : 4 ≤ (2 : ℕ)^iMax*5^j := by simpa using Nat.mul_le_mul htwo hpow
+      apply fiber_bound (u := 2^iMax*5^j) (by omega : 3≤2^iMax*5^j)
       intro q hq
       have eq := (Finset.mem_filter.mp hq).2
       obtain ⟨hk, _, he⟩ := index q (sub hq)
-      refine ⟨K q - 20, by omega, ?_⟩
+      refine ⟨K q - iMax, by omega, ?_⟩
       calc
         q+1 = 2^(K q)*5^j := eq ▸ he
-        _ = 2^(K q-20)*(2^20*5^j) := by
+        _ = 2^(K q-iMax)*(2^iMax*5^j) := by
           rw [← mul_assoc, ← pow_add]
           congr 2
           omega
 
-private theorem product_non_three (factor : ℕ → ℕ → ℚ)
+def directedRootTailFactor (iMax jCount : ℕ) : ℚ :=
+  (∏ j ∈ Finset.range jCount, fiberCap iMax j)*((5:ℚ)^jCount/((5:ℚ)^jCount-3))
+
+private theorem product_non_three {iMax jCount : ℕ} (iMin : 2 ≤ iMax) (jMin : 1 ≤ jCount)
+    (tail : ℚ) (caps : directedRootTailFactor iMax jCount≤tail) (factor : ℕ → ℕ → ℚ)
     (factor_ge : ∀ i j, 1 ≤ factor i j)
     (factor_cap : ∀ {q k j}, q.Prime → q ≠ 2 → keep q = true →
       Odd (k+j) → q+1=2^k*5^j → rootWeight rows q ≤ factor k j)
@@ -202,53 +211,51 @@ private theorem product_non_three (factor : ℕ → ℕ → ℚ)
     (kept : ∀ q ∈ S, keep q = true)
     (ne_three : ∀ q ∈ S, q ≠ 3)
     (leaf : ∀ q ∈ S, ∀ c : ℕ, c.Prime → c ≠ 2 → c ∣ q+1 → c=5) :
-    ∏ q ∈ S, rootWeight rows q ≤ (∏ i ∈ Finset.Icc 1 20, ∏ j ∈ Finset.range 9, factor i j)/(1-directedRootTailLoss) := by
+    ∏ q ∈ S, rootWeight rows q ≤ (∏ i ∈ Finset.Icc 1 iMax, ∏ j ∈ Finset.range jCount, factor i j)*tail := by
   classical
   choose! K J form using (fun q hq =>
     root_index_form (prime q hq).1 (prime q hq).2 (ne_three q hq) (leaf q hq))
-  let C := S.filter fun q => J q < 9
-  let Z := S.filter fun q => ¬ J q < 9
-  let D := C.filter fun q => K q ≤ 20
-  let T := C.filter fun q => ¬ K q ≤ 20
+  let C := S.filter fun q => J q < jCount
+  let Z := S.filter fun q => ¬ J q < jCount
+  let D := C.filter fun q => K q ≤ iMax
+  let T := C.filter fun q => ¬ K q ≤ iMax
   have csub : C ⊆ S := Finset.filter_subset _ _
   have zsub : Z ⊆ S := Finset.filter_subset _ _
   have dsub : D ⊆ C := Finset.filter_subset _ _
   have tsub : T ⊆ C := Finset.filter_subset _ _
   have gt (q) (hq : q ∈ S) : 2 < q := by have := (prime q hq).1.two_le; have := (prime q hq).2; omega
-  have rect := rectangle_root_product factor factor_ge factor_cap checked D K J (fun q hq => prime q (csub (dsub hq)))
+  have rect := rectangle_root_product (iMax:=iMax) (jCount:=jCount) factor factor_ge factor_cap checked D K J (fun q hq => prime q (csub (dsub hq)))
     (fun q hq => kept q (csub (dsub hq))) (by
     intro q hq
     obtain ⟨hk, ho, he⟩ := form q (csub (dsub hq))
     exact ⟨hk, (Finset.mem_filter.mp hq).2, (Finset.mem_filter.mp (dsub hq)).2, ho, he⟩)
-  have tailK := large_first_index_product checked T K J (fun q hq => gt q (csub (tsub hq))) (by
+  have tailK := large_first_index_product (jCount:=jCount) iMin checked T K J (fun q hq => gt q (csub (tsub hq))) (by
     intro q hq
     exact ⟨lt_of_not_ge (Finset.mem_filter.mp hq).2, (Finset.mem_filter.mp (tsub hq)).2,
       (form q (csub (tsub hq))).2.2⟩)
-  have tailJ : ∏ q ∈ Z, rootWeight rows q ≤ (5:ℚ)^9/((5:ℚ)^9-3) := by
+  have tailJ : ∏ q ∈ Z, rootWeight rows q ≤ (5:ℚ)^jCount/((5:ℚ)^jCount-3) := by
     refine (Finset.prod_le_prod (g := terminalFactor) (fun q _ => rootWeight_nonneg checked q)
       (fun q hq => rootWeight_le checked (gt q (zsub hq)))).trans ?_
-    apply zleaf_bound (z := 5) (by decide) 9 (by decide)
+    apply zleaf_bound (z := 5) (by decide) jCount jMin
     intro q hq
     obtain ⟨hk, _, he⟩ := form q (zsub hq)
     exact ⟨K q, J q, hk, le_of_not_gt (Finset.mem_filter.mp hq).2, he⟩
   have nn (U : Finset ℕ) : 0 ≤ ∏ q ∈ U, rootWeight rows q := Finset.prod_nonneg fun q _ => rootWeight_nonneg checked q
   have rect_nn := (nn D).trans rect
   have cap_nn := (nn T).trans tailK
-  have caps : (∏ j ∈ Finset.range 9, fiberCap j)*((5:ℚ)^9/((5:ℚ)^9-3)) ≤
-      1/(1-directedRootTailLoss) := by decide +kernel
   calc
     _ = (∏ q ∈ C, rootWeight rows q)*(∏ q ∈ Z, rootWeight rows q) :=
-      (Finset.prod_filter_mul_prod_filter_not S (fun q => J q < 9) (rootWeight rows)).symm
+      (Finset.prod_filter_mul_prod_filter_not S (fun q => J q < jCount) (rootWeight rows)).symm
     _ = ((∏ q ∈ D, rootWeight rows q)*(∏ q ∈ T, rootWeight rows q))*(∏ q ∈ Z, rootWeight rows q) := by
-      rw [Finset.prod_filter_mul_prod_filter_not C (fun q => K q ≤ 20) (rootWeight rows)]
-    _ ≤ ((∏ i ∈ Finset.Icc 1 20, ∏ j ∈ Finset.range 9, factor i j)*(∏ j ∈ Finset.range 9, fiberCap j))*((5:ℚ)^9/((5:ℚ)^9-3)) :=
+      rw [Finset.prod_filter_mul_prod_filter_not C (fun q => K q ≤ iMax) (rootWeight rows)]
+    _ ≤ ((∏ i ∈ Finset.Icc 1 iMax, ∏ j ∈ Finset.range jCount, factor i j)*(∏ j ∈ Finset.range jCount, fiberCap iMax j))*((5:ℚ)^jCount/((5:ℚ)^jCount-3)) :=
       mul_le_mul (mul_le_mul rect tailK (nn T) rect_nn) tailJ (nn Z) (mul_nonneg rect_nn cap_nn)
-    _ = (∏ i ∈ Finset.Icc 1 20, ∏ j ∈ Finset.range 9, factor i j)*((∏ j ∈ Finset.range 9, fiberCap j)*((5:ℚ)^9/((5:ℚ)^9-3))) := mul_assoc _ _ _
-    _ ≤ (∏ i ∈ Finset.Icc 1 20, ∏ j ∈ Finset.range 9, factor i j)*(1/(1-directedRootTailLoss)) := mul_le_mul_of_nonneg_left caps rect_nn
-    _ = _ := by ring
+    _ = (∏ i ∈ Finset.Icc 1 iMax, ∏ j ∈ Finset.range jCount, factor i j)*((∏ j ∈ Finset.range jCount, fiberCap iMax j)*((5:ℚ)^jCount/((5:ℚ)^jCount-3))) := mul_assoc _ _ _
+    _ ≤ (∏ i ∈ Finset.Icc 1 iMax, ∏ j ∈ Finset.range jCount, factor i j)*tail := mul_le_mul_of_nonneg_left caps rect_nn
 
 /-- A uniform certificate for every finite root set supported on two and five. -/
-private theorem five_directed_root_product_bound_of_factors (factor : ℕ → ℕ → ℚ)
+private theorem five_directed_root_product_bound_of_factors {iMax jCount : ℕ} (iMin : 2 ≤ iMax) (jMin : 1 ≤ jCount)
+    (tail : ℚ) (caps : directedRootTailFactor iMax jCount≤tail) (factor : ℕ → ℕ → ℚ)
     (factor_ge : ∀ i j, 1 ≤ factor i j)
     (factor_cap : ∀ {q k j}, q.Prime → q ≠ 2 → keep q = true →
       Odd (k+j) → q+1=2^k*5^j → rootWeight rows q ≤ factor k j)
@@ -257,11 +264,11 @@ private theorem five_directed_root_product_bound_of_factors (factor : ℕ → �
     (kept : ∀ q ∈ L, keep q = true)
     (leaf : ∀ q ∈ L, ∀ c : ℕ, c.Prime → c ≠ 2 → c ∣ q+1 → c=5) :
     (∏ q ∈ L, abundance q*profileWeight rows q) ≤
-      (abundance 3*profileWeight rows 3)*(∏ i ∈ Finset.Icc 1 20, ∏ j ∈ Finset.range 9, factor i j)/(1-directedRootTailLoss) := by
+      (abundance 3*profileWeight rows 3)*(∏ i ∈ Finset.Icc 1 iMax, ∏ j ∈ Finset.range jCount, factor i j)*tail := by
   classical
   let S := L.filter fun q => ¬q=3
   have sub : S ⊆ L := Finset.filter_subset _ _
-  have rest := product_non_three factor factor_ge factor_cap checked S (fun q hq => prime q (sub hq)) (fun q hq => kept q (sub hq))
+  have rest := product_non_three iMin jMin tail caps factor factor_ge factor_cap checked S (fun q hq => prime q (sub hq)) (fun q hq => kept q (sub hq))
     (fun _ hq => (Finset.mem_filter.mp hq).2) (fun q hq => leaf q (sub hq))
   have three : ∏ q ∈ L.filter (fun q => q=3), rootWeight rows q ≤ (abundance 3*profileWeight rows 3) := by
     rw [Finset.filter_eq']
@@ -272,9 +279,12 @@ private theorem five_directed_root_product_bound_of_factors (factor : ℕ → �
   calc
     _ = (∏ q ∈ L.filter (fun q => q=3), rootWeight rows q)*(∏ q ∈ S, rootWeight rows q) :=
       (Finset.prod_filter_mul_prod_filter_not L (fun q => q=3) (rootWeight rows)).symm
-    _ ≤ (abundance 3*profileWeight rows 3)*((∏ i ∈ Finset.Icc 1 20, ∏ j ∈ Finset.range 9, factor i j)/(1-directedRootTailLoss)) :=
+    _ ≤ (abundance 3*profileWeight rows 3)*((∏ i ∈ Finset.Icc 1 iMax, ∏ j ∈ Finset.range jCount, factor i j)*tail) :=
       mul_le_mul three rest (Finset.prod_nonneg fun q _ => rootWeight_nonneg checked q) (rootWeight_nonneg checked 3)
     _ = _ := by ring
+
+theorem directedRootTailFactor_legacy_le : directedRootTailFactor 20 9 ≤ 1/(1-directedRootTailLoss) := by
+  decide +kernel
 
 theorem five_directed_root_product_bound
     (checked : seededProfileOK seeded allowed rows = true) (L : Finset ℕ)
@@ -283,18 +293,22 @@ theorem five_directed_root_product_bound
     (leaf : ∀ q ∈ L, ∀ c : ℕ, c.Prime → c ≠ 2 → c ∣ q+1 → c=5) :
     (∏ q ∈ L, abundance q*profileWeight rows q) ≤
       (abundance 3*profileWeight rows 3)*directedRootRectangle keep rows/(1-directedRootTailLoss) := by
-  exact five_directed_root_product_bound_of_factors (directedRootFilteredFactor keep rows)
+  simpa only [directedRootRectangle,div_eq_mul_inv,one_div,one_mul] using
+    five_directed_root_product_bound_of_factors (iMax:=20) (jCount:=9) (by decide) (by decide)
+      (1/(1-directedRootTailLoss)) directedRootTailFactor_legacy_le (directedRootFilteredFactor keep rows)
     (filteredFactor_one checked keep)
     (fun hq hq2 hr ho he => rootWeight_le_filtered checked hq hq2 hr ho he) checked L prime kept leaf
 
-theorem five_directed_root_product_bound_at (cutoff : ℕ) (minimumCutoff : 2≤cutoff)
+theorem five_directed_root_product_bound_at_with_tail (iMax jCount cutoff : ℕ)
+    (iMin : 2 ≤ iMax) (jMin : 1 ≤ jCount) (minimumCutoff : 2≤cutoff)
+    (tail : ℚ) (caps : directedRootTailFactor iMax jCount≤tail)
     (checked : seededProfileOK seeded allowed rows = true) (L : Finset ℕ)
     (prime : ∀ q ∈ L, q.Prime ∧ q ≠ 2)
     (kept : ∀ q ∈ L, keep q = true)
     (leaf : ∀ q ∈ L, ∀ c : ℕ, c.Prime → c ≠ 2 → c ∣ q+1 → c=5) :
     (∏ q ∈ L, abundance q*profileWeight rows q) ≤
-      (abundance 3*profileWeight rows 3)*directedRootRectangleAt cutoff keep rows/(1-directedRootTailLoss) := by
-  apply five_directed_root_product_bound_of_factors (directedRootFilteredFactorAt cutoff keep rows)
+      (abundance 3*profileWeight rows 3)*directedRootRectangleSizedAt iMax jCount cutoff keep rows*tail := by
+  apply five_directed_root_product_bound_of_factors iMin jMin tail caps (directedRootFilteredFactorAt cutoff keep rows)
       _ _ checked L prime kept leaf
   · intro k j
     unfold directedRootFilteredFactorAt directedRootFactorAt
@@ -315,5 +329,27 @@ theorem five_directed_root_product_bound_at (cutoff : ℕ) (minimumCutoff : 2≤
     split
     · exact le_rfl
     · exact rootWeight_le checked (lt_of_le_of_ne hq.two_le hq2.symm)
+
+theorem five_directed_root_product_bound_sized_at (iMax jCount cutoff : ℕ)
+    (iMin : 2 ≤ iMax) (jMin : 1 ≤ jCount) (minimumCutoff : 2≤cutoff)
+    (checked : seededProfileOK seeded allowed rows = true) (L : Finset ℕ)
+    (prime : ∀ q ∈ L, q.Prime ∧ q ≠ 2)
+    (kept : ∀ q ∈ L, keep q = true)
+    (leaf : ∀ q ∈ L, ∀ c : ℕ, c.Prime → c ≠ 2 → c ∣ q+1 → c=5) :
+    (∏ q ∈ L, abundance q*profileWeight rows q) ≤
+      (abundance 3*profileWeight rows 3)*directedRootRectangleSizedAt iMax jCount cutoff keep rows*directedRootTailFactor iMax jCount :=
+  five_directed_root_product_bound_at_with_tail iMax jCount cutoff iMin jMin minimumCutoff
+    (directedRootTailFactor iMax jCount) le_rfl checked L prime kept leaf
+
+theorem five_directed_root_product_bound_at (cutoff : ℕ) (minimumCutoff : 2≤cutoff)
+    (checked : seededProfileOK seeded allowed rows = true) (L : Finset ℕ)
+    (prime : ∀ q ∈ L, q.Prime ∧ q ≠ 2)
+    (kept : ∀ q ∈ L, keep q = true)
+    (leaf : ∀ q ∈ L, ∀ c : ℕ, c.Prime → c ≠ 2 → c ∣ q+1 → c=5) :
+    (∏ q ∈ L, abundance q*profileWeight rows q) ≤
+      (abundance 3*profileWeight rows 3)*directedRootRectangleAt cutoff keep rows/(1-directedRootTailLoss) := by
+  simpa only [directedRootRectangleAt,div_eq_mul_inv,one_div,one_mul] using
+    five_directed_root_product_bound_at_with_tail 20 9 cutoff (by decide) (by decide) minimumCutoff
+      (1/(1-directedRootTailLoss)) directedRootTailFactor_legacy_le checked L prime kept leaf
 
 end Erdos1052.ForcedCore

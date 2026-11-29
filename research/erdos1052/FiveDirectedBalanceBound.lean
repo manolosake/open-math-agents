@@ -4,12 +4,13 @@ import research.erdos1052.FiveDirectedRootProduct
 
 namespace Erdos1052.ForcedCore
 
-theorem five_directed_balance_excludes_at {a e minA minE cut : ℕ} {P special : Finset ℕ}
+theorem five_directed_balance_excludes_sized_at {a e minA minE cut iMax jCount : ℕ} {tail : ℚ} {P special : Finset ℕ}
     {edge : ℕ → ℕ → Bool} {keep : ℕ → Bool} {rows : List ParentWeight}
+    (iMin : 2 ≤ iMax) (jMin : 1 ≤ jCount) (tailBound : directedRootTailFactor iMax jCount≤tail)
     (cutMin : 2≤cut)
     (checked : directedProfileOK special edge rows = true)
     (gap : (1+1/(2:ℚ)^minA)*(1+1/(5:ℚ)^minE)*((abundance 3*profileWeight rows 3)*
-      directedRootRectangleAt cut keep rows/(1-directedRootTailLoss)) < 2)
+      directedRootRectangleSizedAt iMax jCount cut keep rows*tail) < 2)
     (prime : ∀ p∈P,p.Prime ∧ p≠2)
     (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
     (aMin : minA≤a) (eMin : minE≤e) (kept : ∀ p∈P,keep p=true)
@@ -20,7 +21,7 @@ theorem five_directed_balance_excludes_at {a e minA minE cut : ℕ} {P special :
   have range := directed_profile_ranges checked
   obtain ⟨L,sub,leaves,lower⟩ :=
     five_directed_weighted_leaves checked prime balance permitted exception
-  have upper := five_directed_root_product_bound_at cut cutMin range L
+  have upper := five_directed_root_product_bound_at_with_tail iMax jCount cut iMin jMin cutMin tail tailBound range L
     (fun p hp => prime p (sub hp)) (fun p hp => kept p (sub hp)) leaves
   have weightPos : 0 ≤ ∏ q∈L, abundance q*profileWeight rows q :=
     Finset.prod_nonneg fun q _ => mul_nonneg (by unfold abundance; positivity)
@@ -38,5 +39,24 @@ theorem five_directed_balance_excludes_at {a e minA minE cut : ℕ} {P special :
     _ ≤ _ := mul_le_mul_of_nonneg_left upper (by positivity)
     _ < _ := gap
   exact lt_irrefl _ impossible
+
+theorem five_directed_balance_excludes_at {a e minA minE cut : ℕ} {P special : Finset ℕ}
+    {edge : ℕ → ℕ → Bool} {keep : ℕ → Bool} {rows : List ParentWeight}
+    (cutMin : 2≤cut)
+    (checked : directedProfileOK special edge rows = true)
+    (gap : (1+1/(2:ℚ)^minA)*(1+1/(5:ℚ)^minE)*((abundance 3*profileWeight rows 3)*
+      directedRootRectangleAt cut keep rows/(1-directedRootTailLoss)) < 2)
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (aMin : minA≤a) (eMin : minE≤e) (kept : ∀ p∈P,keep p=true)
+    (permitted : ∀ p∈P, ∀ r∈P, r∣1+p →
+      (∀ c : ℕ, c.Prime → c≠2 → c≠5 → c∣1+p → r≤c) → edge r p=true)
+    (exception : ∀ p∈P, ∀ r∈P, r∈special → r∣1+p →
+      abundance p*profileWeight rows p≤profileWeight rows r) : False := by
+  refine five_directed_balance_excludes_sized_at
+    (iMax:=20) (jCount:=9) (tail:=1/(1-directedRootTailLoss))
+    (by decide) (by decide) directedRootTailFactor_legacy_le cutMin checked ?_
+    prime balance aMin eMin kept permitted exception
+  simpa only [directedRootRectangleAt,div_eq_mul_inv,one_div,one_mul] using gap
 
 end Erdos1052.ForcedCore
