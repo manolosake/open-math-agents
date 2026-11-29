@@ -43,6 +43,16 @@ theorem five_binary_exponent_sum {a e : ℕ} {P : Finset ℕ} (apos : 0<a)
   simp only [Finsupp.single_apply,show (5:ℕ)≠2 by decide,if_false,if_true,zero_add,add_zero] at raw
   omega
 
+theorem five_odd_four_core_binary_exponent_at_least_37 {a e : ℕ} {P : Finset ℕ}
+    (apos : 0<a) (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (core : oddFourCore⊆P) : 37≤a := by
+  have lower : (∑ p∈oddFourCore, (p+1).factorization 2) ≤ ∑ p∈P, (p+1).factorization 2 :=
+    Finset.sum_le_sum_of_subset_of_nonneg core (fun _ _ _ => Nat.zero_le _)
+  have count : (∑ p∈oddFourCore, (p+1).factorization 2)=37 := by decide +kernel
+  rw [count,five_binary_exponent_sum apos prime balance] at lower
+  exact lower
+
 def oddFour5839SmallSupport : Finset ℕ := oddFourCore ∪
   {397,487,823,997,1249,1279,5839,11677,24979,1999,2539,2557,4999,5077,5113,5119,8191}
 
