@@ -268,4 +268,81 @@ theorem five_odd_four_389539_needs_large_supplier {a e : ℕ} {P : Finset ℕ}
     omega
   · exact ⟨r,hr,div,large⟩
 
+private theorem no_binary_seed_of_square_root {p a m : ℕ} (pp : p.Prime) (x : ZMod p)
+    (sq : x^2=2) (nz : x≠0) (exp : 2*m=p-1) (odd : Odd m) (distinct : (-1:ZMod p)≠1) :
+    ¬p∣2^a+1 := by
+  apply odd_binary_blocked_by_period (m:=m) _ odd distinct
+  rw [←sq,←pow_mul,exp]
+  exact @ZMod.pow_card_sub_one_eq_one p ⟨pp⟩ x nz
+
+private theorem binary_power_16381 (pr : Nat.Prime 16381) : (2:ZMod 16381)^8190 = -1 := by
+  let pf : Fact (Nat.Prime 16381) := ⟨pr⟩
+  calc
+    _ = ((@legendreSym 16381 pf 2 : ℤ) : ZMod 16381) :=
+      (@legendreSym.eq_pow 16381 pf (2:ℤ)).symm
+    _ = -1 := by
+      rw [@legendreSym.at_two 16381 pf (by decide), ZMod.χ₈_nat_eq_if_mod_eight]
+      change ((-1:ℤ) : ZMod 16381) = -1
+      norm_num
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_12799_supplier_cases {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (four : 4∣e) (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
+    (mem : 12799∈P) : ∃ r∈P, 12799∣r+1 ∧ (r=639949 ∨ 2790181≤r) := by
+  have nb : ¬12799∣2^a+1 :=
+    no_binary_seed_of_square_root (m:=6399) (prime _ mem).1 160 (by decide +kernel)
+      (by decide) (by decide) (by decide) (by decide)
+  have nf : ¬12799∣1+5^e := by
+    intro h
+    exact (by decide : ¬8∣12799-1)
+      (five_power_order_divisor (b:=5) (v:=2) (prime _ mem).1 (by decide)
+        (by simpa only [Nat.add_comm 1 (5^e)] using h) four)
+  have table : ∀ j : Fin 218, j.val%6=2 → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
+      j.val=50 ∨ ∃ d∈({11,13,17,19,29,43,503,1361}:Finset ℕ), 1<d ∧ d<12799*j.val-1 ∧ d∣12799*j.val-1 := by
+    decide +kernel
+  simpa only [show 12799*50-1=639949 by decide, show 12799*218-1=2790181 by decide] using
+    supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_12703_supplier_cases {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (four : 4∣e) (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
+    (mem : 12703∈P) : ∃ r∈P, 12703∣r+1 ∧ (r=635149 ∨ 3531433≤r) := by
+  have nb : ¬12703∣2^a+1 :=
+    no_binary_seed_of_square_root (m:=6351) (prime _ mem).1 2348 (by decide +kernel)
+      (by decide) (by decide) (by decide) (by decide)
+  have nf : ¬12703∣1+5^e := by
+    intro h
+    exact (by decide : ¬8∣12703-1)
+      (five_power_order_divisor (b:=5) (v:=2) (prime _ mem).1 (by decide)
+        (by simpa only [Nat.add_comm 1 (5^e)] using h) four)
+  have table : ∀ j : Fin 278, j.val%6=2 → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
+      j.val=50 ∨ ∃ d∈({5,7,13,17,29,97,151,191}:Finset ℕ), 1<d ∧ d<12703*j.val-1 ∧ d∣12703*j.val-1 := by
+    decide +kernel
+  simpa only [show 12703*50-1=635149 by decide, show 12703*278-1=3531433 by decide] using
+    supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_16381_supplier_cases {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (odd : Odd a) (four : 4∣e) (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
+    (mem : 16381∈P) : ∃ r∈P, 16381∣r+1 ∧ (r=327619 ∨ 3276199≤r) := by
+  have nb : ¬16381∣2^a+1 :=
+    odd_binary_blocked_by_negative_even_power (m:=8190) (binary_power_16381 (prime _ mem).1)
+      (by decide) odd (by decide)
+  have nf : ¬16381∣1+5^e := by
+    intro h
+    exact (by decide : ¬8∣16381-1)
+      (five_power_order_divisor (b:=5) (v:=2) (prime _ mem).1 (by decide)
+        (by simpa only [Nat.add_comm 1 (5^e)] using h) four)
+  have table : ∀ j : Fin 200, j.val%6=2 → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
+      j.val=20 ∨ ∃ d∈({5,7,17,19,37,181,233}:Finset ℕ), 1<d ∧ d<16381*j.val-1 ∧ d∣16381*j.val-1 := by
+    decide +kernel
+  simpa only [show 16381*20-1=327619 by decide, show 16381*200-1=3276199 by decide] using
+    supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
+
 end Erdos1052.ForcedCore
