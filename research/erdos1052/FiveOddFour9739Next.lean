@@ -200,4 +200,72 @@ theorem five_odd_four_38953_needs_supplier {a e : ℕ} {P : Finset ℕ}
   · exact (((prime r hr).1.ne_zero) (by simpa using hit)).elim
   · exact ⟨r,hr,div,large⟩
 
+private theorem power_389539_2 : (2:ZMod 389539)^129846=54148 := by
+  have h0 : (2:ZMod 389539)^1=2 := by simp
+  have h1 : (2:ZMod 389539)^3=8 :=
+    dense_square_append_digit (n:=1) (bit:=1) h0 (by decide +kernel)
+  have h2 : (2:ZMod 389539)^7=128 :=
+    dense_square_append_digit (n:=3) (bit:=1) h1 (by decide +kernel)
+  have h3 : (2:ZMod 389539)^15=32768 :=
+    dense_square_append_digit (n:=7) (bit:=1) h2 (by decide +kernel)
+  have h4 : (2:ZMod 389539)^31=344680 :=
+    dense_square_append_digit (n:=15) (bit:=1) h3 (by decide +kernel)
+  have h5 : (2:ZMod 389539)^63=332353 :=
+    dense_square_append_digit (n:=31) (bit:=1) h4 (by decide +kernel)
+  have h6 : (2:ZMod 389539)^126=58691 :=
+    dense_square_append_digit (n:=63) (bit:=0) h5 (by decide +kernel)
+  have h7 : (2:ZMod 389539)^253=269747 :=
+    dense_square_append_digit (n:=126) (bit:=1) h6 (by decide +kernel)
+  have h8 : (2:ZMod 389539)^507=181625 :=
+    dense_square_append_digit (n:=253) (bit:=1) h7 (by decide +kernel)
+  have h9 : (2:ZMod 389539)^1014=309488 :=
+    dense_square_append_digit (n:=507) (bit:=0) h8 (by decide +kernel)
+  have h10 : (2:ZMod 389539)^2028=246051 :=
+    dense_square_append_digit (n:=1014) (bit:=0) h9 (by decide +kernel)
+  have h11 : (2:ZMod 389539)^4057=223676 :=
+    dense_square_append_digit (n:=2028) (bit:=1) h10 (by decide +kernel)
+  have h12 : (2:ZMod 389539)^8115=243944 :=
+    dense_square_append_digit (n:=4057) (bit:=1) h11 (by decide +kernel)
+  have h13 : (2:ZMod 389539)^16230=360262 :=
+    dense_square_append_digit (n:=8115) (bit:=0) h12 (by decide +kernel)
+  have h14 : (2:ZMod 389539)^32461=313858 :=
+    dense_square_append_digit (n:=16230) (bit:=1) h13 (by decide +kernel)
+  have h15 : (2:ZMod 389539)^64923=54149 :=
+    dense_square_append_digit (n:=32461) (bit:=1) h14 (by decide +kernel)
+  exact dense_square_append_digit (n:=64923) (bit:=0) h15 (by decide +kernel)
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_389539_needs_large_supplier {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (a3 : ¬3∣a) (four : 4∣e) (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
+    (p9739 : 9739∈P) (mem : 389539∈P) :
+    ∃ r∈P, 389539∣r+1 ∧ 49860991≤r := by
+  have nb : ¬389539∣2^a+1 := by
+    apply no_seed_of_three_in_order (b:=2) (m:=129846) a3
+    · change (2:ZMod 389539)^(3*129846)=1
+      rw [pow_mul',power_389539_2]
+      decide +kernel
+    · change (2:ZMod 389539)^129846≠1
+      rw [power_389539_2]
+      decide +kernel
+  have nf : ¬389539∣1+5^e := by
+    intro h
+    exact (by decide : ¬8∣389539-1)
+      (five_power_order_divisor (b:=5) (v:=2) (prime _ mem).1 (by decide)
+        (by simpa only [Nat.add_comm 1 (5^e)] using h) four)
+  have table : ∀ j : Fin 128, j.val%6=2 → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
+      j.val=122 ∨ ∃ d∈({11,13,19,131,211}:Finset ℕ),
+        1<d ∧ d<389539*j.val-1 ∧ d∣389539*j.val-1 := by decide +kernel
+  obtain ⟨r,hr,div,hit|large⟩ := supplier_with_cofactor_cases prime balance no2mod3 core mem
+    (by decide) (by decide) nb nf table
+  · obtain ⟨close,_,unique,_,_,_,_,_⟩ :=
+      OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.facts prime
+        (OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1.hK5 e) balance
+    have p487 := close 487 (by norm_num) (by decide) (by decide) 9739 p9739 (by decide)
+    have d61 : 61∣r+1 := by rw [hit]; decide
+    have eq := unique 61 (by decide) (by decide) (by decide) r hr 487 p487 d61 (by decide)
+    omega
+  · exact ⟨r,hr,div,large⟩
+
 end Erdos1052.ForcedCore
