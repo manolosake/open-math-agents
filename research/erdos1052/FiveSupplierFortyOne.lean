@@ -12,18 +12,18 @@ open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1 (hK5)
 
 set_option maxRecDepth 14000 in
 set_option maxHeartbeats 2200000 in
-private theorem supplier41_root_bound {β : ℕ → ℚ} (L : Finset ℕ)
+private theorem shared_supplier_root_bound {β : ℕ → ℚ} (L : Finset ℕ)
     (prime : ∀ q∈L, q.Prime ∧ q≠2)
     (range : ∀ q∈L, 0≤β q ∧ β q≤((q:ℚ)+1)/((q:ℚ)-1))
-    (at3 : β 3≤56/41) (at7 : β 7≤8/7)
+    (at3 : β 3≤(56/41)*(82/81)) (at7 : β 7≤8/7)
     (shape : ∀ q∈L, ∃ k j : ℕ, 1≤k ∧ q+1=2^k*5^j) :
-    ∏ q ∈ L, β q ≤ 199/100 := by
+    ∏ q ∈ L, β q ≤ 1999/1000 := by
   classical
   let W (q : ℕ) : ℚ :=
-    if q=3 then 56/41 else if q=7 then 8/7 else ((q:ℚ)+1)/((q:ℚ)-1)
+    if q=3 then (56/41)*(82/81) else if q=7 then 8/7 else ((q:ℚ)+1)/((q:ℚ)-1)
   let F (i j : ℕ) : ℚ :=
     let q := 2^i*5^j-1
-    if q≤320 then (if q.Prime then W q else 1) else if q%3≠0 then W q else 1
+    if q≤800 then (if q.Prime then W q else 1) else if q%3≠0 then W q else 1
   let cap (j : ℕ) : ℚ :=
     let x : ℕ := 2^10*5^j
     (x:ℚ)/((x:ℚ)-2)
@@ -52,8 +52,8 @@ private theorem supplier41_root_bound {β : ℕ → ℚ} (L : Finset ℕ)
     · exact (range q hq).2
   have leF (q i j : ℕ) (hq : q∈L) (he : q+1=2^i*5^j) : β q≤F i j := by
     have repr : 2^i*5^j-1=q := by omega
-    have nz : q%3≠0 ∨ q≤320 := by
-      by_cases h : q≤320
+    have nz : q%3≠0 ∨ q≤800 := by
+      by_cases h : q≤800
       · exact Or.inr h
       · refine Or.inl fun rem => ?_
         have same := (Nat.prime_dvd_prime_iff_eq Nat.prime_three (prime q hq).1).mp
@@ -138,7 +138,7 @@ private theorem supplier41_root_bound {β : ℕ → ℚ} (L : Finset ℕ)
   have tailNN := (nn T (tsub.trans csub)).trans tailK
   have numeric :
       ((∏ i ∈ Finset.Icc 1 10, ∏ j ∈ Finset.range 5, F i j)*(∏ j ∈ Finset.range 5, cap j))*
-        ((5:ℚ)^5/((5:ℚ)^5-3)) ≤ (199/100:ℚ) := by
+        ((5:ℚ)^5/((5:ℚ)^5-3)) ≤ (1999/1000:ℚ) := by
     decide +kernel
   calc
     _ = (∏ q ∈ C, β q)*(∏ q ∈ Z, β q) :=
@@ -150,18 +150,29 @@ private theorem supplier41_root_bound {β : ℕ → ℚ} (L : Finset ℕ)
     _ ≤ _ := numeric
 
 
+private theorem supplier_of_41_lower_bound {p : ℕ} (prime : p.Prime) (odd : p≠2)
+    (div : 41∣p+1) : 163≤p := by
+  have parity := Nat.odd_iff.mp (prime.odd_of_ne_two odd)
+  obtain ⟨k,eq⟩ := div
+  by_contra! small
+  have smallK : k<4 := by omega
+  have even : k%2=0 := by omega
+  have positive : 0<k := by omega
+  have exactK : k=2 := by omega
+  have eqp : p=81 := by omega
+  exact (by decide : ¬(81:ℕ).Prime) (eqp ▸ prime)
+
 set_option maxRecDepth 12000 in
-theorem five_joint_supplier_a_bound {a e s : ℕ} {P : Finset ℕ}
+theorem five_shared_three_and_seven_a_bound {a e s : ℕ} {P : Finset ℕ}
     (prime : ∀ p∈P, p.Prime ∧ p≠2)
     (balance : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) = 2^(a+1)*5^e*(∏ p ∈ P, p))
     (emin : 41≤e) (source3 : 3∣s+1)
     (sole3 : ∀ p∈P, 3∣p+1 → p=s)
     (sole7 : ∀ p∈P, 7∣p+1 → p=s)
-    (size : s = 41 ∨ 83 ≤ s)
-    (no41 : s=41 → ∀ p∈P, ¬41∣p+1) : a≤19 := by
+    (size : s = 41 ∨ 83 ≤ s) : a≤19 := by
   by_contra! amin
   let β (p : ℕ) : ℚ :=
-    if p=3 then 56/41 else if p=7 then 8/7 else if p=41 ∧ s=41 then 42/41 else ((p:ℚ)+1)/((p:ℚ)-1)
+    if p=3 then (56/41)*(82/81) else if p=7 then 8/7 else if p=41 ∧ s=41 then (42/41)*(82/81) else ((p:ℚ)+1)/((p:ℚ)-1)
   have brange (p : ℕ) (hp : p∈P) :
       1+1/(p:ℚ)≤β p ∧ β p≤((p:ℚ)+1)/((p:ℚ)-1) := by
     unfold β
@@ -205,12 +216,21 @@ theorem five_joint_supplier_a_bound {a e s : ℕ} {P : Finset ℕ}
         have charge : β s ≤ 42/41 := by simpa [β,not3,not7,not41] using ratio
         calc
           _ ≤ (1+1/(3:ℚ))*(42/41) := mul_le_mul_of_nonneg_left charge (by norm_num)
-          _ = β 3 := by norm_num [β]
+          _ ≤ β 3 := by norm_num [β]
     · have same := sole7 p hp div
       subst p
       have impossible := least 3 (by decide) (by decide) (by decide) source3
       omega
-    · exact (no41 s41 p hp div).elim
+    · have floor := supplier_of_41_lower_bound (prime p hp).1 (prime p hp).2 div
+      have bigQ : (163:ℚ)≤(p:ℚ) := by exact_mod_cast floor
+      have term : ((p:ℚ)+1)/((p:ℚ)-1)≤82/81 := by
+        apply (div_le_iff₀ (by linarith)).mpr
+        linarith
+      have bound : β p≤82/81 := by
+        simpa [β,show p≠3 by omega,show p≠7 by omega,show p≠41 by omega] using term
+      calc
+        _ ≤ (1+1/(41:ℚ))*(82/81) := mul_le_mul_of_nonneg_left bound (by norm_num)
+        _ = β 41 := by norm_num [β,s41]
   obtain ⟨L,sub,leaves,lower⟩ :=
     master_gen prime (hK5 e) (by positivity) balance β brange edge
   have shape (q : ℕ) (hq : q∈L) : ∃ (i j : ℕ), ((1 : ℕ) ≤ i) ∧ q + 1 = 2 ^ i * 5 ^ j := by
@@ -227,7 +247,7 @@ theorem five_joint_supplier_a_bound {a e s : ℕ} {P : Finset ℕ}
     have positive : (0:ℚ)≤1/(q:ℚ) := by positivity
     have lo := (brange q (sub hq)).1
     linarith
-  have upper := supplier41_root_bound L (fun q hq => prime q (sub hq))
+  have upper := shared_supplier_root_bound L (fun q hq => prime q (sub hq))
     (fun q hq => ⟨nonneg q hq,(brange q (sub hq)).2⟩) (by norm_num [β]) (by norm_num [β]) shape
   have prodNN : 0≤∏ q ∈ L, β q := Finset.prod_nonneg nonneg
   have seed : (((1+5^e:ℕ):ℚ)/((5^e:ℕ):ℚ)) = 1+1/(5:ℚ)^e := by
@@ -241,9 +261,19 @@ theorem five_joint_supplier_a_bound {a e s : ℕ} {P : Finset ℕ}
     _ ≤ (1+1/(2:ℚ)^20)*(1+1/(5:ℚ)^41)*(∏ q ∈ L, β q) :=
       mul_le_mul_of_nonneg_right (mul_le_mul (coeff 2 (by norm_num) (by omega))
         (coeff 5 (by norm_num) emin) (by positivity) (by positivity)) prodNN
-    _ ≤ (1+1/(2:ℚ)^20)*(1+1/(5:ℚ)^41)*(199/100) := mul_le_mul_of_nonneg_left upper (by positivity)
+    _ ≤ (1+1/(2:ℚ)^20)*(1+1/(5:ℚ)^41)*(1999/1000) := mul_le_mul_of_nonneg_left upper (by positivity)
     _ < 2 := by decide +kernel
   exact lt_irrefl _ contra
+
+theorem five_joint_supplier_a_bound {a e s : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P, p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) = 2^(a+1)*5^e*(∏ p ∈ P, p))
+    (emin : 41≤e) (source3 : 3∣s+1)
+    (sole3 : ∀ p∈P, 3∣p+1 → p=s)
+    (sole7 : ∀ p∈P, 7∣p+1 → p=s)
+    (size : s = 41 ∨ 83 ≤ s)
+    (_no41 : s=41 → ∀ p∈P, ¬41∣p+1) : a≤19 :=
+  five_shared_three_and_seven_a_bound prime balance emin source3 sole3 sole7 size
 
 theorem five_supplier41_a_bound {a e : ℕ} {P : Finset ℕ}
     (prime : ∀ p∈P, p.Prime ∧ p≠2)
