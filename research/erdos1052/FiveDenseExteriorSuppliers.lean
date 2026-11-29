@@ -28,7 +28,7 @@ theorem dense_exterior_has_no_small_odd_factor {a e p c : ℕ} {P : Finset ℕ}
     · exact Or.inr (Or.inr (Or.inr ⟨q,hq,hdiv,fun eq => external (eq.symm ▸ hq)⟩))
   · exact Or.inl ⟨small,hc⟩
 
-private theorem dense_large_mod_six {a e p : ℕ} {P : Finset ℕ}
+theorem dense_large_mod_six {a e p : ℕ} {P : Finset ℕ}
     (prime : ∀ r∈P, r.Prime ∧ r≠2)
     (balance : (2^a+1)*(1+5^e)*(∏ r ∈ P, (r+1)) = 2^(a+1)*5^e*(∏ r ∈ P, r))
     (has11 : 11∈P) (mem : p∈P) (large : 623<p) : p%6=1 := by
@@ -49,7 +49,7 @@ private theorem dense_large_mod_six {a e p : ℕ} {P : Finset ℕ}
     ((Nat.mod_mod_of_dvd p (by decide : 2∣6)).trans odd)
     ((Nat.mod_mod_of_dvd p (by decide : 3∣6)).trans mod3)
 
-private theorem dense_small_cofactor {k : ℕ} (m : k%6=2) (small : k<1248)
+theorem dense_small_cofactor {k : ℕ} (m : k%6=2) (small : k<1248)
     (oddFactors : ∀ c : ℕ, c.Prime → c≠2 → c∣k → c=5) :
     k∈({2,8,20,32,50,80,128,200,320,500,512,800}:Finset ℕ) := by
   have kpos : 0<k := by omega
@@ -74,7 +74,7 @@ private theorem dense_small_cofactor {k : ℕ} (m : k%6=2) (small : k<1248)
   rwa [form]
 
 set_option maxRecDepth 14000 in
-private theorem dense_exterior_supplier_of_seed_exclusion {a e q : ℕ} {P : Finset ℕ}
+theorem dense_exterior_supplier_of_seed_exclusion {a e q : ℕ} {P : Finset ℕ}
     (prime : ∀ p∈P, p.Prime ∧ p≠2)
     (balance : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) = 2^(a+1)*5^e*(∏ p ∈ P, p))
     (cutoff : ∀ p≤623, p∈P ↔ p∈denseCore) (binary : a%36=18) (five : e%8=4)
@@ -197,7 +197,7 @@ theorem dense_three_large_suppliers {a e : ℕ} {P : Finset ℕ}
       omega
 
 
-private theorem dense_order_divides_twice {p b a k : ℕ} (seed : p∣1+b^a) :
+theorem dense_order_divides_twice {p b a k : ℕ} (seed : p∣1+b^a) :
     orderOf ((b:ZMod p)^k) ∣ 2*a := by
   have cast := (ZMod.natCast_eq_zero_iff (1+b^a) p).mpr seed
   push_cast at cast
