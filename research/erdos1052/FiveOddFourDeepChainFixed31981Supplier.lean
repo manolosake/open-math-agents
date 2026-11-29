@@ -40,7 +40,8 @@ theorem five_odd_four_31249_supplied_by_62497_with_large_supplier_of_19477 {a e 
     have seed : 31249∣1+5^e := by
       apply (ZMod.natCast_eq_zero_iff (1+5^e) 31249).mp
       push_cast
-      rw [hk,pow_mul,modular,oddK.neg_one_pow] <;> norm_num
+      rw [hk,pow_mul,modular,oddK.neg_one_pow]
+      norm_num
     exact blocked 31249 prime31249 (by decide) (by decide) seed 62497 p62497 (by decide)
 
 end Erdos1052.ForcedCore
