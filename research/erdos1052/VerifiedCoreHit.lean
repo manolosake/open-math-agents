@@ -1,5 +1,5 @@
 import research.erdos1052.CoreHitDeficit
-import research.erdos1052.CoreHitReduction
+import OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R2_H1_R1_H1_R2_H1_R1
 
 /-!
 # Verification of the core-hitting extraction and its two remaining cases
