@@ -74,24 +74,15 @@ private theorem dense_small_cofactor {k : ℕ} (m : k%6=2) (small : k<1248)
   rwa [form]
 
 set_option maxRecDepth 14000 in
-theorem dense_exterior_simple_supplier {a e q : ℕ} {P : Finset ℕ}
+private theorem dense_exterior_supplier_of_seed_exclusion {a e q : ℕ} {P : Finset ℕ}
     (prime : ∀ p∈P, p.Prime ∧ p≠2)
     (balance : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) = 2^(a+1)*5^e*(∏ p ∈ P, p))
     (cutoff : ∀ p≤623, p∈P ↔ p∈denseCore) (binary : a%36=18) (five : e%8=4)
-    (seedTwo : ∀ p, p.Prime → p∣2^a+1 → p=5 ∨ p=41 ∨ p%12=1)
-    (seedFive : ∀ p, p.Prime → p≠2 → p∣1+5^e → p%24=1)
-    (mem : q∈P) (large : 623<q) (residue : q%12=7) :
+    (mem : q∈P) (large : 623<q)
+    (forbidTwo : ¬q∣2^a+1) (forbidFive : ¬q∣1+5^e) :
     ∃ p∈P, ∃ k : ℕ, p+1=q*k ∧ k%6=2 ∧
       (k∈({2,8,20,32,50,80,128,200,320,500,512,800}:Finset ℕ) ∨ 1250≤k) := by
   have pp := (prime q mem).1
-  have forbidTwo : ¬q∣2^a+1 := by
-    intro d
-    rcases seedTwo q pp d with h|h|h <;> omega
-  have forbidFive : ¬q∣1+5^e := by
-    intro d
-    have eq := seedFive q pp (prime q mem).2 d
-    have smaller := Nat.mod_mod_of_dvd q (by decide : 12∣24)
-    omega
   have rhs : q∣2^(a+1)*5^e*(∏ p ∈ P, p) :=
     (Finset.dvd_prod_of_mem (fun p => p) mem).mul_left _
   rw [←balance] at rhs
@@ -141,6 +132,27 @@ theorem dense_exterior_simple_supplier {a e q : ℕ} {P : Finset ℕ}
       (by omega)) gives
 
 set_option maxRecDepth 14000 in
+theorem dense_exterior_simple_supplier {a e q : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P, p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) = 2^(a+1)*5^e*(∏ p ∈ P, p))
+    (cutoff : ∀ p≤623, p∈P ↔ p∈denseCore) (binary : a%36=18) (five : e%8=4)
+    (seedTwo : ∀ p, p.Prime → p∣2^a+1 → p=5 ∨ p=41 ∨ p%12=1)
+    (seedFive : ∀ p, p.Prime → p≠2 → p∣1+5^e → p%24=1)
+    (mem : q∈P) (large : 623<q) (residue : q%12=7) :
+    ∃ p∈P, ∃ k : ℕ, p+1=q*k ∧ k%6=2 ∧
+      (k∈({2,8,20,32,50,80,128,200,320,500,512,800}:Finset ℕ) ∨ 1250≤k) := by
+  have pp := (prime q mem).1
+  have forbidTwo : ¬q∣2^a+1 := by
+    intro d
+    rcases seedTwo q pp d with h|h|h <;> omega
+  have forbidFive : ¬q∣1+5^e := by
+    intro d
+    have eq := seedFive q pp (prime q mem).2 d
+    have smaller := Nat.mod_mod_of_dvd q (by decide : 12∣24)
+    omega
+  exact dense_exterior_supplier_of_seed_exclusion prime balance cutoff binary five mem large forbidTwo forbidFive
+
+set_option maxRecDepth 14000 in
 theorem dense_three_large_suppliers {a e : ℕ} {P : Finset ℕ}
     (prime : ∀ p∈P, p.Prime ∧ p≠2)
     (balance : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) = 2^(a+1)*5^e*(∏ p ∈ P, p))
@@ -183,5 +195,67 @@ theorem dense_three_large_suppliers {a e : ℕ} {P : Finset ℕ}
     · intro h
       subst q
       omega
+
+
+private theorem dense_order_divides_twice {p b a k : ℕ} (seed : p∣1+b^a) :
+    orderOf ((b:ZMod p)^k) ∣ 2*a := by
+  have cast := (ZMod.natCast_eq_zero_iff (1+b^a) p).mpr seed
+  push_cast at cast
+  have neg : (b:ZMod p)^a = -1 := by linear_combination cast
+  have square : (b:ZMod p)^(2*a)=1 := by
+    rw [mul_comm,pow_mul,neg]
+    norm_num
+  apply orderOf_dvd_of_pow_eq_one
+  rw [←pow_mul,mul_comm,pow_mul,square,one_pow]
+
+private theorem dense_no_1249_binary {a : ℕ} (excluded : ¬13∣a) : ¬1249∣2^a+1 := by
+  intro seed
+  have order : orderOf ((2:ZMod 1249)^12)=13 := by
+    have : Fact (Nat.Prime 13) := ⟨by decide⟩
+    simpa using (orderOf_eq_prime_pow (p:=13) (n:=0) (x:=(2:ZMod 1249)^12)
+      (by decide +kernel) (by decide +kernel))
+  have seed' : 1249∣1+2^a := by rwa [Nat.add_comm 1 (2^a)]
+  have div := dense_order_divides_twice (p:=1249) (b:=2) (a:=a) (k:=12) seed'
+  change orderOf ((2:ZMod 1249)^12) ∣ 2*a at div
+  rw [order] at div
+  rcases (by decide : Nat.Prime 13).dvd_mul.mp div with left|right
+  · exact (by decide : ¬13∣2) left
+  · exact excluded right
+
+private theorem dense_no_1249_five {e : ℕ} (level : e%8=4) : ¬1249∣1+5^e := by
+  intro seed
+  have order : orderOf ((5:ZMod 1249)^39)=16 := by
+    have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+    exact orderOf_eq_prime_pow (p:=2) (n:=3) (x:=(5:ZMod 1249)^39)
+      (by decide +kernel) (by decide +kernel)
+  have div := dense_order_divides_twice (p:=1249) (b:=5) (a:=e) (k:=39) seed
+  change orderOf ((5:ZMod 1249)^39) ∣ 2*e at div
+  rw [order] at div
+  omega
+
+set_option maxRecDepth 14000 in
+theorem dense_1249_simple_supplier {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P, p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) = 2^(a+1)*5^e*(∏ p ∈ P, p))
+    (cutoff : ∀ p≤623, p∈P ↔ p∈denseCore) (binary : a%36=18) (five : e%8=4)
+    (excluded : ¬13∣a) (mem : 1249∈P) :
+    ∃ p∈P, 1249∣p+1 ∧ (p=24979 ∨ p=159871 ∨ p=639487 ∨ p=999199 ∨ 1561249≤p) := by
+  obtain ⟨p,hp,k,eq,_,kind⟩ := dense_exterior_supplier_of_seed_exclusion prime balance
+    cutoff binary five mem (by decide) (dense_no_1249_binary excluded) (dense_no_1249_five five)
+  refine ⟨p,hp,⟨k,eq⟩,?_⟩
+  rcases kind with finite|large
+  · have cert : ∀ k∈({2,8,20,32,50,80,128,200,320,500,512,800}:Finset ℕ),
+        k=20 ∨ k=128 ∨ k=512 ∨ k=800 ∨
+          ∃ d∈({7,11,17,53,97,163,197}:Finset ℕ), 1<d ∧ d<1249*k-1 ∧ d∣1249*k-1 := by
+      decide +kernel
+    have eqp : 1249*k-1=p := by omega
+    rcases cert k finite with rfl|rfl|rfl|rfl|⟨d,_,lo,hi,div⟩
+    · omega
+    · omega
+    · omega
+    · omega
+    · rw [eqp] at hi div
+      rcases (Nat.dvd_prime (prime p hp).1).mp div with first|last <;> omega
+  · omega
 
 end Erdos1052.DenseSmallSupport
