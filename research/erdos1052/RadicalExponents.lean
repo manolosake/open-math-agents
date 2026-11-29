@@ -43,6 +43,30 @@ theorem large_proper_cofactor_divisor_forces_pair {c B s d u t : ℕ} {S : Finse
     (outside loF) (outside (loF.trans inc)) loB (loB.trans inc.le)
     (fun p hp => ⟨covered p hp t,covered p hp u⟩)
 
+theorem cofactor_profile_of_proper_divisor_bound {b u M : ℕ} (bp : 0<b) (up : 0<u)
+    (small : ∀ {t : ℕ}, t ∣ u → t<u → b*t ≤ M) :
+    (M^2<b*u → u=1 ∨ u.Prime) ∧ (1<u → b≤M) := by
+  constructor
+  · intro large
+    by_contra! other
+    obtain ⟨ne,composite⟩ := other
+    let p := u.minFac
+    let t := u/p
+    have prime : p.Prime := Nat.minFac_prime ne
+    have dv : p ∣ u := Nat.minFac_dvd _
+    have eq : t*p=u := Nat.div_mul_cancel dv
+    have pt : p ≤ t := Nat.minFac_le_div up composite
+    have pbt := pt.trans (Nat.le_mul_of_pos_left t bp)
+    have bt := small (Nat.div_dvd_of_dvd dv) (Nat.div_lt_self up prime.one_lt)
+    have size : b*u ≤ (b*t)^2 := calc
+      _ = b*(t*p) := congrArg (b*·) eq.symm
+      _ = (b*t)*p := by ring
+      _ ≤ (b*t)*(b*t) := Nat.mul_le_mul_left _ pbt
+      _ = _ := (pow_two _).symm
+    exact large.not_ge (size.trans (Nat.pow_le_pow_left bt 2))
+  · intro bigger
+    simpa only [Nat.mul_one] using small (one_dvd u) bigger
+
 theorem radical_exponent_profile_of_pair_bound {c B s d u : ℕ} {S : Finset ℕ}
     (D : SeedSupportData c (2^s*(d*u)) S) (hc : Odd c) (hB : 3≤B)
     (odd : Odd (d*u)) (cover : ∀ p ∈ c.primeFactors, p ∣ d)
@@ -58,27 +82,7 @@ theorem radical_exponent_profile_of_pair_bound {c B s d u : ℕ} {S : Finset ℕ
     by_contra! large
     obtain ⟨q,r,ex,big⟩ := large_proper_cofactor_divisor_forces_pair D hc hB odd cover hd lt large
     exact big.not_ge (bound q r ex)
-  constructor
-  · intro large
-    by_contra! other
-    obtain ⟨ne,composite⟩ := other
-    let p := u.minFac
-    let t := u/p
-    have prime : p.Prime := Nat.minFac_prime ne
-    have dv : p ∣ u := Nat.minFac_dvd _
-    have eq : t*p=u := Nat.div_mul_cancel dv
-    have pt : p ≤ t := Nat.minFac_le_div up composite
-    have pbt := pt.trans (Nat.le_mul_of_pos_left t bp)
-    have bt := small (Nat.div_dvd_of_dvd dv) (Nat.div_lt_self up prime.one_lt)
-    have size : 2^s*(d*u) ≤ (b*t)^2 := calc
-      _ = b*u := by dsimp [b]; ring
-      _ = b*(t*p) := congrArg (b*·) eq.symm
-      _ = (b*t)*p := by ring
-      _ ≤ (b*t)*(b*t) := Nat.mul_le_mul_left _ pbt
-      _ = _ := (pow_two _).symm
-    exact large.not_ge (size.trans (Nat.pow_le_pow_left bt 2))
-  · intro bigger
-    simpa [b,M] using small (one_dvd u) bigger
+  simpa only [b,M,Nat.mul_assoc] using cofactor_profile_of_proper_divisor_bound bp up small
 
 theorem registered_pure_bound_radical_exponents
     (h : OMA.R_Erdos1052_erdos_1052_R2_H2_R2_H1_R1_H1_R2.H2) {c : ℕ}

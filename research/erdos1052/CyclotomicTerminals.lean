@@ -78,7 +78,7 @@ theorem oddpart_divisor_gives_index {s m d : ℕ} (odd : Odd m) (hd : d ∈ m.di
     rw [pow_succ] at top
     exact odd.not_two_dvd_nat (Nat.dvd_of_mul_dvd_mul_left (by positivity : 0<(2:ℕ)^s) top)
 
-private theorem oddpart_divisor_card_le_new {s m : ℕ} (odd : Odd m) :
+theorem oddpart_divisor_card_le_new {s m : ℕ} (odd : Odd m) :
     m.divisors.card ≤ ((2*(2^s*m)).divisors \ (2^s*m).divisors).card := by
   classical
   apply Finset.card_le_card_of_injOn (fun d => 2^(s+1)*d)

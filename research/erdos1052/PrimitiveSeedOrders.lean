@@ -84,21 +84,24 @@ theorem index_outside_core_has_primitive_support {a c i : ℕ} {S : Finset ℕ} 
   have le := Nat.le_of_dvd (by omega : 0<q-1) qd
   exact ⟨q,hq,hdiv,ord,qd,by omega⟩
 
+theorem shift_coprime_of_index_cover {c i q : ℕ} (hc : Odd c) (kp : 1<q) (div : i ∣ q-1)
+    (core : ∀ p ∈ c.primeFactors, p ∣ i) : Nat.Coprime (1+q) c := by
+  apply Nat.coprime_of_dvd
+  intro p hp shift pc
+  have pred : p ∣ q-1 := (core p (Nat.mem_primeFactors.mpr ⟨hp,pc,hc.pos.ne'⟩)).trans div
+  have gap := Nat.dvd_sub shift pred
+  have two : 1+q-(q-1) = 2 := by omega
+  rw [two] at gap
+  have eq := (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp gap
+  exact hc.not_two_dvd_nat (eq ▸ pc)
+
 theorem core_primes_in_index_give_pure_seed {a c i : ℕ} {S : Finset ℕ} (H : Completion a c S)
     (ha : 0<a) (hc : Odd c) (ho : ∀ q ∈ S, q ≠ 2) (idx : i ∈ (2*a).divisors \ a.divisors)
     (outside : ¬ i ∣ (2*c).factorial) (core : ∀ p ∈ c.primeFactors, p ∣ i) :
     ∃ q ∈ pureSeedSupport c a S, orderOf (2 : ZMod q)=i ∧ i<q := by
   obtain ⟨q,mem,factor,ord,div,large⟩ := index_outside_core_has_primitive_support H ha ho idx outside
   have kp := (H.primes q mem).1.one_lt
-  have pure : Nat.Coprime (1+q) c := by
-    apply Nat.coprime_of_dvd
-    intro p hp shift pc
-    have pred : p ∣ q-1 := (core p (Nat.mem_primeFactors.mpr ⟨hp,pc,hc.pos.ne'⟩)).trans div
-    have gap := Nat.dvd_sub shift pred
-    have two : 1+q-(q-1) = 2 := by omega
-    rw [two] at gap
-    have eq := (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp gap
-    exact hc.not_two_dvd_nat (eq ▸ pc)
+  have pure := shift_coprime_of_index_cover hc kp div core
   have seed : q ∣ 2^a+1 := by
     rw [← seed_cyclotomic_product ha]
     exact factor.trans (Finset.dvd_prod_of_mem _ idx)
