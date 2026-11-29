@@ -17,7 +17,7 @@ private theorem odd_order_period (prime : Nat.Prime 199399) :
   rw [← square, ← pow_mul]
   exact @ZMod.pow_card_sub_one_eq_one 199399 ⟨prime⟩ _ rootNonzero
 
-private theorem prime_mod_six {r : ℕ} (prime : r.Prime) (large : 3<r)
+theorem prime_mod_six_of_no2mod3 {r : ℕ} (prime : r.Prime) (large : 3<r)
     (no2mod3 : r%3≠2) : r%6=1 := by
   have rOdd := Nat.odd_iff.mp (prime.odd_of_ne_two (by omega))
   have no0 : r%3≠0 := by
@@ -49,7 +49,7 @@ theorem five_odd_four_199399_needs_large_supplier {a e : ℕ} {P : Finset ℕ}
   refine ⟨r,hr,div,?_⟩
   obtain ⟨k,shift⟩ := div
   have rp := (prime r hr).1
-  have rem := prime_mod_six rp (lt_trans (by decide) larger) (no2mod3 r hr)
+  have rem := prime_mod_six_of_no2mod3 rp (lt_trans (by decide) larger) (no2mod3 r hr)
   have sum6 : (r+1)%6=2 := by
     rw [Nat.add_mod, rem]
   have k6 : k%6=2 := calc
