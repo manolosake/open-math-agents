@@ -390,6 +390,18 @@ theorem five_odd_four_31249_five_seed_requires_seven {e : ℕ} (div : 31249∣1+
   exact ord ▸ dvd
 
 set_option maxRecDepth 16000 in
+theorem five_odd_four_31249_supplier_options {a e r : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
+    (hr : r∈P) (div : 31249∣r+1) : r=62497 ∨ 2499919≤r := by
+  have table : ∀ j : Fin 80, j.val%6=2 → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
+      j.val=2 ∨ ∃ d∈({7,23,31}:Finset ℕ), 1<d ∧ d<31249*j.val-1 ∧ d∣31249*j.val-1 := by
+    decide +kernel
+  exact five_odd_four_cofactor_cases_for_supplier prime balance no2mod3 core hr
+    (by decide) (by decide) div table
+
+set_option maxRecDepth 16000 in
 theorem five_odd_four_31249_supplier_cases_of_no_five_seed {a e : ℕ} {P : Finset ℕ}
     (prime : ∀ p∈P,p.Prime ∧ p≠2)
     (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
@@ -398,11 +410,8 @@ theorem five_odd_four_31249_supplier_cases_of_no_five_seed {a e : ℕ} {P : Fins
   have nb : ¬31249∣2^a+1 :=
     odd_binary_blocked_by_negative_even_power (m:=434) (power_31249_2.trans (by decide))
       (by decide) odd (by decide)
-  have table : ∀ j : Fin 80, j.val%6=2 → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
-      j.val=2 ∨ ∃ d∈({7,23,31}:Finset ℕ), 1<d ∧ d<31249*j.val-1 ∧ d∣31249*j.val-1 := by
-    decide +kernel
-  simpa only [show 31249*2-1=62497 by decide, show 31249*80-1=2499919 by decide] using
-    five_odd_four_supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
+  obtain ⟨r,hr,_,div⟩ := five_simple_supplier_from_seed_exclusion prime balance mem nb nf
+  exact ⟨r,hr,div,five_odd_four_31249_supplier_options prime balance no2mod3 core hr div⟩
 
 set_option maxRecDepth 16000 in
 theorem five_odd_four_31249_supplier_cases {a e : ℕ} {P : Finset ℕ}

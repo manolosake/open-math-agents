@@ -2784,7 +2784,7 @@ theorem five_odd_four_deep_chain_excludes_large_suppliers_of_24979_and_31249 {a 
     (source8191 : ∃ p∈P,8191∣p+1 ∧ 163819≤p)
     (source19477 : ∃ p∈P,19477∣p+1 ∧ 389539≤p)
     (source24979 : ∃ p∈P,24979∣p+1 ∧ 199831≤p)
-    (source31249 : ∃ p∈P,31249∣p+1 ∧ 2499919≤p) : False := by
+    (bound31249 : ∀ p∈P,31249∣p+1 → 2499919≤p) : False := by
   have absent : 11∉P := fun h => no2mod3 11 h (by decide)
   have slotCap : ∀ s∈oddFourHigh1459Slots,
       abundance s.2*profileWeight oddFourDeepChainHigh24979Rows s.2≤profileWeight oddFourDeepChainHigh24979Rows s.1 := by decide +kernel
@@ -2845,6 +2845,6 @@ theorem five_odd_four_deep_chain_excludes_large_suppliers_of_24979_and_31249 {a 
     cap127849 cap126949 cap163819 cap19477 cap389539 cap49957 cap24979 cap31981 cap31249 cap199831
     link29179 link46687 link127849 link126949 link163819
     link2557 link2539 link9739 link19477 link24979 link15991 link31981 link199831 gap prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459
-    source127 source997 source1459 source2557 source2539 source8191 source19477 source24979 source31249 missingPrime (by decide) (by decide) absent
+    source127 source997 source1459 source2557 source2539 source8191 source19477 source24979 bound31249 missingPrime (by decide) (by decide) absent
 
 end Erdos1052.ForcedCore

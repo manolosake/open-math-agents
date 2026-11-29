@@ -1,5 +1,5 @@
 import research.erdos1052.FiveOddFourDeepChainHigh24979Certificate
-import research.erdos1052.FiveOddFourDeepChainHigh19477Missing31249
+import research.erdos1052.FiveOddFour9739Next
 
 /-! Supplier alternatives in the large-19477 branch. -/
 
@@ -35,7 +35,7 @@ theorem five_odd_four_small_supplier_of_24979_or_31249 {a e : ℕ} {P : Finset �
     (source2539 : ∃ p∈P,2539∣p+1 ∧ 126949≤p)
     (source8191 : ∃ p∈P,8191∣p+1 ∧ 163819≤p)
     (source19477 : ∃ p∈P,19477∣p+1 ∧ 389539≤p) :
-    49957∈P ∨ 62497∈P ∨ 868∣e := by
+    49957∈P ∨ 62497∈P := by
   have p24979 := (five_odd_four_1249_supplied_by_24979_with_large_supplier_of_19477
     prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459 source127 source997
     source1459 source2557 source2539 source8191 source19477).1
@@ -44,20 +44,13 @@ theorem five_odd_four_small_supplier_of_24979_or_31249 {a e : ℕ} {P : Finset �
     prime balance a3 fourDvd no2mod3 core p24979
   rcases first with small|large
   · exact Or.inl (small ▸ hr)
-  by_cases seed : 31249∣1+5^e
-  · have div := (show Nat.Coprime 4 217 by decide).mul_dvd_of_dvd_of_dvd fourDvd
-      (five_odd_four_31249_five_seed_requires_217 seed)
-    exact Or.inr (Or.inr div)
-  have p31249 := five_odd_four_997_forces_31249_with_large_supplier_of_19477 prime balance odd a3
-    no2mod3 minimum emin four core no313 p997 p1459 source127 source997 source1459 source2557
-    source2539 source8191 source19477
-  obtain ⟨t,ht,dt,third⟩ := five_odd_four_31249_supplier_cases_of_no_five_seed
-    prime balance odd seed no2mod3 core p31249
-  rcases third with small|large31249
-  · exact Or.inr (Or.inl (small ▸ ht))
-  · exact (five_odd_four_deep_chain_excludes_large_suppliers_of_24979_and_31249
-      prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459 source127 source997
-      source1459 source2557 source2539 source8191 source19477
-      ⟨r,hr,dr,large⟩ ⟨t,ht,dt,large31249⟩).elim
+  by_cases small31249 : 62497∈P
+  · exact Or.inr small31249
+  have bound31249 (p : ℕ) (hp : p∈P) (dp : 31249∣p+1) : 2499919≤p :=
+    (five_odd_four_31249_supplier_options prime balance no2mod3 core hp dp).resolve_left
+      (fun eq => small31249 (eq ▸ hp))
+  exact (five_odd_four_deep_chain_excludes_large_suppliers_of_24979_and_31249
+    prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459 source127 source997
+    source1459 source2557 source2539 source8191 source19477 ⟨r,hr,dr,large⟩ bound31249).elim
 
 end Erdos1052.ForcedCore

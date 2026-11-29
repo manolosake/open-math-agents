@@ -62,7 +62,7 @@ theorem five_odd_four_deep_chain_high24979_excludes {a e missing cut : ℕ} {P :
     (source8191 : ∃ p∈P,8191∣p+1 ∧ 163819≤p)
     (source19477 : ∃ p∈P,19477∣p+1 ∧ 389539≤p)
     (source24979 : ∃ p∈P,24979∣p+1 ∧ 199831≤p)
-    (source31249 : ∃ p∈P,31249∣p+1 ∧ 2499919≤p)
+    (bound31249 : ∀ p∈P,31249∣p+1 → 2499919≤p)
     (mp : missing.Prime) (m2 : missing≠2) (m5 : missing≠5) (absent : missing∉P) : False := by
   obtain ⟨_,exact1999⟩ := five_odd_four_1999_supplied_by_15991_with_large_supplier_of_19477
     prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459 source127 source997
@@ -97,10 +97,7 @@ theorem five_odd_four_deep_chain_high24979_excludes {a e missing cut : ℕ} {P :
         rwa [unique 199831 (prime _ hq).1 (by decide) (by decide) p hp r hr dp dr]
       exact directed_profile_charge_at checked (by decide) lower
         ((show terminalFactor 72338821≤72338822/72338820 by norm_num [terminalFactor]).trans cap199831)
-    · obtain ⟨r,hr,dr,lr⟩ := source31249
-      have lower : 2499919≤p := by
-        rwa [unique 31249 (prime _ hq).1 (by decide) (by decide) p hp r hr dp dr]
-      exact directed_profile_charge_at checked (by decide) lower
+    · exact directed_profile_charge_at checked (by decide) (bound31249 p hp dp)
         ((show terminalFactor 2499919≤2499920/2499918 by norm_num [terminalFactor]).trans cap31249)
     · obtain ⟨r,hr,dr,lr⟩ := five_odd_four_31981_needs_supplier
         prime balance odd no2mod3 core fourDvd hq
