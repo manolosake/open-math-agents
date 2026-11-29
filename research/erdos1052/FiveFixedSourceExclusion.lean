@@ -31,21 +31,23 @@ theorem five_fixed59_numeric_gap :
       fiveProfileRootRectangle fiveFixed59Rows/(1-fiveRootTailLoss)) < 2 := by
   decide +kernel
 
-theorem five_profile_balance_impossible {allowed : ℕ → Bool} {rows : List ParentWeight}
-    (checked : fiveProfileOK allowed rows = true)
+theorem five_filtered_seeded_profile_balance_impossible {seeded : Finset ℕ} {allowed keep : ℕ → Bool} {rows : List ParentWeight}
+    (checked : seededProfileOK seeded allowed rows = true)
     (gap : (1+1/(2:ℚ)^20)*(1+1/(5:ℚ)^41)*((abundance 3*profileWeight rows 3)*
-      fiveProfileRootRectangle rows/(1-fiveRootTailLoss)) < 2)
+      fiveFilteredRootRectangle keep rows/(1-fiveRootTailLoss)) < 2)
     {a e : ℕ} {P : Finset ℕ} (a_min : 20≤a) (e_min : 41≤e)
     (prime : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
     (balance : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
       2^(a+1)*5^e*(∏ p ∈ P, p))
     (permitted : ∀ p ∈ P, allowed p = true)
-    (no13 : ∀ p ∈ P, ¬13 ∣ 1+p) : False := by
-  obtain ⟨L,sub,leaves,lower⟩ := five_weighted_leaf_bound checked prime balance permitted no13
-  have upper := five_profile_root_product_bound checked L (fun p hp => prime p (sub hp)) leaves
+    (kept : ∀ p ∈ P, keep p = true)
+    (noShift : ∀ p ∈ P, ∀ r ∈ seeded, ¬r ∣ 1+p) : False := by
+  obtain ⟨L,sub,leaves,lower⟩ := five_seeded_weighted_leaf_bound checked prime balance permitted noShift
+  have upper := five_filtered_seeded_root_product_bound checked L (fun p hp => prime p (sub hp))
+    (fun p hp => kept p (sub hp)) leaves
   have weight_pos : 0 ≤ ∏ q ∈ L, abundance q*profileWeight rows q :=
     Finset.prod_nonneg fun p _ => mul_nonneg (by unfold abundance; positivity)
-      (zero_le_one.trans (fiveProfile_bounds checked p).1)
+      (zero_le_one.trans (seededProfile_bounds checked p).1)
   have seed5 : (1+(5:ℚ)^e)/(5:ℚ)^e = 1+1/(5:ℚ)^e := by
     rw [add_div,div_self (by positivity),add_comm]
   rw [seed5] at lower
@@ -59,6 +61,34 @@ theorem five_profile_balance_impossible {allowed : ℕ → Bool} {rows : List Pa
     _ ≤ _ := mul_le_mul_of_nonneg_left upper (by positivity)
     _ < _ := gap
   exact lt_irrefl _ inequality
+
+theorem five_seeded_profile_balance_impossible {seeded : Finset ℕ} {allowed : ℕ → Bool} {rows : List ParentWeight}
+    (checked : seededProfileOK seeded allowed rows = true)
+    (gap : (1+1/(2:ℚ)^20)*(1+1/(5:ℚ)^41)*((abundance 3*profileWeight rows 3)*
+      fiveProfileRootRectangle rows/(1-fiveRootTailLoss)) < 2)
+    {a e : ℕ} {P : Finset ℕ} (a_min : 20≤a) (e_min : 41≤e)
+    (prime : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*(∏ p ∈ P, p))
+    (permitted : ∀ p ∈ P, allowed p = true)
+    (noShift : ∀ p ∈ P, ∀ r ∈ seeded, ¬r ∣ 1+p) : False := by
+  apply five_filtered_seeded_profile_balance_impossible (keep := fun _ => true) checked _
+    a_min e_min prime balance permitted (fun _ _ => rfl) noShift
+  simpa only [fiveFilteredRootRectangle, fiveFilteredRootFactor, if_true, fiveProfileRootRectangle]
+    using gap
+
+theorem five_profile_balance_impossible {allowed : ℕ → Bool} {rows : List ParentWeight}
+    (checked : fiveProfileOK allowed rows = true)
+    (gap : (1+1/(2:ℚ)^20)*(1+1/(5:ℚ)^41)*((abundance 3*profileWeight rows 3)*
+      fiveProfileRootRectangle rows/(1-fiveRootTailLoss)) < 2)
+    {a e : ℕ} {P : Finset ℕ} (a_min : 20≤a) (e_min : 41≤e)
+    (prime : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) =
+      2^(a+1)*5^e*(∏ p ∈ P, p))
+    (permitted : ∀ p ∈ P, allowed p = true)
+    (no13 : ∀ p ∈ P, ¬13 ∣ 1+p) : False :=
+  five_seeded_profile_balance_impossible (seeded := {13}) checked gap a_min e_min prime balance permitted
+    (fun p hp _ hr => (Finset.mem_singleton.mp hr).symm ▸ no13 p hp)
 
 theorem five_terminal_supplier59_requires37 {a e : ℕ} {P : Finset ℕ}
     (prime : ∀ p ∈ P, p.Prime ∧ p ≠ 2)

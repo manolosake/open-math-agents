@@ -1,22 +1,25 @@
 import research.erdos1052.ParentProfile
 
 /-!
-# Weight certificates when 13 is already supplied by an exponent seed
+# Weight certificates for primes already supplied by an exponent seed
 
-The unique copy of 13 is then unavailable to all shifted support primes.
-The potential at 13 can be one. Every other row has the same finite-parent
-certificate used by ParentProfile. This implements the terminal-13 case
-of @MacChan1203's weighted-chain approach in desk note 222744.
+The balance excludes a second copy of a seeded prime from every shifted
+support prime, allowing weight one there. All other rows use the finite
+parent window. The specialization at 13 implements @MacChan1203's
+weighted-chain approach in desk note 222744.
 -/
 
 namespace Erdos1052.ForcedCore
 
-def fiveProfileOK (P : ℕ → Bool) (rows : List ParentWeight) : Bool :=
+def seededProfileOK (seeded : Finset ℕ) (P : ℕ → Bool) (rows : List ParentWeight) : Bool :=
   rows.all fun e => decide (1 ≤ e.cap ∧ e.cap ≤ potential e.prime ∧
-    (e.prime ≠ 13 → windowValue P e.width (profileWeight rows) e.prime ≤ e.cap))
+    (e.prime ∉ seeded → windowValue P e.width (profileWeight rows) e.prime ≤ e.cap))
 
-theorem fiveProfile_bounds {P : ℕ → Bool} {rows : List ParentWeight}
-    (h : fiveProfileOK P rows = true) (p : ℕ) :
+def fiveProfileOK (P : ℕ → Bool) (rows : List ParentWeight) : Bool :=
+  seededProfileOK {13} P rows
+
+theorem seededProfile_bounds {seeded : Finset ℕ} {P : ℕ → Bool} {rows : List ParentWeight}
+    (h : seededProfileOK seeded P rows = true) (p : ℕ) :
     1 ≤ profileWeight rows p ∧ profileWeight rows p ≤ potential p := by
   unfold profileWeight
   cases he : rows.find? (fun e => e.prime == p) with
@@ -28,13 +31,17 @@ theorem fiveProfile_bounds {P : ℕ → Bool} {rows : List ParentWeight}
     simp only [decide_eq_true_eq] at hv
     exact ⟨hv.1,eq ▸ hv.2.1⟩
 
-theorem fiveProfile_child {P : ℕ → Bool} {rows : List ParentWeight}
-    (h : fiveProfileOK P rows = true) {q r : ℕ}
+theorem fiveProfile_bounds {P : ℕ → Bool} {rows : List ParentWeight}
+    (h : fiveProfileOK P rows = true) (p : ℕ) :
+    1 ≤ profileWeight rows p ∧ profileWeight rows p ≤ potential p :=
+  seededProfile_bounds (seeded := {13}) h p
+
+theorem seededProfile_child {seeded : Finset ℕ} {P : ℕ → Bool} {rows : List ParentWeight}
+    (h : seededProfileOK seeded P rows = true) {q r : ℕ}
     (pq : q.Prime) (oq : q ≠ 2) (pr : r.Prime) (orr : r ≠ 2)
-    (div : r ∣ 1+q) (permitted : P q = true) (no13 : ¬13 ∣ 1+q) :
+    (div : r ∣ 1+q) (permitted : P q = true) (unseeded : r ∉ seeded) :
     abundance q*profileWeight rows q ≤ profileWeight rows r := by
-  have lepot (x : ℕ) := (fiveProfile_bounds h x).2
-  have r13 : r ≠ 13 := fun eq => no13 (eq ▸ div)
+  have lepot (x : ℕ) := (seededProfile_bounds h x).2
   cases he : rows.find? (fun e => e.prime == r) with
   | none =>
     have key : profileWeight rows r = potential r := by simp only [profileWeight,he]
@@ -50,6 +57,15 @@ theorem fiveProfile_child {P : ℕ → Bool} {rows : List ParentWeight}
     have hb := parent_window_bound P e.width (profileWeight rows) lepot pq oq pr orr div permitted
     have key : profileWeight rows r = e.cap := by simp only [profileWeight,he]
     rw [key]
-    exact hb.trans (eq ▸ hv.2.2 (fun same => r13 (eq.symm.trans same)))
+    exact hb.trans (eq ▸ hv.2.2 (fun mem => unseeded (eq ▸ mem)))
+
+theorem fiveProfile_child {P : ℕ → Bool} {rows : List ParentWeight}
+    (h : fiveProfileOK P rows = true) {q r : ℕ}
+    (pq : q.Prime) (oq : q ≠ 2) (pr : r.Prime) (orr : r ≠ 2)
+    (div : r ∣ 1+q) (permitted : P q = true) (no13 : ¬13 ∣ 1+q) :
+    abundance q*profileWeight rows q ≤ profileWeight rows r := by
+  apply seededProfile_child (seeded := {13}) h pq oq pr orr div permitted
+  intro hmem
+  exact no13 ((Finset.mem_singleton.mp hmem) ▸ div)
 
 end Erdos1052.ForcedCore
