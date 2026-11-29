@@ -33,17 +33,17 @@ def oddFourHigh2539SmallSupport : Finset ℕ := oddFourCore ∪
   {397,487,823,997,1249,1279,1459,1999,2557,2539,4999,5119,8191}
 
 set_option maxRecDepth 16000 in
-theorem five_odd_four_high2539_binary_exponent_at_least_97 {a e : ℕ} {P : Finset ℕ}
+theorem five_odd_four_high2539_small_support_subset {a e : ℕ} {P : Finset ℕ}
     (prime : ∀ p∈P,p.Prime ∧ p≠2)
     (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
-    (ares : a%6=1) (a14 : a%14≠7) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
+    (ares : a%6=1) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
     (four : e%8=4) (core : oddFourCore⊆P) (no313 : ∀ p∈P,¬313∣p+1)
     (p997 : 997∈P) (p1459 : 1459∈P)
     (source127 : ∃ p∈P,127∣p+1 ∧ 2539≤p)
     (source997 : ∃ p∈P,∃ k : ℕ, p+1=997*k ∧ k%6=2 ∧ 121633≤p)
     (source1459 : ∃ p∈P,1459∣p+1 ∧ 29179≤p)
     (source2557 : ∃ p∈P,2557∣p+1 ∧ 127849≤p)
-    (source2539 : ∃ p∈P,2539∣p+1 ∧ 126949≤p) : 97≤a := by
+    (source2539 : ∃ p∈P,2539∣p+1 ∧ 126949≤p) : oddFourHigh2539SmallSupport⊆P := by
   have odd : Odd a := Nat.odd_iff.mpr (by omega)
   have source997' : ∃ p∈P,997∣p+1 ∧ 121633≤p := by
     obtain ⟨r,hr,k,shift,_,lo⟩ := source997
@@ -61,25 +61,39 @@ theorem five_odd_four_high2539_binary_exponent_at_least_97 {a e : ℕ} {P : Fins
     minimum emin four core no313 p997 p1459 source127 source997 source1459 source2557
   have more := five_odd_four_high2539_required_primes prime balance odd no2mod3 minimum emin
     four core no313 p997 p1459 source127 source997 source1459 source2557 source2539
-  have subset : oddFourHigh2539SmallSupport⊆P := by
-    intro p hp
-    rcases Finset.mem_union.mp hp with prev|additional
-    · exact core prev
-    · simp only [Finset.mem_insert,Finset.mem_singleton] at additional
-      rcases additional with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-      · exact (fourSources 397 (by decide)).1
-      · exact (fourSources 487 (by decide)).1
-      · exact (fourSources 823 (by decide)).1
-      · exact p997
-      · exact p1249
-      · exact (fourSources 1279 (by decide)).1
-      · exact p1459
-      · exact p1999
-      · exact p2557
-      · exact p2539
-      · exact more (by decide)
-      · exact more (by decide)
-      · exact more (by decide)
+  intro p hp
+  rcases Finset.mem_union.mp hp with prev|additional
+  · exact core prev
+  · simp only [Finset.mem_insert,Finset.mem_singleton] at additional
+    rcases additional with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+    · exact (fourSources 397 (by decide)).1
+    · exact (fourSources 487 (by decide)).1
+    · exact (fourSources 823 (by decide)).1
+    · exact p997
+    · exact p1249
+    · exact (fourSources 1279 (by decide)).1
+    · exact p1459
+    · exact p1999
+    · exact p2557
+    · exact p2539
+    · exact more (by decide)
+    · exact more (by decide)
+    · exact more (by decide)
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_high2539_binary_exponent_at_least_97 {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (ares : a%6=1) (a14 : a%14≠7) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
+    (four : e%8=4) (core : oddFourCore⊆P) (no313 : ∀ p∈P,¬313∣p+1)
+    (p997 : 997∈P) (p1459 : 1459∈P)
+    (source127 : ∃ p∈P,127∣p+1 ∧ 2539≤p)
+    (source997 : ∃ p∈P,∃ k : ℕ, p+1=997*k ∧ k%6=2 ∧ 121633≤p)
+    (source1459 : ∃ p∈P,1459∣p+1 ∧ 29179≤p)
+    (source2557 : ∃ p∈P,2557∣p+1 ∧ 127849≤p)
+    (source2539 : ∃ p∈P,2539∣p+1 ∧ 126949≤p) : 97≤a := by
+  have subset := five_odd_four_high2539_small_support_subset prime balance ares no2mod3 minimum emin
+    four core no313 p997 p1459 source127 source997 source1459 source2557 source2539
   have lower : (∑ p∈oddFourHigh2539SmallSupport, (p+1).factorization 2) ≤ ∑ p∈P, (p+1).factorization 2 :=
     Finset.sum_le_sum_of_subset_of_nonneg subset (fun _ _ _ => Nat.zero_le _)
   have count : (∑ p∈oddFourHigh2539SmallSupport, (p+1).factorization 2)=89 := by decide +kernel
