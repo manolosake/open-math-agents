@@ -136,4 +136,15 @@ theorem five_odd_four_163819_supplier_floor {a e r : ℕ} {P : Finset ℕ}
       ∃ d∈({5,7,11,13,19,23,47,53,67,167,241,787}:Finset ℕ), 1<d ∧ d<163819*k-1 ∧ d∣163819*k-1 := by decide +kernel
   exact given_supplier_floor (cut:=398) prime balance no2mod3 core hr (by decide) (by decide) (by decide) div table
 
+set_option maxRecDepth 16000 in
+theorem five_odd_four_1459_further_supplier_cases {a e r : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
+    (hr : r∈P) (div : 1459∣r+1) (lo : 72949≤r) : r=72949 ∨ 116719≤r := by
+  have table : ∀ j : Fin 80, j.val%6=2 → 50≤j.val → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
+      j.val=50 ∨ ∃ d∈(∅:Finset ℕ), 1<d ∧ d<1459*j.val-1 ∧ d∣1459*j.val-1 := by decide +kernel
+  exact five_odd_four_refined_high_supplier_cases prime balance no2mod3 core hr
+    (by omega) (by decide) (by decide) div lo table
+
 end Erdos1052.ForcedCore
