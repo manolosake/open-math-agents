@@ -5,7 +5,7 @@ import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 
 namespace Erdos1052.ForcedCore
 
-private theorem cofactor_mod_six {r q k : ℕ} (prime : r.Prime) (large : 3<r) (no2 : r%3≠2)
+theorem cofactor_mod_six {r q k : ℕ} (prime : r.Prime) (large : 3<r) (no2 : r%3≠2)
     (q6 : q%6=1) (shift : r+1=q*k) : k%6=2 := by
   have r6 := prime_mod_six_of_no2mod3 prime large no2
   have sum6 : (r+1)%6=2 := by rw [Nat.add_mod,r6]
