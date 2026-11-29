@@ -2,7 +2,7 @@ import research.erdos1052.FiveOddFour5839Next
 import research.erdos1052.FiveTerminalSeededSupplier
 import research.erdos1052.FiveDenseSmallSupport
 
-/-! Simple suppliers of 9739 and the next two primes in its small-supplier branch. -/
+/-! Simple suppliers of 9739 and later required primes in its branch. -/
 
 namespace Erdos1052.ForcedCore
 
@@ -343,6 +343,94 @@ theorem five_odd_four_16381_supplier_cases {a e : ℕ} {P : Finset ℕ}
       j.val=20 ∨ ∃ d∈({5,7,17,19,37,181,233}:Finset ℕ), 1<d ∧ d<16381*j.val-1 ∧ d∣16381*j.val-1 := by
     decide +kernel
   simpa only [show 16381*20-1=327619 by decide, show 16381*200-1=3276199 by decide] using
+    supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_20479_supplier_cases {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (four : 4∣e) (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
+    (mem : 20479∈P) : ∃ r∈P, 20479∣r+1 ∧ (r=409579 ∨ 1023949≤r) := by
+  have nb : ¬20479∣2^a+1 :=
+    no_binary_seed_of_square_root (m:=10239) (prime _ mem).1 1675 (by decide +kernel)
+      (by decide) (by decide) (by decide) (by decide)
+  have nf : ¬20479∣1+5^e := by
+    intro h
+    exact (by decide : ¬8∣20479-1)
+      (five_power_order_divisor (b:=5) (v:=2) (prime _ mem).1 (by decide)
+        (by simpa only [Nat.add_comm 1 (5^e)] using h) four)
+  have table : ∀ j : Fin 50, j.val%6=2 → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
+      j.val=20 ∨ ∃ d∈({7,67,173}:Finset ℕ), 1<d ∧ d<20479*j.val-1 ∧ d∣20479*j.val-1 := by
+    decide +kernel
+  simpa only [show 20479*20-1=409579 by decide, show 20479*50-1=1023949 by decide] using
+    supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
+
+private theorem power_31249_2 : (2:ZMod 31249)^434=31248 := by
+  have h0 : (2:ZMod 31249)^1=2 := by simp
+  have h1 : (2:ZMod 31249)^3=8 :=
+    dense_square_append_digit (n:=1) (bit:=1) h0 (by decide +kernel)
+  have h2 : (2:ZMod 31249)^6=64 :=
+    dense_square_append_digit (n:=3) (bit:=0) h1 (by decide +kernel)
+  have h3 : (2:ZMod 31249)^13=8192 :=
+    dense_square_append_digit (n:=6) (bit:=1) h2 (by decide +kernel)
+  have h4 : (2:ZMod 31249)^27=3273 :=
+    dense_square_append_digit (n:=13) (bit:=1) h3 (by decide +kernel)
+  have h5 : (2:ZMod 31249)^54=25371 :=
+    dense_square_append_digit (n:=27) (bit:=0) h4 (by decide +kernel)
+  have h6 : (2:ZMod 31249)^108=20739 :=
+    dense_square_append_digit (n:=54) (bit:=0) h5 (by decide +kernel)
+  have h7 : (2:ZMod 31249)^217=21019 :=
+    dense_square_append_digit (n:=108) (bit:=1) h6 (by decide +kernel)
+  exact dense_square_append_digit (n:=217) (bit:=0) h7 (by decide +kernel)
+
+private theorem power_31249_5 : (5:ZMod 31249)^248=8216 := by
+  have h0 : (5:ZMod 31249)^1=5 := by simp
+  have h1 : (5:ZMod 31249)^3=125 :=
+    dense_square_append_digit (n:=1) (bit:=1) h0 (by decide +kernel)
+  have h2 : (5:ZMod 31249)^7=15627 :=
+    dense_square_append_digit (n:=3) (bit:=1) h1 (by decide +kernel)
+  have h3 : (5:ZMod 31249)^15=23468 :=
+    dense_square_append_digit (n:=7) (bit:=1) h2 (by decide +kernel)
+  have h4 : (5:ZMod 31249)^31=10742 :=
+    dense_square_append_digit (n:=15) (bit:=1) h3 (by decide +kernel)
+  have h5 : (5:ZMod 31249)^62=19256 :=
+    dense_square_append_digit (n:=31) (bit:=0) h4 (by decide +kernel)
+  have h6 : (5:ZMod 31249)^124=24151 :=
+    dense_square_append_digit (n:=62) (bit:=0) h5 (by decide +kernel)
+  exact dense_square_append_digit (n:=124) (bit:=0) h6 (by decide +kernel)
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_31249_supplier_cases {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (odd : Odd a) (e7 : ¬7∣e) (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
+    (mem : 31249∈P) : ∃ r∈P, 31249∣r+1 ∧ (r=62497 ∨ 2499919≤r) := by
+  have nb : ¬31249∣2^a+1 :=
+    odd_binary_blocked_by_negative_even_power (m:=434) (power_31249_2.trans (by decide))
+      (by decide) odd (by decide)
+  have nf : ¬31249∣1+5^e := by
+    intro div
+    have z := (ZMod.natCast_eq_zero_iff (1+5^e) 31249).mpr div
+    push_cast at z
+    have neg : (5:ZMod 31249)^e=-1 := by linear_combination z
+    let _ : Fact (Nat.Prime 7) := ⟨by decide⟩
+    have cycle : ((5:ZMod 31249)^248)^7=1 := by
+      rw [power_31249_5]
+      decide +kernel
+    have nontrivial : (5:ZMod 31249)^248≠1 := by
+      rw [power_31249_5]
+      decide +kernel
+    have ord : orderOf ((5:ZMod 31249)^248)=7 := by
+      simpa using (orderOf_eq_prime_pow (p:=7) (n:=0) (x:=((5:ZMod 31249)^248))
+        (by simpa using nontrivial) (by simpa using cycle))
+    have unity : ((5:ZMod 31249)^248)^e=1 := by
+      rw [←pow_mul,Nat.mul_comm,pow_mul,neg,(show Even 248 by decide).neg_one_pow]
+    have dvd := orderOf_dvd_of_pow_eq_one unity
+    exact e7 (ord ▸ dvd)
+  have table : ∀ j : Fin 80, j.val%6=2 → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
+      j.val=2 ∨ ∃ d∈({7,23,31}:Finset ℕ), 1<d ∧ d<31249*j.val-1 ∧ d∣31249*j.val-1 := by
+    decide +kernel
+  simpa only [show 31249*2-1=62497 by decide, show 31249*80-1=2499919 by decide] using
     supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
 
 end Erdos1052.ForcedCore
