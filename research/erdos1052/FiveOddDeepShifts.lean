@@ -58,17 +58,17 @@ theorem five_odd_core_small_primes {a e : ℕ} {P : Finset ℕ}
     show (∏ q ∈ D, q) = 133597401152914293061087803 by decide +kernel] at bound
   omega
 
-theorem five_odd_shift_exclusions {a e r k q : ℕ} {P : Finset ℕ}
+theorem five_shift_exclusions_of_small_residues {a e r k q : ℕ} {P : Finset ℕ}
     (prime : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
     (balance : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) = 2^(a+1)*5^e*(∏ p ∈ P, p))
-    (no2mod3 : ∀ p ∈ P, p%3≠2)
+    (no2mod3 : ∀ p ∈ P, p≤197 → p%3≠2)
     (core : ({3,7,13,19,31,37,61,73,79,103,127,157,199,313,499} : Finset ℕ) ⊆ P)
     (hr : r ∈ P) (size : 313 < r) (eq : r+1=q*k) :
     ∀ c ∈ ({7,13,19,31,37,79,157,11,17,23,29,41,43,47,53,59,67,71,83,89,101,107,113,131,137,149,167,173,179,191,197} : Finset ℕ), ¬c∣k := by
   let D : Finset ℕ := {3,7,13,19,31,37,61,73,79,103,127,157,199,313,499}
   obtain ⟨close,_,unique,_,_,_,_,_⟩ := facts prime (hK5 e) balance
   have candidates : ∀ c ∈ ({7,13,19,31,37,79,157,11,17,23,29,41,43,47,53,59,67,71,83,89,101,107,113,131,137,149,167,173,179,191,197} : Finset ℕ), c.Prime ∧ c≠2 ∧ c≠5 ∧
-      ((∃ t∈D, t ≤ 313 ∧ c∣t+1) ∨ (c ≤ 85 ∧ c∉D) ∨ c%3=2) := by decide +kernel
+      ((∃ t∈D, t ≤ 313 ∧ c∣t+1) ∨ (c ≤ 85 ∧ c∉D) ∨ (c≤197 ∧ c%3=2)) := by decide +kernel
   intro c hc div
   obtain ⟨cp,c2,c5,obs⟩ := candidates c hc
   have p5 : c∉({5}:Finset ℕ) := fun h => c5 (Finset.mem_singleton.mp h)
@@ -77,7 +77,16 @@ theorem five_odd_shift_exclusions {a e r k q : ℕ} {P : Finset ℕ}
   · have same := unique c cp c2 p5 r hr t (core ht) supplies old
     omega
   · exact absent ((five_odd_core_small_primes balance core c small).mp (close c cp c2 p5 r hr supplies))
-  · exact no2mod3 c (close c cp c2 p5 r hr supplies) bad
+  · exact no2mod3 c (close c cp c2 p5 r hr supplies) bad.1 bad.2
+
+theorem five_odd_shift_exclusions {a e r k q : ℕ} {P : Finset ℕ}
+    (prime : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) = 2^(a+1)*5^e*(∏ p ∈ P, p))
+    (no2mod3 : ∀ p ∈ P, p%3≠2)
+    (core : ({3,7,13,19,31,37,61,73,79,103,127,157,199,313,499} : Finset ℕ) ⊆ P)
+    (hr : r ∈ P) (size : 313 < r) (eq : r+1=q*k) :
+    ∀ c ∈ ({7,13,19,31,37,79,157,11,17,23,29,41,43,47,53,59,67,71,83,89,101,107,113,131,137,149,167,173,179,191,197} : Finset ℕ), ¬c∣k :=
+  five_shift_exclusions_of_small_residues prime balance (fun p hp _ => no2mod3 p hp) core hr size eq
 
 theorem certified_cofactor {p k cutoff first : ℕ} {D C : Finset ℕ}
     (kp : (p*k-1).Prime) (rem : k%6=2) (excluded : ∀ d∈D, ¬d∣k)
@@ -117,10 +126,10 @@ private theorem table_2503 {k : ℕ} (kp : (2503*k-1).Prime) (m : k%6=2)
   decide +kernel
 
 set_option maxRecDepth 12000 in
-theorem five_odd_deep_two_gaps {a e r q k : ℕ} {P : Finset ℕ}
+theorem five_two_supplier_gaps_of_small_residues {a e r q k : ℕ} {P : Finset ℕ}
     (prime : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
     (balance : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) = 2^(a+1)*5^e*(∏ p ∈ P, p))
-    (no2mod3 : ∀ p ∈ P, p%3≠2)
+    (no2mod3 : ∀ p ∈ P, p≤197 → p%3≠2)
     (core : ({3,7,13,19,31,37,61,73,79,103,127,157,199,313,499} : Finset ℕ) ⊆ P)
     (hr : r ∈ P) (shift : r+1=q*k) (m : k%6=2) :
     (q=499 → r=997 ∨ 102793≤r) ∧ (q=313 → r=2503 ∨ 15649≤r) := by
@@ -129,12 +138,22 @@ theorem five_odd_deep_two_gaps {a e r q k : ℕ} {P : Finset ℕ}
   constructor
   · intro h
     subst q
-    have exc := five_odd_shift_exclusions prime balance no2mod3 core hr (by omega) shift
+    have exc := five_shift_exclusions_of_small_residues prime balance no2mod3 core hr (by omega) shift
     rcases table_499 rp m exc with eq|large <;> omega
   · intro h
     subst q
-    have exc := five_odd_shift_exclusions prime balance no2mod3 core hr (by omega) shift
+    have exc := five_shift_exclusions_of_small_residues prime balance no2mod3 core hr (by omega) shift
     rcases table_313 rp m exc with eq|large <;> omega
+
+set_option maxRecDepth 12000 in
+theorem five_odd_deep_two_gaps {a e r q k : ℕ} {P : Finset ℕ}
+    (prime : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) = 2^(a+1)*5^e*(∏ p ∈ P, p))
+    (no2mod3 : ∀ p ∈ P, p%3≠2)
+    (core : ({3,7,13,19,31,37,61,73,79,103,127,157,199,313,499} : Finset ℕ) ⊆ P)
+    (hr : r ∈ P) (shift : r+1=q*k) (m : k%6=2) :
+    (q=499 → r=997 ∨ 102793≤r) ∧ (q=313 → r=2503 ∨ 15649≤r) :=
+  five_two_supplier_gaps_of_small_residues prime balance (fun p hp _ => no2mod3 p hp) core hr shift m
 
 theorem five_power_order_divisor {q b a v : ℕ} (prime : q.Prime) (odd : q≠2)
     (factor : q ∣ b^a+1) (div : 2^v ∣ a) : 2^(v+1) ∣ q-1 := by
