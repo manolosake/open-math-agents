@@ -70,7 +70,7 @@ private theorem no_seed_of_odd_cycle {p b t m : ℕ} (odd : Odd m)
     _ = ((b:ZMod p)^m)^t := by rw [←pow_mul,←pow_mul,Nat.mul_comm]
     _ = 1 := by rw [unity,one_pow]
 
-private theorem no_seed_of_three_in_order {p b t m : ℕ} (noThree : ¬3∣t)
+theorem no_seed_of_three_in_order {p b t m : ℕ} (noThree : ¬3∣t)
     (unity : (b:ZMod p)^(3*m)=1) (short : (b:ZMod p)^m≠1) : ¬p∣b^t+1 := by
   intro div
   have z := (ZMod.natCast_eq_zero_iff (b^t+1) p).mpr div
