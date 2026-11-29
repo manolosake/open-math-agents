@@ -96,4 +96,35 @@ theorem five_odd_four_2917_needs_large_supplier {a e : ℕ} {P : Finset ℕ}
   · exact (((prime r hr).1.ne_zero) (by simpa using hit)).elim
   · exact ⟨r,hr,div,large⟩
 
+set_option maxRecDepth 16000 in
+theorem five_odd_four_1459_large_supplier_cases {a e r : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
+    (hr : r∈P) (div : 1459∣r+1) (lo : 29179≤r) : r=29179 ∨ 46687≤r := by
+  obtain ⟨k,shift⟩ := div
+  have mod6 := cofactor_mod_six (prime r hr).1 (by omega) (no2mod3 r hr) (by decide) shift
+  by_cases small : k<32
+  · have cases : k=20 ∨ k=26 := by omega
+    rcases cases with first | second
+    · exact Or.inl (by omega)
+    · have excluded := five_odd_four_997_cofactor_exclusions prime balance no2mod3 core hr (by omega) shift
+      have d13 : 13∣k := by rw [second]; decide
+      exact (excluded 13 (by decide +kernel) d13).elim
+  · exact Or.inr (by omega)
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_29179_supplier_floor {a e r : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
+    (hr : r∈P) (div : 29179∣r+1) : 4260133≤r := by
+  have table : ∀ j : Fin 146, j.val%6=2 → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
+      j.val=0 ∨ ∃ d∈({11,13,23,29,31,61,353}:Finset ℕ), 1<d ∧ d<29179*j.val-1 ∧ d∣29179*j.val-1 := by
+    decide +kernel
+  rcases five_odd_four_cofactor_cases_for_supplier prime balance no2mod3 core hr
+    (by decide) (by decide) div table with hit|large
+  · exact (((prime r hr).1.ne_zero) (by simpa using hit)).elim
+  · exact large
+
 end Erdos1052.ForcedCore
