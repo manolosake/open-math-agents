@@ -26,8 +26,10 @@ def oddFourHigh1459Edge (missing r p : ℕ) : Bool :=
   oddFourHigh1459Gate missing p && decide p.Prime &&
   decide (∀ d∈Finset.range r, d.Prime → d≠2 → d≠5 → ¬d∣p+1)
 
-def oddFourHigh1459Keep (missing p : ℕ) : Bool :=
-  if p≤1200000 then oddFourHigh1459Gate missing p else true
+def oddFourHigh1459KeepAt (missing cut p : ℕ) : Bool :=
+  if p≤cut then oddFourHigh1459Gate missing p else true
+
+def oddFourHigh1459Keep (missing : ℕ) : ℕ → Bool := oddFourHigh1459KeepAt missing 1200000
 
 theorem high1459_edge_of_gate_false {missing r p : ℕ} (h : oddFourHigh1459Gate missing p=false) :
     oddFourHigh1459Edge missing r p=false := by
@@ -60,14 +62,26 @@ private theorem terminal_le_of_le {q p : ℕ} (qpos : 1<q) (order : q≤p) :
   apply (div_le_div_iff₀ (by linarith) (by linarith)).mpr
   nlinarith
 
+theorem directed_profile_charge_at {q p r : ℕ} {special : Finset ℕ} {edge : ℕ → ℕ → Bool}
+    {rows : List ParentWeight} (checked : directedProfileOK special edge rows = true)
+    (qmin : 2<q) (lo : q≤p) (cap : terminalFactor q≤profileWeight rows r) :
+    abundance p*profileWeight rows p≤profileWeight rows r := by
+  have range := directed_profile_ranges checked
+  calc
+    _ ≤ abundance p*potential p :=
+      mul_le_mul_of_nonneg_left (seededProfile_bounds range p).2 (by unfold abundance; positivity)
+    _ = terminalFactor p := charge_eq (qmin.trans_le lo)
+    _ ≤ terminalFactor q := terminal_le_of_le (by omega) lo
+    _ ≤ _ := cap
+
 set_option maxRecDepth 16000 in
-theorem five_odd_four_high1459_excludes {a e missing : ℕ} {P : Finset ℕ} {rows : List ParentWeight}
-    (checked : directedProfileOK oddFourHigh1459Special (oddFourHigh1459Edge missing) rows = true)
+theorem five_odd_four_high1459_excludes_with {a e missing cut : ℕ} {P : Finset ℕ} {rows : List ParentWeight} {special : Finset ℕ}
+    (cutMin : 2≤cut)
+    (checked : directedProfileOK special (oddFourHigh1459Edge missing) rows = true)
     (slotCap : ∀ s∈oddFourHigh1459Slots, abundance s.2*profileWeight rows s.2≤profileWeight rows s.1)
     (cap1249 : (24980/24978:ℚ)≤profileWeight rows 1249)
-    (cap1459 : (29180/29178:ℚ)≤profileWeight rows 1459)
     (gap : (1+1/(2:ℚ)^20)*(1+1/(5:ℚ)^284)*((abundance 3*profileWeight rows 3)*
-      directedRootRectangleAt 1200000 (oddFourHigh1459Keep missing) rows/(1-directedRootTailLoss)) < 2)
+      directedRootRectangleAt cut (oddFourHigh1459KeepAt missing cut) rows/(1-directedRootTailLoss)) < 2)
     (prime : ∀ p∈P,p.Prime ∧ p≠2)
     (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
     (odd : Odd a) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
@@ -76,7 +90,10 @@ theorem five_odd_four_high1459_excludes {a e missing : ℕ} {P : Finset ℕ} {ro
     (source127 : ∃ p∈P,127∣p+1 ∧ 2539≤p)
     (source997 : ∃ p∈P,∃ k : ℕ, p+1=997*k ∧ k%6=2 ∧ 121633≤p)
     (source1459 : ∃ p∈P,1459∣p+1 ∧ 29179≤p)
-    (mp : missing.Prime) (m2 : missing≠2) (m5 : missing≠5) (absent : missing∉P) : False := by
+    (mp : missing.Prime) (m2 : missing≠2) (m5 : missing≠5) (absent : missing∉P)
+    (charge1459 : ∀ p∈P, 1459∣p+1 → 29179≤p → abundance p*profileWeight rows p≤profileWeight rows 1459)
+    (chargeExtra : ∀ p∈P, ∀ q∈P, q∈special → q∉oddFourHigh1459Special → q∣1+p →
+      abundance p*profileWeight rows p≤profileWeight rows q) : False := by
   obtain ⟨r,hr,k,shift,mod6,lo⟩ := source997
   have source997' : ∃ p∈P,997∣p+1 ∧ 121633≤p := ⟨r,hr,⟨k,shift⟩,lo⟩
   have first := five_odd_four_997_gate prime balance odd no2mod3 core absent mp m2 m5
@@ -162,8 +179,8 @@ theorem five_odd_four_high1459_excludes {a e missing : ℕ} {P : Finset ℕ} {ro
       intro d hd
       obtain ⟨dp,d2,d5⟩ := squareData d hd
       exact decide_eq_true (square d dp d2 d5 p hp)
-  have keep (p : ℕ) (hp : p∈P) : oddFourHigh1459Keep missing p=true := by
-    unfold oddFourHigh1459Keep
+  have keep (p : ℕ) (hp : p∈P) : oddFourHigh1459KeepAt missing cut p=true := by
+    unfold oddFourHigh1459KeepAt
     split
     · exact gate p hp
     · rfl
@@ -173,31 +190,24 @@ theorem five_odd_four_high1459_excludes {a e missing : ℕ} {P : Finset ℕ} {ro
     refine ⟨⟨gate p hp,(prime p hp).1⟩,?_⟩
     intro d hd dp d2 d5 dd
     exact (not_le_of_gt (Finset.mem_range.mp hd)) (min d dp d2 d5 (by simpa only [Nat.add_comm 1 p] using dd))
-  have range := directed_profile_ranges checked
   have no3 := blocked 3 (by decide) (by decide) (by decide)
     (three_dvd_two_pow_add_one (Nat.odd_iff.mp odd))
   have slotData : ∀ s∈oddFourHigh1459Slots, s.1∉({5}:Finset ℕ) ∧ s.1∣s.2+1 ∧
       (s.2∈oddFourCore ∨ s.2=997 ∨ s.2=397 ∨ s.2=487 ∨ s.2=823 ∨ s.2=1459) := by decide +kernel
   have specialData : ∀ q∈oddFourHigh1459Special, q=3 ∨ q=313 ∨ q=1249 ∨ q=1459 ∨
       ∃ s∈oddFourHigh1459Slots, s.1=q := by decide +kernel
-  have chargeAt {q p r : ℕ} (qmin : 2<q) (lo : q≤p) (cap : terminalFactor q≤profileWeight rows r) :
-      abundance p*profileWeight rows p≤profileWeight rows r := by
-    calc
-      _ ≤ abundance p*potential p :=
-        mul_le_mul_of_nonneg_left (seededProfile_bounds range p).2 (by unfold abundance; positivity)
-      _ = terminalFactor p := charge_eq (qmin.trans_le lo)
-      _ ≤ terminalFactor q := terminal_le_of_le (by omega) lo
-      _ ≤ _ := cap
-  have special (p : ℕ) (hp : p∈P) (q : ℕ) (hq : q∈P) (sq : q∈oddFourHigh1459Special)
+  have chargeSpecial (p : ℕ) (hp : p∈P) (q : ℕ) (hq : q∈P) (sq : q∈special)
       (div : q∣1+p) : abundance p*profileWeight rows p≤profileWeight rows q := by
     have dp : q∣p+1 := by simpa only [Nat.add_comm 1 p] using div
-    rcases specialData q sq with rfl|rfl|rfl|rfl|⟨s,hs,eq⟩
+    by_cases base : q∈oddFourHigh1459Special
+    swap
+    · exact chargeExtra p hp q hq sq base div
+    rcases specialData q base with rfl|rfl|rfl|rfl|⟨s,hs,eq⟩
     · exact (no3 p hp dp).elim
     · exact (no313 p hp dp).elim
-    · exact chargeAt (by decide) (floor1249 p hp dp)
+    · exact directed_profile_charge_at checked (by decide) (floor1249 p hp dp)
         ((show terminalFactor 24979≤24980/24978 by norm_num [terminalFactor]).trans cap1249)
-    · exact chargeAt (by decide) (floor1459 p hp dp)
-        ((show terminalFactor 29179≤29180/29178 by norm_num [terminalFactor]).trans cap1459)
+    · exact charge1459 p hp dp (floor1459 p hp dp)
     · obtain ⟨s5,sd,sm⟩ := slotData s hs
       have mem : s.2∈P := by
         rcases sm with h|h|h|h|h|h
@@ -210,6 +220,32 @@ theorem five_odd_four_high1459_excludes {a e missing : ℕ} {P : Finset ℕ} {ro
       have same := unique q (prime _ hq).1 (prime _ hq).2 (eq ▸ s5) p hp s.2 mem dp (eq ▸ sd)
       rw [same,←eq]
       exact slotCap s hs
-  exact five_directed_balance_excludes_at (by decide) checked gap prime balance minimum emin keep permit special
+  exact five_directed_balance_excludes_at cutMin checked gap prime balance minimum emin keep permit chargeSpecial
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_high1459_excludes {a e missing : ℕ} {P : Finset ℕ} {rows : List ParentWeight}
+    (checked : directedProfileOK oddFourHigh1459Special (oddFourHigh1459Edge missing) rows = true)
+    (slotCap : ∀ s∈oddFourHigh1459Slots, abundance s.2*profileWeight rows s.2≤profileWeight rows s.1)
+    (cap1249 : (24980/24978:ℚ)≤profileWeight rows 1249)
+    (cap1459 : (29180/29178:ℚ)≤profileWeight rows 1459)
+    (gap : (1+1/(2:ℚ)^20)*(1+1/(5:ℚ)^284)*((abundance 3*profileWeight rows 3)*
+      directedRootRectangleAt 1200000 (oddFourHigh1459Keep missing) rows/(1-directedRootTailLoss)) < 2)
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (odd : Odd a) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
+    (four : e%8=4) (core : oddFourCore⊆P) (no313 : ∀ p∈P,¬313∣p+1)
+    (p997 : 997∈P) (p1459 : 1459∈P)
+    (source127 : ∃ p∈P,127∣p+1 ∧ 2539≤p)
+    (source997 : ∃ p∈P,∃ k : ℕ, p+1=997*k ∧ k%6=2 ∧ 121633≤p)
+    (source1459 : ∃ p∈P,1459∣p+1 ∧ 29179≤p)
+    (mp : missing.Prime) (m2 : missing≠2) (m5 : missing≠5) (absent : missing∉P) : False := by
+  apply five_odd_four_high1459_excludes_with (by decide : 2≤1200000) checked slotCap cap1249
+    gap prime balance odd no2mod3 minimum emin four core no313 p997 p1459 source127 source997
+    source1459 mp m2 m5 absent
+  · intro p _ _ lo
+    exact directed_profile_charge_at checked (by decide) lo
+      ((show terminalFactor 29179≤29180/29178 by norm_num [terminalFactor]).trans cap1459)
+  · intro _ _ _ _ yes no _
+    exact (no yes).elim
 
 end Erdos1052.ForcedCore
