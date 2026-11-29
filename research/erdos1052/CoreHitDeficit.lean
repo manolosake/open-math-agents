@@ -45,6 +45,25 @@ theorem shifted_core_factor_uses_capacity {a c t k : ℕ} {S D : Finset ℕ} (H 
   have hp := pr.factorization_pos_of_dvd (by omega : 1+k ≠ 0) ts
   omega
 
+theorem recurring_shift_prime_deficit {c t : ℕ} {a p r : ℕ → ℕ} {S : ℕ → Finset ℕ} {L : Set ℕ}
+    (H : ∀ n, Completion (a n) c (S n)) (hc : Odd c) (members : ∀ n, p n ∈ S n ∧ r n ∈ S n)
+    (hg : Tendsto (fun n => min (p n) (r n)) atTop atTop) (hs : SupportStabilizes S L)
+    (ht : t ∈ c.primeFactors) (often : ∃ᶠ n in atTop, t ∣ 1+p n ∨ t ∣ 1+r n) :
+    ∀ D : Finset ℕ, (D : Set ℕ) ⊆ L → (sigma c*shifts D).factorization t < c.factorization t := by
+  obtain ⟨pt,tc,_⟩ := Nat.mem_primeFactors.mp ht
+  have odd : t ≠ 2 := by
+    rintro rfl
+    exact (Nat.not_even_iff_odd.mpr hc) (even_iff_two_dvd.mpr tc)
+  intro D hD
+  have large := hg.eventually (eventually_gt_atTop (D.sup id))
+  obtain ⟨n,hitAt,sub,lo⟩ := (often.and_eventually ((stable_finite_subset hs hD).and large)).exists
+  have away (k : ℕ) (hk : min (p n) (r n) ≤ k) : k ∉ D := by
+    intro hm
+    exact (lo.trans_le hk).not_ge (Finset.le_sup (f := id) hm)
+  rcases hitAt with hp | hr
+  · exact shifted_core_factor_uses_capacity (H n) sub (members n).1 (away _ (min_le_left ..)) pt odd tc hp
+  · exact shifted_core_factor_uses_capacity (H n) sub (members n).2 (away _ (min_le_right ..)) pt odd tc hr
+
 theorem core_hit_deficit {c : ℕ} {a p r : ℕ → ℕ} {S : ℕ → Finset ℕ} {L : Set ℕ}
     (H : ∀ n, Completion (a n) c (S n)) (hc : Odd c) (members : ∀ n, p n ∈ S n ∧ r n ∈ S n)
     (hit : ∀ n, ¬Nat.Coprime (1+p n) c ∨ ¬Nat.Coprime (1+r n) c)
@@ -55,19 +74,6 @@ theorem core_hit_deficit {c : ℕ} {a p r : ℕ → ℕ} {S : ℕ → Finset ℕ
   have ex : ∃ᶠ n in atTop, ∃ t ∈ c.primeFactors, t ∣ 1+p n ∨ t ∣ 1+r n :=
     (Eventually.of_forall fun n => core_hit_prime hc (hit n)).frequently
   obtain ⟨t,ht,often⟩ := (frequently_exists_finset c.primeFactors).mp ex
-  obtain ⟨pt,tc,_⟩ := Nat.mem_primeFactors.mp ht
-  have odd : t ≠ 2 := by
-    rintro rfl
-    exact (Nat.not_even_iff_odd.mpr hc) (even_iff_two_dvd.mpr tc)
-  refine ⟨t,ht,?_⟩
-  intro D hD
-  have large := hg.eventually (eventually_gt_atTop (D.sup id))
-  obtain ⟨n,hitAt,sub,lo⟩ := (often.and_eventually ((stable_finite_subset hs hD).and large)).exists
-  have away (k : ℕ) (hk : min (p n) (r n) ≤ k) : k ∉ D := by
-    intro hm
-    exact (lo.trans_le hk).not_ge (Finset.le_sup (f := id) hm)
-  rcases hitAt with hp | hr
-  · exact shifted_core_factor_uses_capacity (H n) sub (members n).1 (away _ (min_le_left ..)) pt odd tc hp
-  · exact shifted_core_factor_uses_capacity (H n) sub (members n).2 (away _ (min_le_right ..)) pt odd tc hr
+  exact ⟨t,ht,recurring_shift_prime_deficit H hc members hg hs ht often⟩
 
 end Erdos1052.ForcedCore
