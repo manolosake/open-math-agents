@@ -106,28 +106,6 @@ private theorem power_38953_5 : (5:ZMod 38953)^12984=34491 := by
     dense_square_append_digit (n:=3246) (bit:=0) h11 (by decide +kernel)
   exact dense_square_append_digit (n:=6492) (bit:=0) h12 (by decide +kernel)
 
-private theorem supplier_with_cofactor_cases {a e q cutoff first : ℕ} {P C : Finset ℕ}
-    (prime : ∀ p∈P,p.Prime ∧ p≠2)
-    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
-    (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P) (mem : q∈P)
-    (qmin : 313<q) (q6 : q%6=1) (nb : ¬q∣2^a+1) (nf : ¬q∣1+5^e)
-    (table : ∀ j : Fin cutoff, j.val%6=2 → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
-      j.val=first ∨ ∃ d∈C, 1<d ∧ d<q*j.val-1 ∧ d∣q*j.val-1) :
-    ∃ r∈P, q∣r+1 ∧ (r=q*first-1 ∨ q*cutoff-1≤r) := by
-  obtain ⟨r,hr,greater,div⟩ := five_simple_supplier_from_seed_exclusion prime balance mem nb nf
-  refine ⟨r,hr,div,?_⟩
-  obtain ⟨k,shift⟩ := div
-  have rp := (prime r hr).1
-  have k6 := cofactor_mod_six rp ((show 3<313 by decide).trans (qmin.trans greater)) (no2mod3 r hr) q6 shift
-  have blocked := five_odd_four_997_cofactor_exclusions prime balance no2mod3 core hr
-    (qmin.trans greater) shift
-  have eqr : q*k-1=r := by rw [←shift,Nat.add_sub_cancel]
-  have pform : (q*k-1).Prime := eqr.symm ▸ rp
-  rcases certified_cofactor pform k6 blocked table with hit|large
-  · exact Or.inl (eqr.symm.trans (by rw [hit]))
-  · rw [←eqr]
-    exact Or.inr (Nat.sub_le_sub_right (Nat.mul_le_mul_left q large) 1)
-
 set_option maxRecDepth 16000 in
 theorem five_odd_four_9739_supplier_cases {a e : ℕ} {P : Finset ℕ}
     (prime : ∀ p∈P,p.Prime ∧ p≠2)
@@ -151,7 +129,7 @@ theorem five_odd_four_9739_supplier_cases {a e : ℕ} {P : Finset ℕ}
       j.val=2 ∨ ∃ d∈({5,7,13,17,19}:Finset ℕ), 1<d ∧ d<9739*j.val-1 ∧ d∣9739*j.val-1 := by
     decide +kernel
   simpa only [show 9739*2-1=19477 by decide, show 9739*50-1=486949 by decide] using
-    supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
+    five_odd_four_supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
 
 set_option maxRecDepth 16000 in
 theorem five_odd_four_19477_supplier_cases {a e : ℕ} {P : Finset ℕ}
@@ -171,7 +149,7 @@ theorem five_odd_four_19477_supplier_cases {a e : ℕ} {P : Finset ℕ}
       j.val=2 ∨ ∃ d∈({5}:Finset ℕ), 1<d ∧ d<19477*j.val-1 ∧ d∣19477*j.val-1 := by
     decide +kernel
   simpa only [show 19477*2-1=38953 by decide, show 19477*20-1=389539 by decide] using
-    supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
+    five_odd_four_supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
 
 set_option maxRecDepth 16000 in
 theorem five_odd_four_38953_needs_supplier {a e : ℕ} {P : Finset ℕ}
@@ -195,7 +173,7 @@ theorem five_odd_four_38953_needs_supplier {a e : ℕ} {P : Finset ℕ}
   have table : ∀ j : Fin 218, j.val%6=2 → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
       j.val=0 ∨ ∃ d∈({5,7,11,13,17,19,449,827}:Finset ℕ), 1<d ∧ d<38953*j.val-1 ∧ d∣38953*j.val-1 := by
     decide +kernel
-  obtain ⟨r,hr,div,hit|large⟩ := supplier_with_cofactor_cases prime balance no2mod3 core mem
+  obtain ⟨r,hr,div,hit|large⟩ := five_odd_four_supplier_with_cofactor_cases prime balance no2mod3 core mem
     (by decide) (by decide) nb nf table
   · exact (((prime r hr).1.ne_zero) (by simpa using hit)).elim
   · exact ⟨r,hr,div,large⟩
@@ -257,7 +235,7 @@ theorem five_odd_four_389539_needs_large_supplier {a e : ℕ} {P : Finset ℕ}
   have table : ∀ j : Fin 128, j.val%6=2 → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
       j.val=122 ∨ ∃ d∈({11,13,19,131,211}:Finset ℕ),
         1<d ∧ d<389539*j.val-1 ∧ d∣389539*j.val-1 := by decide +kernel
-  obtain ⟨r,hr,div,hit|large⟩ := supplier_with_cofactor_cases prime balance no2mod3 core mem
+  obtain ⟨r,hr,div,hit|large⟩ := five_odd_four_supplier_with_cofactor_cases prime balance no2mod3 core mem
     (by decide) (by decide) nb nf table
   · obtain ⟨close,_,unique,_,_,_,_,_⟩ :=
       OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.facts prime
@@ -303,7 +281,7 @@ theorem five_odd_four_12799_supplier_cases {a e : ℕ} {P : Finset ℕ}
       j.val=50 ∨ ∃ d∈({11,13,17,19,29,43,503,1361}:Finset ℕ), 1<d ∧ d<12799*j.val-1 ∧ d∣12799*j.val-1 := by
     decide +kernel
   simpa only [show 12799*50-1=639949 by decide, show 12799*218-1=2790181 by decide] using
-    supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
+    five_odd_four_supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
 
 set_option maxRecDepth 16000 in
 theorem five_odd_four_12703_supplier_cases {a e : ℕ} {P : Finset ℕ}
@@ -323,7 +301,7 @@ theorem five_odd_four_12703_supplier_cases {a e : ℕ} {P : Finset ℕ}
       j.val=50 ∨ ∃ d∈({5,7,13,17,29,97,151,191}:Finset ℕ), 1<d ∧ d<12703*j.val-1 ∧ d∣12703*j.val-1 := by
     decide +kernel
   simpa only [show 12703*50-1=635149 by decide, show 12703*278-1=3531433 by decide] using
-    supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
+    five_odd_four_supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
 
 set_option maxRecDepth 16000 in
 theorem five_odd_four_16381_supplier_cases {a e : ℕ} {P : Finset ℕ}
@@ -343,7 +321,7 @@ theorem five_odd_four_16381_supplier_cases {a e : ℕ} {P : Finset ℕ}
       j.val=20 ∨ ∃ d∈({5,7,17,19,37,181,233}:Finset ℕ), 1<d ∧ d<16381*j.val-1 ∧ d∣16381*j.val-1 := by
     decide +kernel
   simpa only [show 16381*20-1=327619 by decide, show 16381*200-1=3276199 by decide] using
-    supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
+    five_odd_four_supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
 
 set_option maxRecDepth 16000 in
 theorem five_odd_four_20479_supplier_cases {a e : ℕ} {P : Finset ℕ}
@@ -363,7 +341,7 @@ theorem five_odd_four_20479_supplier_cases {a e : ℕ} {P : Finset ℕ}
       j.val=20 ∨ ∃ d∈({7,67,173}:Finset ℕ), 1<d ∧ d<20479*j.val-1 ∧ d∣20479*j.val-1 := by
     decide +kernel
   simpa only [show 20479*20-1=409579 by decide, show 20479*50-1=1023949 by decide] using
-    supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
+    five_odd_four_supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
 
 private theorem power_31249_2 : (2:ZMod 31249)^434=31248 := by
   have h0 : (2:ZMod 31249)^1=2 := by simp
@@ -431,6 +409,6 @@ theorem five_odd_four_31249_supplier_cases {a e : ℕ} {P : Finset ℕ}
       j.val=2 ∨ ∃ d∈({7,23,31}:Finset ℕ), 1<d ∧ d<31249*j.val-1 ∧ d∣31249*j.val-1 := by
     decide +kernel
   simpa only [show 31249*2-1=62497 by decide, show 31249*80-1=2499919 by decide] using
-    supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
+    five_odd_four_supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
 
 end Erdos1052.ForcedCore

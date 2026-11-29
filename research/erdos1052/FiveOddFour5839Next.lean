@@ -15,6 +15,28 @@ theorem cofactor_mod_six {r q k : ℕ} (prime : r.Prime) (large : 3<r) (no2 : r%
     _ = (r+1)%6 := by rw [shift]
     _ = 2 := sum6
 
+theorem five_odd_four_supplier_with_cofactor_cases {a e q cutoff first : ℕ} {P C : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P) (mem : q∈P)
+    (qmin : 313<q) (q6 : q%6=1) (nb : ¬q∣2^a+1) (nf : ¬q∣1+5^e)
+    (table : ∀ j : Fin cutoff, j.val%6=2 → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
+      j.val=first ∨ ∃ d∈C, 1<d ∧ d<q*j.val-1 ∧ d∣q*j.val-1) :
+    ∃ r∈P, q∣r+1 ∧ (r=q*first-1 ∨ q*cutoff-1≤r) := by
+  obtain ⟨r,hr,greater,div⟩ := five_simple_supplier_from_seed_exclusion prime balance mem nb nf
+  refine ⟨r,hr,div,?_⟩
+  obtain ⟨k,shift⟩ := div
+  have rp := (prime r hr).1
+  have k6 := cofactor_mod_six rp ((show 3<313 by decide).trans (qmin.trans greater)) (no2mod3 r hr) q6 shift
+  have blocked := five_odd_four_997_cofactor_exclusions prime balance no2mod3 core hr
+    (qmin.trans greater) shift
+  have eqr : q*k-1=r := by rw [←shift,Nat.add_sub_cancel]
+  have pform : (q*k-1).Prime := eqr.symm ▸ rp
+  rcases certified_cofactor pform k6 blocked table with hit|large
+  · exact Or.inl (eqr.symm.trans (by rw [hit]))
+  · rw [←eqr]
+    exact Or.inr (Nat.sub_le_sub_right (Nat.mul_le_mul_left q large) 1)
+
 private theorem binary_period_5839 (prime : Nat.Prime 5839) :
     (2 : ZMod 5839)^2919 = 1 := by
   have sq : (1225 : ZMod 5839)^2 = 2 := by
