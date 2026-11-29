@@ -8,11 +8,12 @@ open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1 (facts)
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1 (hK5)
 
 set_option maxRecDepth 16000 in
-theorem five_odd_four_1999_supplier_cases {a e : ℕ} {P : Finset ℕ}
+theorem five_odd_four_1999_supplier_cases_with_fixed_73 {a e supplier73 : ℕ} {P : Finset ℕ}
     (prime : ∀ p∈P,p.Prime ∧ p≠2)
     (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
     (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
-    (four : 4∣e) (p5839 : 5839∈P) (mem : 1999∈P) :
+    (four : 4∣e) (p73 : supplier73∈P) (d73 : 73∣supplier73+1)
+    (different : supplier73≠291853) (mem : 1999∈P) :
     ∃ r∈P, 1999∣r+1 ∧ (r=15991 ∨ r=39979 ∨ 639679≤r) := by
   have nb : ¬1999∣2^a+1 :=
     odd_binary_blocked_by_period (m:=333) (by decide +kernel) (by decide) (by decide)
@@ -49,8 +50,9 @@ theorem five_odd_four_1999_supplier_cases {a e : ℕ} {P : Finset ℕ}
     · exact Or.inr (Or.inl (by omega))
     · obtain ⟨_,_,unique,_,_,_,_,_⟩ := facts prime (hK5 e) balance
       have hd : 73∣r+1 := by rw [shift,collision]; decide
-      have conflict := unique 73 (by decide) (by decide) (by decide) r hr 5839 p5839 hd (by decide)
-      omega
+      have conflict := unique 73 (by decide) (by decide) (by decide) r hr supplier73 p73 hd d73
+      have actual : r=291853 := by omega
+      exact (different (conflict.symm.trans actual)).elim
     · have eqr : 1999*k-1=r := by rw [←shift,Nat.add_sub_cancel]
       rw [eqr] at lt hdiv
       rcases (Nat.dvd_prime rp).mp hdiv with one|whole
@@ -60,6 +62,15 @@ theorem five_odd_four_1999_supplier_cases {a e : ℕ} {P : Finset ℕ}
     exact Or.inr (Or.inr (Nat.le_of_succ_le_succ
       (by simpa only [←shift] using Nat.mul_le_mul_left 1999 reach)))
 
+
+theorem five_odd_four_1999_supplier_cases {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
+    (four : 4∣e) (p5839 : 5839∈P) (mem : 1999∈P) :
+    ∃ r∈P, 1999∣r+1 ∧ (r=15991 ∨ r=39979 ∨ 639679≤r) := by
+  exact five_odd_four_1999_supplier_cases_with_fixed_73 prime balance no2mod3 core four p5839
+    (by decide) (by decide) mem
 
 set_option maxRecDepth 16000 in
 theorem five_odd_four_39979_supplier_floor {r : ℕ} (rp : r.Prime)
