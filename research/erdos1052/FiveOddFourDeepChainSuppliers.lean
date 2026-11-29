@@ -4,7 +4,7 @@ import research.erdos1052.FiveOddFour5839Next
 
 namespace Erdos1052.ForcedCore
 
-private theorem large_supplier_cases {a e q r first cutoff : ℕ} {P C : Finset ℕ}
+theorem five_odd_four_refined_high_supplier_cases {a e q r first cutoff : ℕ} {P C : Finset ℕ}
     (prime : ∀ p∈P,p.Prime ∧ p≠2)
     (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
     (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P) (hr : r∈P) (rmin : 313<r)
@@ -57,7 +57,7 @@ theorem five_odd_four_1459_refined_high_supplier_cases {a e r : ℕ} {P : Finset
   have table : ∀ j : Fin 50, j.val%6=2 → 32≤j.val → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
       j.val=32 ∨ ∃ d∈(∅:Finset ℕ), 1<d ∧ d<1459*j.val-1 ∧ d∣1459*j.val-1 := by
     decide +kernel
-  exact large_supplier_cases prime balance no2mod3 core hr (by omega) (by decide) (by decide) div lo table
+  exact five_odd_four_refined_high_supplier_cases prime balance no2mod3 core hr (by omega) (by decide) (by decide) div lo table
 
 set_option maxRecDepth 16000 in
 theorem five_odd_four_2557_refined_high_supplier_cases {a e r : ℕ} {P : Finset ℕ}
@@ -68,7 +68,7 @@ theorem five_odd_four_2557_refined_high_supplier_cases {a e r : ℕ} {P : Finset
   have table : ∀ j : Fin 206, j.val%6=2 → 50≤j.val → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
       j.val=50 ∨ ∃ d∈({5,7,13,29,337}:Finset ℕ), 1<d ∧ d<2557*j.val-1 ∧ d∣2557*j.val-1 := by
     decide +kernel
-  exact large_supplier_cases prime balance no2mod3 core hr (by omega) (by decide) (by decide) div lo table
+  exact five_odd_four_refined_high_supplier_cases prime balance no2mod3 core hr (by omega) (by decide) (by decide) div lo table
 
 set_option maxRecDepth 16000 in
 theorem five_odd_four_2539_refined_high_supplier_cases {a e r : ℕ} {P : Finset ℕ}
@@ -79,7 +79,7 @@ theorem five_odd_four_2539_refined_high_supplier_cases {a e r : ℕ} {P : Finset
   have table : ∀ j : Fin 128, j.val%6=2 → 50≤j.val → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
       j.val=50 ∨ ∃ d∈({7}:Finset ℕ), 1<d ∧ d<2539*j.val-1 ∧ d∣2539*j.val-1 := by
     decide +kernel
-  exact large_supplier_cases prime balance no2mod3 core hr (by omega) (by decide) (by decide) div lo table
+  exact five_odd_four_refined_high_supplier_cases prime balance no2mod3 core hr (by omega) (by decide) (by decide) div lo table
 
 set_option maxRecDepth 16000 in
 theorem five_odd_four_8191_refined_high_supplier_cases {a e r : ℕ} {P : Finset ℕ}
@@ -90,7 +90,7 @@ theorem five_odd_four_8191_refined_high_supplier_cases {a e r : ℕ} {P : Finset
   have table : ∀ j : Fin 32, j.val%6=2 → 20≤j.val → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
       j.val=20 ∨ ∃ d∈(∅:Finset ℕ), 1<d ∧ d<8191*j.val-1 ∧ d∣8191*j.val-1 := by
     decide +kernel
-  exact large_supplier_cases prime balance no2mod3 core hr (by omega) (by decide) (by decide) div lo table
+  exact five_odd_four_refined_high_supplier_cases prime balance no2mod3 core hr (by omega) (by decide) (by decide) div lo table
 
 set_option maxRecDepth 16000 in
 theorem five_odd_four_46687_supplier_floor {a e r : ℕ} {P : Finset ℕ}

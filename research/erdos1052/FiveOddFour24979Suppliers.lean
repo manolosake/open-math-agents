@@ -1,4 +1,4 @@
-import research.erdos1052.FiveOddFour5839Next
+import research.erdos1052.FiveOddFourDeepChainSuppliers
 import research.erdos1052.FiveDenseSmallSupport
 
 /-! Simple suppliers above 24979 and the smallest candidates. -/
@@ -130,5 +130,17 @@ theorem five_odd_four_199831_needs_supplier {a e : ℕ} {P : Finset ℕ}
     (by decide) (by decide) nb nf table
   · exact (((prime r hr).1.ne_zero) (by simpa using hit)).elim
   · exact ⟨r,hr,div,large⟩
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_24979_refined_high_supplier_cases {a e r : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
+    (hr : r∈P) (div : 24979∣r+1) (lo : 199831≤r) : r=199831 ∨ 1998319≤r := by
+  have table : ∀ j : Fin 80, j.val%6=2 → 8≤j.val → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
+      j.val=8 ∨ ∃ d∈({13,17,29}:Finset ℕ), 1<d ∧ d<24979*j.val-1 ∧ d∣24979*j.val-1 := by
+    decide +kernel
+  exact five_odd_four_refined_high_supplier_cases prime balance no2mod3 core hr
+    (by omega) (by decide) (by decide) div lo table
 
 end Erdos1052.ForcedCore

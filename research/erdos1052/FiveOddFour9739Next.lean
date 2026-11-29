@@ -370,38 +370,47 @@ private theorem power_31249_5 : (5:ZMod 31249)^248=8216 := by
     dense_square_append_digit (n:=62) (bit:=0) h5 (by decide +kernel)
   exact dense_square_append_digit (n:=124) (bit:=0) h6 (by decide +kernel)
 
+theorem five_odd_four_31249_five_seed_requires_seven {e : ℕ} (div : 31249∣1+5^e) : 7∣e := by
+  have z := (ZMod.natCast_eq_zero_iff (1+5^e) 31249).mpr div
+  push_cast at z
+  have neg : (5:ZMod 31249)^e=-1 := by linear_combination z
+  let _ : Fact (Nat.Prime 7) := ⟨by decide⟩
+  have cycle : ((5:ZMod 31249)^248)^7=1 := by
+    rw [power_31249_5]
+    decide +kernel
+  have nontrivial : (5:ZMod 31249)^248≠1 := by
+    rw [power_31249_5]
+    decide +kernel
+  have ord : orderOf ((5:ZMod 31249)^248)=7 := by
+    simpa using (orderOf_eq_prime_pow (p:=7) (n:=0) (x:=((5:ZMod 31249)^248))
+      (by simpa using nontrivial) (by simpa using cycle))
+  have unity : ((5:ZMod 31249)^248)^e=1 := by
+    rw [←pow_mul,Nat.mul_comm,pow_mul,neg,(show Even 248 by decide).neg_one_pow]
+  have dvd := orderOf_dvd_of_pow_eq_one unity
+  exact ord ▸ dvd
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_31249_supplier_cases_of_no_five_seed {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (odd : Odd a) (nf : ¬31249∣1+5^e) (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
+    (mem : 31249∈P) : ∃ r∈P, 31249∣r+1 ∧ (r=62497 ∨ 2499919≤r) := by
+  have nb : ¬31249∣2^a+1 :=
+    odd_binary_blocked_by_negative_even_power (m:=434) (power_31249_2.trans (by decide))
+      (by decide) odd (by decide)
+  have table : ∀ j : Fin 80, j.val%6=2 → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
+      j.val=2 ∨ ∃ d∈({7,23,31}:Finset ℕ), 1<d ∧ d<31249*j.val-1 ∧ d∣31249*j.val-1 := by
+    decide +kernel
+  simpa only [show 31249*2-1=62497 by decide, show 31249*80-1=2499919 by decide] using
+    five_odd_four_supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
+
 set_option maxRecDepth 16000 in
 theorem five_odd_four_31249_supplier_cases {a e : ℕ} {P : Finset ℕ}
     (prime : ∀ p∈P,p.Prime ∧ p≠2)
     (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
     (odd : Odd a) (e7 : ¬7∣e) (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
     (mem : 31249∈P) : ∃ r∈P, 31249∣r+1 ∧ (r=62497 ∨ 2499919≤r) := by
-  have nb : ¬31249∣2^a+1 :=
-    odd_binary_blocked_by_negative_even_power (m:=434) (power_31249_2.trans (by decide))
-      (by decide) odd (by decide)
-  have nf : ¬31249∣1+5^e := by
-    intro div
-    have z := (ZMod.natCast_eq_zero_iff (1+5^e) 31249).mpr div
-    push_cast at z
-    have neg : (5:ZMod 31249)^e=-1 := by linear_combination z
-    let _ : Fact (Nat.Prime 7) := ⟨by decide⟩
-    have cycle : ((5:ZMod 31249)^248)^7=1 := by
-      rw [power_31249_5]
-      decide +kernel
-    have nontrivial : (5:ZMod 31249)^248≠1 := by
-      rw [power_31249_5]
-      decide +kernel
-    have ord : orderOf ((5:ZMod 31249)^248)=7 := by
-      simpa using (orderOf_eq_prime_pow (p:=7) (n:=0) (x:=((5:ZMod 31249)^248))
-        (by simpa using nontrivial) (by simpa using cycle))
-    have unity : ((5:ZMod 31249)^248)^e=1 := by
-      rw [←pow_mul,Nat.mul_comm,pow_mul,neg,(show Even 248 by decide).neg_one_pow]
-    have dvd := orderOf_dvd_of_pow_eq_one unity
-    exact e7 (ord ▸ dvd)
-  have table : ∀ j : Fin 80, j.val%6=2 → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
-      j.val=2 ∨ ∃ d∈({7,23,31}:Finset ℕ), 1<d ∧ d<31249*j.val-1 ∧ d∣31249*j.val-1 := by
-    decide +kernel
-  simpa only [show 31249*2-1=62497 by decide, show 31249*80-1=2499919 by decide] using
-    five_odd_four_supplier_with_cofactor_cases prime balance no2mod3 core mem (by decide) (by decide) nb nf table
+  have nf : ¬31249∣1+5^e := fun div => e7 (five_odd_four_31249_five_seed_requires_seven div)
+  exact five_odd_four_31249_supplier_cases_of_no_five_seed prime balance odd nf no2mod3 core mem
 
 end Erdos1052.ForcedCore
