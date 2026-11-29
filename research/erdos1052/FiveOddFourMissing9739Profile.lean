@@ -15,13 +15,15 @@ def oddFourMissing9739Special : Finset ℕ :=
   {3,7,13,19,31,37,61,73,79,103,127,157,199,313,499,1249,1279,
     1999,2539,2557,5839,11677,15991}
 
-def oddFourMissing9739Gate (p : ℕ) : Bool :=
-  oddFour5839SupportGate 9739 p &&
+def oddFour15991SupportGate (missing p : ℕ) : Bool :=
+  oddFour5839SupportGate missing p &&
   decide ((127∣p+1 → p=2539) ∧ (1279∣p+1 → p=2557) ∧
     (2539∣p+1 → p=5077) ∧ (2557∣p+1 → p=5113) ∧ (1999∣p+1 → p=15991) ∧ (15991∣p+1 → 31981≤p)) &&
   (!oddFourMissing1249Factors.contains p) &&
   oddFourMissing1249Factors.all (fun d => decide (¬d∣p+1)) &&
   oddFourMissing1249SquarePrimes.all (fun d => decide (¬d*d∣p+1))
+
+def oddFourMissing9739Gate (p : ℕ) : Bool := oddFour15991SupportGate 9739 p
 
 def oddFourMissing9739Edge (r p : ℕ) : Bool :=
   oddFourMissing9739Gate p && decide p.Prime &&
@@ -62,13 +64,7 @@ private theorem terminal_le_of_le {q p : ℕ} (qpos : 1<q) (order : q≤p) :
   nlinarith
 
 set_option maxRecDepth 16000 in
-theorem five_odd_four_missing9739_excludes {a e : ℕ} {P : Finset ℕ} {rows : List ParentWeight}
-    (checked : directedProfileOK oddFourMissing9739Special oddFourMissing9739Edge rows = true)
-    (slotCap : ∀ s∈oddFourMissing9739Slots, abundance s.2*profileWeight rows s.2≤profileWeight rows s.1)
-    (cap11677 : (934160/934158:ℚ)≤profileWeight rows 11677)
-    (cap15991 : (31982/31980:ℚ)≤profileWeight rows 15991)
-    (gap : (1+1/(2:ℚ)^103)*(1+1/(5:ℚ)^284)*((abundance 3*profileWeight rows 3)*
-      directedRootRectangleAt 1200000 oddFourMissing9739Keep rows/(1-directedRootTailLoss)) < 2)
+theorem five_odd_four_15991_support_data {a e missing : ℕ} {P : Finset ℕ}
     (prime : ∀ p∈P,p.Prime ∧ p≠2)
     (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
     (ares : a%6=1) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
@@ -76,12 +72,15 @@ theorem five_odd_four_missing9739_excludes {a e : ℕ} {P : Finset ℕ} {rows : 
     (p997 : 997∈P) (p5839 : 5839∈P)
     (source127 : ∃ p∈P,127∣p+1 ∧ 2539≤p)
     (source997 : ∃ p∈P,∃ k : ℕ,p+1=997*k ∧ k%6=2 ∧ 121633≤p)
-    (absent : 9739∉P) : False := by
+    (mp : missing.Prime) (m2 : missing≠2) (m5 : missing≠5) (absent : missing∉P) :
+    (∀ p∈P, oddFour15991SupportGate missing p=true) ∧ 103≤a ∧
+    (∀ p∈P, 11677∣p+1 → 934159≤p) ∧ (∀ p∈P, 15991∣p+1 → 31981≤p) ∧
+    (∀ s∈oddFourMissing9739Slots, s.2∈P) := by
   have odd : Odd a := Nat.odd_iff.mpr (by omega)
   obtain ⟨r,hr,k,shift,mod6,lo⟩ := source997
   have source997' : ∃ p∈P,997∣p+1 ∧ 121633≤p := ⟨r,hr,⟨k,shift⟩,lo⟩
   have first := five_odd_four_997_gate prime balance odd no2mod3 core absent
-    (by norm_num) (by decide) (by decide) no313 p997 source997'
+    mp m2 m5 no313 p997 source997'
   have fourDvd : 4∣e := ⟨e/4,by omega⟩
   obtain ⟨p11677,u,hu,du,lu⟩ := five_odd_four_997_forces_11677_after_5839 prime balance
     odd no2mod3 minimum emin fourDvd core no313 p997 p5839 source997'
@@ -106,7 +105,7 @@ theorem five_odd_four_missing9739_excludes {a e : ℕ} {P : Finset ℕ} {rows : 
   obtain ⟨v,hv,dv,lv⟩ := source127
   have floor11677 (p : ℕ) (hp : p∈P) (d : 11677∣p+1) : 934159≤p := by
     rwa [unique 11677 (prime _ p11677).1 (by decide) (by decide) p hp u hu d du]
-  have firstGate (p : ℕ) (hp : p∈P) : oddFour5839SupportGate 9739 p=true := by
+  have firstGate (p : ℕ) (hp : p∈P) : oddFour5839SupportGate missing p=true := by
     simp only [oddFour5839SupportGate,Bool.and_eq_true,decide_eq_true_eq]
     refine ⟨first p hp,?_,?_,?_,?_,?_,?_,?_,?_,floor11677 p hp⟩
     · exact fun d => unique 61 (by decide) (by decide) (by decide) p hp 487 p487 d (by decide)
@@ -152,7 +151,7 @@ theorem five_odd_four_missing9739_excludes {a e : ℕ} {P : Finset ℕ} {rows : 
       (d%3=2 ∨ (d≤85 ∧ d∉oddFourCore)) := by decide +kernel
   have extraData : ∀ d∈oddFourMissing1249ExtraFactors,
       d.Prime ∧ d≠2 ∧ d∉({5}:Finset ℕ) := by decide +kernel
-  have missing (d : ℕ) (hd : d∈oddFourMissing1249Factors) :
+  have excluded (d : ℕ) (hd : d∈oddFourMissing1249Factors) :
       d.Prime ∧ d≠2 ∧ d∉({5}:Finset ℕ) ∧ d∉P := by
     rcases List.mem_append.mp hd with base|extra
     · obtain ⟨dp,d2,d5,rules⟩ := baseData d base
@@ -172,20 +171,61 @@ theorem five_odd_four_missing9739_excludes {a e : ℕ} {P : Finset ℕ} {rows : 
       · exact no241
   have squareData : ∀ d∈oddFourMissing1249SquarePrimes,
       d.Prime ∧ d≠2 ∧ d∉({5}:Finset ℕ) := by decide +kernel
-  have gate (p : ℕ) (hp : p∈P) : oddFourMissing9739Gate p=true := by
-    simp only [oddFourMissing9739Gate,Bool.and_eq_true,decide_eq_true_eq]
+  have gate (p : ℕ) (hp : p∈P) : oddFour15991SupportGate missing p=true := by
+    simp only [oddFour15991SupportGate,Bool.and_eq_true,decide_eq_true_eq]
     refine ⟨⟨⟨⟨firstGate p hp,?_⟩,?_⟩,?_⟩,?_⟩
     · obtain ⟨s1,s2,s3,s4⟩ := occupied p hp
       exact ⟨s1,s2,s3,s4,occupied1999 p hp,floor15991 p hp⟩
-    · simpa using (fun h => (missing p h).2.2.2 hp : p∉oddFourMissing1249Factors)
+    · simpa using (fun h => (excluded p h).2.2.2 hp : p∉oddFourMissing1249Factors)
     · apply List.all_eq_true.mpr
       intro d hd
-      obtain ⟨dp,d2,d5,out⟩ := missing d hd
+      obtain ⟨dp,d2,d5,out⟩ := excluded d hd
       exact decide_eq_true (fun div => out (close d dp d2 d5 p hp div))
     · apply List.all_eq_true.mpr
       intro d hd
       obtain ⟨dp,d2,d5⟩ := squareData d hd
       exact decide_eq_true (square d dp d2 d5 p hp)
+  have slotData : ∀ s∈oddFourMissing9739Slots, s.1.Prime ∧ s.1≠2 ∧ s.1∉({5}:Finset ℕ) ∧
+      s.1∣s.2+1 ∧ (s.2∈oddFourCore ∨ s.2=997 ∨ s.2=397 ∨ s.2=487 ∨ s.2=823 ∨
+        s.2=5839 ∨ s.2=11677 ∨ s.2=24979 ∨ s.2=15991 ∨
+        s.2∈({1999,2539,2557,4999,5077,5113,5119,8191}:Finset ℕ)) := by
+    decide +kernel
+  refine ⟨gate,aMin,floor11677,floor15991,?_⟩
+  intro s hs
+  obtain ⟨_,_,_,_,sm⟩ := slotData s hs
+  rcases sm with h|h|h|h|h|h|h|h|h|h
+  · exact core h
+  · exact h.symm ▸ p997
+  · exact h.symm ▸ p397
+  · exact h.symm ▸ p487
+  · exact h.symm ▸ p823
+  · exact h.symm ▸ p5839
+  · exact h.symm ▸ p11677
+  · exact h.symm ▸ p24979
+  · exact h.symm ▸ p15991
+  · exact required h
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_missing9739_excludes {a e : ℕ} {P : Finset ℕ} {rows : List ParentWeight}
+    (checked : directedProfileOK oddFourMissing9739Special oddFourMissing9739Edge rows = true)
+    (slotCap : ∀ s∈oddFourMissing9739Slots, abundance s.2*profileWeight rows s.2≤profileWeight rows s.1)
+    (cap11677 : (934160/934158:ℚ)≤profileWeight rows 11677)
+    (cap15991 : (31982/31980:ℚ)≤profileWeight rows 15991)
+    (gap : (1+1/(2:ℚ)^103)*(1+1/(5:ℚ)^284)*((abundance 3*profileWeight rows 3)*
+      directedRootRectangleAt 1200000 oddFourMissing9739Keep rows/(1-directedRootTailLoss)) < 2)
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (ares : a%6=1) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
+    (four : e%8=4) (core : oddFourCore⊆P) (no313 : ∀ p∈P,¬313∣p+1)
+    (p997 : 997∈P) (p5839 : 5839∈P)
+    (source127 : ∃ p∈P,127∣p+1 ∧ 2539≤p)
+    (source997 : ∃ p∈P,∃ k : ℕ,p+1=997*k ∧ k%6=2 ∧ 121633≤p)
+    (absent : 9739∉P) : False := by
+  obtain ⟨gate,aMin,floor11677,floor15991,slotMem⟩ := five_odd_four_15991_support_data
+    prime balance ares no2mod3 minimum emin four core no313 p997 p5839 source127 source997
+    (by norm_num) (by decide) (by decide) absent
+  have odd : Odd a := Nat.odd_iff.mpr (by omega)
+  obtain ⟨_,_,unique,blocked,_,_,_,_⟩ := facts prime (hK5 e) balance
   have keep (p : ℕ) (hp : p∈P) : oddFourMissing9739Keep p=true := by
     unfold oddFourMissing9739Keep
     split
@@ -201,10 +241,7 @@ theorem five_odd_four_missing9739_excludes {a e : ℕ} {P : Finset ℕ} {rows : 
   have no3 := blocked 3 (by decide) (by decide) (by decide)
     (three_dvd_two_pow_add_one (Nat.odd_iff.mp odd))
   have slotData : ∀ s∈oddFourMissing9739Slots, s.1.Prime ∧ s.1≠2 ∧ s.1∉({5}:Finset ℕ) ∧
-      s.1∣s.2+1 ∧ (s.2∈oddFourCore ∨ s.2=997 ∨ s.2=397 ∨ s.2=487 ∨ s.2=823 ∨
-        s.2=5839 ∨ s.2=11677 ∨ s.2=24979 ∨ s.2=15991 ∨
-        s.2∈({1999,2539,2557,4999,5077,5113,5119,8191}:Finset ℕ)) := by
-    decide +kernel
+      s.1∣s.2+1 := by decide +kernel
   have specialData : ∀ r∈oddFourMissing9739Special, r=3 ∨ r=313 ∨ r=11677 ∨ r=15991 ∨
       ∃ s∈oddFourMissing9739Slots, s.1=r := by decide +kernel
   have charge (p : ℕ) (hp : 2<p) : abundance p*profileWeight rows p≤terminalFactor p := by
@@ -222,20 +259,8 @@ theorem five_odd_four_missing9739_excludes {a e : ℕ} {P : Finset ℕ} {rows : 
     · have hi := floor15991 p hp dp
       exact (charge p (by omega)).trans ((terminal_le_of_le (by decide) hi).trans
         ((show terminalFactor 31981≤31982/31980 by norm_num [terminalFactor]).trans cap15991))
-    · obtain ⟨sp,s2,s5,sd,sm⟩ := slotData s hs
-      have mem : s.2∈P := by
-        rcases sm with h|h|h|h|h|h|h|h|h|h
-        · exact core h
-        · exact h.symm ▸ p997
-        · exact h.symm ▸ p397
-        · exact h.symm ▸ p487
-        · exact h.symm ▸ p823
-        · exact h.symm ▸ p5839
-        · exact h.symm ▸ p11677
-        · exact h.symm ▸ p24979
-        · exact h.symm ▸ p15991
-        · exact required h
-      have same := unique s.1 sp s2 s5 p hp s.2 mem (eq.symm ▸ dp) sd
+    · obtain ⟨sp,s2,s5,sd⟩ := slotData s hs
+      have same := unique s.1 sp s2 s5 p hp s.2 (slotMem s hs) (eq.symm ▸ dp) sd
       rw [same,←eq]
       exact slotCap s hs
   exact five_directed_balance_excludes_at (by decide) checked gap prime balance aMin emin keep permit special
