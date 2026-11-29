@@ -151,4 +151,70 @@ theorem five_odd_four_next_1993 {a e : ℕ} {P : Finset ℕ}
     · exact exc d mem)
   rcases all with first|large <;> omega
 
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 5000000 in
+private theorem table_1993_sharper {k : ℕ} (kp : (1993*k-1).Prime) (m : k%6=2)
+    (out : ∀ d∈({97,7,13,19,31,37,79,157,11,17,23,29,41,43,47,53,59,67,71,83,89,101,107,113,131,137,149,167,173,179,191,197} ∪ {151,163,181,193,283,349,367,373,379,409,433,547,673,709}:Finset ℕ), ¬d∣k) :
+    k=824 ∨ 1646≤k := by
+  apply certified_cofactor (D:={97,7,13,19,31,37,79,157,11,17,23,29,41,43,47,53,59,67,71,83,89,101,107,113,131,137,149,167,173,179,191,197} ∪ {151,163,181,193,283,349,367,373,379,409,433,547,673,709})
+    (C:={5,7,11,13,17,19,23,37,41,43,47,53,67,71,79,107,109,113,139,157,163,233,277,283,353,383,491,1009,1153,1187}) kp m out
+  decide +kernel
+
+set_option maxRecDepth 12000 in
+theorem five_odd_four_next_1993_sharper {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P, p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) = 2^(a+1)*5^e*(∏ p ∈ P, p))
+    (no2mod3 : ∀ p∈P, p%3≠2)
+    (core : ({3,7,13,19,31,37,61,73,79,103,127,157,199,313,499}:Finset ℕ) ⊆ P)
+    (odd : Odd a) (noThree : ¬3∣e) (hp : 997∈P) (hq : 1993∈P) :
+    ∃ r∈P, ∃ k : ℕ, r+1=1993*k ∧ k%6=2 ∧ (r=1642231 ∨ 3280477≤r) := by
+  obtain ⟨r,hr,k,shift,mod6,_⟩ := five_odd_four_next_1993 prime balance no2mod3 core odd noThree hp hq
+  obtain ⟨close,_,unique,_,_,_,_,_⟩ := OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.facts prime
+    (OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1.hK5 e) balance
+  have single5 {c : ℕ} (h : c≠5) : c∉({5}:Finset ℕ) := fun t => h (Finset.mem_singleton.mp t)
+  have gone {c q : ℕ} (cp : c.Prime) (c2 : c≠2) (c5 : c≠5) (absent : c∉P) (div : c∣q+1) :
+      q∉P := fun mem => absent (close c cp c2 (single5 c5) q mem div)
+  have bad {c q : ℕ} (cp : c.Prime) (c2 : c≠2) (c5 : c≠5) (mod3 : c%3=2) (div : c∣q+1) :
+      q∉P := gone cp c2 c5 (fun mem => no2mod3 c mem mod3) div
+  have filled {c q t : ℕ} (cp : c.Prime) (c2 : c≠2) (c5 : c≠5) (found : t∈P)
+      (old : c∣t+1) (new : c∣q+1) (different : q≠t) : q∉P :=
+    fun mem => different (unique c cp c2 (single5 c5) q mem t found new old)
+  have no97 := five_odd_four_excludes_97 balance core hp hq
+  have least : 2≤k := by omega
+  have except := five_odd_shift_exclusions prime balance no2mod3 core hr (by omega) shift
+  have nobody : ∀ c∈({151,163,181,193,283,349,367,373,379,409,433,547,673,709}:Finset ℕ), c∉P := by
+    intro c hc
+    simp only [Finset.mem_insert,Finset.mem_singleton] at hc
+    rcases hc with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+    · exact filled (c:=19) (t:=37) (by decide) (by decide) (by decide) (core (by decide)) (by decide) (by decide) (by decide)
+    · exact bad (c:=41) (by decide) (by decide) (by decide) (by decide) (by decide)
+    · exact filled (c:=7) (t:=13) (by decide) (by decide) (by decide) (core (by decide)) (by decide) (by decide) (by decide)
+    · exact gone (c:=97) (by decide) (by decide) (by decide) no97 (by decide)
+    · exact bad (c:=71) (by decide) (by decide) (by decide) (by decide) (by decide)
+    · exact filled (c:=7) (t:=13) (by decide) (by decide) (by decide) (core (by decide)) (by decide) (by decide) (by decide)
+    · exact bad (c:=23) (by decide) (by decide) (by decide) (by decide) (by decide)
+    · exact bad (c:=11) (by decide) (by decide) (by decide) (by decide) (by decide)
+    · exact filled (c:=19) (t:=37) (by decide) (by decide) (by decide) (core (by decide)) (by decide) (by decide) (by decide)
+    · exact bad (c:=41) (by decide) (by decide) (by decide) (by decide) (by decide)
+    · exact filled (c:=7) (t:=13) (by decide) (by decide) (by decide) (core (by decide)) (by decide) (by decide) (by decide)
+    · exact bad (c:=137) (by decide) (by decide) (by decide) (by decide) (by decide)
+    · have no337 : 337∉P :=
+        filled (c:=13) (t:=103) (by decide) (by decide) (by decide) (core (by decide)) (by decide) (by decide) (by decide)
+      exact gone (c:=337) (by decide) (by decide) (by decide) no337 (by decide)
+    · exact bad (c:=71) (by decide) (by decide) (by decide) (by decide) (by decide)
+  have fresh : ∀ c∈({151,163,181,193,283,349,367,373,379,409,433,547,673,709}:Finset ℕ), c.Prime ∧ c≠2 ∧ c≠5 := by decide +kernel
+  have out : ∀ d∈({97,7,13,19,31,37,79,157,11,17,23,29,41,43,47,53,59,67,71,83,89,101,107,113,131,137,149,167,173,179,191,197} ∪ {151,163,181,193,283,349,367,373,379,409,433,547,673,709}:Finset ℕ), ¬d∣k := by
+    intro d dm div
+    have dShift : d∣r+1 := shift ▸ dvd_mul_of_dvd_right div 1993
+    rcases Finset.mem_union.mp dm with old|new
+    · rcases Finset.mem_insert.mp old with rfl|mem
+      · exact no97 (close 97 (by decide) (by decide) (by decide) r hr dShift)
+      · exact except d mem div
+    · obtain ⟨dp,d2,d5⟩ := fresh d new
+      exact nobody d new (close d dp d2 (single5 d5) r hr dShift)
+  have rp : (1993*k-1).Prime := (show r=1993*k-1 by omega) ▸ (prime r hr).1
+  refine ⟨r,hr,k,shift,mod6,?_⟩
+  rcases table_1993_sharper rp mod6 out with exactFirst | farther <;> omega
+
 end Erdos1052.ForcedCore
