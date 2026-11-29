@@ -15,7 +15,7 @@ namespace Erdos1052.ForcedCore
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1 (facts)
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1 (hK5)
 
-private theorem simple_product_lt {a e : ℕ} {P D : Finset ℕ} (sub : D⊆P)
+theorem simple_product_lt {a e : ℕ} {P D : Finset ℕ} (sub : D⊆P)
     (balance : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) = 2^(a+1)*5^e*(∏ p ∈ P, p)) :
     (∏ p ∈ D, (p+1)) < 2*(∏ p ∈ D, p) := by
   let T := P \ D
@@ -58,7 +58,7 @@ theorem five_odd_core_small_primes {a e : ℕ} {P : Finset ℕ}
     show (∏ q ∈ D, q) = 133597401152914293061087803 by decide +kernel] at bound
   omega
 
-private theorem five_odd_shift_exclusions {a e r k q : ℕ} {P : Finset ℕ}
+theorem five_odd_shift_exclusions {a e r k q : ℕ} {P : Finset ℕ}
     (prime : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
     (balance : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) = 2^(a+1)*5^e*(∏ p ∈ P, p))
     (no2mod3 : ∀ p ∈ P, p%3≠2)
@@ -79,7 +79,7 @@ private theorem five_odd_shift_exclusions {a e r k q : ℕ} {P : Finset ℕ}
   · exact absent ((five_odd_core_small_primes balance core c small).mp (close c cp c2 p5 r hr supplies))
   · exact no2mod3 c (close c cp c2 p5 r hr supplies) bad
 
-private theorem certified_cofactor {p k cutoff first : ℕ} {D C : Finset ℕ}
+theorem certified_cofactor {p k cutoff first : ℕ} {D C : Finset ℕ}
     (kp : (p*k-1).Prime) (rem : k%6=2) (excluded : ∀ d∈D, ¬d∣k)
     (certificate : ∀ i : Fin cutoff, i.val%6=2 → (∀ d∈D, ¬d∣i.val) →
       i.val=first ∨ ∃ d∈C, 1<d ∧ d<p*i.val-1 ∧ d∣p*i.val-1) :
@@ -105,7 +105,7 @@ private theorem table_313 {k : ℕ} (kp : (313*k-1).Prime) (m : k%6=2)
   decide +kernel
 
 set_option maxRecDepth 12000 in
-private theorem table_997 {k : ℕ} (kp : (997*k-1).Prime) (m : k%6=2)
+theorem table_997 {k : ℕ} (kp : (997*k-1).Prime) (m : k%6=2)
     (out : ∀ d ∈ ({7,13,19,31,37,79,157,11,17,23,29,41,43,47,53,59,67,71,83,89,101,107,113,131,137,149,167,173,179,191,197}:Finset ℕ), ¬d∣k) : k=2 ∨ 122≤k := by
   apply certified_cofactor (D:={7,13,19,31,37,79,157,11,17,23,29,41,43,47,53,59,67,71,83,89,101,107,113,131,137,149,167,173,179,191,197}) (C:={5,47,61,79,127}) kp m out
   decide +kernel
@@ -136,7 +136,7 @@ theorem five_odd_deep_two_gaps {a e r q k : ℕ} {P : Finset ℕ}
     have exc := five_odd_shift_exclusions prime balance no2mod3 core hr (by omega) shift
     rcases table_313 rp m exc with eq|large <;> omega
 
-private theorem five_power_order_divisor {q b a v : ℕ} (prime : q.Prime) (odd : q≠2)
+theorem five_power_order_divisor {q b a v : ℕ} (prime : q.Prime) (odd : q≠2)
     (factor : q ∣ b^a+1) (div : 2^v ∣ a) : 2^(v+1) ∣ q-1 := by
   have : Fact q.Prime := ⟨prime⟩
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -230,7 +230,7 @@ theorem five_odd_deep_next_for_small_supplier {a e p : ℕ} {P : Finset ℕ}
     subst p
     rcases table_2503 rprime km exc with first|more <;> omega
 
-private theorem odd_binary_blocked_by_period {p a m : ℕ} (period : (2:ZMod p)^m=1)
+theorem odd_binary_blocked_by_period {p a m : ℕ} (period : (2:ZMod p)^m=1)
     (odd : Odd m) (different : (-1:ZMod p)≠1) : ¬p∣2^a+1 := by
   intro div
   have z := (ZMod.natCast_eq_zero_iff (2^a+1) p).mpr div
@@ -240,7 +240,7 @@ private theorem odd_binary_blocked_by_period {p a m : ℕ} (period : (2:ZMod p)^
   rw [neg,odd.neg_one_pow,period,one_pow] at eq
   exact different eq
 
-private theorem odd_binary_blocked_by_negative_even_power {p a m : ℕ} (period : (2:ZMod p)^m= -1)
+theorem odd_binary_blocked_by_negative_even_power {p a m : ℕ} (period : (2:ZMod p)^m= -1)
     (even : Even m) (odd : Odd a) (different : (1:ZMod p)≠ -1) : ¬p∣2^a+1 := by
   intro div
   have z := (ZMod.natCast_eq_zero_iff (2^a+1) p).mpr div
@@ -251,11 +251,11 @@ private theorem odd_binary_blocked_by_negative_even_power {p a m : ℕ} (period 
   exact different eq
 
 set_option maxRecDepth 12000 in
-theorem five_odd_deep_required_exterior {a e : ℕ} {P : Finset ℕ}
+theorem five_odd_exterior_of_seed_exclusion {a e : ℕ} {P : Finset ℕ}
     (prime : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
     (balance : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) = 2^(a+1)*5^e*(∏ p ∈ P, p))
     (no2mod3 : ∀ p ∈ P, p%3≠2) (core : ({3,7,13,19,31,37,61,73,79,103,127,157,199,313,499}:Finset ℕ) ⊆ P)
-    (odd : Odd a) (deep : 2^9∣e) :
+    (odd : Odd a) (noFive : ∀ c∈({61,73,103,127,199}:Finset ℕ), ¬c∣1+5^e) :
     ∀ c ∈ ({61,73,103,127,199}:Finset ℕ), ∃ r ∈ P, r ∉ ({3,7,13,19,31,37,61,73,79,103,127,157,199,313,499}:Finset ℕ) ∧
       c∣r+1 ∧ (c=61 → 487 ≤ r) ∧ (c=73 → 1459 ≤ r) ∧ (c=103 → 823 ≤ r) ∧
       (c=127 → 2539 ≤ r) ∧ (c=199 → 397 ≤ r) := by
@@ -274,18 +274,13 @@ theorem five_odd_deep_required_exterior {a e : ℕ} {P : Finset ℕ}
     · exact odd_binary_blocked_by_period (m:=99) (by decide +kernel) (by decide) (by decide)
   intro c mem
   obtain ⟨cD,cp,c2,lo,hi,c6⟩ := data c mem
-  have noFive : ¬c∣1+5^e := fun div => by
-    have order : 1024∣c-1 := five_power_order_divisor cp c2
-      (by simpa only [Nat.add_comm 1 (5^e)] using div : c∣5^e+1) deep
-    have low := Nat.le_of_dvd (by omega : 0<c-1) order
-    omega
   have rhs : c ∣ 2^(a+1)*5^e*(∏ s ∈ P, s) :=
     (Finset.dvd_prod_of_mem (fun s => s) (core cD)).mul_left _
   rw [←balance] at rhs
   rcases cp.dvd_mul.mp rhs with d|d
   · rcases cp.dvd_mul.mp d with bin|five
     · exact (noBinary c mem bin).elim
-    · exact (noFive five).elim
+    · exact (noFive c mem five).elim
   obtain ⟨r,hr,rd⟩ := (Prime.dvd_finsetProd_iff cp.prime _).mp d
   have external : r∉D := fun h => outside r h c mem rd
   have rp := (prime r hr).1
@@ -333,5 +328,24 @@ theorem five_odd_deep_required_exterior {a e : ℕ} {P : Finset ℕ}
       | have lb : 2≤k := b199 h; subst c; omega
     · subst c
       omega
+
+set_option maxRecDepth 12000 in
+theorem five_odd_deep_required_exterior {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p ∈ P, p.Prime ∧ p ≠ 2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) = 2^(a+1)*5^e*(∏ p ∈ P, p))
+    (no2mod3 : ∀ p ∈ P, p%3≠2) (core : ({3,7,13,19,31,37,61,73,79,103,127,157,199,313,499}:Finset ℕ) ⊆ P)
+    (odd : Odd a) (deep : 2^9∣e) :
+    ∀ c ∈ ({61,73,103,127,199}:Finset ℕ), ∃ r ∈ P, r ∉ ({3,7,13,19,31,37,61,73,79,103,127,157,199,313,499}:Finset ℕ) ∧
+      c∣r+1 ∧ (c=61 → 487 ≤ r) ∧ (c=73 → 1459 ≤ r) ∧ (c=103 → 823 ≤ r) ∧
+      (c=127 → 2539 ≤ r) ∧ (c=199 → 397 ≤ r) := by
+  apply five_odd_exterior_of_seed_exclusion prime balance no2mod3 core odd
+  intro c hc div
+  have data : ∀ c∈({61,73,103,127,199}:Finset ℕ), c.Prime ∧ c≠2 ∧ c≤199 := by decide +kernel
+  obtain ⟨cp,c2,hi⟩ := data c hc
+  have order : 1024∣c-1 := five_power_order_divisor cp c2
+    (by simpa only [Nat.add_comm 1 (5^e)] using div : c∣5^e+1) deep
+  have primePos := cp.two_le
+  have low := Nat.le_of_dvd (by omega : 0<c-1) order
+  omega
 
 end Erdos1052.ForcedCore
