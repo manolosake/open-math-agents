@@ -48,6 +48,13 @@ theorem five_odd_four_supplier_with_cofactor_cases {a e q cutoff first : ℕ} {P
   obtain ⟨r,hr,_,div⟩ := five_simple_supplier_from_seed_exclusion prime balance mem nb nf
   exact ⟨r,hr,div,five_odd_four_cofactor_cases_for_supplier prime balance no2mod3 core hr qmin q6 div table⟩
 
+theorem five_odd_four_no_binary_seed_of_square_root {p a m : ℕ} (pp : p.Prime) (x : ZMod p)
+    (sq : x^2=2) (nz : x≠0) (exp : 2*m=p-1) (odd : Odd m) (distinct : (-1:ZMod p)≠1) :
+    ¬p∣2^a+1 := by
+  apply odd_binary_blocked_by_period (m:=m) _ odd distinct
+  rw [←sq,←pow_mul,exp]
+  exact @ZMod.pow_card_sub_one_eq_one p ⟨pp⟩ x nz
+
 private theorem binary_period_5839 (prime : Nat.Prime 5839) :
     (2 : ZMod 5839)^2919 = 1 := by
   have sq : (1225 : ZMod 5839)^2 = 2 := by

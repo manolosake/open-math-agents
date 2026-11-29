@@ -246,13 +246,6 @@ theorem five_odd_four_389539_needs_large_supplier {a e : ℕ} {P : Finset ℕ}
     omega
   · exact ⟨r,hr,div,large⟩
 
-private theorem no_binary_seed_of_square_root {p a m : ℕ} (pp : p.Prime) (x : ZMod p)
-    (sq : x^2=2) (nz : x≠0) (exp : 2*m=p-1) (odd : Odd m) (distinct : (-1:ZMod p)≠1) :
-    ¬p∣2^a+1 := by
-  apply odd_binary_blocked_by_period (m:=m) _ odd distinct
-  rw [←sq,←pow_mul,exp]
-  exact @ZMod.pow_card_sub_one_eq_one p ⟨pp⟩ x nz
-
 private theorem binary_power_16381 (pr : Nat.Prime 16381) : (2:ZMod 16381)^8190 = -1 := by
   let pf : Fact (Nat.Prime 16381) := ⟨pr⟩
   calc
@@ -270,7 +263,7 @@ theorem five_odd_four_12799_supplier_cases {a e : ℕ} {P : Finset ℕ}
     (four : 4∣e) (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
     (mem : 12799∈P) : ∃ r∈P, 12799∣r+1 ∧ (r=639949 ∨ 2790181≤r) := by
   have nb : ¬12799∣2^a+1 :=
-    no_binary_seed_of_square_root (m:=6399) (prime _ mem).1 160 (by decide +kernel)
+    five_odd_four_no_binary_seed_of_square_root (m:=6399) (prime _ mem).1 160 (by decide +kernel)
       (by decide) (by decide) (by decide) (by decide)
   have nf : ¬12799∣1+5^e := by
     intro h
@@ -290,7 +283,7 @@ theorem five_odd_four_12703_supplier_cases {a e : ℕ} {P : Finset ℕ}
     (four : 4∣e) (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
     (mem : 12703∈P) : ∃ r∈P, 12703∣r+1 ∧ (r=635149 ∨ 3531433≤r) := by
   have nb : ¬12703∣2^a+1 :=
-    no_binary_seed_of_square_root (m:=6351) (prime _ mem).1 2348 (by decide +kernel)
+    five_odd_four_no_binary_seed_of_square_root (m:=6351) (prime _ mem).1 2348 (by decide +kernel)
       (by decide) (by decide) (by decide) (by decide)
   have nf : ¬12703∣1+5^e := by
     intro h
@@ -330,7 +323,7 @@ theorem five_odd_four_20479_supplier_cases {a e : ℕ} {P : Finset ℕ}
     (four : 4∣e) (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
     (mem : 20479∈P) : ∃ r∈P, 20479∣r+1 ∧ (r=409579 ∨ 1023949≤r) := by
   have nb : ¬20479∣2^a+1 :=
-    no_binary_seed_of_square_root (m:=10239) (prime _ mem).1 1675 (by decide +kernel)
+    five_odd_four_no_binary_seed_of_square_root (m:=10239) (prime _ mem).1 1675 (by decide +kernel)
       (by decide) (by decide) (by decide) (by decide)
   have nf : ¬20479∣1+5^e := by
     intro h
