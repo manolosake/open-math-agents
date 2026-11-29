@@ -6,7 +6,7 @@ namespace Erdos1052.DenseSmallSupport
 
 def denseNamedExterior : Finset ℕ := {1249,1279,1999,2557,4999,5113,5119,8191,12799,15991,16381,20479,24979,25579,31249,31981,39979,40903,40927,49957,49999,51157,51199,62497,63949,79999}
 
-private theorem dense_no_seed_period {p b a k u : ℕ} (odd : Odd u)
+theorem dense_no_seed_period {p b a k u : ℕ} (odd : Odd u)
     (period : (b:ZMod p)^(k*u)=1) (dvd : k∣a) (different : (1:ZMod p)≠ -1) : ¬p∣1+b^a := by
   intro seed
   have cast := (ZMod.natCast_eq_zero_iff (1+b^a) p).mpr seed
@@ -21,7 +21,7 @@ private theorem dense_no_seed_period {p b a k u : ℕ} (odd : Odd u)
   rw [neg,odd.neg_one_pow] at pow
   exact different pow.symm
 
-private theorem dense_no_seed_odd_order {p b a k t : ℕ}
+theorem dense_no_seed_odd_order {p b a k t : ℕ}
     (order : orderOf ((b:ZMod p)^k)=t) (prime : t.Prime)
     (notTwo : ¬t∣2) (excluded : ¬t∣a) : ¬p∣1+b^a := by
   intro seed
@@ -29,7 +29,7 @@ private theorem dense_no_seed_odd_order {p b a k t : ℕ}
   rw [order] at divided
   exact excluded ((prime.dvd_mul.mp divided).resolve_left notTwo)
 
-private theorem dense_no_seed_deep_order {p b a k t : ℕ}
+theorem dense_no_seed_deep_order {p b a k t : ℕ}
     (order : orderOf ((b:ZMod p)^k)=t) (excluded : ¬t∣2*a) : ¬p∣1+b^a := by
   intro seed
   have divided := dense_order_divides_twice (k:=k) seed

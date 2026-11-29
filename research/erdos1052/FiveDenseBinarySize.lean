@@ -181,6 +181,15 @@ private theorem dense_two_151 : 5437∣1+2^(18*151) := by
   rw [h11]
   decide +kernel
 
+theorem dense_binary_excludes_151 {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P, p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p ∈ P, (p+1)) = 2^(a+1)*5^e*(∏ p ∈ P, p))
+    (cutoff : ∀ p≤623, p∈P ↔ p∈denseCore) (binary : a%36=18) : ¬151∣a :=
+  dense_binary_chain_block (d:=151) (p:=5437) (q:=2719) (c:=17)
+    prime balance ((cutoff 11 (by decide)).mpr (by decide)) binary (by decide) (by decide) dense_two_151
+    (by norm_num) (by decide) (by decide) (by norm_num) (by decide) (by decide) (by decide)
+    (by norm_num) (by decide) (by decide) (by decide) (by decide) (by decide)
+
 set_option maxRecDepth 16000 in
 theorem dense_binary_exponent_large {a e : ℕ} {P : Finset ℕ}
     (prime : ∀ p∈P, p.Prime ∧ p≠2)
@@ -197,10 +206,7 @@ theorem dense_binary_exponent_large {a e : ℕ} {P : Finset ℕ}
     prime balance h11 binary (by decide) (by decide) dense_two_137
     (by norm_num) (by decide) (by decide) (by norm_num) (by decide) (by decide) (by decide)
     (by norm_num) (by decide) (by decide) (by decide) (by decide) (by decide)
-  have no151 := dense_binary_chain_block (d:=151) (p:=5437) (q:=2719) (c:=17)
-    prime balance h11 binary (by decide) (by decide) dense_two_151
-    (by norm_num) (by decide) (by decide) (by norm_num) (by decide) (by decide) (by decide)
-    (by norm_num) (by decide) (by decide) (by decide) (by decide) (by decide)
+  have no151 := dense_binary_excludes_151 prime balance cutoff binary
   have repr : a=18*(a/18) := by omega
   have mOdd : (a/18)%2=1 := by omega
   obtain ⟨d,dp,div⟩ := Nat.exists_prime_and_dvd (show a/18≠1 by omega)
