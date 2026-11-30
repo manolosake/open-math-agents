@@ -348,4 +348,52 @@ theorem five_odd_four_29179_199999_needs_medium_supplier {a e : ℕ} {P : Finset
   exact supplier_from_excluded_seeds prime balance no2mod3 no313 required mem
     (by decide) (by decide) (by decide) nb nf table
 
+private theorem binary_period_799999 (pp : Nat.Prime 799999) : (2:ZMod 799999)^399999=1 := by
+  let pf : Fact (Nat.Prime 799999) := ⟨pp⟩
+  calc
+    _ = ((@legendreSym 799999 pf 2 : ℤ) : ZMod 799999) :=
+      (@legendreSym.eq_pow 799999 pf (2:ℤ)).symm
+    _ = 1 := by
+      rw [@legendreSym.at_two 799999 pf (by decide), ZMod.χ₈_nat_eq_if_mod_eight]
+      change ((1:ℤ) : ZMod 799999) = 1
+      norm_num
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_29179_524287_needs_medium_supplier {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (no313 : ∀ p∈P,¬313∣p+1) (four : 4∣e)
+    (required : oddFour29179RequiredSupport⊆P) (mem : 524287∈P) :
+    ∃ r∈P, 524287∣r+1 ∧ (r=1048573 ∨ 16777183≤r) := by
+  have period : (2:ZMod 524287)^19=1 := by decide +kernel
+  have nb := odd_binary_blocked_by_period (a:=a) period (by decide) (by decide)
+  have nf : ¬524287∣1+5^e := by
+    intro seed
+    exact (by decide : ¬8∣524287-1) (five_power_order_divisor (b:=5) (v:=2)
+      (prime _ mem).1 (by decide) (by simpa only [Nat.add_comm 1 (5^e)] using seed) four)
+  have table : ∀ k∈oddFour29179MediumCofactors, k<32 → (¬524287∣k) →
+      k=2 ∨ ∃ d∈({5,11}:Finset ℕ),
+        1<d ∧ d<524287*k-1 ∧ d∣524287*k-1 := by decide +kernel
+  exact supplier_from_excluded_seeds prime balance no2mod3 no313 required mem
+    (by decide) (by decide) (by decide) nb nf table
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_29179_799999_needs_medium_supplier {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (no313 : ∀ p∈P,¬313∣p+1) (four : 4∣e)
+    (required : oddFour29179RequiredSupport⊆P) (mem : 799999∈P) :
+    ∃ r∈P, 799999∣r+1 ∧ (r=399999499 ∨ 4095994879≤r) := by
+  have period := binary_period_799999 (prime _ mem).1
+  have nb := odd_binary_blocked_by_period (a:=a) period (by decide) (by decide)
+  have nf : ¬799999∣1+5^e := by
+    intro seed
+    exact (by decide : ¬8∣799999-1) (five_power_order_divisor (b:=5) (v:=2)
+      (prime _ mem).1 (by decide) (by simpa only [Nat.add_comm 1 (5^e)] using seed) four)
+  have table : ∀ k∈oddFour29179MediumCofactors, k<5120 → (¬799999∣k) →
+      k=500 ∨ ∃ d∈({5,7,11,13,17,19,23,37,61,73,643,1511,4523}:Finset ℕ),
+        1<d ∧ d<799999*k-1 ∧ d∣799999*k-1 := by decide +kernel
+  exact supplier_from_excluded_seeds prime balance no2mod3 no313 required mem
+    (by decide) (by decide) (by decide) nb nf table
+
 end Erdos1052.ForcedCore
