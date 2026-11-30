@@ -89,20 +89,8 @@ theorem five_odd_four_29179_is_not_binary_seed {a e : ℕ} {P : Finset ℕ}
     push_cast
     rw [hm,pow_mul,binaryPower2995609,hmOdd.neg_one_pow]
     exact neg_add_cancel 1
-  have primeOther : Nat.Prime 2995609 := by norm_num
-  have whole : 2995609∣2^(a+1)*5^e*(∏ p∈P,p) := by
-    rw [←balance]
-    exact (otherSeed.mul_right _).mul_right _
-  have inProduct : 2995609∣∏ p∈P,p := by
-    rcases primeOther.dvd_mul.mp whole with base|prod
-    · rcases primeOther.dvd_mul.mp base with two|five
-      · exact ((by decide : ¬2995609∣2) (primeOther.dvd_of_dvd_pow two)).elim
-      · exact ((by decide : ¬2995609∣5) (primeOther.dvd_of_dvd_pow five)).elim
-    · exact prod
-  obtain ⟨p,hp,div⟩ := (Prime.dvd_finsetProd_iff primeOther.prime _).mp inProduct
-  have eq := (Nat.prime_dvd_prime_iff_eq primeOther (prime p hp).1).mp div
-  have p2995609 : 2995609∈P := eq.symm ▸ hp
-  obtain ⟨close,_,_,_,_,_,_,_⟩ := facts prime (hK5 e) balance
+  obtain ⟨close,binaryMem,_,_,_,_,_,_⟩ := facts prime (hK5 e) balance
+  have p2995609 := binaryMem 2995609 (by norm_num) (by decide) (by decide) otherSeed
   have p647 := close 647 (by norm_num) (by decide) (by decide) 2995609 p2995609 (by decide)
   exact no2mod3 647 p647 (by decide)
 

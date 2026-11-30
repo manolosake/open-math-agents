@@ -20,7 +20,6 @@ theorem five_odd_four_deep_chain_fixed46687_excludes_with_supplier_charges {a e 
     (cap2557 : (526742/526740:ℚ)≤profileWeight rows 2557)
     (cap2539 : (20312000/20311839:ℚ)≤profileWeight rows 2539)
     (supplierCharges : OddFourDeepChainSupplierCharges P rows)
-    (cap29179 : (4260134/4260132:ℚ)≤profileWeight rows 29179)
     (cap126949 : (40623680/40623678:ℚ)≤profileWeight rows 126949)
     (cap163819 : (65199962/65199960:ℚ)≤profileWeight rows 163819)
     (cap19477 : (12192602/12192600:ℚ)≤profileWeight rows 19477)
@@ -97,7 +96,7 @@ theorem five_odd_four_deep_chain_fixed46687_excludes_with_supplier_charges {a e 
   have fourDvd : 4∣e := ⟨e/4,by omega⟩
   obtain ⟨_,_,unique,_,_,_,_,_⟩ := facts prime (hK5 e) balance
   apply five_odd_four_deep_chain_high1999_excludes_with_supplier_charges_sized cutMin checked slotCap cap2557 cap2539
-    supplierCharges cap29179 cap126949 cap163819 cap389539
+    supplierCharges cap126949 cap163819 cap389539
     link127849 link126949 link2557 link2539 link9739 link19477 link24979 iMin jMin tailBound aLower gap
     prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459 source127 source997 source1459'
     source2557 source2539 source8191 source19477 mp m2 m5 absent
@@ -248,9 +247,9 @@ theorem five_odd_four_deep_chain_fixed46687_excludes {a e missing cut iMax jCoun
     (mp : missing.Prime) (m2 : missing≠2) (m5 : missing≠5) (absent : missing∉P) : False := by
   exact five_odd_four_deep_chain_fixed46687_excludes_with_supplier_charges cutMin checked slotCap
     ((show (526742/526740:ℚ)≤3899425/3899394 by norm_num).trans cap2557) cap2539
-    (oddFourDeepChainSupplierCharges_default checked cap8191 cap4999 cap5119 cap127849
+    (oddFourDeepChainSupplierCharges_default checked cap8191 cap4999 cap5119 cap127849 cap29179
       link163819 prime balance no2mod3 core)
-    cap29179 cap126949 cap163819 cap19477 cap389539 cap49957 cap623263 cap62497 cap1249939
+    cap126949 cap163819 cap19477 cap389539 cap49957 cap623263 cap62497 cap1249939
     cap9999511 cap2497849 cap933739 cap1867477 cap3734953
     link127849 link126949 link2557 link2539 link9739 link19477 link24979 link15991 link31981
     link49957 link389539 link623263 link62497 link1249939 link46687 link255847 link9999511

@@ -36,6 +36,7 @@ structure OddFourDeepChainSupplierCharges (P : Finset ℕ) (rows : List ParentWe
   at4999 : ∀ p∈P, 4999∣p+1 → 5408917≤p → abundance p*profileWeight rows p≤profileWeight rows 4999
   at5119 : ∀ p∈P, 5119∣p+1 → 2620927≤p → abundance p*profileWeight rows p≤profileWeight rows 5119
   at127849 : ∀ p∈P, 127849∣p+1 → abundance p*profileWeight rows p≤profileWeight rows 127849
+  at29179 : ∀ p∈P, 29179∣p+1 → abundance p*profileWeight rows p≤profileWeight rows 29179
 
 theorem oddFourDeepChainSupplierCharges_default {a e missing : ℕ} {P special : Finset ℕ}
     {rows : List ParentWeight}
@@ -44,6 +45,7 @@ theorem oddFourDeepChainSupplierCharges_default {a e missing : ℕ} {P special :
     (cap4999 : (5408918/5408916:ℚ)≤profileWeight rows 4999)
     (cap5119 : (2620928/2620926:ℚ)≤profileWeight rows 5119)
     (cap127849 : (15597578/15597576:ℚ)≤profileWeight rows 127849)
+    (cap29179 : (4260134/4260132:ℚ)≤profileWeight rows 29179)
     (link163819 : abundance 163819*profileWeight rows 163819≤profileWeight rows 8191)
     (prime : ∀ p∈P,p.Prime ∧ p≠2)
     (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
@@ -65,6 +67,10 @@ theorem oddFourDeepChainSupplierCharges_default {a e missing : ℕ} {P special :
     have lower := five_odd_four_127849_supplier_floor prime balance no2mod3 core hp dp
     exact directed_profile_charge_at checked (by decide) lower
       ((show terminalFactor 15597577≤15597578/15597576 by norm_num [terminalFactor]).trans cap127849)
+  · intro p hp dp
+    have lower := five_odd_four_29179_supplier_floor prime balance no2mod3 core hp dp
+    exact directed_profile_charge_at checked (by decide) lower
+      ((show terminalFactor 4260133≤4260134/4260132 by norm_num [terminalFactor]).trans cap29179)
 
 set_option maxRecDepth 16000 in
 theorem five_odd_four_deep_chain_excludes_with_supplier_charges_sized {a e missing cut iMax jCount minA : ℕ} {tail : ℚ} {P : Finset ℕ} {rows : List ParentWeight} {special : Finset ℕ}
@@ -74,7 +80,6 @@ theorem five_odd_four_deep_chain_excludes_with_supplier_charges_sized {a e missi
     (cap2557 : (526742/526740:ℚ)≤profileWeight rows 2557)
     (cap2539 : (20312000/20311839:ℚ)≤profileWeight rows 2539)
     (supplierCharges : OddFourDeepChainSupplierCharges P rows)
-    (cap29179 : (4260134/4260132:ℚ)≤profileWeight rows 29179)
     (cap126949 : (40623680/40623678:ℚ)≤profileWeight rows 126949)
     (cap163819 : (65199962/65199960:ℚ)≤profileWeight rows 163819)
     (link127849 : abundance 127849*profileWeight rows 127849≤profileWeight rows 2557)
@@ -159,9 +164,7 @@ theorem five_odd_four_deep_chain_excludes_with_supplier_charges_sized {a e missi
       · rw [unique 487 (by norm_num) (by decide) (by decide) p hp 9739 p9739 dp (by decide)]
         exact link9739
       · exact charge9739 p hp dp
-      · have lower := five_odd_four_29179_supplier_floor prime balance no2mod3 core hp dp
-        exact directed_profile_charge_at checked (by decide) lower
-          ((show terminalFactor 4260133≤4260134/4260132 by norm_num [terminalFactor]).trans cap29179)
+      · exact supplierCharges.at29179 p hp dp
       · exact charge46687 p hp dp
       · exact supplierCharges.at127849 p hp dp
       · have lower := five_odd_four_126949_supplier_floor prime balance no2mod3 core hp dp
@@ -216,9 +219,9 @@ theorem five_odd_four_deep_chain_excludes_with_46687_charge_sized {a e missing c
       abundance p*profileWeight rows p≤profileWeight rows q) : False := by
   exact five_odd_four_deep_chain_excludes_with_supplier_charges_sized cutMin checked slotCap
     ((show (526742/526740:ℚ)≤3899425/3899394 by norm_num).trans cap2557) cap2539
-    (oddFourDeepChainSupplierCharges_default checked cap8191 cap4999 cap5119 cap127849
+    (oddFourDeepChainSupplierCharges_default checked cap8191 cap4999 cap5119 cap127849 cap29179
       link163819 prime balance no2mod3 core)
-    cap29179 cap126949 cap163819 link127849 link126949 link2557 link2539 link9739
+    cap126949 cap163819 link127849 link126949 link2557 link2539 link9739
     iMin jMin tailBound aLower gap prime balance odd no2mod3 minimum emin four core no313
     p997 p1459 source127 source997 source1459 source2557 source2539 source8191
     mp m2 m5 absent charge46687 charge1459 charge1249 charge9739 chargeExtra
