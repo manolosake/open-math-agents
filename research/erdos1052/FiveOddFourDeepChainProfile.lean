@@ -72,18 +72,33 @@ theorem oddFourDeepChainSupplierCharges_default {a e missing : ℕ} {P special :
     exact directed_profile_charge_at checked (by decide) lower
       ((show terminalFactor 4260133≤4260134/4260132 by norm_num [terminalFactor]).trans cap29179)
 
+theorem five_odd_four_deep_chain_default_2539_charge {a e missing : ℕ}
+    {P special : Finset ℕ} {rows : List ParentWeight}
+    (checked : directedProfileOK special (oddFourHigh1459Edge missing) rows = true)
+    (cap2539 : (20312000/20311839:ℚ)≤profileWeight rows 2539)
+    (link126949 : abundance 126949*profileWeight rows 126949≤profileWeight rows 2539)
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P) :
+    ∀ p∈P, 2539∣p+1 → 126949≤p → abundance p*profileWeight rows p≤profileWeight rows 2539 := by
+  intro p hp div lower
+  rcases five_odd_four_2539_refined_high_supplier_cases prime balance no2mod3 core hp div lower with rfl|large
+  · exact link126949
+  · exact directed_profile_charge_at checked (by decide) large
+      ((show terminalFactor 324991≤20312000/20311839 by norm_num [terminalFactor]).trans cap2539)
+
 set_option maxRecDepth 16000 in
-theorem five_odd_four_deep_chain_excludes_with_root_bound {a e missing cut iMax jCount minA : ℕ} {tail : ℚ} {P : Finset ℕ} {rows : List ParentWeight} {special : Finset ℕ}
+theorem five_odd_four_deep_chain_excludes_with_2539_charge_and_root_bound {a e missing cut iMax jCount minA : ℕ} {tail : ℚ} {P : Finset ℕ} {rows : List ParentWeight} {special : Finset ℕ}
     (cutMin : 2≤cut)
     (checked : directedProfileOK special (oddFourHigh1459Edge missing) rows = true)
     (slotCap : ∀ s∈oddFourHigh1459Slots, abundance s.2*profileWeight rows s.2≤profileWeight rows s.1)
     (cap2557 : (526742/526740:ℚ)≤profileWeight rows 2557)
-    (cap2539 : (20312000/20311839:ℚ)≤profileWeight rows 2539)
+    (charge2539 : ∀ p∈P, 2539∣p+1 → 126949≤p →
+      abundance p*profileWeight rows p≤profileWeight rows 2539)
     (supplierCharges : OddFourDeepChainSupplierCharges P rows)
     (cap126949 : (40623680/40623678:ℚ)≤profileWeight rows 126949)
     (cap163819 : (65199962/65199960:ℚ)≤profileWeight rows 163819)
     (link127849 : 127849∈P → abundance 127849*profileWeight rows 127849≤profileWeight rows 2557)
-    (link126949 : abundance 126949*profileWeight rows 126949≤profileWeight rows 2539)
     (link2557 : abundance 2557*profileWeight rows 2557≤profileWeight rows 1279)
     (link2539 : abundance 2539*profileWeight rows 2539≤profileWeight rows 127)
     (link9739 : abundance 9739*profileWeight rows 9739≤profileWeight rows 487)
@@ -148,10 +163,7 @@ theorem five_odd_four_deep_chain_excludes_with_root_bound {a e missing cut iMax 
       · rw [unique 127 (by norm_num) (by decide) (by decide) p hp 2539 p2539 dp (by decide)]
         exact link2539
       · have lower := boundFrom hq (by decide) hp dp source2539
-        rcases five_odd_four_2539_refined_high_supplier_cases prime balance no2mod3 core hp dp lower with rfl|large
-        · exact link126949
-        · exact directed_profile_charge_at checked (by decide) large
-            ((show terminalFactor 324991≤20312000/20311839 by norm_num [terminalFactor]).trans cap2539)
+        exact charge2539 p hp dp lower
       · have lower := boundFrom hq (by decide) hp dp
           (five_odd_four_4999_needs_large_supplier prime balance no2mod3 core fourDvd p487 hq)
         exact supplierCharges.at4999 p hp dp lower
@@ -172,6 +184,51 @@ theorem five_odd_four_deep_chain_excludes_with_root_bound {a e missing cut iMax 
       · have lower := five_odd_four_163819_supplier_floor prime balance no2mod3 core hp dp
         exact directed_profile_charge_at checked (by decide) lower
           ((show terminalFactor 65199961≤65199962/65199960 by norm_num [terminalFactor]).trans cap163819)
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_deep_chain_excludes_with_root_bound {a e missing cut iMax jCount minA : ℕ} {tail : ℚ} {P : Finset ℕ} {rows : List ParentWeight} {special : Finset ℕ}
+    (cutMin : 2≤cut)
+    (checked : directedProfileOK special (oddFourHigh1459Edge missing) rows = true)
+    (slotCap : ∀ s∈oddFourHigh1459Slots, abundance s.2*profileWeight rows s.2≤profileWeight rows s.1)
+    (cap2557 : (526742/526740:ℚ)≤profileWeight rows 2557)
+    (cap2539 : (20312000/20311839:ℚ)≤profileWeight rows 2539)
+    (supplierCharges : OddFourDeepChainSupplierCharges P rows)
+    (cap126949 : (40623680/40623678:ℚ)≤profileWeight rows 126949)
+    (cap163819 : (65199962/65199960:ℚ)≤profileWeight rows 163819)
+    (link127849 : 127849∈P → abundance 127849*profileWeight rows 127849≤profileWeight rows 2557)
+    (link126949 : abundance 126949*profileWeight rows 126949≤profileWeight rows 2539)
+    (link2557 : abundance 2557*profileWeight rows 2557≤profileWeight rows 1279)
+    (link2539 : abundance 2539*profileWeight rows 2539≤profileWeight rows 127)
+    (link9739 : abundance 9739*profileWeight rows 9739≤profileWeight rows 487)
+    (iMin : 2 ≤ iMax) (jMin : 1 ≤ jCount) (tailBound : directedRootTailFactor iMax jCount≤tail)
+    (aLower : minA≤a)
+    (rootBound : OddFourHigh1459RootBound P rows missing cut iMax jCount minA tail)
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (odd : Odd a) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
+    (four : e%8=4) (core : oddFourCore⊆P) (no313 : ∀ p∈P,¬313∣p+1)
+    (p997 : 997∈P) (p1459 : 1459∈P)
+    (source127 : ∃ p∈P,127∣p+1 ∧ 2539≤p)
+    (source997 : ∃ p∈P,∃ k : ℕ, p+1=997*k ∧ k%6=2 ∧ 121633≤p)
+    (source1459 : ∃ p∈P,1459∣p+1 ∧ 29179≤p)
+    (source2557 : ∃ p∈P,2557∣p+1 ∧ 127849≤p)
+    (source2539 : ∃ p∈P,2539∣p+1 ∧ 126949≤p)
+    (source8191 : ∃ p∈P,8191∣p+1 ∧ 163819≤p)
+    (mp : missing.Prime) (m2 : missing≠2) (m5 : missing≠5) (absent : missing∉P)
+    (charge46687 : ∀ p∈P, 46687∣p+1 → abundance p*profileWeight rows p≤profileWeight rows 46687)
+    (charge1459 : ∀ p∈P, 1459∣p+1 → 29179≤p →
+      abundance p*profileWeight rows p≤profileWeight rows 1459)
+    (charge1249 : ∀ p∈P, 1249∣p+1 → 24979≤p → abundance p*profileWeight rows p≤profileWeight rows 1249)
+    (charge9739 : ∀ p∈P, 9739∣p+1 → abundance p*profileWeight rows p≤profileWeight rows 9739)
+    (chargeExtra : ∀ p∈P, ∀ q∈P, q∈special → q∉oddFourDeepChainSpecial → q∣1+p →
+      abundance p*profileWeight rows p≤profileWeight rows q) : False := by
+  have charge2539 := five_odd_four_deep_chain_default_2539_charge checked cap2539 link126949
+    prime balance no2mod3 core
+  exact five_odd_four_deep_chain_excludes_with_2539_charge_and_root_bound
+    cutMin checked slotCap cap2557 charge2539 supplierCharges cap126949 cap163819 link127849 link2557
+    link2539 link9739 iMin jMin tailBound aLower rootBound prime balance odd no2mod3 minimum emin
+    four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191 mp m2
+    m5 absent charge46687 charge1459 charge1249 charge9739 chargeExtra
 
 set_option maxRecDepth 16000 in
 theorem five_odd_four_deep_chain_excludes_with_conditional_127849_link {a e missing cut iMax jCount minA : ℕ} {tail : ℚ} {P : Finset ℕ} {rows : List ParentWeight} {special : Finset ℕ}
