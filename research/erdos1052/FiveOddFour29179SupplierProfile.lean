@@ -13,14 +13,15 @@ def oddFour29179ProfileTailFloor (q : ℕ) : ℕ :=
     (max (max (if q=524221 then 419376799 else 0) (if q=389539 then 77907799 else 0))
       (oddFour29179ExteriorSupplierFloor q))
 
-structure OddFour29179SupplierProfileOK (candidates fixed special : Finset ℕ) (rows : List ParentWeight) : Prop where
+structure OddFour29179SupplierProfileOK (candidates fixed special : Finset ℕ) (rows : List ParentWeight)
+    (refined : Finset ℕ := ∅) : Prop where
   checked : directedProfileOK special (oddFourHigh1459Edge 131071) rows = true
   slotCaps : ∀ s∈oddFourHigh1459Slots, abundance s.2*profileWeight rows s.2≤profileWeight rows s.1
   distinguishedFixed : ({1249, 9739} : Finset ℕ) ⊆ fixed
   fixedInCutoff : ∀ q∈fixed, q≤57600000
-  specialInCutoff : ∀ q∈special, q≠63987199 → q≤57600000
+  specialInCutoff : ∀ q∈special, q≠63987199 → q∉refined → q≤57600000
   innerCharge : ∀ p∈candidates, ∀ q∈candidates, q∣p+1 → abundance p*profileWeight rows p≤profileWeight rows q
-  tailCaps : ∀ q∈candidates, q=3 ∨ q=313 ∨ q=4999 ∨ (∃ r∈fixed, q∣r+1) ∨
+  tailCaps : ∀ q∈candidates, q=3 ∨ q=313 ∨ q=4999 ∨ (∃ r∈fixed, q∣r+1) ∨ q∈refined ∨
     terminalFactor (oddFour29179ProfileTailFloor q)≤profileWeight rows q
   cap63987199 : terminalFactor 3199359949≤profileWeight rows 63987199
   link63987199 : abundance 63987199*profileWeight rows 63987199≤profileWeight rows 4999
@@ -47,13 +48,16 @@ private theorem short8191_supplier_floor {a e p q : ℕ} {P : Finset ℕ}
       classified short hp hq divides (List.mem_of_find?_eq_some found)
 
 set_option maxRecDepth 24000 in
-theorem five_odd_four_29179_excludes_with_supplier_profile {a e iMax : ℕ} {P candidates fixed special : Finset ℕ}
+theorem five_odd_four_29179_excludes_with_supplier_profile {a e iMax : ℕ}
+    {P candidates fixed special refined : Finset ℕ}
     {rows : List ParentWeight}
-    (profile : OddFour29179SupplierProfileOK candidates fixed special rows)
+    (profile : OddFour29179SupplierProfileOK candidates fixed special rows refined)
     (iMin : (2 : ℕ) ≤ iMax)
     (rootBound : OddFourHigh1459RootBound P rows 131071 57600000 iMax 13 37 (directedRootTailFactor iMax 13))
     (supported : ∀ {p}, p∈P → p≤57600000 → p∈candidates)
     (fixedMem : fixed⊆P)
+    (refinedCharge : ∀ {p q}, p∈P → q∈P → q∈refined → 57600000<p → q∣p+1 →
+      abundance p*profileWeight rows p≤profileWeight rows q)
     (cases4999 : ∀ {p}, p∈P → 4999∣p+1 → p=63987199 ∨ 154899013≤p)
     (prime : ∀ p∈P,p.Prime ∧ p≠2)
     (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
@@ -78,7 +82,7 @@ theorem five_odd_four_29179_excludes_with_supplier_profile {a e iMax : ℕ} {P c
       abundance p*profileWeight rows p≤profileWeight rows q := by
     by_cases small : p≤57600000
     · exact profile.innerCharge _ (supported hp small) _ (supported hq qSmall) div
-    rcases profile.tailCaps q (supported hq qSmall) with rfl | rfl | rfl | ⟨r, hr, dr⟩ | cap
+    rcases profile.tailCaps q (supported hq qSmall) with rfl | rfl | rfl | ⟨r, hr, dr⟩ | refineQ | cap
     · exact (no2mod3 p hp (by omega)).elim
     · exact (no313 p hp div).elim
     · rcases cases4999 hp div with rfl | lower
@@ -90,6 +94,7 @@ theorem five_odd_four_29179_excludes_with_supplier_profile {a e iMax : ℕ} {P c
         exact no2mod3 5 hq (by decide)
       have same := unique q (prime q hq).1 (prime q hq).2 q5 p hp r (fixedMem hr) div dr
       exact (small (same.symm ▸ profile.fixedInCutoff r hr)).elim
+    · exact refinedCharge hp hq refineQ (by omega) div
     · have size := child_size (prime p hp).1 (prime p hp).2 (prime q hq).1 (prime q hq).2
         (by simpa only [Nat.add_comm 1 p] using div)
       have checkedFloor := short8191_supplier_floor prime balance no2mod3 no313
@@ -136,7 +141,13 @@ theorem five_odd_four_29179_excludes_with_supplier_profile {a e iMax : ℕ} {P c
     by_cases equal : q=63987199
     · subst q
       exact charge63987199 hp hq divides
-    · exact charge hp hq (profile.specialInCutoff q sq equal) divides
+    · by_cases qSmall : q≤57600000
+      · exact charge hp hq qSmall divides
+      · have refineQ : q∈refined := by
+          by_contra notRefined
+          exact qSmall (profile.specialInCutoff q sq equal notRefined)
+        have size := child_size (prime p hp).1 (prime p hp).2 (prime q hq).1 (prime q hq).2 div
+        exact refinedCharge hp hq refineQ (by omega) divides
   have aLower := five_odd_four_core_binary_exponent_at_least_37 (by omega : 0<a) prime balance core
   exact five_odd_four_high1459_excludes_with_root_bound_sized (by decide) profile.checked profile.slotCaps
     iMin (by decide) le_rfl aLower rootBound

@@ -521,13 +521,15 @@ private theorem large_root_pair_excluded {a e : ℕ} {P : Finset ℕ} (without12
   have profile : OddFour29179SupplierProfileOK (candidatesFor without1249999 late)
       (fixedFor without1249999 late) (specialFor without1249999 late) (rowsFor without1249999 late) := by
     refine ⟨restricted, slot_caps_for without1249999 late, ?_, fixed_in_cutoff_for without1249999 late,
-      special_in_cutoff_for without1249999 late, ?_, tail_caps_for without1249999 late, ?_, ?_, ?_⟩
+      fun q h ne _ => special_in_cutoff_for without1249999 late q h ne, ?_,
+      (by simpa only [Finset.notMem_empty, false_or] using tail_caps_for without1249999 late), ?_, ?_, ?_⟩
     · cases late <;> cases without1249999 <;> decide +kernel
     · exact fun _ hp _ hq div => inner_charge_for hp hq div
     all_goals cases late <;> cases without1249999 <;> decide +kernel
   exact five_odd_four_29179_excludes_with_supplier_profile profile (by cases late <;> cases without1249999 <;> decide)
     (root_bound_for without1249999 late prime noLargeRoot missing1310719)
-    supported fixedMem cases4999 prime balance odd a3 no2mod3 minimum emin four core no313
+    supported fixedMem (fun _ _ h _ _ => (Finset.notMem_empty _ h).elim)
+    cases4999 prime balance odd a3 no2mod3 minimum emin four core no313
     p997 p1459 source127 source997 source1459 absent classified short
 
 set_option maxRecDepth 24000 in
