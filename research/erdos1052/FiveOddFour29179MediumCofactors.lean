@@ -13,6 +13,38 @@ def oddFour29179MediumCofactors : Finset ℕ :=
   {2,8,20,32,50,80,128,200,320,500,512,800,1250,1280,1994,2000,2048,3200,5000,5078,5114,
    5120,7976,8000,8192,9998,10238,12500,12800,16382,19940,20000,20312,20456,20480,25406,25598}
 
+theorem cofactor_ordCompl_mem {k minimum : ℕ} {free : Finset ℕ}
+    (kpos : 0 < k) (small : k < minimum^2) (freeFloor : ∀ p∈free, minimum ≤ p)
+    (allowed : ∀ d∈k.primeFactors, d=2 ∨ d=5 ∨ d∈free) :
+    ordCompl[5] (ordCompl[2] k) ∈ insert 1 free := by
+  let evenFree := ordCompl[2] k
+  let rest := ordCompl[5] evenFree
+  have evenFreePos : 0<evenFree := Nat.ordCompl_pos 2 kpos.ne'
+  have restPos : 0<rest := Nat.ordCompl_pos 5 evenFreePos.ne'
+  have restDiv : rest∣evenFree := Nat.ordCompl_dvd evenFree 5
+  have evenFreeDiv : evenFree∣k := Nat.ordCompl_dvd k 2
+  have restSmall : rest < minimum^2 := (Nat.le_of_dvd kpos (restDiv.trans evenFreeDiv)).trans_lt small
+  have noTwo : ¬2∣rest := fun hd => Nat.not_dvd_ordCompl Nat.prime_two kpos.ne' (hd.trans restDiv)
+  have noFive : ¬5∣rest := fun hd => Nat.not_dvd_ordCompl Nat.prime_five evenFreePos.ne' hd
+  by_cases one : rest=1
+  · exact one ▸ Finset.mem_insert_self _ _
+  have dp := Nat.minFac_prime one
+  have div := Nat.minFac_dvd rest
+  have divK := div.trans (restDiv.trans evenFreeDiv)
+  have eligible : rest.minFac∈free := by
+    rcases allowed _ (Nat.mem_primeFactors.mpr ⟨dp,divK,kpos.ne'⟩) with h|h|h
+    · exact (noTwo (h ▸ div)).elim
+    · exact (noFive (h ▸ div)).elim
+    · exact h
+  have large := freeFloor _ eligible
+  have rp : rest.Prime := by
+    by_contra composite
+    have sq := Nat.minFac_sq_le_self restPos composite
+    exact (not_le_of_gt restSmall) ((Nat.pow_le_pow_left large 2).trans sq)
+  have equal := (Nat.prime_dvd_prime_iff_eq dp rp).mp div
+  have member : rest∈free := equal ▸ eligible
+  exact Finset.mem_insert_of_mem member
+
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 4000000 in
 private theorem medium_cofactor_of_prime_divisors {k : ℕ} (res : k%6=2) (small : k<30986)
@@ -21,33 +53,9 @@ private theorem medium_cofactor_of_prime_divisors {k : ℕ} (res : k%6=2) (small
   have kpos : 0<k := by omega
   let evenFree := ordCompl[2] k
   let rest := ordCompl[5] evenFree
-  have evenFreePos : 0<evenFree := Nat.ordCompl_pos 2 kpos.ne'
-  have restPos : 0<rest := Nat.ordCompl_pos 5 evenFreePos.ne'
-  have restDiv : rest∣evenFree := Nat.ordCompl_dvd evenFree 5
-  have evenFreeDiv : evenFree∣k := Nat.ordCompl_dvd k 2
-  have restSmall : rest<30986 := (Nat.le_of_dvd kpos (restDiv.trans evenFreeDiv)).trans_lt small
-  have noTwo : ¬2∣rest := fun hd => Nat.not_dvd_ordCompl Nat.prime_two kpos.ne' (hd.trans restDiv)
-  have noFive : ¬5∣rest := Nat.not_dvd_ordCompl Nat.prime_five evenFreePos.ne'
-  have residual : rest∈insert 1 oddFour29179UnoccupiedCofactorPrimes := by
-    by_cases one : rest=1
-    · exact one ▸ Finset.mem_insert_self _ _
-    have dp := Nat.minFac_prime one
-    have div := Nat.minFac_dvd rest
-    have divK := div.trans (restDiv.trans evenFreeDiv)
-    have eligible : rest.minFac∈oddFour29179UnoccupiedCofactorPrimes := by
-      rcases allowed _ (Nat.mem_primeFactors.mpr ⟨dp,divK,kpos.ne'⟩) with h|h|h
-      · exact (noTwo (h ▸ div)).elim
-      · exact (noFive (h ▸ div)).elim
-      · exact h
-    have floor : ∀ d∈oddFour29179UnoccupiedCofactorPrimes, 997≤d := by decide +kernel
-    have large := floor _ eligible
-    have rp : rest.Prime := by
-      by_contra composite
-      have sq := Nat.minFac_sq_le_self restPos composite
-      have contradiction := (Nat.pow_le_pow_left large 2).trans sq
-      omega
-    have equal := (Nat.prime_dvd_prime_iff_eq dp rp).mp div
-    exact Finset.mem_insert_of_mem (equal ▸ eligible)
+  have residual : rest∈insert 1 oddFour29179UnoccupiedCofactorPrimes :=
+    cofactor_ordCompl_mem kpos (small.trans_le (by decide : 30986≤997^2))
+      (by decide +kernel) allowed
   have iBound : k.factorization 2<16 :=
     (Nat.factorization_le_of_le_pow (show k≤(2:ℕ)^15 by omega)).trans_lt (by decide)
   have jBound : evenFree.factorization 5<8 :=
