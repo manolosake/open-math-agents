@@ -1191,4 +1191,70 @@ theorem five_odd_four_29179_least_exterior_prime_eq_126949_if_131071_absent {a e
   have lower : 126949 ≤ q := by rcases alternatives with rfl | rfl | rfl <;> decide
   exact lower.trans (least r hr)
 
+def oddFour29179LowSupportWithout131071 : Finset ℕ :=
+  oddFour29179RequiredSupport ∪ {126949, 127849, 199399, 199999, 204793, 255847}
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_29179_support_up_to_255847_if_131071_absent {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (odd : Odd a) (a3 : ¬3∣a) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
+    (four : e%8=4) (core : oddFourCore⊆P) (no313 : ∀ p∈P,¬313∣p+1)
+    (p997 : 997∈P) (p1459 : 1459∈P)
+    (source127 : ∃ p∈P,127∣p+1 ∧ 2539≤p)
+    (source997 : ∃ p∈P,∃ k : ℕ, p+1=997*k ∧ k%6=2 ∧ 121633≤p)
+    (source1459 : ∃ p∈P,1459∣p+1 ∧ 29179≤p)
+    (source2557 : ∃ p∈P,2557∣p+1 ∧ 127849≤p)
+    (source2539 : ∃ p∈P,2539∣p+1 ∧ 126949≤p)
+    (source8191 : ∃ p∈P,8191∣p+1 ∧ 163819≤p)
+    (source19477 : ∃ p∈P,19477∣p+1 ∧ 389539≤p)
+    (absent : 131071 ∉ P) :
+    P.filter (fun p => p<255848) =
+      oddFour29179LowSupportWithout131071 ∪ ({163819} : Finset ℕ).filter (fun p => p∈P) := by
+  have required := five_odd_four_29179_required_support prime balance odd a3 no2mod3 minimum emin
+    four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191 source19477
+  have p126949 := (five_odd_four_29179_has_131071_or_126949 prime balance odd a3 no2mod3 minimum emin
+    four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191
+    source19477).resolve_left absent
+  obtain ⟨p127849, p199399, p199999, p204793, p255847, _⟩ :=
+    five_odd_four_29179_six_more_if_131071_absent prime balance odd a3 no2mod3 minimum emin
+      four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191
+      source19477 absent
+  have fixed : oddFour29179LowSupportWithout131071 ⊆ P := by
+    intro p hp
+    rcases Finset.mem_union.mp hp with core | exterior
+    · exact required core
+    · simp only [Finset.mem_insert, Finset.mem_singleton] at exterior
+      rcases exterior with rfl | rfl | rfl | rfl | rfl | rfl
+      · exact p126949
+      · exact p127849
+      · exact p199399
+      · exact p199999
+      · exact p204793
+      · exact p255847
+  have fixedSmall : ∀ p ∈ oddFour29179LowSupportWithout131071, p<255848 := by decide +kernel
+  have fourDvd : 4∣e := ⟨e/4, by omega⟩
+  apply Finset.ext
+  intro p
+  simp only [Finset.mem_filter, Finset.mem_union, Finset.mem_singleton]
+  constructor
+  · rintro ⟨hp, small⟩
+    rcases five_odd_four_29179_exterior_choices_up_to_255847 prime balance odd no2mod3 minimum emin
+        fourDvd no313 required source997 source2539 source2557 source8191 source19477 hp small
+      with base | exterior
+    · exact Or.inl (Finset.mem_union.mpr (Or.inl base))
+    · simp only [oddFour29179FirstExteriorChoices, Finset.mem_insert, Finset.mem_singleton] at exterior
+      rcases exterior with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+      · exact Or.inl (by decide +kernel)
+      · exact Or.inl (by decide +kernel)
+      · exact (absent hp).elim
+      · exact Or.inr ⟨rfl, hp⟩
+      · exact Or.inl (by decide +kernel)
+      · exact Or.inl (by decide +kernel)
+      · exact Or.inl (by decide +kernel)
+      · exact Or.inl (by decide +kernel)
+  · rintro (known | ⟨rfl, hp⟩)
+    · exact ⟨fixed known, fixedSmall p known⟩
+    · exact ⟨hp, by decide⟩
+
 end Erdos1052.ForcedCore
