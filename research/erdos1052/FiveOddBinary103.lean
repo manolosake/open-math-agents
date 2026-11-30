@@ -31,7 +31,7 @@ theorem five_odd_binary_excludes_103 {a e : ℕ} {P : Finset ℕ}
   exact no2mod3 p (seed p pp p2 p5 (by simpa only [Nat.add_comm 1 (2^a)] using divides.trans lifted)) p3
 
 /-- An odd prime dividing the order of a seed base also divides any exponent giving minus one. -/
-private theorem no_seed_of_odd_prime_in_order {p b t d m : ℕ} (dp : d.Prime) (d2 : d≠2)
+theorem no_seed_of_odd_prime_in_order {p b t d m : ℕ} (dp : d.Prime) (d2 : d≠2)
     (exponent : ¬d∣t) (period : (b:ZMod p)^(d*m)=1) (short : (b:ZMod p)^m≠1) : ¬p∣b^t+1 := by
   intro divides
   have zero := (ZMod.natCast_eq_zero_iff (b^t+1) p).mpr divides
