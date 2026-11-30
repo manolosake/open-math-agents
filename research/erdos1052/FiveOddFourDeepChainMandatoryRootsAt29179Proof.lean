@@ -1,7 +1,7 @@
 import research.erdos1052.FiveOddFourDeepChainMandatoryRootsAt29179Data
 import research.erdos1052.FiveOddFourRootPruning
 
-/-! Three mandatory roots obtained by deleting one factor at a time. -/
+/-! Mandatory roots obtained by deleting factors from the shared checked rectangle. -/
 
 namespace Erdos1052.ForcedCore
 
@@ -9,8 +9,7 @@ open MandatoryRootsAt29179
 
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 2000000 in
-set_option exponentiation.threshold 512 in
-private theorem missing_root_excluded {a e p i j : ℕ} {P : Finset ℕ}
+private theorem excludes_with_checked_root_bound {a e p : ℕ} {P : Finset ℕ}
     (prime : ∀ p∈P,p.Prime ∧ p≠2)
     (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
     (odd : Odd a) (a3 : ¬3∣a) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
@@ -23,10 +22,9 @@ private theorem missing_root_excluded {a e p i j : ℕ} {P : Finset ℕ}
     (source2539 : ∃ p∈P,2539∣p+1 ∧ 126949≤p)
     (source8191 : ∃ p∈P,8191∣p+1 ∧ 163819≤p)
     (source19477 : ∃ p∈P,19477∣p+1 ∧ 389539≤p)
-    (mp : p.Prime) (m2 : p≠2) (m5 : p≠5) (small : p≤57600000)
-    (first : i∈Finset.Icc 1 26) (second : j∈Finset.range 13) (formula : 2^i*5^j-1=p)
-    (oddIndex : Odd (i+j)) (retained : oddFourDeepChainMandatoryRootsAt29179Keep p=true)
-    (margin : (20000221/10000000:ℚ)/abundance p < 2) (absent : p∉P) : False := by
+    (mp : p.Prime) (m2 : p≠2) (m5 : p≠5) (absent : p∉P)
+    (rootBound : OddFourHigh1459RootBound P oddFourDeepChainMandatoryRootsAt29179Rows
+      p 57600000 26 13 37 (directedRootTailFactor 26 13)) : False := by
   have aLower := five_odd_four_core_binary_exponent_at_least_37
     (by omega : 0<a) prime balance core
   have slotCap : ∀ s∈oddFourHigh1459Slots,
@@ -103,6 +101,43 @@ private theorem missing_root_excluded {a e p i j : ℕ} {P : Finset ℕ}
   have restricted : directedProfileOK oddFourDeepChainAt29179Special
       (oddFourHigh1459Edge p) oddFourDeepChainMandatoryRootsAt29179Rows = true :=
     directed_profile_of_restricting_edges rowsChecked (fun _ _ h => high1459_edge_to_11 h)
+  exact five_odd_four_deep_chain_at29179_excludes_with_root_bound (by decide : 2≤57600000) restricted slotCap
+    cap2557 cap2539 cap8191 cap4999 cap5119 cap29179 cap127849 cap126949
+    cap163819 cap19477 cap389539 cap49957 cap255847 cap623263 cap62497 cap1249939 cap9999511 cap2497849 cap31981 cap262111 cap524221 cap2620927 cap5408917
+    (fun _ => link127849) link126949 link163819 link2557 link2539
+    link9739 link19477 link24979 link15991 link31981 link49957 link389539 link623263 link62497 link1249939 link29179 link255847 link9999511 link2497849 link262111 link524221 link2620927 link5408917 (by decide : 2 ≤ 26) (by decide : 1 ≤ 13) le_rfl aLower rootBound prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459
+    source127 source997 source1459 source2557 source2539 source8191 source19477 mp m2 m5 absent
+
+private theorem abundance_le_small_retained_root_factor {p i j : ℕ} {keep : ℕ → Bool}
+    (mp : p.Prime) (small : p≤57600000) (formula : 2^i*5^j-1=p)
+    (oddIndex : Odd (i+j)) (retained : keep p=true) :
+    abundance p ≤ directedRootFilteredFactorAt 57600000 keep oddFourDeepChainMandatoryRootsAt29179Rows i j := by
+  have positive : (0:ℚ)<p := by exact_mod_cast mp.pos
+  simp only [directedRootFilteredFactorAt,directedRootFactorAt,formula,retained,if_true,
+    if_pos oddIndex,if_pos small,if_pos mp]
+  exact le_mul_of_one_le_right (by unfold abundance; positivity)
+    (seededProfile_bounds (directed_profile_ranges rowsChecked) p).1
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 2000000 in
+set_option exponentiation.threshold 512 in
+private theorem missing_root_excluded {a e p i j : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (odd : Odd a) (a3 : ¬3∣a) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
+    (four : e%8=4) (core : oddFourCore⊆P) (no313 : ∀ p∈P,¬313∣p+1)
+    (p997 : 997∈P) (p1459 : 1459∈P)
+    (source127 : ∃ p∈P,127∣p+1 ∧ 2539≤p)
+    (source997 : ∃ p∈P,∃ k : ℕ, p+1=997*k ∧ k%6=2 ∧ 121633≤p)
+    (source1459 : ∃ p∈P,1459∣p+1 ∧ 29179≤p)
+    (source2557 : ∃ p∈P,2557∣p+1 ∧ 127849≤p)
+    (source2539 : ∃ p∈P,2539∣p+1 ∧ 126949≤p)
+    (source8191 : ∃ p∈P,8191∣p+1 ∧ 163819≤p)
+    (source19477 : ∃ p∈P,19477∣p+1 ∧ 389539≤p)
+    (mp : p.Prime) (m2 : p≠2) (m5 : p≠5) (small : p≤57600000)
+    (first : i∈Finset.Icc 1 26) (second : j∈Finset.range 13) (formula : 2^i*5^j-1=p)
+    (oddIndex : Odd (i+j)) (retained : oddFourDeepChainMandatoryRootsAt29179Keep p=true)
+    (margin : (20000221/10000000:ℚ)/abundance p < 2) (absent : p∉P) : False := by
   have removed : oddFourHigh1459KeepAt p 57600000 (2^i*5^j-1)=false := by
     rw [formula]
     exact high1459_keep_missing_false small
@@ -116,10 +151,8 @@ private theorem missing_root_excluded {a e p i j : ℕ} {P : Finset ℕ}
     have pp : (0:ℚ)<p := by exact_mod_cast mp.pos
     unfold abundance
     positivity
-  have factorGe : abundance p ≤ oldFactor := by
-    simp only [oldFactor,directedRootFilteredFactorAt,directedRootFactorAt,formula,retained,if_true,
-      if_pos oddIndex,if_pos small,if_pos mp]
-    exact le_mul_of_one_le_right acPos.le (seededProfile_bounds (directed_profile_ranges rowsChecked) p).1
+  have factorGe : abundance p ≤ oldFactor :=
+    abundance_le_small_retained_root_factor mp small formula oddIndex retained
   have gap : (1+1/(2:ℚ)^37)*(1+1/(5:ℚ)^284) *
       ((abundance 3*profileWeight oddFourDeepChainMandatoryRootsAt29179Rows 3)*
         directedRootRectangleSizedAt 26 13 57600000 (oddFourHigh1459KeepAt p 57600000)
@@ -136,12 +169,9 @@ private theorem missing_root_excluded {a e p i j : ℕ} {P : Finset ℕ}
       _ ≤ (20000221/10000000:ℚ)/oldFactor :=
         div_le_div_of_nonneg_right fullRootBound_le (acPos.le.trans factorGe)
       _ ≤ _ := div_le_div_of_nonneg_left (by norm_num) acPos factorGe
-  exact five_odd_four_deep_chain_at29179_excludes (by decide : 2≤57600000) restricted slotCap
-    cap2557 cap2539 cap8191 cap4999 cap5119 cap29179 cap127849 cap126949
-    cap163819 cap19477 cap389539 cap49957 cap255847 cap623263 cap62497 cap1249939 cap9999511 cap2497849 cap31981 cap262111 cap524221 cap2620927 cap5408917
-    link127849 link126949 link163819 link2557 link2539
-    link9739 link19477 link24979 link15991 link31981 link49957 link389539 link623263 link62497 link1249939 link29179 link255847 link9999511 link2497849 link262111 link524221 link2620927 link5408917 (by decide : 2 ≤ 26) (by decide : 1 ≤ 13) le_rfl aLower gap prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459
+  exact excludes_with_checked_root_bound prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459
     source127 source997 source1459 source2557 source2539 source8191 source19477 mp m2 m5 absent
+    ⟨oddFourHigh1459KeepAt p 57600000,fun _ _ h => h,gap⟩
 
 
 set_option maxRecDepth 16000 in
@@ -200,5 +230,87 @@ theorem five_odd_four_29179_has_root_12799 {a e : ℕ} {P : Finset ℕ}
     p997 p1459 source127 source997 source1459 source2557 source2539 source8191 source19477
     (by norm_num) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
     (by decide) (by decide +kernel) (by norm_num [abundance]) absent
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 2000000 in
+set_option exponentiation.threshold 512 in
+theorem five_odd_four_29179_has_131071_or_199999 {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (odd : Odd a) (a3 : ¬3∣a) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
+    (four : e%8=4) (core : oddFourCore⊆P) (no313 : ∀ p∈P,¬313∣p+1)
+    (p997 : 997∈P) (p1459 : 1459∈P)
+    (source127 : ∃ p∈P,127∣p+1 ∧ 2539≤p)
+    (source997 : ∃ p∈P,∃ k : ℕ, p+1=997*k ∧ k%6=2 ∧ 121633≤p)
+    (source1459 : ∃ p∈P,1459∣p+1 ∧ 29179≤p)
+    (source2557 : ∃ p∈P,2557∣p+1 ∧ 127849≤p)
+    (source2539 : ∃ p∈P,2539∣p+1 ∧ 126949≤p)
+    (source8191 : ∃ p∈P,8191∣p+1 ∧ 163819≤p)
+    (source19477 : ∃ p∈P,19477∣p+1 ∧ 389539≤p)
+    : 131071∈P ∨ 199999∈P := by
+  by_contra absent
+  push Not at absent
+  let firstKeep := oddFourHigh1459KeepAt 131071 57600000
+  let keep (p : ℕ) := firstKeep p && decide (p≠199999)
+  let rows := oddFourDeepChainMandatoryRootsAt29179Rows
+  let firstFactor := directedRootFilteredFactorAt 57600000 oddFourDeepChainMandatoryRootsAt29179Keep rows 17 0
+  let secondFactor := directedRootFilteredFactorAt 57600000 firstKeep rows 6 5
+  have dropFirst : firstKeep (2^17*5^0-1)=false := by
+    change oddFourHigh1459KeepAt 131071 57600000 131071=false
+    exact high1459_keep_missing_false (by decide)
+  have dropSecond : keep (2^6*5^5-1)=false := by
+    change (firstKeep 199999 && decide (199999≠199999))=false
+    simp
+  have firstChange := directed_root_rectangle_remove
+    (keep:=oddFourDeepChainMandatoryRootsAt29179Keep) (restricted:=firstKeep)
+    (by decide : 2≤57600000) rowsChecked (fun _ h => high1459_keep_to_11 h)
+    (by decide : 17∈Finset.Icc 1 26) (by decide : 0∈Finset.range 13) dropFirst
+  have secondChange := directed_root_rectangle_remove
+    (keep:=firstKeep) (restricted:=keep) (by decide : 2≤57600000) rowsChecked
+    (fun _ h => by
+      simp only [keep, Bool.and_eq_true] at h
+      exact h.1)
+    (by decide : 6∈Finset.Icc 1 26) (by decide : 5∈Finset.range 13) dropSecond
+  have firstLower : abundance 131071 ≤ firstFactor :=
+    abundance_le_small_retained_root_factor (by norm_num) (by decide) (by decide)
+      (by decide) (by decide +kernel)
+  have secondLower : abundance 199999 ≤ secondFactor :=
+    abundance_le_small_retained_root_factor (by norm_num) (by decide) (by decide)
+      (by decide) (by decide +kernel)
+  have firstPos : 0<abundance 131071 := by norm_num [abundance]
+  have secondPos : 0<abundance 199999 := by norm_num [abundance]
+  have capsNonnegative : 0≤rootCaps.prod := by decide +kernel
+  rw [rootProduct] at firstChange
+  have firstBound : directedRootRectangleSizedAt 26 13 57600000 firstKeep rows ≤
+      rootCaps.prod/abundance 131071 :=
+    firstChange.trans (div_le_div_of_nonneg_left capsNonnegative firstPos firstLower)
+  have bound : directedRootRectangleSizedAt 26 13 57600000 keep rows ≤
+      rootCaps.prod/abundance 131071/abundance 199999 := calc
+    _ ≤ directedRootRectangleSizedAt 26 13 57600000 firstKeep rows/secondFactor := secondChange
+    _ ≤ rootCaps.prod/abundance 131071/secondFactor :=
+      div_le_div_of_nonneg_right firstBound (secondPos.le.trans secondLower)
+    _ ≤ _ := div_le_div_of_nonneg_left (div_nonneg capsNonnegative firstPos.le) secondPos secondLower
+  have gap : (1+1/(2:ℚ)^37)*(1+1/(5:ℚ)^284)*((abundance 3*profileWeight rows 3)*
+      directedRootRectangleSizedAt 26 13 57600000 keep rows*directedRootTailFactor 26 13) < 2 := by
+    calc
+      _ ≤ (1+1/(2:ℚ)^37)*(1+1/(5:ℚ)^284)*((abundance 3*profileWeight rows 3)*
+          (rootCaps.prod/abundance 131071/abundance 199999)*directedRootTailFactor 26 13) := by
+        apply mul_le_mul_of_nonneg_left _ (by positivity)
+        apply mul_le_mul_of_nonneg_right _ (by decide +kernel)
+        exact mul_le_mul_of_nonneg_left bound (by decide +kernel)
+      _ = fullRootBound/abundance 131071/abundance 199999 := by unfold fullRootBound rows; ring
+      _ ≤ (20000221/10000000:ℚ)/abundance 131071/abundance 199999 :=
+        div_le_div_of_nonneg_right (div_le_div_of_nonneg_right fullRootBound_le firstPos.le) secondPos.le
+      _ < 2 := by norm_num [abundance]
+  have rootBound : OddFourHigh1459RootBound P rows 131071 57600000 26 13 37
+      (directedRootTailFactor 26 13) := by
+    refine ⟨keep,?_,gap⟩
+    intro p hp h
+    have ne : p ≠ 199999 := fun eq => absent.2 (eq ▸ hp)
+    simp only [keep, Bool.and_eq_true, decide_eq_true_eq]
+    exact ⟨h, ne⟩
+  exact excludes_with_checked_root_bound prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459
+    source127 source997 source1459 source2557 source2539 source8191 source19477
+    (by norm_num) (by decide) (by decide) absent.1 rootBound
 
 end Erdos1052.ForcedCore

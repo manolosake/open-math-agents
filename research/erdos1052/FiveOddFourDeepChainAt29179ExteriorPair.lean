@@ -91,4 +91,35 @@ theorem five_odd_four_29179_least_exterior_prime_and_supplier {a e : ℕ} {P : F
       prime balance no2mod3 no313 fourDvd required rm
     exact ⟨s,hs,div,Or.inr (Or.inr ⟨rfl,options⟩)⟩
 
+set_option maxRecDepth 16000 in
+theorem five_odd_four_29179_exterior_alternatives {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (odd : Odd a) (a3 : ¬3∣a) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
+    (four : e%8=4) (core : oddFourCore⊆P) (no313 : ∀ p∈P,¬313∣p+1)
+    (p997 : 997∈P) (p1459 : 1459∈P)
+    (source127 : ∃ p∈P,127∣p+1 ∧ 2539≤p)
+    (source997 : ∃ p∈P,∃ k : ℕ, p+1=997*k ∧ k%6=2 ∧ 121633≤p)
+    (source1459 : ∃ p∈P,1459∣p+1 ∧ 29179≤p)
+    (source2557 : ∃ p∈P,2557∣p+1 ∧ 127849≤p)
+    (source2539 : ∃ p∈P,2539∣p+1 ∧ 126949≤p)
+    (source8191 : ∃ p∈P,8191∣p+1 ∧ 163819≤p)
+    (source19477 : ∃ p∈P,19477∣p+1 ∧ 389539≤p) :
+    131071∈P ∨ (127849∈P ∧ 199999∈P ∧
+      ∃ r∈P, 199999∣r+1 ∧ (r=102399487 ∨ 5119574401≤r)) := by
+  by_cases mem : 131071∈P
+  · exact Or.inl mem
+  · have exteriorPair := five_odd_four_29179_has_127849_or_131071 prime balance odd a3 no2mod3
+      minimum emin four core no313 p997 p1459 source127 source997 source1459 source2557 source2539
+      source8191 source19477
+    have roots := five_odd_four_29179_has_131071_or_199999 prime balance odd a3 no2mod3
+      minimum emin four core no313 p997 p1459 source127 source997 source1459 source2557 source2539
+      source8191 source19477
+    have root := roots.resolve_left mem
+    have required := five_odd_four_29179_required_support prime balance odd a3 no2mod3 minimum emin
+      four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191 source19477
+    have fourDvd : 4∣e := ⟨e/4,by omega⟩
+    exact Or.inr ⟨exteriorPair.resolve_right mem,root,
+      five_odd_four_29179_199999_needs_medium_supplier prime balance no2mod3 no313 fourDvd required root⟩
+
 end Erdos1052.ForcedCore

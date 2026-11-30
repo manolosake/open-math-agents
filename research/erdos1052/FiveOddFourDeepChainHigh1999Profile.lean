@@ -12,6 +12,76 @@ def oddFourDeepChainHigh1999Special : Finset ℕ :=
   insert 1999 (insert 24979 (insert 49957 oddFourDeepChainHigh19477Special))
 
 set_option maxRecDepth 16000 in
+theorem five_odd_four_deep_chain_high1999_excludes_with_root_bound {a e missing cut iMax jCount minA : ℕ} {tail : ℚ} {P : Finset ℕ}
+    {rows : List ParentWeight} {special : Finset ℕ}
+    (cutMin : 2≤cut)
+    (checked : directedProfileOK special (oddFourHigh1459Edge missing) rows = true)
+    (slotCap : ∀ s∈oddFourHigh1459Slots, abundance s.2*profileWeight rows s.2≤profileWeight rows s.1)
+    (cap2557 : (526742/526740:ℚ)≤profileWeight rows 2557)
+    (cap2539 : (20312000/20311839:ℚ)≤profileWeight rows 2539)
+    (supplierCharges : OddFourDeepChainSupplierCharges P rows)
+    (cap126949 : (40623680/40623678:ℚ)≤profileWeight rows 126949)
+    (cap163819 : (65199962/65199960:ℚ)≤profileWeight rows 163819)
+    (cap389539 : (49860992/49860990:ℚ)≤profileWeight rows 389539)
+    (link127849 : 127849∈P → abundance 127849*profileWeight rows 127849≤profileWeight rows 2557)
+    (link126949 : abundance 126949*profileWeight rows 126949≤profileWeight rows 2539)
+    (link2557 : abundance 2557*profileWeight rows 2557≤profileWeight rows 1279)
+    (link2539 : abundance 2539*profileWeight rows 2539≤profileWeight rows 127)
+    (link9739 : abundance 9739*profileWeight rows 9739≤profileWeight rows 487)
+    (link19477 : abundance 19477*profileWeight rows 19477≤profileWeight rows 9739)
+    (link24979 : abundance 24979*profileWeight rows 24979≤profileWeight rows 1249)
+    (iMin : 2 ≤ iMax) (jMin : 1 ≤ jCount) (tailBound : directedRootTailFactor iMax jCount≤tail)
+    (aLower : minA≤a)
+    (rootBound : OddFourHigh1459RootBound P rows missing cut iMax jCount minA tail)
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (odd : Odd a) (a3 : ¬3∣a) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
+    (four : e%8=4) (core : oddFourCore⊆P) (no313 : ∀ p∈P,¬313∣p+1)
+    (p997 : 997∈P) (p1459 : 1459∈P)
+    (source127 : ∃ p∈P,127∣p+1 ∧ 2539≤p)
+    (source997 : ∃ p∈P,∃ k : ℕ, p+1=997*k ∧ k%6=2 ∧ 121633≤p)
+    (source1459 : ∃ p∈P,1459∣p+1 ∧ 29179≤p)
+    (source2557 : ∃ p∈P,2557∣p+1 ∧ 127849≤p)
+    (source2539 : ∃ p∈P,2539∣p+1 ∧ 126949≤p)
+    (source8191 : ∃ p∈P,8191∣p+1 ∧ 163819≤p)
+    (source19477 : ∃ p∈P,19477∣p+1 ∧ 389539≤p)
+    (mp : missing.Prime) (m2 : missing≠2) (m5 : missing≠5) (absent : missing∉P)
+    (charge46687 : ∀ p∈P, 46687∣p+1 → abundance p*profileWeight rows p≤profileWeight rows 46687)
+    (charge1459 : ∀ p∈P, 1459∣p+1 → 29179≤p →
+      abundance p*profileWeight rows p≤profileWeight rows 1459)
+    (charge49957 : ∀ p∈P, 49957∈P → 49957∣p+1 →
+      abundance p*profileWeight rows p≤profileWeight rows 49957)
+    (charge19477 : ∀ p∈P, 19477∣p+1 → 389539≤p →
+      abundance p*profileWeight rows p≤profileWeight rows 19477)
+    (charge24979 : ∀ p∈P, 24979∈P → 24979∣p+1 → abundance p*profileWeight rows p≤profileWeight rows 24979)
+    (charge1999 : ∀ p∈P, 1999∣p+1 → abundance p*profileWeight rows p≤profileWeight rows 1999)
+    (charge1999Extra : ∀ p∈P, ∀ q∈P, q∈special → q∉oddFourDeepChainHigh1999Special → q∣1+p →
+      abundance p*profileWeight rows p≤profileWeight rows q) : False := by
+  have exact1249 := (five_odd_four_1249_supplied_by_24979_with_large_supplier_of_19477
+    prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459 source127 source997
+    source1459 source2557 source2539 source8191 source19477).2
+  apply five_odd_four_deep_chain_high19477_excludes_with_root_bound cutMin checked slotCap cap2557 cap2539
+    supplierCharges cap126949 cap163819 cap389539
+    link127849 link126949 link2557 link2539 link9739 link19477 iMin jMin tailBound aLower rootBound
+    prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459 source127 source997 source1459
+    source2557 source2539 source8191 source19477 mp m2 m5 absent charge46687 charge1459
+  · intro p hp dp _
+    rw [exact1249 p hp dp]
+    exact link24979
+  · exact charge19477
+  · intro p hp q hq sq notBase div
+    have dp : q∣p+1 := by simpa only [Nat.add_comm 1 p] using div
+    by_cases previous : q∈oddFourDeepChainHigh1999Special
+    swap
+    · exact charge1999Extra p hp q hq sq previous div
+    simp only [oddFourDeepChainHigh1999Special,Finset.mem_insert] at previous
+    rcases previous with rfl|rfl|rfl|base
+    · exact charge1999 p hp dp
+    · exact charge24979 p hp hq dp
+    · exact charge49957 p hp hq dp
+    · exact (notBase base).elim
+
+set_option maxRecDepth 16000 in
 theorem five_odd_four_deep_chain_high1999_excludes_with_conditional_127849_link {a e missing cut iMax jCount minA : ℕ} {tail : ℚ} {P : Finset ℕ}
     {rows : List ParentWeight} {special : Finset ℕ}
     (cutMin : 2≤cut)
@@ -58,29 +128,12 @@ theorem five_odd_four_deep_chain_high1999_excludes_with_conditional_127849_link 
     (charge1999 : ∀ p∈P, 1999∣p+1 → abundance p*profileWeight rows p≤profileWeight rows 1999)
     (charge1999Extra : ∀ p∈P, ∀ q∈P, q∈special → q∉oddFourDeepChainHigh1999Special → q∣1+p →
       abundance p*profileWeight rows p≤profileWeight rows q) : False := by
-  have exact1249 := (five_odd_four_1249_supplied_by_24979_with_large_supplier_of_19477
-    prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459 source127 source997
-    source1459 source2557 source2539 source8191 source19477).2
-  apply five_odd_four_deep_chain_high19477_excludes_with_conditional_127849_link cutMin checked slotCap cap2557 cap2539
-    supplierCharges cap126949 cap163819 cap389539
-    link127849 link126949 link2557 link2539 link9739 link19477 iMin jMin tailBound aLower gap
-    prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459 source127 source997 source1459
-    source2557 source2539 source8191 source19477 mp m2 m5 absent charge46687 charge1459
-  · intro p hp dp _
-    rw [exact1249 p hp dp]
-    exact link24979
-  · exact charge19477
-  · intro p hp q hq sq notBase div
-    have dp : q∣p+1 := by simpa only [Nat.add_comm 1 p] using div
-    by_cases previous : q∈oddFourDeepChainHigh1999Special
-    swap
-    · exact charge1999Extra p hp q hq sq previous div
-    simp only [oddFourDeepChainHigh1999Special,Finset.mem_insert] at previous
-    rcases previous with rfl|rfl|rfl|base
-    · exact charge1999 p hp dp
-    · exact charge24979 p hp hq dp
-    · exact charge49957 p hp hq dp
-    · exact (notBase base).elim
+  exact five_odd_four_deep_chain_high1999_excludes_with_root_bound
+    cutMin checked slotCap cap2557 cap2539 supplierCharges cap126949 cap163819 cap389539 link127849
+    link126949 link2557 link2539 link9739 link19477 link24979 iMin jMin tailBound aLower
+    ⟨oddFourHigh1459KeepAt missing cut,fun _ _ h => h,gap⟩ prime balance odd a3 no2mod3 minimum emin four
+    core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191 source19477 mp
+    m2 m5 absent charge46687 charge1459 charge49957 charge19477 charge24979 charge1999 charge1999Extra
 
 set_option maxRecDepth 16000 in
 theorem five_odd_four_deep_chain_high1999_excludes_with_supplier_charges_sized {a e missing cut iMax jCount minA : ℕ} {tail : ℚ} {P : Finset ℕ}
