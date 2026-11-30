@@ -11,13 +11,14 @@ open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1 (hK5)
 namespace MandatorySuppliersAt29179
 
 private inductive Case where
-  | early409579 | late409579 | early329191 | late329191 | late655351 | late635149
+  | early409579 | late409579 | early329191 | late329191 | late655351 | late635149 | late639949
 
 private def missing : Case → ℕ
   | .early409579 | .late409579 => 409579
   | .early329191 | .late329191 => 329191
   | .late655351 => 655351
   | .late635149 => 635149
+  | .late639949 => 639949
 
 private def late : Case → Bool
   | .early409579 | .early329191 => false
@@ -27,11 +28,15 @@ private def earlyMember (c : Case) : Finset ℕ := if late c then ∅ else {1638
 
 private def extraFixed : Case → Finset ℕ
   | .late635149 => {329191, 409579, 655351}
+  | .late639949 => {329191, 409579, 655351, 635149}
   | _ => ∅
 
 private def fixed (c : Case) : Finset ℕ :=
   oddFour29179LowSupportWithout131071 ∪
     ((if late c then {262111, 524221} else {163819}) ∪ extraFixed c)
+
+private def competingSuppliers : Finset ℕ :=
+  {1023949, 1316767, 3291919, 4095799, 26213119, 32766367, 40957999, 51197449}
 
 private def rejected (c : Case) : Finset ℕ :=
   (if late c then {13105549, 20968879} else ∅) ∪ insert 49980001
@@ -39,8 +44,8 @@ private def rejected (c : Case) : Finset ℕ :=
     | .early409579 | .late409579 => {409579, 819157, 16383139, 20478949, 26213023, 40957897}
     | .early329191 | .late329191 => {329191, 16459549, 26335279, 42136447, 52670557}
     | .late655351 => {655351, 5242807, 10485613, 13107019, 32767549}
-    | .late635149 => {635149, 1023949, 1316767, 3291919, 4095799, 5081191, 12702979, 26213119,
-        31757449, 32766367, 40957999, 51197449})
+    | .late635149 => competingSuppliers ∪ {635149, 5081191, 12702979, 31757449}
+    | .late639949 => competingSuppliers ∪ {639949, 12798979, 15878749, 31757497, 40649599, 51195919})
 
 private def commonCandidates : List ℕ :=
   [3, 7, 13, 19, 31, 37, 61, 73, 79, 103, 127, 157, 199, 313, 397, 487, 499, 823, 997, 1249, 1279, 1459, 1999,
@@ -53,8 +58,9 @@ private def commonCandidates : List ℕ :=
    25577983, 25594999, 26213119, 26214379, 31163149, 31757449, 31757497, 32766367, 39998071, 39999499,
    40623679, 40649599, 40911679, 40957999, 49860991, 49861039, 51195919, 51197449]
 
-private def sharedCandidates : Case → List ℕ
-  | .late635149 => commonCandidates.filter (fun p => decide (p∉rejected .late635149))
+private def sharedCandidates (c : Case) : List ℕ :=
+  match c with
+  | .late635149 | .late639949 => commonCandidates.filter (fun p => decide (p∉rejected c))
   | _ => commonCandidates
 
 private def candidateList (c : Case) : List ℕ :=
@@ -66,7 +72,7 @@ private def candidateList (c : Case) : List ℕ :=
       [409579, 655351, 819157, 5242807, 10485613, 13107019, 16383139, 20478949, 26213023, 32767549, 40957897]
     | .late655351 =>
       [329191, 409579, 819157, 16383139, 16459549, 20478949, 26213023, 26335279, 40957897, 42136447, 52670557]
-    | .late635149 =>
+    | .late635149 | .late639949 =>
       [329191, 409579, 655351, 819157, 5242807, 10485613, 13107019, 16383139, 16459549,
        20478949, 26213023, 26335279, 32767549, 40957897, 42136447, 52670557]
 
@@ -199,6 +205,35 @@ private def capRefinements : Case → List ParentWeight
     ⟨13107019, 0, 28800001/28800000⟩,
     ⟨26213023, 0, 28800001/28800000⟩
   ]
+  | .late639949 => [
+    ⟨7, 0, 14336000/13167639⟩,
+    ⟨13, 0, 13312000/13167639⟩,
+    ⟨103, 0, 13184000/13167639⟩,
+    ⟨199, 0, 2037760000/2032476399⟩,
+    ⟨397, 0, 2032640000/2032476399⟩,
+    ⟨823, 0, 13168000/13167639⟩,
+    ⟨8191, 0, 209689600/209688399⟩,
+    ⟨12703, 0, 2032480000/2032476399⟩,
+    ⟨12799, 0, 10484940800/10484940159⟩,
+    ⟨20479, 0, 589795220479/589793017500⟩,
+    ⟨41149, 0, 13167680/13167639⟩,
+    ⟨81919, 0, 1638380000/1638377031⟩,
+    ⟨262111, 0, 209688800/209688399⟩,
+    ⟨329191, 0, 13167640/13167639⟩,
+    ⟨409579, 0, 11795875609579/11795860350000⟩,
+    ⟨524221, 0, 209688400/209688399⟩,
+    ⟨635149, 0, 2032476800/2032476399⟩,
+    ⟨655351, 0, 1638377500/1638377031⟩,
+    ⟨819157, 0, 23591722419157/23591720700000⟩,
+    ⟨5081191, 0, 2032476400/2032476399⟩,
+    ⟨5242807, 0, 3276754375/3276754062⟩,
+    ⟨10485613, 0, 6553508125/6553508124⟩,
+    ⟨13107019, 0, 28800001/28800000⟩,
+    ⟨16382719, 0, 10484940160/10484940159⟩,
+    ⟨16383139, 0, 262130224/262130223⟩,
+    ⟨16459549, 0, 658381960/658381959⟩,
+    ⟨26213023, 0, 28800001/28800000⟩
+  ]
 
 private def tightened (c : Case) : List ParentWeight := capRefinements c ++ commonCaps
 
@@ -212,15 +247,16 @@ private def commonRootPositions : Finset (ℕ × ℕ) :=
    (11,2), (13,0), (15,4), (17,2), (18,1)}
 
 private def rootPositions (c : Case) : Finset (ℕ × ℕ) :=
-  insert (match c with
-    | .early409579 | .late409579 => (12,1)
-    | .early329191 | .late329191 => (3,0)
-    | .late655351 => (14,1)
-    | .late635149 => (3,2)) commonRootPositions
+  commonRootPositions ∪ match c with
+    | .early409579 | .late409579 => {(12,1)}
+    | .early329191 | .late329191 => {(3,0)}
+    | .late655351 => {(14,1)}
+    | .late635149 => {(3,2)}
+    | .late639949 => {(3,0), (3,2), (9,2), (12,1), (14,1)}
 
 private def allRootPositions : Finset (ℕ × ℕ) :=
   {(2,1), (2,3), (2,9), (3,0), (3,2), (3,4), (3,8), (4,5), (4,7), (5,0), (5,8), (6,5), (6,7), (7,4), (8,5),
-   (8,7), (10,1), (11,2), (12,1), (13,0), (14,1), (15,4), (17,2), (18,1)}
+   (8,7), (9,2), (10,1), (11,2), (12,1), (13,0), (14,1), (15,4), (17,2), (18,1)}
 
 private def binaryWidth : Case → ℕ
   | .late635149 => 28
@@ -286,7 +322,7 @@ private theorem root_positions_subset (c : Case) : rootPositions c ⊆ allRootPo
 private theorem root_prime {v : ℕ × ℕ} (mem : v∈allRootPositions) : (root v).Prime := by
   simp only [allRootPositions, Finset.mem_insert, Finset.mem_singleton] at mem
   rcases mem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num [root]
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num [root]
 
 private theorem root_geometry : ∀ v∈allRootPositions,
     Odd (v.1+v.2) ∧ root v≤57600000 ∧ keepWithout131071 (root v)=true ∧ root v∉CompositeRootsAt29179.excluded := by
@@ -333,26 +369,28 @@ private theorem root_bound {P : Finset ℕ} (c : Case) (prime : ∀ p∈P,p.Prim
   have contained : oddFourDeepChainAt29179Special⊆special c := Finset.subset_union_left
   have rowCheck := checked c
   have monotone := weight_le c
-  cases c <;> first
-    | exact reweighted_root_bound_with_filter (CompositeRootsAt29179.absent prime)
-        contained rowCheck monotone (by decide +kernel) subset oldSelected newSelected oldPositive refinedNonnegative
-        (by decide +kernel)
-    | exact reweighted_root_bound_with_extended_rectangle (CompositeRootsAt29179.absent prime)
-        contained rowCheck monotone (by decide +kernel) subset oldSelected newSelected oldPositive refinedNonnegative
-        (by decide +kernel)
+  cases c
+  case late635149 =>
+    exact reweighted_root_bound_with_extended_rectangle (CompositeRootsAt29179.absent prime)
+      contained rowCheck monotone (by decide +kernel) subset oldSelected newSelected oldPositive refinedNonnegative
+      (by decide +kernel)
+  all_goals
+    exact reweighted_root_bound_with_filter (CompositeRootsAt29179.absent prime)
+      contained rowCheck monotone (by decide +kernel) subset oldSelected newSelected oldPositive refinedNonnegative
+      (by decide +kernel)
 
 private def dependencyParents : Finset ℕ :=
-  {409579, 819157, 20478949, 329191, 26335279, 655351, 5242807, 635149, 1023949}
+  {409579, 819157, 20478949, 329191, 26335279, 655351, 5242807, 635149, 1023949, 639949, 15878749}
 
 private theorem dependency_parent {q : ℕ} (mem : q∈dependencyParents) : q.Prime ∧ q≠2 ∧ q≠5 := by
   simp only [dependencyParents, Finset.mem_insert, Finset.mem_singleton] at mem
-  rcases mem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
+  rcases mem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
 
-private def occupiedParents : Finset ℕ := {20479, 41149}
+private def occupiedParents : Finset ℕ := {20479, 41149, 12703}
 
 private theorem occupied_parent {q : ℕ} (mem : q∈occupiedParents) : q.Prime ∧ q≠2 ∧ q≠5 := by
   simp only [occupiedParents, Finset.mem_insert, Finset.mem_singleton] at mem
-  rcases mem with rfl | rfl <;> norm_num
+  rcases mem with rfl | rfl | rfl <;> norm_num
 
 private theorem rejected_reasons (c : Case) : ∀ p∈rejected c,
     p=missing c ∨ p=49980001 ∨ (late c=true ∧ (p=13105549 ∨ p=20968879)) ∨
@@ -526,5 +564,39 @@ theorem five_odd_four_29179_has_635149_if_131071_163819_absent {a e : ℕ} {P : 
   · exact p329191
   · exact p409579
   · exact p655351
+
+/-- The 262111 branch also requires 639949 as the supplier for 12799. -/
+theorem five_odd_four_29179_has_639949_if_131071_163819_absent {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (odd : Odd a) (a3 : ¬3∣a) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
+    (four : e%8=4) (core : oddFourCore⊆P) (no313 : ∀ p∈P,¬313∣p+1)
+    (p997 : 997∈P) (p1459 : 1459∈P)
+    (source127 : ∃ p∈P,127∣p+1 ∧ 2539≤p)
+    (source997 : ∃ p∈P,∃ k : ℕ, p+1=997*k ∧ k%6=2 ∧ 121633≤p)
+    (source1459 : ∃ p∈P,1459∣p+1 ∧ 29179≤p)
+    (source2557 : ∃ p∈P,2557∣p+1 ∧ 127849≤p)
+    (source2539 : ∃ p∈P,2539∣p+1 ∧ 126949≤p)
+    (source8191 : ∃ p∈P,8191∣p+1 ∧ 163819≤p)
+    (source19477 : ∃ p∈P,19477∣p+1 ∧ 389539≤p)
+    (absent : 131071∉P) (no163819 : 163819∉P) : 639949∈P := by
+  obtain ⟨p329191, p409579⟩ := five_odd_four_29179_has_329191_and_409579_if_131071_absent
+    prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459
+    source127 source997 source1459 source2557 source2539 source8191 source19477 absent
+  have p655351 := five_odd_four_29179_has_655351_if_131071_163819_absent
+    prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459
+    source127 source997 source1459 source2557 source2539 source8191 source19477 absent no163819
+  have p635149 := five_odd_four_29179_has_635149_if_131071_163819_absent
+    prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459
+    source127 source997 source1459 source2557 source2539 source8191 source19477 absent no163819
+  apply required_supplier .late639949 prime balance odd a3 no2mod3 minimum emin four core no313
+    p997 p1459 source127 source997 source1459 source2557 source2539 source8191 source19477 absent no163819
+  intro p mem
+  simp only [extraFixed, Finset.mem_insert, Finset.mem_singleton] at mem
+  rcases mem with rfl | rfl | rfl | rfl
+  · exact p329191
+  · exact p409579
+  · exact p655351
+  · exact p635149
 
 end Erdos1052.ForcedCore

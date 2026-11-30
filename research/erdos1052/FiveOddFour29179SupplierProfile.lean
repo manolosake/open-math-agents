@@ -1,4 +1,5 @@
 import research.erdos1052.FiveOddFour29179LargeShiftChain
+import research.erdos1052.FiveOddFour29179ExteriorSupplierFloors
 
 /-! Verify a 29179 support profile against the ordinary supplier bounds. -/
 
@@ -9,7 +10,8 @@ open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1 (hK5)
 
 def oddFour29179ProfileTailFloor (q : ℕ) : ℕ :=
   max (max 57600001 (max (2*q-1) (max (No524221Profile.supplierFloor q) (if q=163819 then 524220799 else 0))))
-    (max (if q=524221 then 419376799 else 0) (if q=389539 then 77907799 else 0))
+    (max (max (if q=524221 then 419376799 else 0) (if q=389539 then 77907799 else 0))
+      (oddFour29179ExteriorSupplierFloor q))
 
 structure OddFour29179SupplierProfileOK (candidates fixed special : Finset ℕ) (rows : List ParentWeight) : Prop where
   checked : directedProfileOK special (oddFourHigh1459Edge 131071) rows = true
@@ -121,8 +123,11 @@ theorem five_odd_four_29179_excludes_with_supplier_profile {a e iMax : ℕ} {P c
           have same := unique 389539 (prime _ hq).1 (by decide) (by decide) p hp r hr div dr
           omega
         · exact Nat.zero_le _
+      have exteriorFloor := five_odd_four_29179_exterior_supplier_floor prime balance no2mod3 no313
+        classified short hp hq div (by omega)
       have lower : oddFour29179ProfileTailFloor q≤p :=
-        max_le (max_le (by omega) (max_le (by omega) (max_le checkedFloor extra))) (max_le floor524221 floor389539)
+        max_le (max_le (by omega) (max_le (by omega) (max_le checkedFloor extra)))
+          (max_le (max_le floor524221 floor389539) exteriorFloor)
       exact directed_profile_charge_at profile.checked (by unfold oddFour29179ProfileTailFloor; omega) lower cap
   have chargeExtra (p : ℕ) (hp : p∈P) (q : ℕ) (hq : q∈P) (sq : q∈special)
       (_ : q∉oddFourHigh1459Special) (div : q∣1+p) :
