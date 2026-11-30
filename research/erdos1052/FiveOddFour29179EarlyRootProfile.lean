@@ -1,6 +1,5 @@
-import research.erdos1052.FiveOddFour29179Requires524221
 import research.erdos1052.FiveOddFour29179CompositeRootFilter
-import research.erdos1052.FiveOddFour29179LargeShiftChain
+import research.erdos1052.FiveOddFour29179SupplierProfile
 
 /-! At least two of the three large roots occur in the 29179 branch without 131071. -/
 
@@ -293,14 +292,11 @@ private theorem inner_charge_for {without1249999 late : Bool} {p q : ℕ}
   rw [if_pos divides] at result
   exact of_decide_eq_true result
 
-private def extendedTailFloor (q : ℕ) : ℕ :=
-  max (tailFloor q) (max (if q=524221 then 419376799 else 0) (if q=389539 then 77907799 else 0))
-
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 16000000 in
 private theorem tail_caps_for (without1249999 late : Bool) : ∀ q∈candidatesFor without1249999 late,
     q=3 ∨ q=313 ∨ q=4999 ∨ (∃ r∈fixedFor without1249999 late, q∣r+1) ∨
-      terminalFactor (extendedTailFloor q)≤profileWeight (rowsFor without1249999 late) q := by
+      terminalFactor (oddFour29179ProfileTailFloor q)≤profileWeight (rowsFor without1249999 late) q := by
   cases late <;> cases without1249999 <;> decide +kernel
 
 private def excludedRootsFor (without1249999 : Bool) : Finset ℕ := {missingLargeRoot without1249999, 1310719}
@@ -396,26 +392,6 @@ theorem root_bound {P : Finset ℕ} (prime : ∀ p∈P,p.Prime ∧ p≠2)
 end Early29179Profile
 
 open Early29179Profile
-
-private theorem short8191_supplier_floor {a e p q : ℕ} {P : Finset ℕ}
-    (prime : ∀ r∈P,r.Prime ∧ r≠2)
-    (balance : (2^a+1)*(1+5^e)*(∏ r∈P,(r+1))=2^(a+1)*5^e*(∏ r∈P,r))
-    (no2mod3 : ∀ r∈P,r%3≠2) (no313 : ∀ r∈P,¬313∣r+1)
-    (classified : P.filter (fun r => r<255848) =
-      oddFour29179LowSupportWithout131071 ∪ ({163819} : Finset ℕ).filter (fun r => r∈P))
-    (short : 163819∈P ∨ 262111∈P) (hp : p∈P) (hq : q∈P) (divides : q∣p+1) :
-    No524221Profile.supplierFloor q≤p := by
-  unfold No524221Profile.supplierFloor
-  cases found : oddFour29179Short8191SupplierFloors.find? (fun row => row.1 == q) with
-  | none => exact Nat.zero_le _
-  | some row =>
-    have equal : row.1=q := by
-      simpa using List.find?_some (p := fun row : ℕ × ℕ × Finset ℕ => row.1 == q) found
-    obtain ⟨r, threshold, witnesses⟩ := row
-    dsimp at equal
-    subst r
-    exact five_odd_four_29179_supplier_floor_with_short_8191 prime balance no2mod3 no313
-      classified short hp hq divides (List.mem_of_find?_eq_some found)
 
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 8000000 in
@@ -542,80 +518,17 @@ private theorem large_root_pair_excluded {a e : ℕ} {P : Finset ℕ} (without12
       exact Finset.mem_union_right _ (by simpa only [supportSide] using high)
   have restricted : directedProfileOK (specialFor without1249999 late) (oddFourHigh1459Edge 131071) (rowsFor without1249999 late) = true :=
     directed_profile_of_restricting_edges (checked_for without1249999 late) (fun _ _ h => high1459_edge_to_11 h)
-  have fourDvd : 4∣e := ⟨e/4, by omega⟩
-  have charge63987199 {p : ℕ} (hp : p∈P) (hq : 63987199∈P) (div : 63987199∣p+1) :
-      abundance p*profileWeight (rowsFor without1249999 late) p≤profileWeight (rowsFor without1249999 late) 63987199 := by
-    have lower : 3199359949≤p :=
-      short8191_supplier_floor prime balance no2mod3 no313 classified short hp hq div
-    exact directed_profile_charge_at restricted (by decide) lower (by cases late <;> cases without1249999 <;> decide +kernel)
-  have charge {p q : ℕ} (hp : p∈P) (hq : q∈P) (qSmall : q≤57600000) (div : q∣p+1) :
-      abundance p*profileWeight (rowsFor without1249999 late) p≤profileWeight (rowsFor without1249999 late) q := by
-    by_cases small : p≤57600000
-    · exact inner_charge_for (supported hp small) (supported hq qSmall) div
-    rcases tail_caps_for without1249999 late q (supported hq qSmall) with rfl | rfl | rfl | ⟨r, hr, dr⟩ | cap
-    · exact (no2mod3 p hp (by omega)).elim
-    · exact (no313 p hp div).elim
-    · rcases cases4999 hp div with rfl | lower
-      · cases late <;> cases without1249999 <;> decide +kernel
-      · exact directed_profile_charge_at restricted (by decide) lower (by cases late <;> cases without1249999 <;> decide +kernel)
-    · have q5 : q∉({5} : Finset ℕ) := by
-        simp only [Finset.mem_singleton]
-        rintro rfl
-        exact no2mod3 5 hq (by decide)
-      have same := unique q (prime q hq).1 (prime q hq).2 q5 p hp r (fixedMem hr) div dr
-      exact (small (same.symm ▸ fixed_in_cutoff_for without1249999 late r hr)).elim
-    · have size := child_size (prime p hp).1 (prime p hp).2 (prime q hq).1 (prime q hq).2
-        (by simpa only [Nat.add_comm 1 p] using div)
-      have checkedFloor := short8191_supplier_floor prime balance no2mod3 no313
-        classified short hp hq div
-      have extra : (if q=163819 then 524220799 else 0)≤p := by
-        split
-        · rename_i equal
-          subst q
-          obtain ⟨r, hr, dr, options⟩ :=
-            five_odd_four_29179_163819_large_supplier_cases prime balance a3 no2mod3 no313 fourDvd classified hq
-          have same := unique 163819 (prime _ hq).1 (by decide) (by decide) p hp r hr div dr
-          omega
-        · exact Nat.zero_le _
-      have floor524221 : (if q=524221 then 419376799 else 0)≤p := by
-        split
-        · rename_i equal
-          subst q
-          obtain ⟨r, hr, dr, options⟩ :=
-            five_odd_four_29179_524221_next_supplier_cases prime balance odd a3 no2mod3 no313 fourDvd
-              classified short hq
-          have same := unique 524221 (prime _ hq).1 (by decide) (by decide) p hp r hr div dr
-          omega
-        · exact Nat.zero_le _
-      have floor389539 : (if q=389539 then 77907799 else 0)≤p := by
-        split
-        · rename_i equal
-          subst q
-          have p9739 : 9739∈P := fixedMem (by cases late <;> cases without1249999 <;> decide +kernel)
-          obtain ⟨r, hr, dr, options⟩ :=
-            five_odd_four_389539_refined_supplier_cases prime balance a3 fourDvd no2mod3 core p9739 hq
-          have same := unique 389539 (prime _ hq).1 (by decide) (by decide) p hp r hr div dr
-          omega
-        · exact Nat.zero_le _
-      have lower : extendedTailFloor q≤p :=
-        max_le (max_le (by omega) (max_le (by omega) (max_le checkedFloor extra))) (max_le floor524221 floor389539)
-      exact directed_profile_charge_at restricted (by unfold extendedTailFloor tailFloor; omega) lower cap
-  have chargeExtra (p : ℕ) (hp : p∈P) (q : ℕ) (hq : q∈P) (sq : q∈specialFor without1249999 late)
-      (_ : q∉oddFourHigh1459Special) (div : q∣1+p) :
-      abundance p*profileWeight (rowsFor without1249999 late) p≤profileWeight (rowsFor without1249999 late) q := by
-    have divides : q∣p+1 := by simpa only [Nat.add_comm 1 p] using div
-    by_cases equal : q=63987199
-    · subst q
-      exact charge63987199 hp hq divides
-    · exact charge hp hq (special_in_cutoff_for without1249999 late q sq equal) divides
-  have aLower := five_odd_four_core_binary_exponent_at_least_37 (by omega : 0<a) prime balance core
-  exact five_odd_four_high1459_excludes_with_root_bound_sized (by decide) restricted (slot_caps_for without1249999 late)
-    (by cases late <;> cases without1249999 <;> decide) (by decide) le_rfl aLower
+  have profile : OddFour29179SupplierProfileOK (candidatesFor without1249999 late)
+      (fixedFor without1249999 late) (specialFor without1249999 late) (rowsFor without1249999 late) := by
+    refine ⟨restricted, slot_caps_for without1249999 late, ?_, fixed_in_cutoff_for without1249999 late,
+      special_in_cutoff_for without1249999 late, ?_, tail_caps_for without1249999 late, ?_, ?_, ?_⟩
+    · cases late <;> cases without1249999 <;> decide +kernel
+    · exact fun _ hp _ hq div => inner_charge_for hp hq div
+    all_goals cases late <;> cases without1249999 <;> decide +kernel
+  exact five_odd_four_29179_excludes_with_supplier_profile profile (by cases late <;> cases without1249999 <;> decide)
     (root_bound_for without1249999 late prime noLargeRoot missing1310719)
-    prime balance odd no2mod3 minimum emin four core no313 p997 p1459 source127 source997 source1459
-    (by norm_num) (by decide) (by decide) absent
-    (fun _ hp d _ => charge hp (fixedMem (by cases late <;> cases without1249999 <;> decide +kernel)) (by decide) d)
-    (fun _ hp d _ => charge hp p1459 (by decide) d) chargeExtra
+    supported fixedMem cases4999 prime balance odd a3 no2mod3 minimum emin four core no313
+    p997 p1459 source127 source997 source1459 absent classified short
 
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 8000000 in
