@@ -1,0 +1,332 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.82in,bottom=.85in,left=.92in,right=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\definecolor{mar}{HTML}{174B61}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Supresión de errores de Bell y recuperación de paridades},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\itshape Supresión de errores y recuperación de paridades}\rhead{\small Manuel Alejandro Ponce Martínez}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}\setlength{\emergencystretch}{2em}
+\newcommand{\tit}[1]{\section*{\color{mar}#1}}\newcommand{\pag}[1]{\clearpage\tit{#1}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\rd}{\mathrm d}\newcommand{\Id}{\mathbb I}\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F_2}
+\newcommand{\fin}{\hfill$\square$}\newcommand{\sn}{s_{\mathrm R}}\newcommand{\ns}{\nu_{\mathrm R}}
+\renewcommand{\refname}{Bibliografía}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}\thispagestyle{plain}
+{\small\color{mar} INFORMACIÓN CUÁNTICA \enspace / \enspace CUADERNO DE INVESTIGACIÓN}\\[7pt]
+{\LARGE\bfseries Supresión de errores de Bell\\y recuperación de paridades}\\[7pt]
+{\large Manuel Alejandro Ponce Martínez}\\[2pt]
+{\small Investigador independiente \hfill 29 de noviembre de 2026}
+
+\textbf{Resumen.} Para un producto de pares diagonales en la base de Bell determinamos el máximo cociente entre el exceso de fidelidad y la masa de los dos errores menores en una rama local con mensajes clásicos. Un código de repetición alcanza el óptimo y la máxima ventaja media compatible con él. Ciertas mediciones aleatorias vuelven exponencialmente raras las ramas de rango dos que saturan el umbral, aunque permiten recuperar casi todas las entradas con error evanescente. Un protocolo que decide si dividir un registro o conservar dos pares lógicos correlacionados da una tasa óptica de al menos $c\delta^{\sn}$, con $3.66248366<\sn<3.66248382$. La cota inferior cuadrática permanece abierta.
+
+\tit{1. El objetivo físico}
+Escribimos $Q(\delta)=Q_2(\mathcal Z_{1-\delta})$. Cada uso del canal aplica un desplazamiento gaussiano circular independiente de varianza $1-\delta$ en unidades de fotones añadidos sobre vacío. El umbral que rompe el entrelazamiento corresponde a $\delta=0$. Se permiten operaciones locales, memorias, mensajes clásicos en ambos sentidos y energía sin cota, sin entrelazamiento inicial. La tasa se define tomando primero muchos usos a $\delta$ fijo. La pregunta es si $\liminf_{\delta\downarrow0}Q(\delta)/\delta^2>0$.
+
+La cota superior de Pirandola \emph{et al.} y el protocolo de las secciones 7--8 dan
+\begin{equation}
+ c\,\delta^{\sn}\ \le\ Q(\delta)\ \le\
+ \frac{-\delta-\ln(1-\delta)}{\ln 2}
+ =\frac{\delta^2}{2\ln 2}+O(\delta^3).                 \label{cap}
+\end{equation}
+La positividad a ruido fijo es conocida \cite{plob,mele}. Un resultado bajo asistencia PPT está en \cite{ppt}. En el cuaderno, el protocolo de 66 tipos daba el exponente $3.67953656\ldots$ \cite{finita}. El de esta nota usa 58 tipos y alcanza la raíz de su propia matriz de rendimientos.
+
+Una vía suficiente ya identificada consiste en preparar con frecuencia adecuada pares cuyo error de Bell menor sea del orden del exceso de fidelidad. Las secciones 2--4 resuelven exactamente el problema de la \emph{forma} del par y el precio de obtener la forma extrema. Las secciones 5--6 estudian qué se puede recuperar después de una comparación fallida. Ninguna de estas cotas superiores restringe por sí sola una codificación óptica colectiva arbitraria.
+
+\pag{2. Un óptimo para cualquier instrumento local}
+Cada entrada es un par de qubits de masas de Bell $a_i\ge b_i\ge c_i\ge d_i>0$, con $x_i=2a_i-1>0$. Ordenamos las etiquetas mediante cambios locales de marco. Para cualquier resultado anunciado con salida de dos qubits se permite elegir un marco de Bell de salida y diagonalizar por azar bilateral en ese marco. Sean $F$ la mayor masa, $X=(2F-1)_+$, $q$ la suma de las dos menores y $m$ el doble de la menor. Sólo consideramos ramas con $X>0$ al formar cocientes. La fidelidad es el solapamiento con el proyector puro, sin raíz cuadrada.
+
+\textbf{Teorema 1.} Para cualquier instrumento LOCC sobre las $n$ entradas independientes,
+\begin{align}
+ \sup_{\text{instrumento y rama}}\left(1+\frac Xq\right)
+ &=\prod_{i=1}^n\left(1+\frac{x_i}{c_i+d_i}\right)
+ =\prod_{i=1}^n\frac{a_i-b_i}{c_i+d_i},                  \label{r2}\\
+ 1+\frac Xm&\le\prod_{i=1}^n\left(1+\frac{x_i}{2d_i}\right). \label{r1}
+\end{align}
+Si $c_i=d_i$ para todo $i$, también se alcanza \eqref{r1}. Las cotas superiores valen incluso para instrumentos separables. Entre los protocolos que cuentan únicamente resultados entrelazados que alcanzan \eqref{r2}, la mayor suma de los excesos ponderados por la probabilidad real es
+\begin{equation}
+ \max\sum_s p_s X_s=\prod_i(a_i-b_i)-\prod_i(c_i+d_i).
+ \label{media}
+\end{equation}
+Los resultados descartados aportan cero. Un instrumento LOCC finito alcanza \eqref{r2} y \eqref{media} simultáneamente. Una convención equivalente para denominadores nulos es multiplicar las desigualdades por $q$ o $m$ antes de evaluarlas.
+
+\textbf{Referencia separable.} Escribamos $\rho_i=(1-x_i)\sigma_i+x_i\Phi_i$, donde $\Phi_i$ es el proyector de mayor peso y $\sigma_i$ tiene masas $1/2,b_i/(1-x_i),c_i/(1-x_i),d_i/(1-x_i)$. Esta matriz es separable. En efecto, se expresa como mezcla de los tres puntos medios de las aristas que unen $\Phi_i$ con los otros proyectores de Bell, y cada punto medio es mezcla de dos productos. Al expandir $\bigotimes_i\rho_i$, un subconjunto $A$ de índices lleva proyectores perfectos y los demás llevan $\sigma_i$. El peso es $\omega_A=\prod_{i\in A}x_i\prod_{i\notin A}(1-x_i)$. Para un resultado aceptado, con objetivo $\Phi$ fijo, usaremos el contraste \emph{sin normalizar} $W_A=2p_A(\Phi)-p_A(\mathrm{resultado})$. En el producto de referencia $W_\varnothing\le0$.
+
+Para una sola copia, los cocientes se relacionan con los monótonos de Liang, Masanes y Doherty \cite{lmd}. En su notación, $1+X/q=E_2-1$ y $1+X/m=E_3/2$. Aquella clasificación considera transformaciones de un par. A continuación demostramos directamente las desigualdades de producto, su alcance operativo y el óptimo ponderado.
+
+\pag{3. Comparación con los errores de referencia}
+\textbf{Un mínimo de producto.} La mínima esperanza de $\sigma_i$ en un vector producto normalizado es $\mu_i=(c_i+d_i)/(2(1-x_i))$. Cada vector producto pone a lo sumo $1/2$ en cada etiqueta de Bell. La mitad de la suma de las dos masas menores se alcanza en un producto del subespacio que generan esas dos etiquetas.
+
+Para $\sigma_A=\bigotimes_{i\in A}\sigma_i$ el mínimo sobre el corte Alicia--Bob vale $\prod_{i\in A}\mu_i$, aun permitiendo entrelazar sitios dentro de un laboratorio. Para verlo, escribamos $\sigma_i$ como Choi normalizado de un canal de Pauli $D_i$. El mínimo de producto en dimensión local $d$ es $1/d$ veces el mínimo autovalor de salida del canal, minimizado sobre entradas. Aquí $D_i$ es de medición y preparación porque su Choi es separable: la descomposición separable, con una transposición en la entrada, proporciona el POVM y las preparaciones. Si $D_i(\tau)=\sum_j\Tr(M_j\tau)\eta_j$ y el canal restante tiene mínimo de salida $l$, entonces
+\[
+ (D_i\otimes D_{\rm resto})(\tau)
+   =\sum_j\eta_j\otimes D_{\rm resto}(\tau_j)
+   \ \ge\ lD_i(\tau_i)\otimes\Id,\qquad
+ \tau_j=\Tr_i[(M_j\otimes\Id)\tau].
+\]
+Por inducción se multiplican los mínimos. Las entradas producto que minimizan cada factor alcanzan la igualdad.
+
+\textbf{Una rama separable.} Refinemos en operadores de Kraus producto y descompongamos los sitios fuera de $A$ en productos puros de su referencia separable. Por linealidad basta trabajar condicionados a uno de estos términos, absorbiendo sus pesos al sumar. Si $k=|A|\ge1$, quedan dos mapas $C,D:\mathbb C^{2^k}\to\mathbb C^2$. Tomamos $\Phi_i$ en el marco canónico y ponemos $h=\sqrt{\det(CC^\dagger)\det(DD^\dagger)}$. El vector de salida en las etiquetas perfectas tiene matriz $CD^{\mathsf T}/\sqrt{2^k}$. Para valores singulares $s_1,s_2$ de esa matriz, el contraste frente a cualquier Bell es a lo sumo $(s_1+s_2)^2-(s_1^2+s_2^2)$. Por Cauchy--Schwarz sobre los menores de orden dos,
+\begin{equation}
+ W_A\le 2^{1-k}|\det(CD^{\mathsf T})|\le 2^{1-k}h . \label{det}
+\end{equation}
+En el producto de referencia, dos etiquetas cualesquiera del marco de salida forman el proyector sobre $|01\rangle,|10\rangle$ en bases locales adecuadas. Si $u_j,v_j$ son las filas de $C,D$ en esas bases, su masa conjunta sin normalizar $q_0$ satisface
+\[
+ q_0\ge\Big(\prod_{i\in A}\mu_i\Big)
+  (\|u_0\|^2\|v_1\|^2+\|u_1\|^2\|v_0\|^2)
+ \ge 2h\prod_{i\in A}\mu_i .
+\]
+Para una sola etiqueta de masa $r_0$ se usa $\sigma_A\ge\prod_{i\in A}[d_i/(1-x_i)]\Id$. La esperanza de $CC^\dagger\otimes DD^\dagger$ en cualquier Bell es al menos $h$, por la desigualdad traza--determinante para el producto de las matrices positivas de orden dos (con transposición y conjugación unitaria de una de ellas).
+
+\pag{4. Alcanzabilidad y coste de las ramas extremas}
+Al sumar sobre los términos que se refinaron, \eqref{det} y las dos cotas de error dan, con $q_0,r_0$ calculados en la misma referencia completa,
+\[
+ W_A\le q_0\prod_{i\in A}\frac{1-x_i}{c_i+d_i},\qquad
+ W_A\le 2r_0\prod_{i\in A}\frac{1-x_i}{2d_i}.
+\]
+Puesto que las masas de error reales dominan $\omega_\varnothing q_0,\omega_\varnothing r_0$, sumar con pesos $\omega_A$ sobre $A\ne\varnothing$ demuestra \eqref{r2} y \eqref{r1} en cualquier rama de exceso positivo.
+
+\textbf{El código que alcanza las cotas.} En cada sitio fijamos como etiquetas de bits iguales $a_i,b_i$. Proyectamos en ambos lados sobre $\{|0^n\rangle,|1^n\rangle\}$. Con
+\[
+ U=\prod_i\frac{a_i+b_i}{2},\quad V=\prod_i\frac{a_i-b_i}{2},\quad
+ L=\prod_i\frac{c_i+d_i}{2},\quad T=\prod_i\frac{c_i-d_i}{2},
+\]
+las cuatro masas sin normalizar son $U+V,U-V,L+T,L-T$. Esto se obtiene multiplicando los elementos de matriz en las cuatro palabras del código. El contraste es $2(V-L)>0$ y la suma de los dos errores del sector de bits desiguales es $2L$. Su cociente da exactamente \eqref{r2}; elegir las dos masas menores sólo podría aumentarlo y ya se probó la cota superior. Para $c_i=d_i$ se tiene $T=0$ y se alcanza también \eqref{r1}.
+
+\textbf{Todo el peso aprovechable en el óptimo.} Para cada rama que alcanza \eqref{r2}, se satura toda la cadena de desigualdades anterior, pues los pesos $\omega_A$ son estrictamente positivos. En particular, si $H$ suma los valores $h$ de los Kraus refinados para $A=[n]$, entonces $W_{[n]}=2^{1-n}H$, $q_0=2H\prod_i\mu_i$ y la masa conjunta de los dos errores reales es $\omega_\varnothing q_0$. El contraste real de esa rama es, por tanto,
+\[
+ W_{\rm real}= W_{[n]}\left[\prod_i(a_i-b_i)-\prod_i(c_i+d_i)\right].
+\]
+En las entradas perfectas, cada $W_{[n]}$ está acotado por la probabilidad del resultado correspondiente. Sumando sobre todos los éxitos se obtiene \eqref{media}. Para alcanzarlo, cada laboratorio mide el índice del subespacio $\{|w\rangle,|\bar w\rangle\}$ de su palabra binaria, y se quedan con las coincidencias. Hay $2^{n-1}$ coincidencias equiprobables por la simetría bilateral $X\otimes X$ en cada posición. Cada una aporta $2(V-L)$, como se requería. \fin
+
+\textbf{Escala cerca del umbral.} Para entradas isotrópicas con masas $(1+x)/2,(1-x)/6,(1-x)/6,(1-x)/6$, ambos factores de producto son $z=(1+2x)/(1-x)$. Para que alguna rama entrelazada tenga $m\le C X$ hacen falta exactamente $\lceil\ln(1+1/C)/\ln z\rceil$ entradas. Si se exige el máximo $1+X/q=z^n$, el mayor exceso total aprovechable es $3^{-n}[(1+2x)^n-(1-x)^n]$. Para $nx\to u\in(0,\infty)$ el corchete tiende a $e^{2u}-e^{-u}$. Una forma de error extrema tiene así un coste exponencial en ventaja media. Sigue abierta la relación óptima entre ambos criterios en el interior.
+
+\pag{5. Qué revela un síndrome previo}
+Sea $S\subset\F^{2n}$ el espacio isótropo de comprobaciones de Pauli independientes ya realizadas en ambos laboratorios. Se fija una rama del prefijo adaptativo. Alicia mide los operadores conjugados a los de Bob. La diferencia de los signos es $y\in S^*$, una forma lineal. Las fases de los representantes se eligen coherentemente en ambos lados. Para $T\subset[n]$, $S|_T$ es la proyección de sus filas sobre esas posiciones.
+
+\textbf{Criterio.} Sobre pares isotrópicos $\rho_x^{\otimes n}$, este prefijo admite una continuación LOCC fija y un resultado de probabilidad positiva en $x=0$ con $F(0)=1/2$ y $(2F)'(0)>0$ si y sólo si existe $T\ne\varnothing$ tal que
+\begin{align*}
+ &S|_T\text{ es isótropo},\qquad \dim(S|_T)<|T|,\\
+ &y(s)=0\quad\text{para toda fila }s\in S\text{ con soporte en }T.
+\end{align*}
+La isotropía se comprueba en álgebra lineal binaria. Para una base $s_j$ de $S$, basta exigir $H\mathbf 1_T=0$, donde $H_{(j,k),i}=[s_{ji},s_{ki}]$ es el producto simpléctico local. Como $S$ es isótropo, $S|_{T^c}$ también lo es.
+
+\textbf{Necesidad.} Refínese el resultado final en Kraus producto. En el borde separable cada contraste firmado es no positivo. Si su suma es cero y la derivada es positiva, algún término saturado tiene derivada positiva. Ambos mapas deben tener rango dos. La factorización de \cite[sec.~10]{dec} dice que sobre ciertos sitios $T$ los mapas son conjugados, de rango dos, y en los otros actúan dos funcionales escalares. En breve, en todo vector producto $z$ las columnas $\bar C z$ y $Dz$ son proporcionales, por igualdad en Cauchy--Schwarz en la descomposición separable de $\rho_0^{\otimes n}$. Al extraer los factores comunes de los dos polinomios multiafines quedan componentes coprimas compartidas. Sus variables ocupan $T$; las restantes aparecen sólo en los funcionales escalares.
+
+Los espacios fila de la rama están en los autoespacios ya medidos. Un producto de dos unitarios que actúa como escalar en un subespacio producto no nulo deja escalares sus dos restricciones en los respectivos factores. Luego las restricciones de las filas tienen un autoespacio común de dimensión al menos dos en $T$: conmutan y su rango binario es menor que $|T|$. Las filas soportadas en $T$ dan signos coincidentes al conjugar Alicia, por el factor común de rango dos.
+
+\textbf{Suficiencia.} Se miden por separado las restricciones en $T$ y en $T^c$. Para los resultados locales de Alicia fijemos una extensión compatible de sus signos. Podemos tomar los de Bob iguales en $T$ y elegir sus diferencias en $T^c$, ya que $y$ se anula en el núcleo de $s\mapsto s|_{T^c}$. Se completa la proyección sobre $T$ a un código común de dimensión dos y el complemento a un producto entre laboratorios de proyectores locales de rango uno. El soporte pleno del borde da probabilidad positiva. Para el mapa común $K$ sobre $T$, el contraste de cada inserción perfecta individual es no negativo: condicionados a los vectores producto $z$ de los demás sitios, la matriz de salida es $LL^\dagger/\sqrt2$ salvo conjugación, con $L=K_i(z)$. El contraste vale $|\det L|^2$. Alguno de estos determinantes es no nulo en un conjunto de medida positiva; si todos se anularan idénticamente, el cociente racional de las dos componentes de $Kz$ sería independiente de cada coordenada de $(\mathbb P^1)^{|T|}$ y por tanto constante, contradiciendo el rango dos. Las inserciones en el complemento tienen contraste cero. Al derivar la mezcla de etiquetas perfectas y referencias se obtiene la pendiente positiva. \fin
+
+\pag{6. Dos pruebas del criterio en bloques crecientes}
+\textbf{Comprobaciones entrecruzadas.} Tomemos una cuadrícula $\ell\times\ell$ y un sitio adicional compartido. Medimos un $X$ colectivo por fila y un $Z$ colectivo por columna, incluyendo el sitio compartido en cada medición. Cada fila y columna coinciden en dos posiciones; los $2\ell$ generadores conmutan y son independientes. Quedan $(\ell-1)^2$ pares lógicos. Cada fila de $H$ exige que la indicadora de su celda sea la del sitio compartido. Para $\ell\ge2$, sólo el conjunto total puede estar activo. Todo síndrome no nulo impide así una rama de exceso lineal que sature el borde, incluso con una continuación local arbitraria que opere conjuntamente sobre los pares lógicos.
+
+Con $n=\ell^2+1$, al umbral la probabilidad del único síndrome elegible vale
+\[
+ \Pr_0(y=0)=2^{-2\ell}\sum_{s\in S}3^{-w(s)}
+           =2^{-2\ell}(1+o(1)).
+\]
+En efecto, una selección de $u$ filas y $v$ columnas ocupa al menos $\ell(u+v)/2$ celdas, y la suma de los términos no triviales está acotada por $(1+3^{-\ell/2})^{2\ell}-1$. La derivada de la masa de Bell útil promediada sobre todas las ramas saturadas es a lo sumo $n\Pr_0(y=0)$, puesto que el valor absoluto de la puntuación logarítmica de cada palabra de entrada no excede $n$ en el borde. Sin embargo, la información de Fisher de síndrome y registro lógico es $n-o(1)$. La cota por enumerador de pesos \cite[sec.~6]{reagr} da una pérdida a lo sumo $\sum_{s\ne0}2w(s) B^{w(s)-1}/\sqrt{12}$ con $B=1/\sqrt3+1/3<1$. Es a lo sumo $(2n/(B\sqrt{12}))[(1+B^{\ell/2})^{2\ell}-1]=o(1)$. La pendiente y la información de Fisher miden propiedades distintas del registro.
+
+\textbf{Recuperar un bloque tras dos signos globales.} En $2m$ sitios se miden en ambos lados $X^{\otimes 2m}$ y $Z^{\otimes 2m}$. Se agrupan los sitios en $m$ celdas de dos. Desde el extremo final, mientras el síndrome restante sea distinto de cero, se miden localmente $XX,ZZ$ en la última celda, se descarta y se resta su síndrome. Son medidas conmutantes con las globales. Condicionados a los signos individuales, los $2k$ sitios restantes quedan exactamente en la proyección de coincidencia de sus dos paridades, con los autoespacios locales conocidos. Para $k\ge2$ restan $2k-2$ pares lógicos.
+
+Sea $\alpha=(1+2x)/3$ y $r=(1-\alpha^2)/4$. Las diferencias de signos por celda, si se leen todas, son independientes en $\F^2$ con ley $(1-3r,r,r,r)$. El proceso conserva las primeras $K$ celdas, donde $K$ es la última visita a cero de las sumas parciales entre 0 y $m$. Por independencia de los incrementos y por la transformada de Fourier de su ley,
+\[
+ \Pr(K=k)=\tfrac14(1+3\alpha^{2k})d_{m-k},\qquad
+ d_0=1,\quad d_j=3r(1-r)^{j-1}\ (j\ge1).
+\]
+Desde un estado no nulo la probabilidad de volver a cero en el siguiente paso es $r$. De aquí y de la suma geométrica se deduce $\E(m-K)\to3/(4r)$ a $x<1$ fijo. En el borde el coste medio tiende a $27/8$ celdas. Se recupera un registro lógico grande con coincidencia, todavía pendiente de destilar. En cuatro sitios el síndrome no nulo imposibilita una salida tangente: un conjunto propio con restricciones conmutantes tiene tamaño dos y rango dos.
+
+\pag{6.1. Un umbral para las comprobaciones aleatorias}
+Escójase uniformemente un espacio isótropo $S\subset\F^{2n}$ de dimensión $m=\lfloor\gamma\sqrt n\rfloor$, con $\gamma>0$ fijo. Con probabilidad tendente a uno rige el siguiente cambio de comportamiento.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Si $\gamma<\sqrt2$, \emph{todos} los síndromes admiten una continuación con $F(0)=1/2$, probabilidad positiva en cero y pendiente positiva, en el sentido de la sección 5.
+\item Si $\gamma>\sqrt2$, sólo el síndrome cero admite tal continuación. En todas las ramas saturadas de rango dos el conjunto activo es $[n]$. La probabilidad total de estas ramas, para cualquier continuación física y a cualquier $0\le x<1$, es a lo sumo $2[(2+x)/3]^n$.
+\end{itemize}
+Las afirmaciones se refieren a la existencia de ramas saturadas. El primer régimen deja pendiente la probabilidad y calidad simultáneas. El segundo permite aún que una continuación útil a $x>0$ parta de una fidelidad estrictamente menor que $1/2$ en el borde.
+
+\textbf{Por debajo del umbral.} La matriz $H$ de la sección 5 tiene $h=\binom m2$ filas y la palabra de unos está en su núcleo. Hay al menos $2^{n-h}$ palabras en ese núcleo. Para $\gamma<\sqrt2$ son exponencialmente más que $2\sum_{j=0}^m\binom nj=2^{o(n)}$. Alguna palabra y su complemento tienen ambos peso mayor que $m$; elijamos la menor, de soporte $T$ y $|T|\le n/2$. Con alta probabilidad toda fila no nula de $S$ tiene peso mayor que $n/2$. En efecto, una combinación no nula de una base uniforme es uniforme en las $4^n-1$ palabras no triviales por transitividad simpléctica; el peso es binomial $(n,3/4)$ condicionado a ser positivo. Una unión sobre $2^m-1$ combinaciones conserva una cola exponencial. Entonces ninguna fila no nula está soportada en $T$ y $\dim(S|_T)\le m<|T|$. El mismo $T$ sirve en el criterio para todo $y$.
+
+\textbf{Por encima del umbral.} Genérense $m$ filas binarias independientes antes de imponer conmutación y rango. Por sitio hay dos columnas uniformes $u_i,v_i\in\F^m$, independientes, y la columna de $H$ es $u_i\wedge v_i\in\F^h$. Sea $P_j$ la probabilidad de que $j$ columnas sumen cero. Para una forma alternante $A$ su coeficiente de Fourier en un sitio es $\E(-1)^{u^{\mathsf T}Av}=2^{-\operatorname{rg} A}$. Luego $P_j=2^{-h}\sum_A2^{-j\operatorname{rg}A}$ es decreciente. En $j$ sitios, si las filas conmutan están contenidas en algún lagrangiano. Hay $\prod_{d=1}^j(2^d+1)$ de éstos, contando pares de un lagrangiano y un vector no nulo por inducción en $v^\perp/\langle v\rangle$. En consecuencia, con una constante absoluta $K$,
+\[
+ P_j\le K2^{-mj+j(j+1)/2},\qquad P_m\le K2^{-h}.
+\]
+La probabilidad de que las $m$ filas originales sean independientes y conmuten es exactamente $2^{-h}\prod_{j=0}^{m-1}(1-2^{2j-2n})$, eligiéndolas en orden en el ortogonal del espacio previo y fuera de éste. Condicionadas así generan el espacio uniforme buscado. Para un conjunto propio de tamaño $j\le n/2$, la probabilidad anterior a condicionar de que ambas partes sean isótropas es $P_jP_{n-j}$. Como $P_{n-j}\le P_m$, la suma condicional de las probabilidades de cortes propios es a lo sumo una constante por
+\[
+ (1+2^{-(m-1)/2})^n-1 + 2^{n-h}.
+\]
+Se usó la primera cota de $P_j$ para $j<m$ y la de $P_m$ para $j\ge m$. La expresión tiende a cero cuando $\gamma>\sqrt2$. Así el único soporte activo posible es el total, y el criterio requiere $y=0$.
+
+\pag{6.2. Qué conserva el registro a ambos lados del umbral}
+En el régimen rígido, toda rama de rango dos que satura el borde tiene operadores de Kraus proporcionales a $\bar K_s\otimes K_s$ sobre las $n$ entradas, por la sección 5. Absorbamos su constante en $d_s\ge0$ y pongamos $M_s=K_s^\dagger K_s$. La suma de efectos es menor o igual que la identidad. Evaluada en el par ideal de dimensión $2^n$, da $\sum_s d_s\Tr M_s^2\le2^n$. El canal de Pauli asociado a $\rho_x$ es el despolarizante $D_\alpha$ de parámetro $\alpha=(1+2x)/3$. Para cada matriz $M\ge0$,
+\[
+ \|D_\alpha^{\otimes n}(M)\|_\infty\le[(1+\alpha)/2]^n\Tr M.
+\]
+Se expande cada canal como mezcla de la identidad y la sustitución por $\Id/2$. Cada traza parcial positiva tiene norma a lo sumo su traza. Como $\operatorname{rg}M_s\le2$, $(\Tr M_s)^2\le2\Tr M_s^2$. Sumando las probabilidades reales, tal como en \cite[sec.~10]{dec}, se obtiene
+\[
+ \sum_s 2^{-n}d_s\Tr[M_sD_\alpha^{\otimes n}(M_s)]
+ \le 2[(2+x)/3]^n.
+\]
+El mismo argumento mejora a $2n(2/3)^n$ el límite de la derivada media útil en la cuadrícula de la sección 6. La cota es uniforme sobre los instrumentos posteriores a esas comprobaciones y la familia de resultados retenidos.
+
+\textbf{El contraste con la información disponible.} En \emph{ambos} regímenes, la cota de distancia mínima de la sección 6.1 da, con probabilidad tendente a uno,
+\[
+ \Pr_0(y=0)=2^{-m}(1+o(1)),\qquad \mathcal I_{\rm salida}=n-o(1).
+\]
+En efecto, hay a lo sumo $2^m-1$ palabras no triviales, todas de peso superior a $n/2$. En las dos estimaciones de la sección 6 sus contribuciones totales son, respectivamente, a lo sumo $2^m3^{-n/2}$ dentro del paréntesis y $O(n2^m B^{n/2})$ en la pérdida de información. Para $\gamma>\sqrt2$, incluso en la ventana $x=u/\sqrt n$ con $u$ fijo el peso de las ramas saturadas de rango dos es exponencialmente pequeño. Así se excluye esa ruta de destilación para casi todo prefijo aleatorio de ese tamaño, aunque el registro conserve prácticamente toda la información de Fisher. La ley en el punto crítico $\gamma=\sqrt2$ y la eficiencia ponderada de las continuaciones para $\gamma<\sqrt2$ quedan sin determinar.
+
+\textbf{Antecedente geométrico.} Makuta y Augusiak identificaron $\operatorname{rg}H=n-1$ con el entrelazamiento genuino del subespacio estabilizador en todos los cortes, y obtuvieron el mínimo realizable de generadores $\lceil(1+\sqrt{8n-7})/2\rceil$ \cite[teoremas 2--3 y construcción]{makuta}. Así, la escala determinista $\sqrt{2n}$ ya está en la literatura. La sección 6.1 calcula el comportamiento de un subespacio elegido uniformemente y la sección 5 incorpora los signos y el rango del registro que exige la destilación entre laboratorios.
+
+\textbf{Cómo usar el régimen inferior.} El protocolo puede elegir, después del síndrome, entre varios soportes del núcleo de $H$, extender las comprobaciones por separado en cada parte y guardar los pares lógicos elegidos. Para llegar a la capacidad se necesita un contraste ponderado que permanezca positivo al tomar $x=u/\sqrt n$. La sección 9 da un criterio cuantitativo.
+
+
+\pag{6.3. Todos los signos pueden servir y su peso desaparecer}
+Sea $J=\ker H$ y $r(x)=(2+x)/3$. El resultado anterior sobre un soporte fijo se extiende a cualquier $T$: se contrae el efecto de cada rama de ese soporte con la entrada real del complemento. Queda $d_s\bar M_s\otimes M_s$ sobre $T$ y la suma sigue acotada por la identidad \cite[sec.~6]{ventana}. Por la misma demostración, la probabilidad de \emph{todas} las ramas saturadas de rango dos de cualquier continuación, agrupadas por su soporte activo mínimo, obedece
+\begin{equation}
+ p_{\rm sat}(x)\le 2\sum_{v\in J,\ v\ne0}r(x)^{|v|}.              \label{kernel}
+\end{equation}
+En particular, para cualquier constante fija
+\[
+ \sqrt{\,2\log_2(5/3)\,}<\gamma<\sqrt2
+       \qquad (\text{extremos aproximadamente }1.21406,\ 1.41421),
+\]
+con probabilidad tendente a uno sobre el prefijo \emph{cada signo admite una rama de pendiente positiva} y, simultáneamente, la probabilidad total asignable a todas esas ramas es $\le e^{-c_\gamma n}$. Vale uniformemente para $0\le x\le x_\gamma$ con $x_\gamma>0$ pequeño fijo, de modo que incluye la ventana $x=u/\sqrt n$. El umbral inferior mostrado es suficiente para esta cota.
+
+En efecto, en la sección 6.1 ya se acotó por $o(1)$ la probabilidad de cualquier máscara de peso entre 1 y $m-1$, y por complementariedad se excluyen también los pesos entre $n-m+1$ y $n-1$. Para $m\le j\le n-m$, $P_jP_{n-j}$ dividido por la probabilidad de la condición original es a lo sumo $C2^{-h}$. El valor esperado de la suma de \eqref{kernel} sobre esos pesos es a lo sumo $C2^{-h}(1+r(x))^n$. Elíjase $x_\gamma$ pequeño de modo que $\log_2(1+r(x_\gamma))<\gamma^2/2$. La media es exponencialmente pequeña y Markov da la misma propiedad con un exponente algo menor, con alta probabilidad. Falta sólo la palabra total, cuya contribución también decae exponencialmente. Se aplica la cota uniforme en $x$ por monotonía. Para $\gamma<\sqrt2$, la primera parte de la sección 6.1 asegura la existencia en cada síndrome.
+
+Más generalmente, para cada $0<\gamma<\sqrt2$ y cada $0<\eta<1/2$ con entropía binaria $h_2(\eta)<\gamma^2/2$, todo soporte activo no vacío tiene más de $\eta n$ sitios con alta probabilidad. Para $j<m$ se usa la exclusión anterior y para $m\le j\le\eta n$ basta sumar $C2^{-h}\binom nj$. Así la geometría de un prefijo con $O(\sqrt n)$ comprobaciones puede forzar que cada salida saturada actúe coherentemente sobre una fracción de las entradas. Este límite permite tanto elecciones de soporte adaptativas como instrumentos finales fuera de los circuitos de Clifford.
+
+\pag{6.4. Recuperar las entradas en la ventana crítica}
+¿Implica la pérdida exponencial de las ramas saturadas una pérdida operacional semejante? Para los mismos prefijos aleatorios hay una recuperación que conserva casi todas las entradas a distancia de traza exponencialmente pequeña. Con $m=\lfloor\gamma\sqrt n\rfloor$, cualquier $K>1/[1-h_2(1/3)]$, $t=\lceil Km\rceil$ y probabilidad tendente a uno sobre $S$, existe una LOCC con salida $\tau_x$ que satisface, uniformemente para $0\le x<1$,
+\begin{equation}
+ \tfrac12\|\tau_x-\rho_x^{\otimes(n-t)}\|_1\le e^{-c_K m}.
+                                                               \label{recupe}
+\end{equation}
+Se promedian los signos del prefijo. La estimación controla el registro completo conservado. Su prueba adapta la corrección de una traslación de Pauli en \cite{finita} al caso de un número sublineal de comprobaciones.
+
+Al olvidar los resultados de las dos mediciones locales, el estado es una mezcla de aplicar Paulis independientes y uniformes de $S$ en cada lado. En una entrada diagonal en Bell esto equivale exactamente a un solo desplazamiento uniforme $R\in S$ en Bob. Se eligen de antemano $t$ sitios y se miden en $Z$ en ambos lados. Las diferencias observadas son $a(R)+e$, donde $a(R)$ son los $t$ bits de cambio de $R$ y los bits de $e$ son independientes de parámetro $(1-x)/3$. Se estima $R$ por mínima distancia y se corrige su desplazamiento en los sitios restantes.
+
+Para el valor de ruido $p=1/3$, considérese el suceso de que algún otro índice sea al menos tan cercano como el verdadero. Por linealidad basta transmitir cero. Para cada palabra no nula de una base aleatoria de $S$ (o cualquier combinación fija no trivial), la proyección a los $t$ bits está dominada por $(1-4^{-n})^{-1}$ veces la ley uniforme. Es independiente del error en la evaluación conjunta sobre códigos y ruido. Elíjase $\epsilon>0$ con $p+\epsilon<1/2$ y $K[1-h_2(p+\epsilon)]>1$. Una unión sobre índices después de acotar el peso del ruido da
+\[
+ \E_S\Pr_p(\text{competidor})\le e^{-2t\epsilon^2}
+  +\frac{2^m-1}{1-4^{-n}}\,
+        2^{-t[1-h_2(p+\epsilon)]}.
+\]
+Markov da una cota exponencial fuera de un conjunto de prefijos de probabilidad exponencialmente pequeña. Para cada código fijado el suceso de competidor es creciente en los bits de error: en la máscara de diferencia han de estar erradas al menos la mitad de las posiciones. El mismo límite vale para todos los ruidos menores. Condicionado a la identificación correcta, los sitios conservados tienen exactamente la ley producto original, pues el éxito sólo depende de $R$ y de los errores sacrificados. Esto prueba \eqref{recupe}. Para recuperar el índice uniforme por estas lecturas en el borde, Fano da además $m(1-o(1))\le t[1-h_2(1/3)]$ si el error tiende a cero.
+
+La misma elección de $S$ cumple las secciones 6.1--6.3 y \eqref{recupe} con alta probabilidad. Por contractividad, el error en todo contraste de Bell acotado por uno al aplicar un protocolo posterior es a lo sumo $2e^{-c_K m}$. Se sacrifican sólo $O(\sqrt n)$ pares, incluso en prefijos en los que las ramas saturadas de rango dos son exponencialmente raras.
+
+
+\pag{7. Un protocolo con división y reagrupación}
+Un tipo $z=(z_X,z_Z,z_Y)$ ordenado, de suma uno, tiene masas $((1+t)/2,(1-t)z/2)$ con $t>0$. En la raíz se toman $n$ copias iguales y se comparan los signos locales de $X^{\otimes n}$. A exceso nulo,
+\[
+ p_{n,b}=\big(1+(-1)^b z_X^n\big)/2,\qquad b\in\{0,1\};
+\]
+a exceso $t$ se reemplaza $z_X$ por $t+(1-t)z_X$. Cada historia elige medir nuevos Paulis, unir dos registros de dos pares de la misma historia, o separar en $i+j=n$. Para separar se mide $X^{\otimes i}$ en la primera parte. El signo en la otra se deduce del signo total. Condicionando a estos resultados locales se obtiene exactamente el producto de dos proyecciones en las partes: el proyector de la paridad total multiplicado por el de la primera es el producto de los dos proyectores individuales. Se pueden procesar las dos salidas.
+
+Si $C_{k,a}$ es el vector de números de salidas por bloque completo que proceden de la rama $a$ (incluye su probabilidad), la contribución después de separar obedece
+\[
+ C_{n,b}=\sum_{a=0}^1
+  \{p_{j,a\oplus b} C_{i,a}+p_{i,a} C_{j,a\oplus b}\}.
+\]
+Se divide por $n$ para contar rendimientos por entrada física. Cuando se juntan registros de igual historia de frecuencia $h$, se contabilizan $h/2$ uniones por bloque anterior en el límite de muchos bloques; la distribución de los dos registros normalizados es el producto. El verificador realiza ambos cómputos por separado. Los prefijos y las ramas de reagrupación son árboles finitos indicados en el certificado.
+
+Una hoja retenida tiene rendimiento $c_\ell(t)$, exceso nativo $t_\ell(t)$ y proporciones de error ordenadas $w(t)$. Se exige $t_\ell(0)=0$, $t_\ell'(0)>0$. Para pasar al tipo $z'$ se usa el factor constante
+\[
+ \lambda=\frac{999999}{1000000}
+ \min\!\left\{1,\frac{z'_1}{w_1(0)},\frac{z'_1+z'_2}{w_1(0)+w_2(0)}\right\}.
+\]
+Permutaciones bilaterales de las etiquetas de error e inserción aleatoria de un par separable en el borde dan exactamente el tipo $z'$ al exceso $u_\ell(t)=\lambda t_\ell(t)$. Las sumas parciales ordenadas de $z'$ dominan estrictamente las de $\lambda w(0)$ y la holgura persiste cerca de cero \cite[sec.~3]{reagr}. Se conservan las hojas distintas al ejecutar el protocolo, aun si al calcular su matriz coinciden sus primeras derivadas.
+
+Sea $M(s)_{ij}=\sum_{\ell:i\to j}c_\ell(0)g_\ell^s$, $g_\ell=u'_\ell(0)$. Los 58 tipos usan 2, 4 o 6 entradas en la raíz. Hay 371 transiciones con multiplicidades ya reunidas por forma y ganancia. Todas tienen $g_\ell>1.26408$ y el grafo es fuertemente conexo. El certificado con pesos enteros da
+\begin{equation}
+ \frac{122892559}{2^{25}}<\sn<\frac{122892564}{2^{25}},
+ \qquad \rho(M(\sn))=1 .                               \label{enc}
+\end{equation}
+Se comprueban las dos desigualdades de Collatz--Wielandt con raíces cuadradas enteras y redondeo racional exterior. La mayor razón de filas al exponente inferior es menor que $0.999999974$; la menor al superior excede $1.000000034$. La positividad de todas las ganancias logarítmicas asegura la unicidad de la raíz.
+
+\pag{8. Del exponente de la matriz a los usos del canal}
+\textbf{Tasa asintótica.} Sea $M(\sn)v=v$ con $v_i>0$. Cada rama retenida cumple $c_\ell(t)=c_\ell(0)+O(t)$ y $u_\ell(t)=g_\ell t+O(t^2)$; las constantes son uniformes por finitud y soporte pleno. Para $L$ suficientemente grande y $t$ pequeño, el valor $V_i(t)=v_it^{\sn}e^{Lt}$ satisface
+\[
+ \sum_\ell c_\ell(t)V_{j(\ell)}(u_\ell(t))\ge V_i(t).
+\]
+En efecto, antes del factor exponencial el cociente es $1+O(t)$; en cada hoja $u_\ell(t)-t\ge\epsilon t$ para una misma $\epsilon>0$. Se repite el movimiento hasta cruzar un exceso pequeño fijo. Para $t$ inicial fijo la profundidad es finita y las frecuencias convergen por la ley de los grandes números, también en cada colección que espera compañeros. En la separación se condiciona a los signos de las dos partes, después de lo cual son independientes. La inducción desde las hojas, que tienen una tasa fija positiva por recurrencia y \emph{hashing} \cite{bdsw}, da rendimiento $\ge c_0t^{\sn}$.
+
+En el canal se envía la mitad óptica de $(|0\rangle|10\rangle+|1\rangle|01\rangle)/\sqrt2$ por dos usos. Bob aplica pérdida local $1/2$ y proyecta sobre un fotón sin medir el modo. La frecuencia tiende a $8/27$ por intento y el exceso del par isotropizado es $\delta(3-\delta)/[2(3-3\delta+\delta^2)]\sim\delta/2$ \cite{reagr,finita}. El tipo inicial $(0.188,0.234,0.578)$ se prepara a la mitad de ese exceso, por la misma conversión de sumas parciales. Se obtiene \eqref{cap}.
+
+\textbf{Un bloque con un número prefijado de transmisiones.} La estimación de concentración de \cite[secs.~3--5]{finita} se extiende al movimiento con división. Explicamos el paso distinto. Para $0<x\le y$ pequeños se redondea cada exceso al nivel $Ay/\lceil Ay/u\rceil$. En un nodo interno que consume $k$ registros se asigna el valor
+\[
+ a_h=-\frac1{\theta k}\ln\E\exp\!\left(-\theta\sum_{j\in\text{salidas}} a_j\right).
+\]
+Al separar se usa la distribución \emph{conjunta} de los dos signos y se suman los valores de las dos partes. En las hojas el valor es $v_i(t/y)^{\sn}e^{Lt/y}$. La profundidad y el número de hijos son acotados. Por inducción hacia atrás la suma dentro del logaritmo está en $[0,K(t/y)^{\sn}]$ por generación, con una constante uniforme. Por la cota de la varianza, el error frente a su media es $O(\theta(t/y)^{2\sn})$. Al sumar en los nodos sigue siendo del mismo orden. La media lineal de la raíz usa precisamente los $c_\ell(t)$ de la sección 7. El aumento exponencial supera el redondeo y los términos $O(t)$ por al menos $c(t/y)^{\sn+1}$ al elegir $A,L$ grandes. Para $\theta$ pequeño absorbe el error, pues $\sn>1$. Los restos de cada nodo y nivel tienen número acotado y valor total $O(\sum_{k>A}(A/k)^{\sn})=O(1)$. La desigualdad exponencial de Markov de \cite[sec.~4]{finita} da, de $N$ entradas, $M$ pares isotrópicos independientes de exceso $y$ con probabilidad $\ge1-e^{-cN(x/y)^{\sn}}$ si $N(x/y)^{\sn}\ge C(M+1)$. La independencia condicionada se conserva porque las mediciones de división se refinan en ambos signos.
+
+El filtro de dimensión $2^M$ de \cite[sec.~5]{finita} usa $M=\lceil\ln16/\ln(1+y)\rceil$, da fidelidad superior a $0.9$ y probabilidad $\ge e^{-C/y}$. Con $N\asymp\delta^{-2}$ y $y$ un múltiplo pequeño de $(Nx^{\sn})^{1/(\sn-1)}$, resulta $p\ge\exp[-C\delta^{-\ns}]$, $\ns=(\sn-2)/(\sn-1)\simeq0.624411$. Una probabilidad uniformemente positiva en ese presupuesto bastaría para la conjetura.
+
+\pag{9. Frecuencia, ventaja y una condición aún abierta}
+\textbf{Una cota fuera del máximo.} Fíjese un conjunto de resultados aceptados; en cada uno se eligen su objetivo y los dos errores de interés. Sean $W$ su contraste total y $q_{\rm tot}$ la masa total de esos errores, ambos ponderados por las probabilidades de los resultados. Pongamos $w_0=\prod_i(1-x_i)$. Para cualquier LOCC,
+\begin{equation}
+ W\le\sum_{A\ne\varnothing}\omega_A
+ \min\!\left\{1,\frac{q_{\rm tot}}{w_0}
+               \prod_{i\in A}\frac{1-x_i}{c_i+d_i}\right\}. \label{interior}
+\end{equation}
+En efecto, se suman primero los contrastes de las ramas para cada $A$. La masa de error agregada de referencia es a lo sumo $q_{\rm tot}/w_0$ y la probabilidad agregada condicional a las etiquetas $A$ es a lo sumo uno. La referencia tiene contraste no positivo. Ambas desigualdades se pueden imponer simultáneamente para cada $A$. El lado derecho es una envolvente cóncava lineal por tramos.
+
+Para $0\le q_{\rm tot}\le\prod_i(c_i+d_i)$ la fórmula es exacta: la rama de repetición completa alcanza el extremo derecho y sortear si se ejecuta interpola el segmento. Para errores mayores, una región alcanzable se obtiene al sortear un subconjunto no vacío $J$ antes de aplicar la repetición. Incluye la envolvente convexa del origen y los puntos
+\[
+  (q_{\rm tot},W)=\left(\prod_{i\in J}(c_i+d_i),\
+       \prod_{i\in J}(a_i-b_i)-\prod_{i\in J}(c_i+d_i)\right).
+\]
+La frontera completa después del primer segmento sigue sin identificarse. Una tarea concreta es acotar o alcanzar $\sum_s p_s X_s^2$ al imponer $m_s\le C X_s$ en bloques crecientes. En la escala crítica interesa que pueda mantenerse por encima de una constante. Al dividir entre los usos y repetir los bloques, una garantía así implica éxito de fidelidad fija con frecuencia fija: se separan las ramas con $X_s$ inferior a un umbral pequeño, que por sí solas aportan como máximo el cuadrado del umbral.
+
+\textbf{Un par perfecto en un lugar desconocido.} Si se sustituye una de las $n$ entradas de borde, elegida uniformemente, por $\Phi$, el contraste de un test con media cero en el borde es exactamente $1/n$ de la derivada en el borde del mismo test sobre $\rho_x^{\otimes n}$. Esto se ve derivando $\rho_x=(1-x)\sigma+x\Phi$. La sección 8 con $M=1$ e $y=\min(y_0,a n^{1/\sn}x)$, para $a>0$ pequeño, produce un contraste $\ge c y$ con el signo de éxito. Para $n$ fijo los Clifford, paridades y preparaciones clásicas se reducen a una mezcla de políticas de Pauli de un menú finito \cite[sec.~8.8]{finita}. Conservar el azar y elegir la mejor corrección sólo mejora el contraste positivo con bandera. Un test con déficit estricto en el borde no gana para $x$ arbitrariamente pequeño en ese menú finito. Dividir por $x$ y tomar $x\downarrow0$ da por tanto un test saturado con contraste $\ge c n^{-1+1/\sn}$ en la inserción. Los $n$ pequeños se absorben en la constante usando un solo par.
+
+El exponente de decrecimiento obtenido es $1-1/\sn\simeq0.72696$. Como se demuestra en \cite[secs.~7--8]{ventana}, llegar a $c/\sqrt n$ en todos los tamaños diádicos grandes implicaría \eqref{cap} con exponente dos. Es una condición suficiente sobre un instrumento realizable. Una prueba alternativa podría actuar directamente sobre las señales ópticas.
+
+\pag{9.1. La saturación exacta no es estable en bloques grandes}
+Fijemos un prefijo del intervalo de la sección 6.3 con las propiedades allí demostradas y las de la sección 6.4. Sobre los $n-t$ pares que se pueden recuperar, elijamos un test crudo con media cero en el borde y derivada $B_{n-t}$, el óptimo de primer orden de las políticas de Pauli de \cite{ventana}. Denotemos por $V$ el contraste del test sobre las entradas originales y por $V'$ el que se obtiene tras el prefijo y su corrección. En particular, ambas variables están entre $-1$ y $1$. Sea $\varepsilon\le e^{-c_K m}$ la cota para la probabilidad de error de decodificación.
+
+Una sola estimación de este error controla también la derivada. Acoplemos los dos experimentos usando la misma palabra de Bell original y la misma aleatorización independiente de las pruebas finales. Cuando se decodifica correctamente la traslación, los estados finales de entrada al test coinciden. Se puede tomar $|V'-V|\le2\mathbf1_{\rm error}$ (también basta usar las medias condicionales del test). El procedimiento de decisión se mantiene fijo al variar $x$. Al derivar en el borde, la puntuación de la palabra completa es $L=\sum_{i=1}^n(2\mathbf1_{\{e_i=I\}}-1)$, con $\E_0L^2=n$. Por Cauchy--Schwarz,
+\[
+  -2\varepsilon\le\E_0 V'\le0,\qquad
+  \left|\left.\frac{\rd}{\rd x}\E_x V'\right|_{x=0}-B_{n-t}\right|
+  =|\E_0[(V'-V)L]|\le2\sqrt{n\varepsilon}.
+\]
+La primera cota superior se cumple porque la entrada en el borde es separable y el test es un contraste de Bell con bandera. El resultado vale para cualquier test crudo centrado, sustituyendo $B_{n-t}$ por su propia derivada.
+
+Para los mismos prefijos, si se impone media \emph{exactamente} cero en el borde, toda rama retenida satura individualmente. Las de rango uno tienen derivada nula y la suma de las probabilidades de las otras es $O(e^{-c_\gamma n})$. Como $|L|\le n$, la derivada es a lo sumo $O(ne^{-c_\gamma n})$. Por otro lado, el test construido tiene derivada al menos $c(n-t)^{1/\sn}-2\sqrt{n\varepsilon}$ con un déficit a lo sumo $2\varepsilon$. Así el paso de saturación exacta a un déficit exponencialmente pequeño en $\sqrt n$ cambia de manera demostrable el orden de la mejor pendiente.
+
+A ruido real $x=u/\sqrt n$, $u>0$ fijo, la amplificación de la sección 8 aplicada con $M=1$ a la salida recuperada da
+\[
+  \sup_{\rm continuación}\E_x W
+       \ \ge\ c_u n^{-(1/2-1/\sn)}-2e^{-c_K m}.
+\]
+En efecto, sobre entradas crudas el exceso producido con probabilidad fija puede tomarse igual a un múltiplo pequeño de $(n-t)^{1/\sn}x$; la distancia de traza acota el cambio en el contraste con bandera. Esta cota es polinómica y supera el techo exponencial de todas las continuaciones exactamente saturadas en este ejemplo. Para resolver la conjetura por esta vía aún haría falta una cota inferior positiva uniforme en $n$. El ejemplo muestra por qué esa búsqueda debe conservar las ramas con pequeños déficits al evaluar el umbral.
+
+\pag{10. Controles y fuentes}
+\begingroup\small\setlength{\parskip}{3pt}
+\texttt{verificar-recuperacion.py} reconstruye las probabilidades y derivadas desde las palabras de Pauli, comprueba los 371 destinos y la conexidad desde cada vértice, y certifica \eqref{enc} por desigualdades racionales estrictas. Usa los dos verificadores anteriores incluidos en el expediente. La búsqueda del catálogo usó puntuaciones numéricas; el protocolo se define por el archivo de decisiones entero y la certificación es independiente de esa búsqueda.
+
+\texttt{contraste-recuperacion.py} enumera 340 productos de entradas y las cuatro masas del código de repetición. Contrasta el criterio de la sección 5 enumerando todas las terminaciones con un par lógico en 1\,419 casos de prefijo y síndrome hasta tres pares. También recalcula 27 leyes completas de visitas a cero. La opción \texttt{--hilbert} contrasta las dos cotas de error en 144 filtros complejos, 97 de exceso positivo en la ejecución con semilla fijada. Son contrastes finitos; la justificación para tamaños arbitrarios está en las secciones 2--6.
+
+\texttt{contraste-prefijos.py} verifica por conteo 1\,098 coeficientes de Fourier locales, contrasta la convolución para siete longitudes y comprueba seis correcciones con errores racionales. También calcula el rango binario de $H$ en 36 prefijos muestreados con 64 a 512 sitios. El umbral en $\sqrt2$ se obtiene por la demostración asintótica de la sección 6.1.
+
+\texttt{RecuperacionYErrores.lean} formaliza seis identidades escalares de repetición, isotropía y división de signos, con Lean 4.20.0 y Mathlib. Las pruebas de operadores, concentración y capacidad están en el texto. Para optimización en entradas finitas, protocolos adaptativos y cotas ópticas relacionadas, véanse \cite{rozk,adapt,term}. La prioridad bibliográfica de los enunciados multicopia queda pendiente de revisión independiente.
+
+\begin{thebibliography}{12}\small\raggedright\setlength{\itemsep}{1pt}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi. \emph{Fundamental limits of repeaterless quantum communications}. \href{https://arxiv.org/abs/1510.08863}{arXiv:1510.08863}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti. \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. \href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\bibitem{ppt} M. Barber y S. Pirandola. \emph{PPT-assisted capacities of bosonic Gaussian channels}. \href{https://arxiv.org/abs/2610.26783}{arXiv:2610.26783}.
+\bibitem{lmd} Y.-C. Liang, Ll. Masanes y A. C. Doherty. \emph{Convertibility between two-qubit states using stochastic local quantum operations assisted by classical communication}. \href{https://doi.org/10.1103/PhysRevA.77.012332}{Phys. Rev. A 77, 012332 (2008)}, teorema 4.
+\bibitem{bdsw} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters. \emph{Mixed-state entanglement and quantum error correction}. \href{https://arxiv.org/abs/quant-ph/9604024}{arXiv:quant-ph/9604024}.
+\bibitem{rozk} F. Rozp\k{e}dek \emph{et al.} \emph{Optimizing practical entanglement distillation}. \href{https://doi.org/10.1103/PhysRevA.97.062333}{Phys. Rev. A 97, 062333 (2018)}.
+\bibitem{adapt} D. Abdelhadi, T. Jochym-O'Connor, V. Siddhu y J. Smolin. \emph{Adaptive channel reshaping for improved entanglement distillation}. \href{https://arxiv.org/abs/2410.22295}{arXiv:2410.22295}.
+\bibitem{term} M. Barber y S. Pirandola. \emph{Improved lower bound for the two-way-assisted quantum capacity of the bosonic thermal-loss channel}. \href{https://arxiv.org/abs/2609.27792}{arXiv:2609.27792}.
+\bibitem{makuta} O. Makuta y R. Augusiak. \emph{Self-testing maximally-dimensional genuinely entangled subspaces within the stabilizer formalism}. \href{https://arxiv.org/abs/2012.01164}{arXiv:2012.01164}.
+\bibitem{reagr} M. A. Ponce Martínez. \emph{Reagrupación de pares de Bell cerca del umbral gaussiano}. Cuaderno privado, 29 de noviembre de 2026.
+\bibitem{dec} M. A. Ponce Martínez. \emph{Destilación anunciada y mediciones colectivas cerca del umbral gaussiano}. Cuaderno privado, misma fecha.
+\bibitem{finita} M. A. Ponce Martínez. \emph{Amplificación finita del entrelazamiento en el bloque crítico}. Cuaderno privado, misma fecha.
+\bibitem{ventana} M. A. Ponce Martínez. \emph{Síndromes, fidelidad óptima y la ventana crítica de destilación}. Cuaderno privado, misma fecha.
+\end{thebibliography}
+\endgroup
+\end{document}

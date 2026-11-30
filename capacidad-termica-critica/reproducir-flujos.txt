@@ -1,0 +1,48 @@
+Flujos de pares de Bell y señal óptica en el umbral
+Cuaderno de Manuel Alejandro Ponce Martínez. 29 de noviembre de 2026.
+
+La prueba matemática está en flujos-y-senal-optica.pdf. El expediente contiene
+su fuente LaTeX, las reglas físicas del protocolo, las frecuencias enteras,
+los verificadores y los antecedentes citados del proyecto.
+
+Después de extraer el ZIP, desde la carpeta del manifiesto:
+  shasum -a 256 -c SHA256SUMS
+  python3 reacciones-exactas.py
+  python3 balance-dos.py
+  python3 verificar-optica.py
+  python3 verificar-puntuacion.py
+  python3 verificar-posterior.py
+  python3 verificar-cribado.py
+
+Use Python 3.10 o posterior. Los seis programas de comprobación sólo requieren
+la biblioteca estándar. Los cálculos críticos usan fracciones, raíces enteras
+y redondeo exterior. Las salidas decimales facilitan la lectura. El primer
+programa reconstruye 412 tipos, 2 474 destinos retenidos y 85 reglas adicionales,
+con saldo inferior certificado mayor que 622 en cada tipo para el exponente
+15300551/4194304. El segundo verifica que todas las reglas del repertorio
+archivado tienen eficiencia menor que 0.4162 al exponente dos.
+
+El cálculo de cribado compara 18 selecciones adaptativas con la cota por divergencia condicional.
+Los otros programas cotejan la proyección óptica en coordenadas de Fock y en
+estados coherentes, la derivada logarítmica simétrica y la información de la
+amplitud condicionada al éxito. Contra el núcleo de Fock se comprobaron
+5 184 coeficientes del anticomutador. La prueba uniforme en n está en el PDF.
+
+La fuente se compila con Tectonic o con una instalación de LaTeX que incluya
+Latin Modern. En un entorno Lean 4.20.0 con Mathlib correspondiente:
+  lake env lean FlujosYSenal.lean
+Lean comprueba las identidades escalares que aparecen en ese archivo.
+
+Para reproducir la búsqueda opcional, la carpeta busqueda usa NumPy además
+de Python. Los resultados heurísticos pueden variar con las bibliotecas
+numéricas. Sus candidatos vuelven a comprobarse mediante fracciones.
+  cd busqueda
+  python3 optimizar-marcos.py
+  python3 mezclar.py
+  python3 buscar-flujo.py
+Estos programas escriben sus candidatos en busqueda. Los certificados que
+acompañan a la demostración están en la carpeta superior.
+
+La cota inferior del cuaderno es asintótica y su constante es existencial.
+Se mantiene abierta la construcción LOCC de tasa cuadrática y queda por
+establecer la prioridad científica de los resultados específicos.

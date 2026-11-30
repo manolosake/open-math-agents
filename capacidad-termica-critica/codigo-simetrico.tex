@@ -1,0 +1,43 @@
+\pag{8. Un código simétrico con realimentación arbitraria}
+Sea $\mathcal S_n=\operatorname{Sym}^n(\mathbb C^2)$ el subespacio de los estados de los $n$ qubits invariantes bajo todas las permutaciones. Su dimensión es $n+1$. Codificar en este espacio permite almacenar una superposición entre números de excitaciones muy distintos. Difiere de fijar el peso: un espacio de peso central contiene muchas configuraciones ortogonales que las permutaciones intercambian.
+
+\textbf{Teorema.} Sea $\mathcal C_{n,x}=\D^{\otimes n}|_{\mathcal S_n}$, con $0<x<1$. Para todo $n$ existe un canal que rompe el entrelazamiento $\mathcal E_{n,x}$ tal que
+\[
+ \tfrac12\|\mathcal C_{n,x}-\mathcal E_{n,x}\|_\diamond
+   \le \sqrt{\frac{9x(1-x^n)}{1-x}} .                              \tag{3}
+\]
+El límite en $x\downarrow0$ es uniforme en el tamaño del código. Su estado de Choi $J_n$ cumple además $E_F(J_n)\le g_{\rm th}(9x/(1-x))$, donde $g_{\rm th}(w)=(1+w)\log_2(1+w)-w\log_2 w$ y $E_F$ es el entrelazamiento de formación.
+
+\textit{Demostración.} Escribamos $\D=x\,\id+(1-x)\mathcal D_{1/3}$. En el segundo término se elige un eje de Pauli uniformemente, se mide, y se prepara su autoestado con el signo observado. Para un patrón dado hay $t$ sitios identidad y $m=n-t$ sitios medidos. Para acotar el entrelazamiento conservemos todos los ejes, signos y posiciones como etiquetas en la descomposición. El Choi ideal es una purificación de $\Pi_{\mathcal S_n}/(n+1)$. Una vez conocida la etiqueta, la referencia y los $t$ sitios supervivientes están en un estado puro. Los demás sitios de la salida están en estados locales puros conocidos.
+
+La identidad de estados coherentes
+\[
+    \Pi_{\mathcal S_n}/(n+1)
+         =\int (|u\rangle\langle u|)^{\otimes n}\,d u
+\]
+se obtiene por irreducibilidad de las rotaciones $U^{\otimes n}$ y normalización de traza, con $u$ uniforme en la esfera de Bloch. Así la marginal de los supervivientes dado el registro se calcula muestreando una dirección clásica $u$, realizando $m$ mediciones en copias de $|u\rangle$ y actualizando su distribución. La purificación de esa marginal sigue en la referencia. Para un informe $y=\pm e_i$ con su eje y signo, $\E(3y\mid u)=u$ y $\E(|3y-u|^2\mid u)=8$. Para $m\ge1$ sea $\hat u$ la dirección normalizada de $w=3\sum y/m$, con un valor fijo si $w=0$. Se cumple $|\hat u-u|\le2|w-u|$. Por tanto el error medio de la predicción de un qubit en la base de $\hat u$ es
+\[
+    \E\big[(1-\hat u\cdot u)/2\mid u\big]
+               \le\min(1,8/m)\le9/(m+1).
+\]
+La última cota vale también para $m=0$ si se escoge una dirección fija. En la base estimada, el número de excitaciones $\ell$ de los $t$ supervivientes tiene por tanto esperanza a lo sumo $9t/(m+1)$ al promediar las etiquetas. Con $t\sim\mathrm{Bin}(n,x)$,
+\[
+        \E\ell\le 9\,\E\frac{t}{n-t+1}
+             =\frac{9x(1-x^n)}{1-x}.                               \tag{4}
+\]
+La igualdad se obtiene de la integral de $(x+(1-x)z)^n$ entre cero y uno.
+
+\pag{9. La cota en distancia de canal}
+Para una etiqueta sea $p$ el solapamiento de la marginal de los supervivientes con $|\hat u\rangle^{\otimes t}$. La probabilidad $1-p$ de observar al menos una excitación está acotada por su cuenta media. Proyectar la rama pura sobre el vector coherente de los supervivientes y normalizar deja un estado producto con la referencia. Si $p=0$ se escoge cualquier producto. El solapamiento cuadrado con la rama original es $p$ cuando $p>0$ y la distancia de traza es a lo sumo $\sqrt{1-p}$. Adjuntar los sitios ya preparados y mezclar con las probabilidades de las etiquetas da un estado separable $\tau_n$ con
+\[
+              T(J_n,\tau_n)\le\sqrt{\E(1-p)}\le\sqrt{\E\ell}.
+\]
+La entropía de la marginal de la rama pura es a lo sumo $g_{\rm th}(\E[\ell\mid\text{etiqueta}])$. En efecto, cada número de excitaciones en $\mathcal S_t$ tiene multiplicidad uno; desfasar en esa base aumenta la entropía y la ley geométrica maximiza la entropía de un entero no negativo de media dada. Promediando y aplicando la concavidad de $g_{\rm th}$ se obtiene la cota sobre $E_F$.
+
+En $\mathcal S_n$ las rotaciones comunes $U^{\otimes n}$ son irreducibles y el canal es covariante. El lema de teleportación en un sector del cuaderno óptico se aplica a esta representación: un mismo procedimiento LOCC finito simula $\mathcal C_{n,x}$ exactamente con $J_n$. Si se sustituye el recurso por $\tau_n$ el procedimiento, que preserva la traza para toda entrada, define un canal que rompe el entrelazamiento. En efecto, usando un recurso separable y operaciones locales con mensajes clásicos, una referencia en el emisor queda separable del receptor. Por contractividad para señales con referencia arbitraria se obtiene (3). \fin
+
+\textbf{Varios bloques y decisiones posteriores.} Para $b$ bloques simétricos de tamaños prefijados, incluso si las entradas de cada bloque se deciden según las respuestas de los anteriores, todos pueden simularse con sus $b$ recursos independientes. Aproximemos las ramas puras producto simultáneamente. Su solapamiento cuadrado con el producto separable es $\prod_i p_i$ y $1-\prod_i p_i\le\sum_i(1-p_i)$. La misma construcción y (4) acotan la distancia de la reserva completa a separable por $3\sqrt{bx/(1-x)}$. Cualquier LOCC posterior conserva esta cota. El observable $2\Phi-\I$ en una rama exitosa y cero en el fracaso tiene norma uno y esperanza no positiva sobre estados separables. En consecuencia
+\[
+             P(2F-1)\ \le\ 6\sqrt{b x/(1-x)} .                      \tag{5}
+\]
+Una ventaja ponderada uniforme exige por tanto $b=\Omega(1/x)$ bloques de este tipo, cualquiera que sea el número de posiciones de cada bloque. La medición de los ejes del modelo se empleó para construir la comparación; la cota ya permite todos los mensajes reales de los laboratorios. Para conjuntos de posiciones sin restricción de simetría, la conjetura sigue abierta.

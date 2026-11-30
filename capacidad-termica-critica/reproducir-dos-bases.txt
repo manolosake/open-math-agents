@@ -1,0 +1,27 @@
+Dos bases de Fourier para la conjetura de capacidad óptica
+Cuaderno privado de investigación de Manuel Alejandro Ponce Martínez
+
+dos-bases-gaussianas.tex es el documento principal e incluye prueba-en-el-borde.tex.
+Para recompilar con Tectonic: tectonic dos-bases-gaussianas.tex
+Para repetir los contrastes con Python 3 y NumPy: python3 verificar-dos-bases.py
+Para certificar el filtro de nueve posiciones con fracciones de Python estándar:
+    python3 certificar-nueve-posiciones.py
+Para repetir las identidades con Lean 4.20.0 y Mathlib del proyecto:
+    lake env lean /ruta/al/archivo/DosBasesGaussianas.lean
+La orden de Lean se ejecuta desde el proyecto de Mathlib que proporciona sus dependencias.
+
+El cálculo reconstruye nueve estados de Choi con cuadratura gaussiana y prueba el
+plegado con cocientes negativos y positivos. Comprueba 780 rectángulos de un sitio,
+720 de varias posiciones y 720 polinomios cardinales por evaluación directa.
+Calcula las filas de dos funciones de Hermite mediante cuadratura de Gauss-Legendre
+y las contrae con la matriz física. Usa semilla fija para los puntos de varias copias.
+Las tolerancias, tamaños, valores del ruido y correcciones de fase figuran en el código.
+Para M=31 y margen 2^-10, en los centros 0,0 da P=0.6297743422, W=0.0002172024.
+Esa probabilidad es condicional a los centros elegidos. La página 7 prueba el
+promedio sobre todos los centros aceptados.
+
+Las siete identidades de Lean cubren el plegado, las fases locales, el exceso
+de Fock, el margen simulado, el determinante y las constantes. Las pruebas
+de aproximación, conservación de la tasa, PPT y LOCC son las del texto.
+La conjetura de tasa cuadrática bajo LOCC y la prioridad científica permanecen abiertas.
+

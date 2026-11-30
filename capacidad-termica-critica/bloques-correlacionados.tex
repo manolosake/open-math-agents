@@ -1,0 +1,177 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.83in,bottom=.84in,left=.95in,right=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor}
+\definecolor{inkblue}{HTML}{164B64}
+\usepackage[colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue]{hyperref}
+\hypersetup{pdftitle={Destilación cerca del umbral con bloques de varios pares},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\itshape Destilación con bloques de varios pares}
+\rhead{\small Manuel Alejandro Ponce Martínez}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.7em}
+\newcommand{\secx}[1]{\section*{\color{inkblue}#1}}
+\newcommand{\pagex}[1]{\clearpage\secx{#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\fin}{\hfill$\square$}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\begin{document}
+\thispagestyle{plain}
+{\small\color{inkblue} INFORMACIÓN CUÁNTICA \enspace / \enspace NOTA DE INVESTIGACIÓN}\\[6pt]
+{\LARGE\bfseries Destilación cerca del umbral con bloques de varios pares}\\[5pt]
+{\large Manuel Alejandro Ponce Martínez}\\[2pt]
+{\small Investigador independiente \hfill 29 de noviembre de 2026}
+
+\secx{1. Qué bastaría demostrar}
+Alicia y Bob desean compartir pares de Bell casi perfectos a través del canal bosónico de desplazamientos gaussianos $\Z_{1-\delta}$. En $\delta=0$ el ruido rompe el entrelazamiento. Pueden guardar sistemas, hacer operaciones en sus propios laboratorios e intercambiar mensajes clásicos en ambas direcciones (LOCC). La capacidad $Q_2$ mide el número asintótico de pares fiables por uso, sin entrelazamiento inicial ni restricción de energía. Primero se fija $\delta>0$ y se toma el límite del número de transmisiones.
+
+El objetivo es probar $Q_2(\Z_{1-\delta})\ge c\delta^2$ con una misma constante $c>0$ para todo $\delta>0$ suficientemente pequeño. La cota superior conocida empieza en $\delta^2/(2\ln2)$ \cite{plob}. Nuestra nota anterior obtiene una cota inferior $c'\delta^{19/5}$. Para el orden cuadrático bastaría la siguiente construcción.
+
+\begin{quote}
+Con a lo sumo $K/\delta^2$ usos del canal, entregar un par de qubits con fidelidad de Bell al menos $0.90$ y anunciar el éxito con probabilidad al menos $1/2$. La constante $K$ debe ser independiente de $\delta$.
+\end{quote}
+
+Si $\delta$ pasa de $0.02$ a $0.01$, este presupuesto pasa de $2\,500K$ a $10\,000K$ transmisiones. En ambos casos se pide la misma fidelidad y la misma probabilidad de éxito.
+
+Para ver por qué basta, se repiten los intentos sobre bloques independientes. Tras aleatorizar los tres errores para igualarlos, el protocolo de \emph{hashing} produce al menos $1-h_2(0.9)-0.1\log_2 3>0.3725$ pares casi perfectos por par aceptado, donde $h_2$ es la entropía binaria \cite{hash}. La tasa por uso es por tanto al menos $0.18625\,\delta^2/K$. La condición anterior es suficiente para resolver la conjetura. La definición de capacidad admite también protocolos con bloques mayores.
+
+\textbf{Resultado de este intento.} Estudiamos qué se gana al conservar más de un par después de comprobar las paridades. Encontramos un ejemplo de cuatro entradas con dos salidas. Cada par de salida, considerado aisladamente, es separable cerca del umbral. La salida conjunta sí es entrelazada. Una recurrencia que trata los dos pares como un único sistema de cuatro niveles da exponente $5.5123\ldots$.
+
+Hay dos resultados de alcance más amplio. En bloques gaussianos con $n\delta^2$ acotado, demostramos una cota para lo que se puede destilar si se reduce toda la salida a una sola fidelidad de dimensión creciente (secciones~3 y 4). Para rondas de tamaño acotado que reagrupan pares individuales, damos otra cota bajo una condición de soporte completo de los errores (secciones~5 y 6). Estos resultados delimitan dos estrategias concretas. La cota inferior cuadrática con LOCC sigue abierta en este trabajo.
+
+\pagex{2. Dónde queda el entrelazamiento en un bloque de cuatro pares}
+Partimos de pares isotrópicos independientes, diagonales en la base de Bell con probabilidades $a=(1+x)/2$ para $I$ y $b=(1-x)/6$ para cada error $X,Z,Y$. La preparación óptica de la nota anterior produce esos pares con $x\sim\delta/2$ y una frecuencia por uso que tiende a $4/27$. Así, cualquier exponente en $x$ de una tasa por par inicial se traslada al mismo exponente en $\delta$ por uso.
+
+En cuatro copias se miden localmente $XXXX$ y $ZZZZ$ y se comparan los resultados. Si los signos de Alicia y Bob coinciden en las dos comprobaciones, el código $[[4,2,2]]$ deja dos pares lógicos. Los operadores de los pares son $(X_1,Z_1)=(XXII,ZIZI)$ y $(X_2,Z_2)=(XIXI,ZZII)$. Conmutan con las comprobaciones y satisfacen las relaciones de Pauli de dos qubits. La destilación mediante códigos estabilizadores tiene antecedentes \cite{shi}. Se descartan los demás síndromes en el protocolo de esta sección.
+
+Para una palabra de errores $e$, la etiqueta lógica de cada par es $[e,Z_i]+2[e,X_i]$, con $[\ ,\ ]$ el producto simpléctico módulo dos. Enumerar las $4^4$ palabras da la probabilidad $P$ del síndrome retenido y el peso $q$ de la identidad lógica conjunta,
+\[
+ P=21b^4+24ab^3+18a^2b^2+a^4,\qquad q=3b^4+a^4 .
+\]
+En $x=0$, las dos distribuciones marginales valen $(136,72,72,56)/336$. Su máximo es $17/42<1/2$ y, por continuidad, sigue por debajo de $1/2$ para $x$ suficientemente pequeño. Una mezcla diagonal de Bell con máximo a lo sumo $1/2$ es separable (su politopo es la envolvente de las mezclas equiprobables de dos etiquetas). En cambio, para el sistema conjunto de dimensión local cuatro,
+\[
+ P(0)=7/27,\qquad F_4=q/P=1/4+(6/7)x+O(x^2).
+\]
+Ningún estado separable en dimensión local cuatro puede tener fidelidad mayor que $1/4$ con un estado máximamente entrelazado. Por ejemplo, con fidelidad física $a=0.51$ la aceptación es $0.260832\ldots$, la mayor probabilidad marginal es $0.418961\ldots$ y la fidelidad conjunta es $0.267556\ldots$.
+
+\textbf{Una destilación conjunta que se puede calcular.} Se isotropiza el bloque aceptado mediante $U\otimes\bar U$ aleatorio y se olvida $U$. Escribamos $y=4F_4-1$. Se agrupan dos bloques idénticos, se hace la recurrencia bilateral de suma módulo cuatro, se conserva la coincidencia de desplazamientos y se vuelve a isotropizar. Con $a_4=(1+y)/4$ y $b_4=(3-y)/60$, la masa aceptada es $P_4=(a_4+3b_4)^2+3(4b_4)^2$ y el numerador de la fidelidad es $a_4^2+3b_4^2$. Así,
+\[
+ P_4(y)=\frac{21+6y+4y^2}{75},\qquad
+ T(y)=\frac{30y+15y^2}{21+6y+4y^2}.
+\]
+Al comenzar, $y\sim(24/7)x$. La ganancia $T(y)/y$ tiende a $10/7$ y la fracción por bloque que sobrevive, $P_4/2$, a $7/50$. Hasta cruzar un umbral fijo pequeño, la ganancia es mayor que $1+\epsilon$ y la suma de los $y$ intermedios es acotada por una serie geométrica. Al sumar los logaritmos de $T(y)/y$ y de $P_4(y)/2$, los errores $O(y)$ acumulan sólo $O(1)$. Desde ese umbral se destila una fracción fija positiva, por la proyección de la sección~4. La tasa de esta regla tiene por tanto orden exacto $x^{\ln(50/7)/\ln(10/7)}=x^{5.512338\ldots}$.
+
+\pagex{3. Cuánto cuesta conservar sólo la fidelidad del bloque}
+Consideremos ahora el canal gaussiano directamente. Un bloque puede intercalar $n$ usos con operaciones locales arbitrarias y mensajes en ambas direcciones. Al terminar, se conserva un resultado clásico $b$ y un único sistema bipartito de dimensión local $d_b=2^{k_b}$ que se isotropiza conjuntamente. Se olvida la rotación y se descartan las demás memorias cuánticas del bloque. Se permiten fallos. También se permite seleccionar las banderas que se van a contar. Los bloques se preparan independientemente y después se puede destilar toda la colección conjuntamente con LOCC.
+
+\textbf{Teorema.} Fíjese $A<\infty$. Si $n\delta^2\le A$, la tasa por uso obtenida contando únicamente salidas con $k_b\ge K\ge1$ satisface, para $\delta>0$ suficientemente pequeño,
+\begin{equation}
+ R_{\ge K}(\delta)\le C_A\,\delta^2
+              \sup_{k\ge K}(1+k)\,2^{-k/4}.                         \label{eq:tail}
+\end{equation}
+La constante es uniforme en $n$, en el tamaño de las salidas y en el diseño del protocolo, que puede depender de $\delta$. En particular, si $K\to\infty$ la tasa es $o(\delta^2)$. La hipótesis de isotropización conjunta conserva únicamente la fidelidad con un estado máximamente entrelazado elegido en cada bandera.
+
+\textbf{Comparación con el canal del umbral.} En cada uso el canal aplica $D(\alpha)$ con densidad $\exp(-|\alpha|^2/(1-\delta))/[\pi(1-\delta)]$. Sean $\mu$ la ley de los $n$ desplazamientos complejos con ruido $1-\delta$ y $\nu$ la del umbral $\delta=0$. Con los desplazamientos fijados, el protocolo de Alicia y Bob es el mismo en ambos experimentos. Se usa el diseño del canal real también en la comparación. Podemos prolongar ambas leyes con todas las banderas y una medición teórica final del proyector sobre el estado máximamente entrelazado. Su bit de éxito es $B$. Las razones de densidad conjuntas siguen dependiendo sólo de los desplazamientos. En el umbral, cada salida condicionada es separable, de modo que $\EE_\nu[B\mid b]\le 2^{-k_b}$.
+
+Escribamos $L=d\mu/d\nu$ y $R=d\nu/d\mu$. Integrando las densidades gaussianas se obtiene
+\begin{align}
+ \EE_\nu L^2&=(1-\delta^2)^{-n},&
+ \EE_\mu R^j&=\left[\frac{(1-\delta)^j}{1-j\delta}\right]^n
+                     \quad(j=0,\ldots,4,\ 4\delta<1).             \label{eq:mom}
+\end{align}
+Para $n\delta^2\le A$, $\EE_\nu L^2=O_A(1)$ y $\EE_\mu(1-R)^4=O_A(n^2\delta^4)$. En efecto, el logaritmo del factor entre corchetes es $(j^2-j)\delta^2/2+(j^3-j)\delta^3/3+O(\delta^4)$, uniformemente en los cinco enteros $j$. Al elevar el factor a la potencia $n$, el resto después de los términos de órdenes dos y tres es $O_A(n^2\delta^4)$. La cuarta diferencia finita anula los polinomios en $j$ de grados menores que cuatro.
+
+Ya se ve el efecto principal para $n\delta^2$ acotado por arriba y por abajo. Con banderas de tamaño al menos $K$, Cauchy--Schwarz da
+$\EE_\mu[k_b B\,\mathbf 1_{\rm contada}]\le(\EE_\nu L^2)^{1/2}
+\sup_{k\ge K} k\,2^{-k/2}$. La entropía relativa de la salida isotrópica a la frontera separable es a lo sumo $k_b F_b$ en cada bandera entrelazada. Dividir por $n$ prueba ya un $o(\delta^2)$ en esa ventana. La siguiente estimación incluye también $n\delta^2\to0$.
+
+\pagex{4. Demostración de la cota uniforme y recíproca operativa}
+Escribamos $a=1/d_b$, $F=\EE_\mu[B\mid b]$ y $g=F-a$. La mezcla isotrópica $\omega_F$ es separable para $F\le a$ (se obtiene isotropizando estados producto). Para $F>a$, se compara con $\omega_a$. Su entropía relativa en bits es la divergencia binaria $D_2(F\|a)$. Para $a\le1/2$ y $F>a$ se tiene
+\[
+ D_2(F\|a)\le \frac{4(1+\ln d_b)}{\ln2}\,\frac{g^2}{F}.
+\]
+Si $F\le2a$, basta la cota de Pearson $D_2(F\|a)\le g^2/[a(1-a)\ln2]$. Si $F\ge2a$, se usa $D_2(F\|a)\le F\log_2 d_b$ y $g\ge F/2$. La comparación separable toma las mismas probabilidades de las banderas y, entre bloques, sus productos. Monotonía y subaditividad de la entropía relativa de entrelazamiento acotan la tasa por la suma media de estas divergencias dividida por $n$ \cite{plob}.
+
+En cada bandera contada con $g>0$, $\EE_\mu[R(B-a)\mid b]\le0$ por la prueba del umbral. Por Cauchy--Schwarz, con $V=1-R$,
+\[
+ g\le |\EE_\mu[VB\mid b]|+a|\EE_\mu[V\mid b]|,\qquad
+ \frac{g^2}{F}\le 2\EE_\mu[V^2 B\mid b]+2a\EE_\mu[V^2\mid b].
+\]
+Sea $J$ la indicadora de las banderas contadas con $g>0$ y escribamos $k=k_b$ en ellas. La contribución de $(1+k)V^2 B J$ está acotada por
+\[
+ (\EE_\mu V^4)^{1/2}\big(\EE_\mu[(1+k)^2BJ]\big)^{1/2}.
+\]
+El último factor es a lo sumo $(\EE_\nu L^2)^{1/4}
+(\EE_\nu[(1+k)^4BJ])^{1/4}\le
+(\EE_\nu L^2)^{1/4}\sup_{k\ge K}(1+k)2^{-k/4}$.
+La contribución de $(1+k)a V^2J$ es a lo sumo $\EE_\mu V^2\sup_{k\ge K}(1+k)2^{-k}$. Se aplican \eqref{eq:mom} y $\EE_\mu V^2\le(\EE_\mu V^4)^{1/2}$ y se divide por $n$. Esto prueba \eqref{eq:tail}. Para banderas continuas se usan esperanzas condicionadas y la misma referencia separable con registro clásico. \fin
+
+\textbf{Cuándo también es necesario el criterio de la sección 1.} En esta clase de salidas isotrópicas, supóngase que $a_0\le n\delta^2\le A$ con $a_0>0$, y se alcanza una tasa al menos $c\delta^2$. Entonces la suma media de las divergencias por bloque debe ser al menos $a_0c$. La prueba de \eqref{eq:tail} controla directamente su cola para $k\ge K$, aun al contar todos los demás tamaños. Para algún $K$ fijo, la cola es menor que $a_0c/2$. En los tamaños restantes, la divergencia está acotada por $K$ y tiende uniformemente a cero cuando $(F-1/d)_+\to0$. Por tanto hay probabilidad acotada por debajo de recibir un tamaño acotado y $F\ge1/d+\epsilon$, con $\epsilon>0$ fijo.
+
+Se proyecta en ambos laboratorios sobre el mismo subespacio de dimensión dos. Si $b'=(1-F)/(d^2-1)$, el éxito tiene probabilidad $p=2(F-b')/d+4b'$ y el exceso del par obtenido es $2(dF-1)/[d(d-1)p]$. Por finitud de los tamaños, ambos son uniformemente positivos. Con una aleatorización seguida de un número fijo de recurrencias sobre copias independientes se llega a fidelidad $0.90$ con probabilidad positiva uniforme. Al repetir un número fijo de veces se supera probabilidad $1/2$ con $O(\delta^{-2})$ usos. Esta recíproca se refiere a las salidas y la ventana de tamaños especificadas en este párrafo.
+
+\pagex{5. Pérdida de información al reducir un bloque de qubits}
+La otra forma de usar varias salidas es reagrupar sus pares marginales. Damos un límite para esta estrategia. Escribamos $\rho_z(x)$ para la mezcla de Bell con etiqueta ideal de probabilidad $(1+x)/2$ y errores de probabilidades $(1-x)z_i/2$, donde $\sum z_i=1$. Se supone $z_i\ge m>0$. En una ronda se consumen $n$ copias independientes de $\rho_z(x)$, $2\le n\le N$, se permiten operaciones LOCC arbitrarias y se devuelven a lo sumo $n-1$ pares, además del resultado clásico. El exceso de cada par marginal contado en la bandera $b$ es $u_{bi}=(2F_{bi}-1)_+$ para un objetivo de Bell elegido. Puede depender del protocolo, de $\delta$ y de la bandera.
+
+\textbf{Proposición.} Para $m,N$ fijos hay $\eta>0$ y $x_*>0$ uniformes tales que
+\begin{equation}
+          \sum_b \frac{\PP_x(b)}n \sum_i u_{bi}^{2+\eta}
+                    \le x^{2+\eta}\qquad(0<x<x_*).               \label{eq:potential}
+\end{equation}
+El resultado de una sola ronda permite que las salidas estén correlacionadas. Su aplicación iterada en la sección~6 exige entradas independientes y seguimiento separado de las marginales.
+
+\textbf{La información que se pierde.} En el umbral cada palabra de Bell $e$ tiene probabilidad positiva. Sea $S=2\#I(e)-n$, con esperanza cero y varianza $n$. En la bandera $b$ midamos teóricamente si cada par con $u_{bi}>0$ coincide con su objetivo. El vector de signos $T_i\in\{-1,1\}$ y la bandera forman el resultado $O$. Ante un fallo también se registra un resultado, sin signos. Si $k\le n-1$ acota el número de pares devueltos, entonces
+\begin{equation}
+ \EE_0[\EE_0(S\mid O)^2]\le n-\Delta,\qquad
+ \Delta=2^{2-n}\frac{r}{1+r},\qquad r=(2^{n-k}-1)m^n.           \label{eq:loss}
+\end{equation}
+Para probarlo, sea $E_o$ el efecto sobre las entradas de un resultado de esa medición. Su número de Schmidt como operador positivo es a lo sumo $2^k$. En efecto, todo efecto sobre las salidas tiene una descomposición en vectores de rango de Schmidt a lo sumo $2^k$ y la aplicación adjunta de los Kraus locales conserva esa cota \cite{terhal}. Para la palabra ideal $e_0=I^n$, el vector de Bell en dimensión $2^n$, se cumple
+$\langle e_0|E_o|e_0\rangle\le 2^{k-n}\tr E_o$. Para un vector de rango $s$ esto resulta de Cauchy--Schwarz en sus $s$ coeficientes de Schmidt, y después se suma la descomposición de $E_o$.
+
+La palabra $e_0$ pesa $2^{-n}$ y cada otra palabra pesa al menos $(m/2)^n$. Sumando los elementos diagonales en las otras palabras se deduce
+$\PP_0(e\ne e_0\mid o)\ge r\,\PP_0(e=e_0\mid o)$. Si $v=\PP_0(e=e_0\mid o)$, el valor de $S$ en $e_0$ es $n$ y todos los demás son a lo sumo $n-2$. Por descomposición de la varianza, $\operatorname{Var}(S\mid o)\ge4v(1-v)\ge4v r/(1+r)$. Al promediar, $\EE_0 v=2^{-n}$, lo que prueba \eqref{eq:loss}. Para $n=4$, $k=2$ y $m=1/3$, la pérdida absoluta es al menos $1/112$ sobre una varianza inicial de cuatro.
+
+\pagex{6. Cómo se acumula la pérdida al reagrupar marginales}
+La razón de verosimilitudes de las entradas con respecto al umbral vale
+$L_x=(1+x)^{\#I}(1-x)^{n-\#I}=1+xS+O_N(x^2)$, uniformemente en las palabras. Para un diseño dado, se usa el mismo instrumento en ambas leyes. En cada bandera con excesos positivos, $\EE_0[T_i\mid b]\le0$ por separabilidad y $\EE_0[T_i\mid b]\ge-O_N(x)$ por $\EE_x[T_i\mid b]>0$ y $|L_x-1|=O_N(x)$. En particular,
+\[
+ \frac{u_{bi}}{x}\le\frac{|\EE_0[ST_i\mid b]|+O_N(x)}{1-O_N(x)}
+              \le 2N+1
+\]
+para $x$ suficientemente pequeño. Todas las estimaciones son uniformes incluso en banderas raras, por las cotas puntuales sobre $L_x$.
+
+La matriz $G_{ij}=\EE_0[T_i T_j\mid b]$ tiene diagonal uno y elementos extradiagonales $O_N(x)$. En efecto, corríjanse localmente los objetivos de cada par y sea $W_i=2\Phi_i-I$. Tras la transposición parcial de Bob, $W_i^\Gamma=-2P_i^-$, donde $P_i^-$ es el proyector antisimétrico del par. La salida condicionada del umbral $\sigma$ cumple $\sigma^\Gamma\ge0$. Para pares distintos los proyectores conmutan y se obtiene
+\[
+ 0\le \tr(\sigma W_i W_j)=4\tr(\sigma^\Gamma P_i^-P_j^-)
+                    \le 2\min\{-\tr(\sigma W_i),-\tr(\sigma W_j)\}=O_N(x).
+\]
+Así $\lambda_{\max}(G)\le1+O_N(x)$. Sea $U=\EE_0[S\mid O]$. Con el producto escalar de variables aleatorias condicionado a $b$, la norma cuadrada del operador $U\mapsto(\EE_0[UT_i\mid b])_i$ es $\lambda_{\max}(G)$. Como $\EE_0[ST_i\mid b]=\EE_0[UT_i\mid b]$, al sumar las estimaciones anteriores y usar $\PP_x(b)/\PP_0(b)=1+O_N(x)$ resulta
+\[
+ \sum_b\PP_x(b)\sum_i (u_{bi}/x)^2 \le n-\Delta+O_N(x).
+\]
+Para $2\le n\le N$ y $k\le n-1$, $\Delta/n$ tiene un mínimo estrictamente positivo dependiente sólo de $m,N$. Por tanto el promedio por entrada es a lo sumo $1-\varepsilon$ cerca de cero. Elíjase $\eta>0$ con $(1-\varepsilon)(2N+1)^\eta\le1$. Se sigue \eqref{eq:potential}. \fin
+
+\textbf{Consecuencia para una recurrencia.} Supóngase que en cada ronda se agrupan copias independientes del mismo tipo marginal diagonal en Bell, que sus tres proporciones de error siguen siendo por lo menos $m$, y que se cuentan únicamente las salidas que alcanzan un exceso fijo $t>0$. Después del cruce se pueden destilar libremente las salidas. Por \eqref{eq:potential}, el potencial medio por copia $x^{2+\eta}$ domina la suma de los potenciales devueltos por entrada hasta el primer cruce de $\min(t,x_*/2)$. Cada cruce cuesta al menos $\min(t,x_*/2)^{2+\eta}$ de ese potencial y desde cada par cruzado puede salir a lo sumo un ebit por copia. Truncar el árbol a una profundidad finita y pasar al límite por monotonía acota el rendimiento por $O_{m,N,t}(x^{2+\eta})$. Esto incluye estrategias que separan sus salidas en lotes, sin usar el estado de un hermano para condicionar la destilación del otro. Procesar conjuntamente la salida de dimensión cuatro de la sección~2 usa otra recurrencia.
+
+\pagex{7. Antecedentes y verificación}
+Mele, Lami y Giovannetti demostraron que se distribuye entrelazamiento con tasa positiva por debajo del umbral en canales gaussianos insensibles a la fase \cite{mele}. Barber y Pirandola usan comprobaciones adaptativas de cuatro pares y reagrupamiento, y estudian también el ruido aditivo \cite{barber}. En su sección II.3 describen el algoritmo y en el apéndice B dan resultados para este canal. Es una comparación indispensable para el exponente uniforme de nuestra nota de cuatro pares. Los puntos numéricos por sí solos no determinan el exponente cuando $\delta\downarrow0$. Su trabajo sobre capacidad exacta con asistencia PPT utiliza una clase mayor de operaciones \cite{ppt}.
+
+El certificado de la nota anterior prueba el exponente $19/5$ para una construcción explícita con LOCC. En las fuentes consultadas no localizamos una afirmación de esa misma cota uniforme o de la inferior cuadrática para LOCC en esta normalización. Una cota anterior implícita en otro protocolo también contaría como antecedente. La prioridad bibliográfica continúa por determinar.
+
+El archivo \texttt{BloquesCorrelacionados.lean} enumera las 256 palabras de Pauli y comprueba todos los polinomios de las marginales del código, la derivada $6/7$ en el umbral y los coeficientes de la recurrencia de dimensión cuatro en la sección~2. Se ejecuta con la biblioteca estándar de Lean 4.20.0 mediante
+\begin{center}\texttt{lean -DwarningAsError=true BloquesCorrelacionados.lean}\end{center}
+Las demostraciones uniformes sobre todos los instrumentos LOCC y sobre el tamaño de los bloques se desarrollan en las secciones~3--6.
+
+\begingroup\small\renewcommand{\refname}{Referencias}
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi. \emph{Fundamental limits of repeaterless quantum communications}. Nat. Commun. 8, 15043 (2017). \href{https://arxiv.org/abs/1510.08863}{arXiv:1510.08863}.
+\bibitem{hash} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters. \emph{Mixed-state entanglement and quantum error correction}. Phys. Rev. A 54, 3824 (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{Prepublicación}.
+\bibitem{shi} Y. Shi, A. Patil y S. Guha. \emph{Measurement-based entanglement distillation and constant-rate quantum repeaters over arbitrary distances}. Phys. Rev. Lett. 135, 130803 (2025). \href{https://arxiv.org/abs/2502.11174}{arXiv:2502.11174}.
+\bibitem{terhal} B. M. Terhal y P. Horodecki. \emph{Schmidt number for density matrices}. Phys. Rev. A 61, 040301(R) (2000). \href{https://arxiv.org/abs/quant-ph/9911117}{Prepublicación}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti. \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. Nat. Photonics (2025). \href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\bibitem{barber} M. Barber y S. Pirandola. \emph{Improved lower bound for the two-way-assisted quantum capacity of the bosonic thermal-loss channel} (2026). \href{https://arxiv.org/html/2609.27792v2}{arXiv:2609.27792v2}.
+\bibitem{ppt} M. Barber y S. Pirandola. \emph{PPT-assisted capacities of bosonic Gaussian channels} (2026). \href{https://arxiv.org/abs/2610.26783}{arXiv:2610.26783}.
+\end{thebibliography}\endgroup
+\end{document}

@@ -1,0 +1,45 @@
+Capacidad cerca del umbral y memorias de destilación
+Manuel Alejandro Ponce Martínez · Cuaderno privado · 29 de noviembre de 2026
+
+El PDF contiene las demostraciones y las hipótesis de cada modelo. El exponente
+óptico s_M de la sección 2 mejora la cota inferior del proyecto. La conjetura
+LOCC cuadrática general permanece abierta.
+
+Desde este directorio, con Python 3.10 o posterior y la biblioteca estándar
+
+    python3 verificar-memorias.py
+    python3 dos-memorias.py --maximo 7
+
+El primer comando comprueba 3 375 desigualdades racionales para el teorema
+sobre dimensiones y 1 683 compresiones, y vuelve a calcular todas las ramas
+de la política óptica. La reconstrucción usa los tres verificadores históricos
+incluidos al lado. No requiere una biblioteca numérica, una red ni un optimizador.
+El segundo programa maximiza la pendiente de una política con dos pares
+retenidos y un número finito de sondas. La séptima entrada puede tardar varios minutos. La sección 11 especifica sus decisiones.
+
+Con NumPy instalado
+
+    python3 contraste-memorias.py
+
+Este programa construye 392 filtros en el espacio físico, contrasta 160 signos
+de controles sobre memorias diagonales en Bell y 96 identidades con o sin
+coherencia entre paridades. También imprime cuatro ejemplos del protocolo
+secuencial. Los cálculos con matrices son numéricos. Las leyes exactas y los
+límites asintóticos se prueban en el texto.
+
+En un entorno TeX con Latin Modern y amsmath
+
+    tectonic memorias-y-capacidad.tex
+
+Desde el proyecto umbral-fotonico-lean, con Lean 4.20.0 y su Mathlib
+
+    lake env lean /ruta/al/expediente/MemoriasYCapacidad.lean
+
+Lean comprueba once identidades escalares y desigualdades. La implementación
+LOCC, las estimaciones de probabilidad y los argumentos asintóticos cuentan
+con demostraciones escritas en el PDF.
+
+El ZIP incluye los archivos necesarios para reproducir las comprobaciones, el
+índice de la base y las notas previas que se invocan directamente. SHA256SUMS
+permite cotejar los bytes. La prioridad científica de los resultados del
+cuaderno permanece sin determinar.

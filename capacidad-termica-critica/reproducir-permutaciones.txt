@@ -1,0 +1,48 @@
+Permutaciones de copias y capacidad cuántica cerca del umbral gaussiano
+Cuaderno privado de Manuel Alejandro Ponce Martínez
+
+permutaciones-y-capacidad.pdf contiene los enunciados y sus pruebas. El recurso
+es el canal gaussiano aditivo con LOCC ordinaria en ambos sentidos. El teorema 1
+y el corolario 1 son equivalencias de la conjetura. La cota inferior uniforme
+de exponente dos continúa abierta. La comparación con el mejor exponente
+inferior del proyecto se encuentra en antecedentes/recuperacion-y-errores.pdf.
+
+Con Python 3.9 o posterior, desde el directorio del expediente
+
+    python3 certificar-sectores.py > nuevo-certificado.json
+    diff certificado-permutaciones.json nuevo-certificado.json
+    python3 buscar-sectores.py 3 4 5 6
+    python3 verificar-permutaciones.py
+    python3 filtro-espin.py
+
+La primera orden recalcula exactamente el certificado. Las búsquedas por
+bisección certifican los signos en sus extremos. La unicidad de una raíz
+en todo el intervalo se prueba para el ejemplo de tres copias. El filtro de
+cuatro qubits incluye el coste del aviso de éxito y todas las entradas.
+
+Las siguientes comprobaciones independientes usan NumPy
+
+    python3 contraste-fock.py
+    python3 contraste-sectores.py
+
+La primera suma elementos de la densidad en niveles de Fock y usa una cota de
+error por la masa truncada. La segunda construye las representaciones de Young,
+reconstruye todas las matrices reducidas hasta cuatro copias y comprueba masas,
+positividad, covariancia, solapamientos de Bell y la cota de mayor autovalor.
+
+Con Lean 4.20.0 y el Mathlib fijado en el proyecto umbral-fotonico-lean
+
+    lake env lean /ruta/al/expediente/PermutacionesYCapacidad.lean
+
+Ejecutar esa orden desde el directorio que contiene el lakefile del proyecto.
+El archivo formaliza siete identidades escalares. Los resultados asintóticos,
+ópticos y de separabilidad tienen demostraciones escritas en el PDF.
+
+La fuente tipográfica se compila con
+
+    tectonic permutaciones-y-capacidad.tex
+
+SHA256SUMS contiene las huellas de todos los archivos restantes. antecedentes/
+conserva tres notas anteriores y sus atribuciones. El índice general actualizado
+del proyecto se incluye como referencia. Sus enlaces a otros manuscritos usan
+las rutas de la base canónica de investigación.

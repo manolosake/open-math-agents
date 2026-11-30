@@ -1,0 +1,54 @@
+\pag{10. El coste de leer una máscara de Pauli}
+La recuperación usó un canal clásico escondido en los pares sacrificados. El siguiente límite ayuda a identificar qué mediciones podrían mejorar su umbral. Sean $M=2^m$ máscaras de Pauli conocidas $W_u$ sobre $t$ sitios, con mensaje $u$ uniforme. Se entrega el estado $(I\otimes W_u)\rho_x^{\otimes t}(I\otimes W_u)^\dagger$ a los dos laboratorios. La tarea es identificar $u$ leyendo únicamente esos $t$ pares.
+
+\textbf{Proposición 5.} Para cualquier protocolo de lectura con mensajes en un solo sentido y cualquier $v>1$,
+\[
+ P_{\rm acierto}\le
+  2^{-(v-1)[m-t(1-h_v(q))]/v},\qquad
+ h_v(q)=\frac{\log_2((1-q)^v+q^v)}{1-v},\quad q=(1-x)/3.       \tag{6}
+\]
+Si hay $\ell$ bits de retorno de longitud máxima en un árbol binario, con turnos y terminación conocidos y transcripciones de retorno completables a $\ell$ bits, el miembro derecho se multiplica a lo sumo por $2^\ell$. En particular, incluso con $o(t)$ bits de retorno el acierto decrece exponencialmente para $m/t>1-h_2(q)$ con margen fijo.
+
+\textit{Prueba.} El primer laboratorio tiene marginal máximamente mezclada, independiente de $u$. Condicionando en cualquier efecto $A$ de su medición, el otro recibe la salida de $\mathcal D_\alpha^{\otimes t}$ sobre una entrada de traza uno, que es $A^T/\Tr A$ rotada por la máscara adecuada. Esto vale en ambos sentidos por simetría del recurso y covarianza de Pauli. El resultado de King \cite{king} limita la norma Schatten $v$ de toda salida por $[(1-q)^v+q^v]^{t/v}$. Para la medida final $\{B_u\}$, Hölder da $\Tr B_u\rho_u\le(\Tr B_u)^{1-1/v}\|\rho_u\|_v$. Usamos concavidad y $\sum_u\Tr B_u=2^t$, promediamos sobre $u$ y sobre el primer resultado y obtenemos (6). La forma de converso fuerte para el canal despolarizante consta también en \cite{kw}.
+
+Para eliminar el retorno, los dos laboratorios sortean de antemano la misma cadena uniforme de $\ell$ bits. El primero actúa según las respuestas sorteadas y envía sus mensajes. El segundo simula sus respuestas auténticas y observa si coincidieron. Para cada trayectoria auténtica de éxito, la probabilidad de acertar todo el prefijo es al menos $2^{-\ell}$. Todos los instrumentos del primer laboratorio con respuestas fijadas constituyen una sola medida local refinada, así que se aplica el caso de un sentido. \fin
+
+Para máscaras puras de fase, la sección 9 alcanza $1-h_2(q)$ bits por posición con un sentido de comunicación y códigos binarios aleatorios, diseñados al $q$ elegido. En cambio, una lectura conjunta de Bell en cada sitio observaría la fase ruidosa \emph{y} el error de bit $d$. Este canal binario con información lateral tiene capacidad $1-H(e\mid d)$, por simetría y la fórmula clásica de información mutua. En $x=0$ toma el valor $1-H_*$. Las dos cantidades delimitan la lectura de etiquetas con una comunicación de retorno extensa. El converso (6) sólo exige leer una etiqueta explícita en pilotos. Destilar sin identificarla o intervenir sobre las posiciones restantes son posibilidades de la tarea general.
+
+\pag{11. Códigos estabilizadores y el problema que queda}
+También puede escogerse una primera proyección a un código estabilizador general, con $k$ qubits lógicos. El grupo estabilizador sin fases es un subespacio isótropo $S$ de dimensión $n-k$ en $\F^{2n}$. Para el Choi del código, errores de Pauli que difieren por $S$ dan el mismo vector salvo fase. Los vectores de clases distintas son ortogonales. Su producto escalar es proporcional a la traza del Pauli de diferencia contra el proyector del código, que es la suma normalizada de los estabilizadores. Existen $2^{n+k}$ clases. La teleportación lógica se corrige mediante representantes físicos de los Paulis lógicos, de modo que vuelve a cubrir cualquier entrada en el código.
+
+\textbf{Corolario 6.} Si $k/n\le R<\tfrac12\log_2 3=0.792481\ldots$, un estabilizador uniforme satisface la cota media $Cn^2x^2e^{-cn}$ de (4), con constantes dependientes de $R$. Para $R>h_2(1/3)$ se obtiene la recuperación constructiva de la sección 9 con la misma fracción $1-\beta$.
+
+\textit{Prueba de pérdida.} Se compara el canal de Pauli real con $\mathcal D_{1/3}$, que rompe el entrelazamiento. Se interpola linealmente la distribución por sitio entre la ley del borde y la ley a $x$, y se toma el producto. Su entropía por sitio en el borde es $1+\tfrac12\log_2 3$. La puntuación de la derivada respecto al parámetro de ruido de esta familia queda acotada por $Cn$, uniformemente cerca del borde. Las probabilidades atípicas son exponencialmente pequeñas. La simetría simpléctica implica que una diferencia de Pauli no nula pertenece a $S$ con probabilidad $a=(2^{n-k}-1)/(4^n-1)$, uniforme para todas las diferencias. Si $B=2^{n+k}$ y $z$ es cualquier medida con signo de masa $b$ sobre palabras de Pauli, el segundo momento del vector agrupado, centrado en la uniforme, es
+\[
+ (1-a)\sum_w z(w)^2 + (a-B^{-1})b^2\ \le\ \sum_w z(w)^2 .
+\]
+Usando el umbral típico $n(1+R+2\eta)$ para la sorpresa se aplica la misma demostración de derivadas y divergencia de la sección 8. El comparador es separable en todas las clases tomadas \emph{en conjunto}. No se comunica el error oculto a los laboratorios.
+
+\textit{Prueba de recuperación.} El proyector del código es $2^{-(n-k)}\sum_{v\in S}\widetilde W_v$, con signos de estabilizador incluidos. Aplicado al estado de Bell físico de $n$ sitios y normalizado, da la superposición de $2^{n-k}$ máscaras físicas (con fases conocidas). Los pilotos miden $X\otimes X$ y leen un bit de conmutación por Pauli. Para $S$ aleatorio con una base ordenada aleatoria, la diferencia entre dos palabras estabilizadoras etiquetadas es uniforme sobre todos los Paulis no nulos. La probabilidad de caer en cualquier bola de signos piloto se acota por la de una palabra perfectamente uniforme multiplicada por $(1-4^{-n})^{-1}$. La estimación por bolas y el control de inyectividad de la sección 9 se aplican. Las fases de la superposición desaparecen al trazar los pilotos y la corrección en el resto es el Pauli completo estimado. \fin
+
+\textbf{Pregunta pendiente.} Un par de fidelidad $0.9$ con éxito fijo en $C/\delta^2$ usos sería suficiente para el canal. El resultado gaussiano obliga a mantener muchos modos hasta la primera operación no gaussiana si ésta se difiere. Los resultados de códigos explican en qué proyecciones se pierde la información y dan una operación para recuperar entradas con su ruido original. Falta construir la operación bidireccional que eleve la fidelidad con la frecuencia exigida, o demostrar un techo válido para toda LOCC que excluya esa tasa.
+
+\input{bases-y-sindromes}
+\input{realimentacion-previa}
+\input{entropia-de-mascaras}
+\input{controles-opticos}
+\pag{Fuentes y comprobaciones}
+El criterio de covarianzas de Werner y Wolf, los resultados de no destilación gaussiana \cite{gc} y la multiplicatividad de King proceden de las fuentes primarias citadas. La técnica de agrupación aleatoria de errores se relaciona con la purificación por hashing y la amplificación de privacidad \cite{bdsw,hash}. Esta nota es un manuscrito de trabajo. Las cotas y recuperaciones expuestas tienen demostraciones matemáticas con hipótesis explícitas. La prioridad bibliográfica de los refinamientos requiere evaluación independiente.
+
+Los verificadores adjuntos contrastan las identidades gaussianas de dos maneras en ejemplos con distinto número de modos, comprueban la reparación de rango bajo, la curvatura entrópica mediante matrices de dos qubits y las identidades de muestreo de configuraciones. Una enumeración pequeña contrasta el espectro de las clases de errores de un código, la mezcla exacta después de pilotos y el segundo momento para medidas con signo. También se enumeran bases disjuntas y se contrastan la recuperación y las leyes de síndrome con y sin realimentación. Los números de la tabla gamma se comprueban a ambos lados de cada entero con la identidad de Poisson. El verificador de qudits compara las leyes redondeadas y los enumeradores sobre cuerpos primos. El archivo Lean incluido delimita las identidades escalares formalizadas. Ninguna enumeración finita se emplea para deducir una tasa uniforme.
+
+\begingroup\small\setlength{\itemsep}{1pt}
+\begin{thebibliography}{10}
+\bibitem{plob} S.~Pirandola, R.~Laurenza, C.~Ottaviani y L.~Banchi, \emph{Fundamental limits of repeaterless quantum communications}, Nat. Commun. 8, 15043 (2017). \href{https://arxiv.org/abs/1510.08863}{arXiv:1510.08863}.
+\bibitem{mele} F.~A. Mele, L.~Lami y V.~Giovannetti, \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities} (2023), \href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\bibitem{barber} M.~Barber y S.~Pirandola, \emph{PPT-assisted capacities of bosonic Gaussian channels} (2026), \href{https://arxiv.org/abs/2610.26783}{arXiv:2610.26783}.
+\bibitem{ww} R.~F. Werner y M.~M. Wolf, \emph{Bound entangled Gaussian states}, Phys. Rev. Lett. 86, 3658 (2001). \href{https://arxiv.org/abs/quant-ph/0009118}{quant-ph/0009118}.
+\bibitem{gc} G.~Giedke y J.~I. Cirac, \emph{Characterization of Gaussian operations and distillation of Gaussian states}, Phys. Rev. A 66, 032316 (2002). \href{https://arxiv.org/abs/quant-ph/0204085}{quant-ph/0204085}.
+\bibitem{bdsw} C.~H. Bennett, D.~P. DiVincenzo, J.~A. Smolin y W.~K. Wootters, \emph{Mixed state entanglement and quantum error correction}, Phys. Rev. A 54, 3824 (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{quant-ph/9604024}.
+\bibitem{hash} C.~H. Bennett, G.~Brassard, C.~Crépeau y U.~M. Maurer, \emph{Generalized privacy amplification}, IEEE Trans. Inf. Theory 41, 1915--1923 (1995). \href{https://doi.org/10.1109/18.476316}{doi:10.1109/18.476316}.
+\bibitem{king} C.~King, \emph{The capacity of the quantum depolarizing channel}, IEEE Trans. Inf. Theory 49, 221--229 (2003). \href{https://arxiv.org/abs/quant-ph/0204172}{quant-ph/0204172}.
+\bibitem{edm} J.~Edmonds, \emph{Minimum partition of a matroid into independent subsets}, J. Res. Nat. Bur. Standards B 69B, 67--72 (1965). \href{https://nvlpubs.nist.gov/nistpubs/jres/69B/jresv69Bn1-2p67_A1b.pdf}{Artículo original}.
+\bibitem{kw} R.~König y S.~Wehner, \emph{A strong converse for classical channel coding using entangled inputs}, Phys. Rev. Lett. 103, 070504 (2009). \href{https://arxiv.org/abs/0903.2838}{arXiv:0903.2838}.
+\end{thebibliography}\endgroup

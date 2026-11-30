@@ -1,0 +1,401 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.83in,bottom=.83in,left=.93in,right=.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor}
+\DeclareMathSizes{10.95}{10.95}{8}{8}\DeclareMathSizes{10}{10}{8}{8}
+\definecolor{mar}{HTML}{174B61}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Permutaciones de copias y capacidad cuántica cerca del umbral gaussiano},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\itshape Permutaciones de copias y capacidad cuántica}\rhead{\small Manuel Alejandro Ponce Martínez}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\pag}[1]{\clearpage\section*{\color{mar}#1}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Id}{\mathbb I}\newcommand{\E}{\mathbb E}
+\newcommand{\rg}{\mathrm{reg}}\newcommand{\ED}{D_{\leftrightarrow}}\newcommand{\Sym}{\mathfrak S}
+\newcommand{\fin}{\hfill$\square$}\newcommand{\om}{\omega}
+\renewcommand{\refname}{Fuentes}\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}\thispagestyle{plain}
+{\small\color{mar} INFORMACIÓN CUÁNTICA \enspace / \enspace CUADERNO DE INVESTIGACIÓN}\\[7pt]
+{\LARGE\bfseries Permutaciones de copias y capacidad cuántica\\[2pt] cerca del umbral gaussiano}\\[7pt]
+{\large Manuel Alejandro Ponce Martínez}\\[2pt]
+{\small Investigador independiente \hfill 29 de noviembre de 2026}
+
+\textbf{Resumen.} Se construye una fuente bipartita de dimensión finita para cada longitud de bloque. Todas sus entradas se calculan mediante determinantes de orden igual al número de copias. Su tasa óptima de destilación converge, a ruido fijo y por copia, a la de una fuente óptica suficiente para la conjetura general. Al acercarse al umbral, toda longitud fija da una fuente reducida separable. Con longitudes crecientes, isotropizar un registro entero por sector produce una tasa exponencialmente pequeña en la longitud. Por otro lado, un protocolo que estima dos niveles locales recupera un número lineal de pares débiles incluso en la ventana crítica. Se distinguen la pérdida de información por la isotropización, el coste de calibración y la destilación aún pendiente.
+
+\section*{\color{mar}1. El criterio que decide la conjetura}
+Escribimos $Q(\delta)=Q_2(\mathcal Z_{1-\delta})$ para un canal aditivo que añade $1-\delta$ fotones al vacío. Se permiten cualquier energía, memorias locales, mensajes en ambos sentidos y cero entrelazamiento inicial. La capacidad se define con muchos usos independientes a ruido fijo. La pregunta es si
+\[
+ \liminf_{\delta\downarrow0}\frac{Q(\delta)}{\delta^2}>0.
+\]
+La positividad para cada $\delta>0$ está publicada \cite{mele}. La cota superior de \cite{plob} es $[-\delta-\ln(1-\delta)]/\ln2$. En el cuaderno, el mejor exponente inferior demostrado es $s_{\rm R}=3.66248373\ldots$ \cite{recup}. La asistencia PPT estudiada en \cite{ppt} tiene reglas distintas de la LOCC ordinaria.
+
+Sea $u_j=2^{-j}$. La matriz $\Sigma_{n,u_j}$ definida en las dos páginas siguientes tiene dimensión local finita y entradas algebraicas. Una prueba equivalente a la conjetura consiste en encontrar $c>0$ y, para todo $j$ suficientemente grande, números $n,k$ y una LOCC que produzca $k$ pares con solapamiento conjunto $F$ y satisfaga
+\begin{equation}
+ Y(k,F):=\big[k-h_2(F)-(1-F)\log_2(4^k-1)\big]_+
+       \ \ge\ c\,n\,4^{-j}.                              \label{criterio}
+\end{equation}
+Aquí $[t]_+=\max(0,t)$ y $h_2$ es la entropía binaria. $n$ puede depender libremente de $j$. La condición suficiente de un par al 90\,\% con probabilidad constante en $O(4^j)$ entradas permite repetir los éxitos anunciados. La equivalencia \eqref{criterio} también abarca códigos con salidas extensas y bloques mucho más largos. Las fórmulas finitas y los protocolos de las secciones siguientes aún dejan abierta esa desigualdad uniforme.
+
+\pag{2. Una fuente con marginales térmicos fijos}
+Sea $N>0$. Definimos $\om_u$ como la gaussiana centrada de dos modos con poblaciones locales $N$, $\langle ab\rangle=C=\sqrt{N^2+u}$ real y $\langle a^\dagger b\rangle=\langle a^2\rangle=\langle b^2\rangle=0$. Es física para $-N^2\le u\le N$. Los marginales son $\tau_N$ con probabilidades $(1-r)r^\ell$, $r=N/(N+1)$. En $u=0$ se prepara muestreando $z$ de una gaussiana compleja circular de varianza $N$ y enviando a los dos laboratorios los estados coherentes $|\bar z\rangle,|z\rangle$. Para $-N^2\le u\le0$ bastan amplitudes gaussianas clásicas adecuadamente correlacionadas.
+
+\textbf{Preparación y simulación.} Enviar un brazo de un vacío comprimido de población $N$ por el canal $\mathcal Z_{1-\delta}$ cuesta un uso. Bob aplica una pérdida pura de transmisividad $h=N/(N+1-\delta)$. Su población final es $N$ y la correlación al cuadrado es $hN(N+1)$. Se obtiene $u=N^2\delta/(N+1-\delta)$. Por otro lado, la teleportación a ganancia uno con $\om_u$ suma las cuadraturas de error de Einstein, Podolsky y Rosen y simula exactamente ruido aditivo $1+2N-2C$ \cite{wilde}. Con $N=1$ esto prueba
+\begin{equation}
+ Q\big(2(\sqrt{1+u}-1)\big)\ \le\ \ED(\om_u)\
+ \le\ Q\big(2u/(1+u)\big),\qquad 0<u<1 .             \label{optica}
+\end{equation}
+$\ED$ es la tasa de pares de Bell por estado mediante LOCC. El límite inferior cuadrático es equivalente para ambos recursos. Para los puntos diádicos basta usar que $Q$ crece con $\delta$ y que los argumentos de $Q$ en \eqref{optica} son asintóticos a $u$ y $2u$. Se puede comprobar también que $\ED(\om_u)$ crece con $u$: pérdidas térmicas locales de población ambiental $N$ conservan los marginales y reducen continuamente $C$.
+
+\textbf{Momentos de permutaciones.} Para $\pi,\sigma\in\Sym_n$ sean $P,Q$ sus matrices ortogonales. Denotamos por $U_\pi$ la permutación de las copias locales que transforma amplitudes $z$ en $Pz$. Entonces
+\begin{equation}
+ b_u(P,Q):=\Tr\om_u^{\otimes n}(U_\pi\otimes U_\sigma)
+ =\frac{1}{\det\!\left[\Id+N(2\Id-P-Q^\mathsf T)
+                      -u(\Id-Q^\mathsf T)(\Id-P)\right]}.        \label{det}
+\end{equation}
+Con $T=1+2N-u$, $H=(N-u)/T$ y $J=C/T$, el núcleo en coherentes sin normalizar vale
+\[
+ T^{-1}\exp[H(\bar z z'+\bar w w')+J(\bar z\bar w+z'w')].
+\]
+Se obtiene polarizando la función de Husimi de la gaussiana, cuyo bloque de covarianza compleja para $(z,\bar w)$ tiene diagonal $N+1$ y elemento cruzado $C$. En la traza se sustituye $z'=Pz$, $w'=Qw$ y se integra con el peso gaussiano de la resolución de la identidad. En variables $(z,\bar w)$ resulta el determinante del bloque
+\[
+ \begin{pmatrix}\Id-HP&-J\Id\\-J Q^\mathsf T P&\Id-HQ^\mathsf T\end{pmatrix}.
+\]
+El complemento de Schur da $\det[(\Id-HQ^\mathsf T)(\Id-HP)-J^2Q^\mathsf T P]$. Como $T(H^2-J^2)=-u$, el factor $T^{-n}$ se cancela y queda \eqref{det}. La integral converge por Cauchy--Schwarz aplicada al núcleo positivo y a su diagonal integrable. Para intercambiar la misma transposición en los dos laboratorios, \eqref{det} da la pureza $(1+4N-4u)^{-1}$. \fin
+
+\pag{3. Qué parte de cada registro se conserva}
+Sea $\mathcal H$ el espacio de un modo. Bajo la acción de $\Sym_n$,
+\[
+ \mathcal H^{\otimes n}=\bigoplus_{\lambda\vdash n}V_\lambda\otimes M_\lambda,
+ \qquad U_\pi=\bigoplus_\lambda \Id_{V_\lambda}\otimes D^\lambda(\pi).
+\]
+$M_\lambda$ es el módulo de Specht, de dimensión $f_\lambda$. $V_\lambda$ puede ser infinito. Cada laboratorio mide $\lambda$, conserva la etiqueta, descarta $V_\lambda$ y guarda \emph{todo} $M_\lambda$. Llamamos $\Gamma_n$ a esta operación. La fuente
+\[
+ \Sigma_{n,u}=(\Gamma_n\otimes\Gamma_n)(\om_u^{\otimes n})
+       =\bigoplus_{\lambda,\mu}\chi_{\lambda\mu}
+\]
+tiene dimensión local $\sum_{\lambda\vdash n} f_\lambda$. La masa física de cada sector es $\Tr\chi_{\lambda\mu}$. Todos los promedios operativos usan esos pesos.
+
+En una base ortonormal real las unidades matriciales de la álgebra local son
+\[
+ T^\lambda_{ij}=\frac{f_\lambda}{n!}\sum_{\pi\in\Sym_n}
+ \overline{D^\lambda_{ij}(\pi)}\,U_\pi .
+\]
+Por ortogonalidad de Schur actúan como $\Id_{V_\lambda}\otimes|i\rangle\langle j|$ en su bloque. Por tanto
+\[
+ (\chi_{\lambda\mu})_{ij,kl}
+  =\Tr\om_u^{\otimes n}(T^\lambda_{ki}\otimes T^\mu_{lj}).
+\]
+Esto y \eqref{det} especifican cada elemento, incluidas las coherencias. Se puede tomar la representación ortogonal de Young sobre números algebraicos. Las permutaciones como observables de invariantes locales tienen antecedentes en \cite{leifer}. El uso de registros de multiplicidad para prescindir de un marco compartido aparece en \cite{bartlett}.
+
+\textbf{Teorema 1.} Para todo $u$ físico fijo con $N=1$,
+\begin{equation}
+ \lim_{n\to\infty}\frac{\ED(\Sigma_{n,u})}{n}=\ED(\om_u).
+                                                               \label{exacta}
+\end{equation}
+La normalización es por copias ópticas. Los protocolos sobre los registros pueden combinar sectores de varias preparaciones.
+
+\textit{Demostración.} La desigualdad superior es monotonía bajo operaciones locales. Para la otra dirección, trúnquense los niveles locales a $0,\ldots,d-1$ con $d=\lceil K\ln(n+1)\rceil$. El producto de las proyecciones locales de todas las copias tiene probabilidad al menos $1-2nr^d$. La distancia de traza (media norma uno) al producto normalizado $\rho_d^{\otimes n}$ que resulta es a lo sumo $\sqrt{2nr^d}$ por purificación. Tomaremos $K$ suficientemente grande. La inclusión del espacio truncado entrelaza las permutaciones y da las mismas unidades matriciales. Por contractividad podemos trabajar primero con la fuente truncada.
+
+Desde los registros comprimidos se añaden localmente los factores $V_\lambda^d$ de dimensión finita en estado máximamente mezclado y se invierte la transformación de Schur. Las etiquetas imposibles en dimensión $d$ reciben una salida fija. Por dualidad de Schur--Weyl se obtiene exactamente la mezcla de $(U\otimes V)\rho_d(U\otimes V)^\dagger$ elevada a $n$ copias, promediada sobre dos unitarias de Haar independientes \emph{comunes a todo el bloque}. Cada rotación desconocida puede estimarse sólo hasta las simetrías de la fuente. Basta estimar el estado.
+
+\pag{4. Cómo se recupera la tasa LOCC}
+Usamos $t=\lfloor n^{2/3}\rfloor$ copias para tomografía local del estado rotado. Una base hermítica de unidades matriciales diagonales y combinaciones reales e imaginarias normalizadas es ortonormal en Hilbert--Schmidt y tiene norma de operador a lo sumo uno. Repartir los pilotos entre $d^4$ pares de observables da varianza $O(d^4/t)$ por coeficiente. La norma de Hilbert--Schmidt esperada del error es $O(d^4/\sqrt t)$ y la norma de traza esperada, $O(d^5/\sqrt t)$. Se elige un estado en la órbita local de $\rho_d$ a distancia mínima de la estimación y se deshacen sus rotaciones. El error esperado en una copia se multiplica a lo sumo por dos. Tiende a cero junto con la distancia entre $\rho_d$ y $\om_u$.
+
+Fijemos un código LOCC sobre $b$ copias de $\om_u$, con $k$ pares de salida e infidelidad a lo sumo $\epsilon$. Se aplica en grupos disjuntos de las $n-t$ copias restantes. Cada salida marginal tiene infidelidad a lo sumo $\epsilon+o_n(1)$ por telescopado a $b$ fijo. Esa cota es válida aunque los grupos de una misma fila compartan el error de calibración. Se preparan muchas filas independientes. En cada columna de grupos se isotropiza y se aplica el protocolo de \emph{hashing} \cite{dw}, que alcanza al menos $Y(k,F)$ pares por fila para el solapamiento marginal $F$. Para $n$ fijo hay finitas columnas. La infidelidad conjunta respecto del producto de las salidas puras es a lo sumo la suma de sus infidelidades, por la cota de unión de los proyectores en columnas disjuntas. Los protocolos se pueden ejecutar sobre todas las columnas.
+
+Al tomar $n\to\infty$ se puede alcanzar por copia al menos $[k(1-2\epsilon)-h_2(\epsilon)]/b$ para $\epsilon<1/2$. Elegir códigos de infidelidad tendente a cero y $k/b$ acercándose a $\ED(\om_u)$ prueba \eqref{exacta}. La estimación es a ruido fijo y no presupone una velocidad uniforme de convergencia del teorema. La destilación universal de fuentes desconocidas tiene resultados recientes para estados mixtos \cite{takagi}. \fin
+
+\textbf{Corolario 1.} La conjetura general equivale a \eqref{criterio}.
+
+\textit{Demostración.} Cada código que cumple \eqref{criterio} se repite e isotropiza su salida, dando la cota por \emph{hashing}. Recíprocamente, por \eqref{exacta} se pueden tomar $n$ grande y después $\ell$ repeticiones de $\Sigma_{n,u}$ para destilar a cualquier tasa estrictamente inferior a $\ED(\om_u)$. Hay una conversión local exacta
+\[
+ \Sigma_{n\ell,u}\longrightarrow\Sigma_{n,u}^{\otimes\ell}.
+\]
+En efecto, las permutaciones por separado en los $\ell$ subbloques forman el subgrupo $\Sym_n^\ell\subset\Sym_{n\ell}$. En cada módulo grande se restringe la representación a ese subgrupo, se miden sus etiquetas y se trazan los factores de multiplicidad de la restricción. La acción dual conserva exactamente las unidades matriciales de cada subbloque. Tras esa conversión se usa el código de $\ell$ bloques. Su fidelidad se puede llevar tan cerca de uno como para absorber la pérdida de \emph{hashing} en una reducción constante de la tasa. Reemplazando $n$ por $n\ell$ en \eqref{criterio} y usando \eqref{optica} se obtiene el recíproco. Los supremos se aproximan con precisión finita, ya que se pide una constante estrictamente positiva que puede reducirse. \fin
+
+\pag{5. Cada longitud fija tiene un intervalo separable}
+\textbf{Teorema 2.} Con $N=1$ existe $B<\infty$ tal que $\Sigma_{n,u}$ es separable siempre que $u\ge0$ esté cerca de cero y
+\begin{equation}
+ Bnu\ \le\ e_n^2,\qquad e_n=\prod_{j=1}^n(2^j-1)^{-1}.       \label{bola}
+\end{equation}
+Así, cualquier longitud que produzca entrelazamiento a lo largo de $u\downarrow0$ es al menos $(1-o(1))\sqrt{\log_2(1/u)}$. Esta afirmación se refiere a los registros de permutaciones.
+
+\textit{Demostración.} Para vectores unitarios $v_i$ sea $G_{ij}=\langle v_i|v_j\rangle$ y $v=\bigotimes_i v_i$. Por Gram--Schmidt, en una base local $e_i$ cada $v_i$ sólo tiene componentes hasta el índice $i$. La parte de $v$ cuyos $n$ índices son todos distintos es un múltiplo de $e_1\otimes\cdots\otimes e_n$ de módulo $\sqrt{\det G}$. Sus permutaciones son ortogonales. Para cualquier $B_0=\sum_\pi c_\pi U_\pi$ se sigue que
+\[
+ \langle v|B_0^\dagger B_0|v\rangle\ge(\det G)\sum_\pi|c_\pi|^2.
+\]
+Para $\det G=0$ la cota es inmediata. La suma de la derecha es la traza normalizada de $B_0^\dagger B_0$ en la representación regular. En la salida de $\Gamma_n$ ésta corresponde a $\tau_\mathrm{r}=\bigoplus_\lambda(f_\lambda/n!)\Id_{f_\lambda}$. Como todo positivo de la álgebra de permutaciones es de la forma $B_0^\dagger B_0$, se tiene $\Gamma_n(|v\rangle\langle v|)\ge(\det G)\tau_\mathrm{r}$.
+
+Al umbral se muestrean $n$ amplitudes coherentes independientes. Los dos determinantes de Gram son iguales por conjugación. Al expandir el producto de las dos cotas positivas y sus restos, queda un resto \emph{separable} después de sustraer $\E[(\det G)^2]\tau_\mathrm{r}\otimes\tau_\mathrm{r}$. Además,
+\[
+ \E\det G=n!\Tr(\Pi_\mathrm{antisim}\tau_N^{\otimes n})
+       =n!\,e_n(\tau_N),\qquad
+ e_n(\tau_N)=\frac{(1-r)^n r^{n(n-1)/2}}{\prod_{j=1}^n(1-r^j)} .
+\]
+La última fórmula suma las ocupaciones estrictamente crecientes mediante sus diferencias sucesivas. Para $N=1$ coincide con \eqref{bola}. Usando Jensen, $\tau_\mathrm{r}\ge\Id/n!$ y expandiendo de nuevo en productos positivos, $\Sigma_{n,0}-e_n^2\Id$ pertenece al cono separable.
+
+En un entorno de cero, $\|\om_u-\om_0\|_1\le B|u|$. En efecto, $\om_u$ es la conjugada por compresión de dos modos de $\tau_v\otimes\tau_v$, con $v=\sqrt{N+1/4-u}-1/2$ y $\tanh(2s)=C/(N+1/2)$. Ambos parámetros son suaves y $v>0$ en este intervalo. La derivada de la distribución térmica se suma absolutamente. La norma de traza del conmutador con el generador cuadrático de compresión está acotada por el segundo momento térmico del generador mediante Cauchy--Schwarz. Telescopar y aplicar $\Gamma_n$ da $\|\Sigma_{n,u}-\Sigma_{n,0}\|_2\le Bn|u|$. La bola separable bipartita de Gurvits y Barnum \cite{gb} contiene $\Id+H$ para todo hermítico con $\|H\|_2\le1$. Se suma la bola al resto separable. Finalmente $\log_2 e_n^{-2}=n(n+1)+O(1)$, lo cual da la cota indicada. \fin
+
+\pag{6. Un protocolo físico y sus primeros sectores}
+Ambos laboratorios miden su etiqueta y, si coinciden en $\lambda$ con $f=f_\lambda\ge2$, eligen el vector máximamente entrelazado $\Phi_f=f^{-1/2}\sum_a|aa\rangle$. Cada uno usa el conjugado de la base del otro. La masa $p$ y el solapamiento \emph{sin normalizar} $w$ son
+\[
+ p=\frac{f^2}{(n!)^2}\sum_{\pi,\sigma}\chi_\lambda(\pi)\chi_\lambda(\sigma)b_u(P,Q),
+ \qquad
+ w=\frac{f}{(n!)^2}\sum_{\pi,\sigma}\chi_\lambda(\pi^{-1}\sigma)b_u(P,Q),
+\]
+donde $\chi_\lambda(\pi)$ denota aquí el carácter del grupo. Isotropizar el estado condicional de los dos registros significa promediar por $U\otimes\bar U$ compartiendo el azar. El resultado conserva $F=w/p$ y se destila cuando $F>1/f$. En efecto, proyectar sobre los dos mismos niveles da un estado isotrópico de dos qubits con fidelidad mayor que $1/2$. La recurrencia y el \emph{hashing} producen una tasa positiva a parámetros fijos \cite{bdsw}.
+
+\begin{center}\small
+\begin{tabular}{ccrrrr}
+\toprule
+Copias & Forma $\lambda$ & $f$ & $u$ & $p$ & $F=w/p$\\
+\midrule
+3 & $(2,1)$ & 2 & .584 & .38409721 & .50035439\\
+4 & $(2,2)$ & 2 & .286 & .02140351 & .50026437\\
+5 & $(3,2)$ & 5 & .427 & .07788810 & .20035792\\
+6 & $(3,3)$ & 5 & .220 & .00296430 & .20043750\\
+\bottomrule
+\end{tabular}
+\end{center}
+La aritmética racional certifica $fw-p>0$ en cada punto. Las dos últimas columnas están redondeadas. A $n=3$, $u=0$, se obtiene exactamente $p=365/1064$ y $F=598/1825$. En $u=1$ se obtiene $p=4/7$ y $F=1$. En este sector el cruce de $F=1/2$ es único en $[0,1]$ y está entre $.58336979$ y $.58336986$. El numerador del exceso firmado $2w-p$, salvo un factor positivo, es
+\[
+ -5032+21647u-36064u^2+30836u^3-14241u^4+3132u^5-180u^6 .
+\]
+Tras $u=y/(1+y)$ y multiplicación por $(1+y)^6$ los coeficientes son, en orden, $-5032$, $-8545$, $-3309$, $2410$, $2873$, $945$ y $98$. Hay un cambio de signo y los extremos tienen signos opuestos. El denominador reducido es positivo en cero y carece de ceros en el intervalo porque los determinantes originales son positivos. Para las otras formas sólo se certifican evaluaciones y cambios de signo locales.
+
+\textbf{¿Cuánto se pierde al quedarse con una dirección?} Sea $r_1=\|\om_u\|_\infty=(1+v)^{-2}$ y sea $(r_i)$ su espectro decreciente con multiplicidades. Si $L_n=\sum_{\lambda,\mu}\|\chi_{\lambda\mu}\|_\infty$, entonces
+\begin{equation}
+ r_1^n\ \le\ L_n\ \le\ \sum_{\eta\vdash n}s_\eta(r_1,r_2,\ldots),
+ \qquad \lim_{n\to\infty} L_n^{1/n}=r_1.                      \label{normamax}
+\end{equation}
+Por tanto, incluso escogiendo la dirección de cada sector después de leer las dos etiquetas, la suma de los solapamientos con una dirección por sector es exponencialmente pequeña, uniformemente cerca del umbral. Al umbral, $r_1=0.38196601\ldots$.
+
+\pag{7. El límite de isotropizar todo el sector}
+\textit{Prueba de \eqref{normamax}.} La misma permutación en ambos laboratorios deja la fuente invariante. Dentro de cada par de sectores se descompone $M_\lambda\otimes M_\mu$ bajo esa acción diagonal. En un tipo $\eta$ la matriz tiene la forma $\Id_{f_\eta}/f_\eta\otimes X_{\lambda\mu\eta}$. Sumando las cotas para los mayores autovalores se obtiene $\sum_\eta p_\eta/f_\eta$. Por Schur--Weyl sobre el sistema \emph{conjunto}, $p_\eta=f_\eta s_\eta(r)$; la identidad pasa de dimensión finita a infinita por truncación. En el tipo trivial diagonal hay una dirección de Bell para cada par $\lambda=\mu$ y ninguna en los demás. Por ello $L_n\ge p_{(n)}=s_{(n)}(r)\ge r_1^n$. La identidad de Littlewood, obtenida también aplicando la correspondencia RSK a matrices simétricas de entradas enteras no negativas, da
+\[
+ \sum_{n\ge0}z^n\sum_{\eta\vdash n}s_\eta(r)
+     =\prod_i(1-zr_i)^{-1}\prod_{i<j}(1-z^2r_ir_j)^{-1}.
+\]
+Cada factor diagonal cuenta una entrada de la matriz simétrica y cada factor cruzado cuenta un par de entradas iguales. El producto es finito para $0<z<1/r_1$ por $\sum r_i=1$. Su valor se acota uniformemente en cualquier entorno pequeño de $u=0$ tomando $z>1$ fijo con $z\sup r_1<1$. Esto prueba la raíz límite. \fin
+
+\textbf{Teorema 3.} Después de leer todas las etiquetas, se permite isotropizar el registro completo de cualquier pareja de sectores de igual dimensión $f\ge2$, con cualquier orientación de Bell dependiente de las etiquetas y del ruido. Los demás sectores se descartan o reciben una salida separable. Sea $\mathcal I$ cualquier instrumento de esta forma que conserve los registros y sus banderas. Incluso optimizando en todos los tamaños,
+\begin{equation}
+ \sup_{n,\mathcal I}\frac{E_R(\mathcal I(\Sigma_{n,u}))}{n u^2}
+        \ \le\ C\exp[-c\sqrt{\ln(1/u)}]\quad (0<u\ll1).       \label{nogouni}
+\end{equation}
+$E_R$ es la entropía relativa de entrelazamiento en bits. Acota la tasa de cualquier LOCC posterior, también si se combinan resultados o se usan distintos tipos de bloque.
+
+\textit{Demostración.} Fijados instrumento y $n$, sean $p_i(t)$ las masas de las etiquetas retenidas, $w_i(t)$ sus solapamientos y $q_i=1/f_i$. Se usa la misma elección de bases en todo el camino $0\le t\le u$. En cero $w_i(0)\le q_i p_i(0)$. Una referencia separable isotrópica con la misma bandera da, para $F_i=w_i/p_i>q_i$, el coste $p_i d_2(F_i\|q_i)$, donde $d_2$ es la divergencia binaria en bits. Para $F_i\le q_i$ el coste es cero. Para $q\le 1/2$, $q\le F\le1$, se cumple
+\[
+ d_2(F\|q)\le C(1+|\ln q|)(\sqrt F-\sqrt q)^2 .
+\]
+En efecto, $s\ln s-s+1\le C(1+\ln^+s)(\sqrt s-1)^2$ para $s\ge0$ por continuidad y su comportamiento al infinito. Se aplica a los dos resultados. El cociente entre las diferencias de raíces en el resultado complementario y en el directo está acotado por $(1+\sqrt q)/\sqrt{1-q}$. Por Cauchy--Schwarz en $[0,u]$, el coste total queda acotado por
+\[
+ C(1+\ln n!)u\int_0^u\sum_i\left[
+       ((\sqrt{w_i})')^2+((\sqrt{q_i p_i})')^2\right]\,dt.     \label{rara}\tag{7a}
+\]
+Ambas familias son probabilidades de resultados de mediciones positivas cuya suma de efectos es a lo sumo la identidad. Por \eqref{normamax}, $\sum_i w_i\le C_0 e^{-b n}$. Asimismo $\sum_i q_i p_i\le\sum_\lambda\Pr(\lambda)/f_\lambda=\sum_{\lambda\vdash n}s_\lambda(\tau_N)\le C_0 e^{-b n}$ por la misma identidad, ahora sobre un solo marginal térmico.
+
+\pag{8. Información que contienen los resultados infrecuentes}
+Para un efecto de medición $E_i$ aplicado a $\rho=\om_t^{\otimes n}$ con probabilidad $a_i>0$, escribimos
+\[
+ a'_i/a_i=\Tr L^{(n)}\zeta_i,\quad
+ \zeta_i=\sqrt\rho E_i\sqrt\rho/a_i,\quad
+ L^{(n)}=\rho^{-1/2}\rho'\rho^{-1/2}=\sum_{m=1}^n L_m,\quad
+ L=\om_t^{-1/2}\om_t'\om_t^{-1/2}.
+\]
+Las identidades con inversos se entienden en el dominio de vectores de energía finita en la base térmica comprimida. En esa base $L$ tiene diagonal afín en el número total de fotones y sólo conecta, fuera de la diagonal, $(a,b)$ con $(a\pm1,b\pm1)$. En efecto, el generador de compresión es proporcional a $a^\dagger b^\dagger-ab$, y el factor que multiplica cada conexión es $(r_j-r_i)/\sqrt{r_ir_j}$, acotado porque los cocientes de ocupaciones conectadas son constantes térmicas. Las entradas crecen a lo sumo linealmente en $a+b+1$. Los momentos hasta orden cuatro son uniformemente finitos cerca de $t=0$. La expansión de la cuarta potencia para términos independientes centrados da $\Tr\rho (L^{(n)})^4\le C n^2$. Se puede justificar el cálculo truncando en la base de autovectores y pasando al límite con los momentos térmicos.
+
+Por Jensen para la medida espectral y $\sum_i E_i\le\Id$, $\sum_i a_i|a_i'/a_i|^4\le Cn^2$. Luego
+\[
+ \sum_i ((\sqrt{a_i})')^2
+ \le \tfrac14\sqrt{\textstyle\sum_i a_i}\,
+               \sqrt{\textstyle\sum_i a_i |a_i'/a_i|^4}.
+\]
+Los efectos nulos se omiten y los demás tienen probabilidad positiva, pues la fuente es fiel en el intervalo. Usando las dos masas raras en (7a) resulta $E_R\le C u^2 n(1+\ln n!)e^{-b n/2}$. Por \eqref{bola} el resultado es separable para $n$ menor que un múltiplo suficientemente pequeño de $\sqrt{\ln(1/u)}$. Para los restantes tamaños el factor polinómico se absorbe en una exponencial menor. Se concluye \eqref{nogouni}. \fin
+
+\textbf{Cuántas direcciones tienen masa apreciable.} Sea $M_n(k)$ la máxima masa obtenida escogiendo, en cada pareja $(\lambda,\mu)$, un subespacio conjunto de dimensión a lo sumo $k$. La elección es matemática y puede ser no local. Para $u$ fijo y $S=S_{\rm vN}(\om_u)$, la entropía de von Neumann en bits,
+\[
+ M_n(\lfloor 2^{nR}\rfloor)\longrightarrow
+ \begin{cases}0&R<S,\\1&R>S.\end{cases}                      \tag{8}
+\]
+Aquí $S=2[(1+v)\log_2(1+v)-v\log_2v]$; cerca del umbral tiende a $3.10474422\ldots$ bits por entrada. Para $R<S_{\rm vN}(\om_0)$ con margen fijo y $u$ en un entorno de cero, el caso $R<S$ de (8) satisface $M_n\le C_R e^{-c_R n^{1/8}}$.
+
+\textit{Prueba.} En la base espectral de $\om_u^{\otimes n}$, la sorpresa por copia $-\log_2 r_i$ tiene momento exponencial en un intervalo abierto alrededor de cero, uniforme cerca del umbral, por la cola térmica. El proyector típico que exige sorpresa media entre $S-\epsilon$ y $S+\epsilon$ pierde masa $O(e^{-c_\epsilon n})$. El estado subnormalizado típico tiene rango $\le 2^{n(S+\epsilon)}$ y norma de operador $\le 2^{-n(S-\epsilon)}$. Proyectamos después cada modo local a $d=\lceil n^{1/8}\rceil$ niveles. Su coste en distancia de traza es $O(\sqrt{n r^d}+e^{-c_\epsilon n/2})$ por la cota de unión y la proyección suave, aplicadas al producto original y por contractividad al error típico. El rango y la norma de operador mantienen las cotas al comprimir.
+
+\pag{9. Un límite para canales de salida con pocos operadores}
+En dimensión local $d$ hay a lo sumo $(n+1)^d$ etiquetas y, por la fórmula de Weyl, $\dim V_\lambda^d\le(n+d)^{d(d-1)/2}$. Sus logaritmos son $o(n)$ con el $d$ anterior. Levantar un proyector de rango $k$ por sector a las entradas truncadas requiere así un proyector de rango total $\le k\,2^{o(n)}$. Su masa típica es a lo sumo $k\,2^{o(n)-n(S-\epsilon)}$. En sentido inverso, la imagen del estado típico en cada sector tiene rango a lo sumo $2^{n(S+\epsilon)}\,2^{o(n)}$, puesto que cada traza parcial multiplica el rango a lo sumo por la dimensión descartada. Se elige su soporte. Ambas cotas y la probabilidad perdida prueban (8) y su versión uniforme. \fin
+
+\textbf{Corolario 2.} Supóngase que un instrumento LOCC sobre $\Sigma_{n,u}$ conserva pares de qubits en los resultados de éxito y que el fallo devuelve una salida separable. La salida exitosa en cada etiqueta pública tiene dimensión local a lo sumo $2^{A n}$ para una constante $A$, y puede llevar banderas clásicas. En cada sector de entrada supóngase que el efecto agregado de éxito tiene rango a lo sumo $2^{nR}$, con $R<S_{\rm vN}(\om_0)$. Se puede elegir toda la operación según $u$. Entonces la tasa obtenible, incluso con procesamiento posterior arbitrario de las salidas y sus banderas, es $o(u^2)$ por copia, uniformemente en $n$. La hipótesis de rango se cumple, por ejemplo, si hacia un par de qubits hay a lo sumo $2^{nR}/4$ operadores de Kraus de éxito por sector, contando también los índices del ambiente. El número de mensajes públicos por sí solo no controla este rango.
+
+\textit{Prueba.} Para el instrumento elegido se conserva el mismo efecto en $0\le t\le u$. La masa de éxito es a lo sumo $M_n(2^{nR})\le Ce^{-c n^{1/8}}$ por (8). Usamos la purificación canónica de $\rho_t=\om_t^{\otimes n}$ como vectorización de $\sqrt{\rho_t}$. Dilatamos el canal incluyendo $\Gamma_n$, las banderas y la proyección de éxito. Sean $\Psi_t$ los vectores de éxito subnormalizados y $E$ el efecto total sobre las entradas físicas. Con $G=\om_t^{-1/2}(\sqrt{\om_t})'$, $G^{(n)}=\sum_m G_m$, se tiene
+\[
+ \|\Psi'_t\|^2=\Tr\sqrt{\rho_t}E\sqrt{\rho_t}\,G^{(n)}G^{(n)\dagger}
+       \le\sqrt{\Tr E\rho_t}\;
+         \sqrt{\Tr\rho_t (G^{(n)}G^{(n)\dagger})^2} .
+\]
+La desigualdad se obtiene aplicando Cauchy--Schwarz al estado $\sqrt{\rho_t}E\sqrt{\rho_t}$ y usando $E\le\Id$. En la base térmica de la sección 8, $G$ tiene las mismas tres diagonales con entradas $O(a+b+1)$, pues los cocientes de las raíces de las probabilidades conectadas son constantes. Cada palabra de longitud cuatro en $G,G^\dagger$ tiene esperanza uniformemente acotada en una copia, también en valor absoluto por el momento térmico de orden cuatro. Expandir $(G^{(n)}G^{(n)\dagger})^2$ en a lo sumo $n^4$ términos y factorizar por copias da una cota $C n^4$. Luego
+\[
+ \|\Psi_u-\Psi_0\|^2\le B_n:=C u^2 n^2 e^{-c n^{1/8}/2}.
+\]
+
+En cero todas las salidas son separables. En una purificación se puede elegir por isometría del ambiente una descomposición de cada bandera en vectores producto $w_i$ subnormalizados; se aplica la misma isometría al vector en $u$, con componentes $v_i$. Para banderas distintas se trabaja en su suma directa, sin contar la dimensión de la etiqueta en la entropía de entrelazamiento. Para cada $v_i$ el peso $\ell_i$ fuera del mayor coeficiente de Schmidt al cuadrado, ponderado por $\|v_i\|^2$, satisface $\ell_i\le\|v_i-w_i\|^2$. Esto se ve proyectando en el complemento del factor local de $w_i$; si $w_i=0$ es inmediato. Por convexidad del techo convexo y concavidad de $h_2$, la entropía de formación media, incluidos los fallos separables, es a lo sumo $h_2(L)+A n L$, donde $L=\sum_i\ell_i\le B_n$. Acota la destilación conjunta. Por \eqref{bola}, para toda salida entrelazada $\ln(1/u)=O(n^2)$; al sustituir en $h_2(B_n)$, los factores polinómicos multiplican $e^{-c n^{1/8}/2}$. Tras dividir por $nu^2$ se obtiene el límite cero. \fin
+
+\pag{10. Recuperación de pares débiles en la ventana crítica}
+El protocolo de isotropización de la sección 6 elimina las coherencias de cada sector salvo una dirección. El teorema 1 permite recuperarlas para otra tarea. Damos ahora una garantía conjunta en la escala $u=O(n^{-1/2})$, donde el teorema de tasa a $u$ fijo no proporciona por sí solo un control del error.
+
+\textbf{Teorema 4.} Fijemos $N=1$ y $g(u)=2(J-H)/T= u/3+O(u^2)$. Sea $\rho_x$ el estado isotrópico de dos qubits con solapamiento $(1+x)/2$ con $\Phi_2$. Desde $\Sigma_{n,u}$ hay un protocolo LOCC determinista que devuelve $m=n-t$ pares con distancia de traza a $\rho_{g(u)}^{\otimes m}$ a lo sumo
+\begin{equation}
+ C\sqrt{m}\left(\frac{d^6}{t}+\frac{u d^3}{\sqrt t}+n^{-4}\right)+O(n^{-4}),
+ \quad d=\lceil K\ln(n+1)\rceil,                             \tag{9}
+\end{equation}
+para $0\le u\le u_0$ pequeño, $n$ grande y $t$ pilotos con $t\ge 8d^2$. En particular, si $u=O(n^{-1/2})$ basta $t=\lceil n^{2/3}\rceil$ para que la distancia conjunta tienda a cero y $m/n\to1$. También se obtiene un par entrelazado a todo $u>0$ pequeño con algún $n=O(u^{-1}\ln^6(1/u))$.
+
+\textit{Demostración.} En las bases físicas, proyectar localmente a $\{|0\rangle,|1\rangle\}$ da la matriz sin normalizar
+\[
+ T^{-1}
+ \begin{pmatrix}
+ 1&0&0&J\\ 0&H&0&0\\ 0&0&H&0\\ J&0&0&H^2+J^2
+ \end{pmatrix}.
+\]
+Se isotropiza el éxito. Si falla se prepara por azar local compartido la isotrópica $\rho_0$, separable. El exceso promedio $2F-1$ final es $g(u)$, incluyendo toda la probabilidad. Su derivada en cero es $1/3$. Este recurso de dos qubits tiene sentido como salida física aun cuando $g$ sea pequeño.
+
+Truncamos y reconstruimos el promedio de órbitas como en las secciones 3 y 4, eligiendo $K$ para que la distancia global sea $O(n^{-4})$. Condicionados a las rotaciones desconocidas, hay $n$ copias idénticas de $\rho_d$, la fuente óptica proyectada y normalizada. Sus marginales son diagonales en las bases originales por simetría de fase, y están a distancia $O(2^{-d/2})$ de $\tau_1$. Para $d$ grande, sus dos mayores autovalores son simples, con brechas inferiores uniformes a sus vecinos, por las probabilidades marginales $1/2,1/4,1/8$. Los autovectores correspondientes son los niveles 0 y 1 en cada marco desconocido.
+
+Usamos la primera mitad de los pilotos para estimar esos dos vectores \emph{en cada laboratorio}. Para una base hermítica ortonormal de $d^2$ observables acotados como en la sección 4, el error cuadrático medio en norma de Hilbert--Schmidt es $O(d^4/t)$. El mismo límite vale en norma de operador cuadrática media. Si el error es menor que un cuarto de la brecha, la ecuación de autovalores proyectada sobre el complemento del autovector verdadero da error angular acotado por una constante por el error en norma de operador. Los casos restantes contribuyen $O(d^4/t)$ por Markov y por la cota constante del error angular. Quedan fases locales por fijar.
+
+En las bases estimadas se mide en la otra mitad de los pilotos la parte real e imaginaria de la coherencia $\langle 00|\rho|11\rangle$. Es combinación de cuatro correlaciones de Pauli $X,Y$ extendidas por cero fuera de los dos niveles. Su error cuadrático medio condicional es $O(1/t)$. En bases exactas con las fases físicas, esa coherencia vale $J/T+O(n^{-4})$, real y uniformemente separada de cero. Con las fases elegidas por el estimador espectral, cambia de fase por el ángulo relativo entre $|00\rangle$ y $|11\rangle$, y su magnitud cambia a lo sumo en una constante por el error de los vectores. Una rotación de fase corrige el argumento medido. Si el error es menor que la mitad del módulo, el error circular es Lipschitz; en el resto se usa de nuevo Markov.
+
+\pag{11. Por qué basta calibrar una fracción decreciente}
+Conjugando el lado de Bob para la transposición parcial, escribamos $\psi$ para el vector antisimétrico normalizado $(|01\rangle-|10\rangle)/\sqrt2$ en los dos marcos físicos y $\hat\psi$ para el obtenido con los dos marcos estimados y la fase corregida. La fase conjunta de $\psi$ es irrelevante. En efecto, el único desajuste que queda entre sus dos componentes es la misma fase relativa entre $|00\rangle$ y $|11\rangle$ que se acaba de medir, posiblemente con el signo contrario según el lado transpuesto. Por las estimaciones anteriores,
+\[
+ e=\min_\theta\|\hat\psi-e^{i\theta}\psi\|,\qquad
+ \E(e^2)\le C d^6/t,\qquad \E e\le C d^3/\sqrt t.
+\]
+Aquí se ha debilitado $d^4$ a $d^6$ para absorber redondeos y constantes; los límites son uniformes para todo el intervalo de $u$.
+
+El test firmado del filtro físico es $W=2|\Phi_2\rangle\langle\Phi_2|-\Id_4=-2(|\psi\rangle\langle\psi|)^{\Gamma_B}$, extendido por cero fuera de los dos niveles. La salida completa tiene exceso $\Tr \om_u W$. En el umbral $\om_0^{\Gamma_B}\psi=0$, pues en la representación por coherentes el operador transpuesto es una mezcla de vectores tensores de dos amplitudes idénticas. Lo mismo ocurre después del corte en los mismos niveles de ambos lados y de la normalización. En consecuencia el error del test \emph{en cero} es a lo sumo $2 e^2$ en valor absoluto, porque el estado transpuesto de referencia tiene norma de operador a lo sumo uno. Para la perturbación, $\|\rho_{d,u}-\rho_{d,0}\|_1\le C u$ uniformemente en $d$ por la cota de la sección 5 y la probabilidad del corte, separada de cero. El cambio del observable satisface $\|\hat W-W\|_\infty\le C e$; basta usar que la transposición parcial preserva la norma de Hilbert--Schmidt. En el marco físico la diferencia de $g(u)$ por truncar es $O(n^{-4})$.
+
+Por tanto, si se corrige, filtra y promedia isotrópicamente cada una de las copias restantes con azar independiente, se obtiene, condicionado a los pilotos y al marco, un producto $\rho_{x'}^{\otimes m}$ con
+\[
+ \E |x'-g(u)|\le C\{d^6/t+u d^3/\sqrt t+n^{-4}\}.
+\]
+La distancia entre ese producto y el objetivo es a lo sumo $C\sqrt m\,|x'-g(u)|$ por Pinsker y la divergencia de Bernoulli, acotada por el chi-cuadrado referido al objetivo. El parámetro objetivo permanece en un compacto dentro de $(0,1)$ al escribirlo como probabilidad de Bell. Promediar y añadir el error global del corte prueba (9). Para un único par se toman $t=n-1$ y $n$ el entero superior a un múltiplo suficientemente grande de $u^{-1}\ln^6(1/u)$. Entonces el error en el exceso es menor que $g(u)/2$ y la salida tiene fidelidad estrictamente superior a $1/2$. \fin
+
+\textbf{Implicación operativa.} En el bloque crítico sobreviven $n-o(n)$ pares cuyo exceso individual es del orden de $u$. El teorema 3 muestra que isotropizar \emph{todo} el registro de cada sector elimina la posibilidad de una tasa cuadrática. El teorema 4 conserva la posibilidad de una estrategia colectiva posterior trabajando sobre muchos pares. La destilación de un par de fidelidad fija con probabilidad separada de cero, o una realización más general de \eqref{criterio}, continúa siendo el paso sin demostrar. La cuenta de rangos del corolario 2 permite buscar instrumentos que usen muchos componentes de cada sector y conservar en memoria la información cuántica producida por el instrumento.
+
+\pag{12. Un test estadístico que sí funciona en el bloque crítico}
+Cada observable que se lee de $\Sigma_{n,u}$ se levanta a $W=\sum_{\pi,\sigma}c_{\pi\sigma} U_\pi\otimes U_\sigma$. Los coeficientes son únicos, pues las permutaciones locales actúan como una representación regular sobre las reordenaciones de un tensor con $n$ vectores ortogonales distintos. Escribimos $L=\sum|c_{\pi\sigma}|$. Esto mide el tamaño de los coeficientes de esa expansión, sin identificarlo con el número de compuertas de un circuito.
+
+Para $N=1$, $b_z(P,Q)$ se prolonga al disco $|z|<1$ con $|b_z|\le1$ uniformemente en $n$. En efecto, para el denominador matricial $D_z$ de \eqref{det},
+\[
+ \operatorname{Re} D_z\ge \Id+\tfrac12(1-|z|)
+       [(\Id-P)^\dagger(\Id-P)+(\Id-Q)^\dagger(\Id-Q)] .
+\]
+Se usa $|\langle v,(\Id-Q^\mathsf T)(\Id-P)v\rangle|
+ \le\|(\Id-Q)v\|\|(\Id-P)v\|$. La cota en la parte hermítica implica que todos los valores singulares son al menos uno. Si $k$ sitios son movidos por alguna de las permutaciones, también $|b_z|\le [1+4(1-|z|)]^{-k/4}$. En efecto, el término positivo añadido tiene traza al menos $(1-|z|)k$ y norma a lo sumo $4(1-|z|)$. Se usa la cuerda de $\ln(1+t)$ en ese intervalo y $|\det(H+iK)|\ge\det H$ para $H>0$, $K$ hermítico.
+
+Si $W$ es una contracción autoadjunta, $f(z)=\sum c_{\pi\sigma}b_z(P,Q)$ satisface $|f(z)|\le L$ en el disco y $|f(t)|\le1$ en un intervalo real a ambos lados de cero. En un intervalo menor $|f'(t)|\le C(1+\ln^+L)$. Para verlo, se elige una elipse de Bernstein fija, de parámetro $R>1$, dentro del disco en torno a ese intervalo real. Los coeficientes de Chebyshev están acotados por $2L R^{-j}$ por la fórmula de Cauchy sobre la elipse. Truncando al grado $D=\lceil C_R(1+\ln^+ L)\rceil$, la cola tiene norma a lo sumo uno en el intervalo y derivada acotada en su mitad central, pues allí $|T'_j|\le 2j$ en variable reescalada. La desigualdad de Bernstein para polinomios en el interior da derivada $O(D)$ para la parte truncada, de norma a lo sumo dos. Un test firmado con $f(0)\le0$ y $f(u)\ge c>0$ requiere entonces $L\ge \exp(c'/u)$ para $u$ suficientemente pequeño.
+
+Este orden se alcanza al \emph{distinguir} el ruido. Se miden localmente los intercambios de $k$ parejas disjuntas de copias y se multiplican sus signos. Las variables $Y_i=\pm1$ resultantes son independientes, de media $\mu(u)=(5-4u)^{-1}$. Sea $d_0=1/(\mu(u)-\mu(0))$ y $k=\lceil64d_0^2\rceil$; se usa el estadístico acotado
+\[
+ G(y)=\frac2\pi\int_0^1(1-s)\frac{\sin(d_0 s(y-\mu(0)))}s\,ds,
+ \qquad V=\tfrac12\big(G(\bar Y)-\E_0G(\bar Y)\big).
+\]
+$G$ crece de $-1$ a $1$: su derivada es $(2d_0/\pi)(1-\cos z)/z^2$, $z=d_0(y-\mu(0))$, y sus límites se siguen de la integral de Dirichlet. Es $d_0/\pi$-Lipschitz y $G(\mu(u))\ge\sin(1)/\pi$ por concavidad de $\sin$ en $[0,1]$. Así $\E_u V\ge(\sin1-1/4)/(2\pi)>0.09$, y $\E_t V\le0$ para $t\le0$ físico por orden estocástico. La norma de coeficientes de $\bar Y-\mu(0)$ es a lo sumo dos y es submultiplicativa. La serie del seno bajo la integral da $L\le C e^{3d_0}$. Estas mediciones conmutan y dejan un registro clásico. El contraste constante certifica una señal a la escala correcta sin suministrar el par de Bell de \eqref{criterio}.
+
+\pag{13. Qué pasa si se pierde la correspondencia entre pares}
+Para qubits crudos $\rho_x$ de la sección 10, sea $\alpha=(1+2x)/3$. Si se olvidan las bases colectivas locales conservando los módulos de Specht, se pueden reintroducir los registros de espín como en la sección 3. Condicionada a una rotación relativa $R\in SO(3)$, la matriz de correlaciones de Pauli en las bases conjugadas es $\alpha R$. Midiendo nueve correlaciones en $t$ pilotos y ajustando la rotación más cercana, $\E\|R-\hat R\|_F^2\le 324/(\alpha^2 t)$ cuando $t$ es múltiplo de nueve. Tras la corrección y la isotropización independiente de cada par se obtiene condicionalmente $\rho_{x'}^{\otimes m}$, con $x-x'=\alpha\|R-\hat R\|_F^2/4$. Así la distancia al producto deseado es $O(\sqrt m/t)$ para $0\le x\le x_0<1$. Este argumento utiliza que el marco es común a los $m$ pares restantes.
+
+Para este método de pilotos, corrección común e isotropización independiente, $t/\sqrt m\to\infty$ también es necesario para que la distancia conjunta tienda a cero si $x=O(1/\sqrt m)$ y el marco tiene ley de Haar. Para cada $R$ se compara con $RH$ a ángulo $a/\sqrt t$ para $a>0$ pequeño y fijo. Los estados de los $t$ pilotos tienen distancia a lo sumo $\sqrt{1-|\cos(a/(2\sqrt t))|^{2t}}<1/3$ mediante una purificación y el marginal máximamente mezclado. Las bolas de radio un tercio de la separación de los marcos son disjuntas. El límite de la prueba binaria y la invarianza de Haar implican probabilidad al menos $1/3$ de error angular $\ge c/\sqrt t$. En ese suceso $x-x'\ge c'/t$, y en los restantes $x'\le x$. Midiendo globalmente cuántos de los $m$ pares coinciden con Bell se obtiene una mezcla de binomiales. En cualquier subsucesión con $t=O(\sqrt m)$, el umbral en la media del objetivo distingue las dos distribuciones con ventaja constante: por monotonía basta comparar con el parámetro reducido en $c''/\sqrt m$, y el teorema central del límite da una diferencia estrictamente positiva. Esta necesidad corresponde sólo al estimador y corrección descritos.
+
+\textbf{Olvidar el orden.} Consideremos la operación opuesta, que permuta al azar los $n$ sistemas de Bob y olvida la permutación. Denotemos la salida por $\Omega_{n,x}$. Por la simetría diagonal original esto equivale a promediar por permutaciones locales independientes; conserva los registros locales de espín y las etiquetas, con los módulos de Specht máximamente mezclados. Para $|x|$ pequeño se cumple, uniformemente en $n$,
+\[
+ \ED(\Omega_{n,x})\le E_R(\Omega_{n,x})\le C x^2
+ \qquad\text{por bloque entero}.                             \tag{10}
+\]
+La pérdida de orden para entradas puras ya fue estudiada en \cite{eisert}. La estimación aquí es para fuentes mixtas cerca de su umbral. En particular, perder el orden independientemente dentro de $h$ grupos de un total de $N_0$ entradas deja a lo sumo $C h x^2$ de entropía relativa de entrelazamiento, incluso con procesamiento ulterior común.
+
+Para probarlo, con traza normalizada $\tau$ y $h(x)=4^n\Omega_{n,x}$ se tiene
+\[
+ h(x)=\sum_{|s|\le n}\alpha^{|s|}\bar A_s\otimes A_s,\qquad
+ A_s=|\mathcal O_s|^{-1/2}\sum_{w\in\mathcal O_s}P_w ,
+\]
+donde $s$ cuenta las posiciones $X,Y,Z$, $\mathcal O_s$ recorre las cadenas de ese tipo y las restantes posiciones son identidades. Esta expansión resulta de promediar las cadenas de Pauli de $\rho_x^{\otimes n}$. Las $A_s$ son ortonormales con la traza local normalizada. Hay $\binom{k+2}{2}$ términos de grado $k$; las normas en $L^2(\tau)$ de $h$ y sus primeras tres derivadas son uniformemente acotadas en $[-a,a]$ para $a>0$ fijo pequeño por la convergencia geométrica.
+
+\pag{14. La cota en los registros de espín}
+Las $h(x)$ conmutan: en sectores de espines $j,k$ la invariancia global por $\bar U\otimes U$ fuerza un escalar en cada espín total, porque el producto de dos irreducibles de $SU(2)$ tiene multiplicidad uno. Usamos esa base conjunta y un índice espectral $i$. Sea $H_i=\sup_{|t|\le a}|h_i''(t)|$. Por el teorema fundamental del cálculo y la cota de la tercera derivada, $\|H\|_{2,\tau}$ está acotada. La positividad en el intervalo implica
+\[
+ \frac{h_i'(0)^2}{h_i(0)}\le 2H_i+2|h_i'(0)|/a .
+\]
+En efecto, en la dirección opuesta a la pendiente se usa Taylor al paso $\min\{a,|h_i'(0)|/H_i\}$, interpretado por continuidad si $H_i=0$. La fuente es fiel en cero. Se obtiene una cota uniforme a la información de Fisher.
+
+Una referencia separable normalizada es $s/4^n$, donde $s=(1-x^2)h(0)+x^2\Id$. Como $s\ge(1-x^2)h(0)$ y $s\ge x^2\Id$,
+\[
+ \tau\big((h(x)-s)^2/s\big)\le C x^2 .
+\]
+Para el término lineal $xh'(0)$ se usa el primer denominador y la cota de Fisher. Para el resto de Taylor y $x^2(h(0)-\Id)$ se usa el segundo, junto con las cotas $L^2$ de $H$ y $h(0)$. La divergencia relativa conmutativa en bits está acotada por el chi-cuadrado dividido entre $\ln2$. Se obtiene (10). \fin
+
+\textbf{Interacciones débiles con una memoria.} Para esta fuente de qubits o para $\om_u$, los marginales no dependen del parámetro. Considérese un protocolo secuencial que en el paso $i$ introduce una pareja fresca en dos memorias locales. Las operaciones locales, incluidos sus resultados, se aproximan en norma diamante a distancia $e_{Ai},e_{Bi}$ por operaciones que ignoran el miembro fresco y actúan sólo sobre la memoria. Se admiten comunicación y operaciones adicionales entre los pasos. Con cotas uniformes sobre el historial, la distancia de traza de las salidas entre el parámetro $u$ y cero es a lo sumo $C |u|\sum_i e_{Ai}e_{Bi}$ (con $x$ en vez de $u$ para qubits). En efecto, $\Tr_A(\om_u-\om_0)=\Tr_B(\om_u-\om_0)=0$, por lo que al expandir las dos operaciones como referencia más diferencia sólo contribuye el producto de las dos diferencias a la actualización sobre la misma memoria. La norma diamante controla ese término aun con memoria correlacionada, y telescopar usa contractividad de los pasos restantes. En particular, $n$ interacciones de tamaño $O(n^{-1/2})$ en cada lado dan una ventaja que tiende a cero a $u=O(n^{-1/2})$. La hipótesis incluye los registros del instrumento que puedan usarse después.
+
+\textbf{Verificación y alcance.} El archivo de fuentes incluye los determinantes y la aritmética racional de caracteres hasta seis copias, la prueba del cambio de signo del polinomio de tres copias y una comprobación independiente en la base de Fock. Ésta contrasta 2\,468 momentos con un corte local de seis niveles para cuatro fuentes, incluida una pura y otra separable por debajo del umbral. Cada discrepancia queda dentro de la cota rigurosa de la masa truncada $2n(N/(N+1))^d$: el proyector del corte conmuta con las permutaciones y por tanto no aporta términos cruzados a la traza. El certificado Lean comprueba identidades escalares, entre ellas la conversión de ruido y el exceso del filtro. Los teoremas de operadores, de tasa y de separabilidad se demuestran en el texto. Ni el cálculo finito ni el certificado escalar establecen \eqref{criterio} para infinitos $j$.
+
+\pag{15. Seleccionar sectores por su información coherente}
+Hay otra estrategia que emplea el registro completo. Alicia y Bob comparan sus dos etiquetas. Conservan los sectores donde la información coherente en alguna dirección es positiva y aplican \emph{hashing} sólo allí. Se puede excluir esta ruta aun permitiendo cierto preprocesamiento y procesamiento ilimitado una vez elegido el sector.
+
+\textbf{Proposición.} Fíjese $a<S_{\rm vN}(\om_0)-S_{\rm vN}(\tau_1)=1.10474422\ldots$ en bits y $a\ge0$. Se permite, en cada par de sectores, en cualquiera de las dos direcciones, una isometría local en el emisor seguida de descartar un registro de dimensión a lo sumo $2^{na}$ y cualquier canal determinista en el receptor. Llámese admisible un sector si alguna de esas elecciones da información coherente estrictamente positiva. El resultado marcado que conserva los sectores admisibles y reemplaza el resto por estados separables tiene entrelazamiento destilable $o(nu^2)$ uniformemente al variar $n$. Esto incluye el caso $a=0$ de selección directa por información coherente.
+
+\textit{Prueba.} Sea $S_t=S_{\rm vN}(\om_t)$ y sea $S_B=S_{\rm vN}(\tau_1)=2$. Fijamos $\epsilon>0$ menor que una décima parte de la brecha $S_0-S_B-a$ y reducimos el intervalo de $u$ por continuidad. Con probabilidad $\ge1-C e^{-c n^{1/8}}$, las dos etiquetas cumplen a la vez
+\[
+ \log_2 f_\lambda,\log_2 f_\mu\le n(S_B+\epsilon),\qquad
+ S_{\rm vN}(\chi_{\lambda\mu}/p_{\lambda\mu})\ge n(S_u-3\epsilon).
+\]
+Para el primer punto, el proyector espectral típico local conmuta con las permutaciones y tiene rango $\le2^{n(S_B+\epsilon/2)}$, de modo que no contiene ninguna copia de una irreducible de dimensión superior. Su complemento tiene masa exponencialmente pequeña. Para el segundo punto se usa la aproximación típica truncada de la sección 8. En cada sector su salida $\chi^*$ tiene norma de operador $\le2^{-n(S_u-\epsilon)+o(n)}$. La suma de las distancias sin normalizar a los sectores reales es $\eta_n\le C e^{-c n^{1/8}}$. Excepto en etiquetas de masa $\sqrt{\eta_n}$, el error es $\le p_{\lambda\mu}\sqrt{\eta_n}$. Entre las etiquetas de la aproximación, sólo hay $2^{o(n)}$ posibilidades, por lo que las de masa individual $<2^{-n\epsilon}$ cuestan en total $2^{-n\epsilon+o(n)}$. Las demás tienen estado condicional próximo en traza al de la aproximación y éste tiene entropía mínima $\ge n(S_u-2\epsilon)-o(n)$. La continuidad de la entropía cuesta $o(n)$ pues la dimensión conjunta es a lo sumo $n!$ en cada sector. Esto prueba las cotas.
+
+Para obtener información coherente positiva en uno de esos sectores habría que compensar el déficit típico mayor que $na$. Descartar en el emisor un ambiente de dimensión $2^{na}$ la aumenta a lo sumo en $na$ por la regla de la cadena y la cota de entropía condicional. El procesamiento determinista en el receptor sólo puede reducirla. Así, la masa $p_u$ de \emph{todos} los admisibles satisface $p_u\le C e^{-c n^{1/8}}$.
+
+Queda controlar la optimización al acercarse al umbral. Si $n>(\ln(1/u))^{16}$, basta multiplicar esa masa por la cota local $\log_2(n!)$ de entrelazamiento por sector. Su cociente entre $nu^2$ tiende a cero. En los restantes $n$, al fijar los sectores seleccionados en $u$, su masa a cualquier $t\in[0,u]$ es $\le p_u+Cnu\le C' e^{-c' n^{1/16}}$ para $n$ grande por el telescopado de la sección 5. Se aplica la prueba por purificaciones del corolario 2 con esta masa rara y dimensión local a lo sumo $n!$. Por \eqref{bola} basta considerar $n\gtrsim\sqrt{\ln(1/u)}$. Al dividir la entropía de formación entre $nu^2$, los factores polinómicos en $n$ multiplican $e^{-c' n^{1/16}/2}$ y el cociente tiende a cero. El argumento conserva el estado completo en los sectores admisibles, por lo que cubre cualquier intento posterior de destilación en ellos. \fin
+
+\pag{16. Un intento de amplificación en el subespacio de espín cero}
+Se aplica ahora una medición a los pares \emph{de qubits} recuperados en la sección 10. Un bloque tiene cuatro pares isotrópicos $\rho_x$. En cada laboratorio hay dos estados de espín total cero. Sea $V:\mathbb C^2\to(\mathbb C^2)^{\otimes4}$ la isometría con columnas
+\begin{align*}
+ v_0&=(|0101\rangle-|0110\rangle-|1001\rangle+|1010\rangle)/2,\\
+ v_1&=(2|0011\rangle+2|1100\rangle-|0101\rangle-|0110\rangle
+                  -|1001\rangle-|1010\rangle)/\sqrt{12}.
+\end{align*}
+Alicia usa la órbita del proyector $VV^\dagger$ bajo los $4^4$ Paulis $P$ sobre sus cuatro sitios. Los operadores $\sqrt{8/4^4}\,V^\dagger P^\dagger$ forman un instrumento completo porque el promedio de las conjugaciones de $VV^\dagger$ es $(2/16)\Id$. Envía $P$ a Bob. Bob usa el proyector conjugado y decodifica con la base conjugada en el éxito. Después de avisar si lo logró, los laboratorios conservan el par lógico y pueden promediar bilateralmente para diagonalizarlo en Bell. La fuente cruda es invariante bajo estos Paulis bilaterales, de modo que usar la órbita completa multiplica por ocho la probabilidad que daría proyectar ambos en un subespacio prefijado.
+
+Para $e$ una de las $4^4$ palabras de error, sea $p_e(x)$ su ley de Bell producto y sean $\sigma_j$ los cuatro Paulis lógicos. Las masas de salida de la proyección prefijada son
+\[
+ w_j(x)=\frac1{32}\sum_e p_e(x)
+        \left|\Tr(\sigma_j^\dagger V^\dagger P_e V)\right|^2 .
+\]
+En efecto, la entrada con error fijo es el vector de Choi normalizado de $P_e$ sobre dieciséis niveles. La superposición con el Bell lógico introduce el factor adicional $1/\sqrt2$. Como $V$ es real, los elementos al cuadrado del lado derecho son racionales, también cuando aparecen términos cruzados con $1/\sqrt{12}$. La enumeración con las columnas indicadas da exactamente
+\[
+ p_\mathrm{éxito}(0)=13/81,\quad
+ (w_j(0)/\textstyle\sum_i w_i(0))_j
+       =(1/2,5/26,5/26,3/26),\quad
+ \left.\frac{d}{dx}\left(\frac{2w_0(x)}{\sum_i w_i(x)}-1\right)\right|_{0}
+       =24/13 .
+\]
+Este filtro entrega para todo $x>0$ suficientemente pequeño un par con un exceso mayor que el de entrada. Si después de cada bloque se isotropiza por completo el par lógico de salida y se repite, el exponente logarítmico de la tasa es
+\[
+ \frac{\ln(4/(13/81))}{\ln(24/13)}=5.24509981\ldots .
+\]
+Para justificarlo, a exceso pequeño cada paso multiplica el exceso por $24/13+O(x)$ y la población de pares por $13/(4\cdot81)+O(x)$. Hasta alcanzar un umbral fijo pequeño, la suma de los excesos es acotada por una serie geométrica invertida. Los errores acumulados en ambos logaritmos son $O(1)$. A partir del umbral fijo se destila con una tasa positiva uniforme. En el cuaderno el exponente $3.66248\ldots$ ya aprovecha mejor las entradas. Este cálculo explica por qué el aumento individual de fidelidad en el filtro de espín cero queda corto al incluir los cuatro pares consumidos y las veces que Bob lo rechaza. El teorema 2 trataba la compresión directa de la fuente óptica de dimensión infinita; este filtro usa qubits físicos previamente extraídos.
+
+\clearpage
+\begin{thebibliography}{99}\small
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi. \emph{Fundamental limits of repeaterless quantum communications}. \href{https://arxiv.org/abs/1510.08863}{arXiv:1510.08863}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti. \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. \href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\bibitem{ppt} M. Barber y S. Pirandola. \emph{PPT-assisted capacities of bosonic Gaussian channels}. \href{https://arxiv.org/abs/2610.26783}{arXiv:2610.26783}.
+\bibitem{recup} M. A. Ponce Martínez. \emph{Supresión de errores de Bell y recuperación de paridades}. Cuaderno privado, 29 de noviembre de 2026.
+\bibitem{wilde} M. M. Wilde. \emph{Strong and uniform convergence in the teleportation simulation of bosonic Gaussian channels}. \href{https://arxiv.org/abs/1712.00145}{arXiv:1712.00145}.
+\bibitem{leifer} M. S. Leifer, N. Linden y A. Winter. \emph{Measuring polynomial invariants of multi-party quantum states}. \href{https://arxiv.org/abs/quant-ph/0308008}{arXiv:quant-ph/0308008}.
+\bibitem{bartlett} S. D. Bartlett, T. Rudolph y R. W. Spekkens. \emph{Classical and quantum communication without a shared reference frame}. \href{https://arxiv.org/abs/quant-ph/0302111}{arXiv:quant-ph/0302111}.
+\bibitem{takagi} R. Takagi, K. Watanabe, T. Matsuura, H. Arai y M. Hayashi. \emph{Universal distillation of quantum entanglement}. \href{https://arxiv.org/abs/2609.40215}{arXiv:2609.40215}.
+\bibitem{dw} I. Devetak y A. Winter. \emph{Distillation of secret key and entanglement from quantum states}. \href{https://arxiv.org/abs/quant-ph/0306078}{arXiv:quant-ph/0306078}.
+\bibitem{gb} L. Gurvits y H. Barnum. \emph{Largest separable balls around the maximally mixed bipartite quantum state}. \href{https://arxiv.org/abs/quant-ph/0204159}{arXiv:quant-ph/0204159}.
+\bibitem{bdsw} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters. \emph{Mixed-state entanglement and quantum error correction}. \href{https://arxiv.org/abs/quant-ph/9604024}{arXiv:quant-ph/9604024}.
+\bibitem{eisert} J. Eisert, T. Felbinger, P. Papadopoulos, M. B. Plenio y M. Wilkens. \emph{Classical information and distillable entanglement}. \href{https://arxiv.org/abs/quant-ph/9907021}{arXiv:quant-ph/9907021}.
+\end{thebibliography}
+\end{document}

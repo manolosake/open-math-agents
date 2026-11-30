@@ -1,0 +1,24 @@
+\pag{18. A ruido fijo bastan máscaras de entropía sublineal}
+Para una equivalencia de tasas asintóticas se puede ir más allá del coste $m\log n$ de la recuperación conjunta. Fijemos $0\le x<1$. Consideremos cualquier distribución $\pi_n$ sobre las $4^n$ máscaras de Pauli. La fuente es la mezcla de $\rho_x^{\otimes n}$ rotada por una máscara $W$ con esa distribución. Ésta puede tener dependencias arbitrarias entre posiciones y es independiente de los errores físicos. Si $H(\pi_n)=o(n)$ en bits, entonces
+\[
+            \lim_{n\to\infty}\frac{\dist(\text{fuente}_n)}n
+                       =\dist(\rho_x).                           \tag{10}
+\]
+La misma igualdad vale después de transmitir la señal de un estado puro de $n$ pares cuya expansión en la base de Bell producto tiene coeficientes $c_W$ con $H((|c_W|^2)_W)=o(n)$. La referencia se identifica localmente con $n$ qubits. En particular (10) vale para \emph{todos} los estabilizadores de $m=o(n)$ comprobaciones, sin condición sobre la sucesión de códigos.
+
+\textit{Prueba.} La mezcla se genera localmente a partir de los pares crudos. El estado de entrada coherente también puede transmitirse simulando el canal por teleportación con esos pares. En sentido inverso, aleatorizar por Paulis bilaterales conjugados elimina las coherencias de la expansión y da exactamente la mezcla. Basta una cota inferior para ella.
+
+Fijemos $0<\varepsilon<1/2$. Según todos los signos observados, se calculan las probabilidades posteriores de los dos bits de cada máscara restante. Si en algún sitio el menor de los dos valores de probabilidad de \emph{algún} bit es $a>\varepsilon/2$, se sacrifica ese sitio midiendo el Pauli conjugado correspondiente. De este modo se recibe el bit a través de un canal binario de ruido $q=(1-x)/3$. La información mutua condicional ganada en bits es
+\[
+ h_2(q+(1-2q)a)-h_2(q) \ \ge\ 2a[1-h_2(q)]
+     \ >\ \varepsilon[1-h_2(q)]
+\]
+por concavidad entre $a=0$ y $a=1/2$. El eje y el sitio se eligen a partir de la historia. La regla de la cadena, completando con mediciones vacías tras la parada, acota el número medio de pilotos por $H(\pi_n)/(\varepsilon[1-h_2(q)])$. Al parar, se corrige cada bit superviviente por su valor más probable. La probabilidad de una máscara equivocada por sitio es a lo sumo $\varepsilon$ por unión sobre los dos bits.
+
+Se rellenan los pilotos con estados locales y se permutan al azar las $n$ posiciones. Un grupo de $b$ sitios prefijados queda a distancia del producto crudo a lo sumo
+\[
+ b\left[\varepsilon+\frac{H(\pi_n)}{n\varepsilon[1-h_2(q)]}\right].
+\]
+En efecto, acoplamos todos los errores reales a una sola palabra independiente de errores físicos crudos, incluyendo los pilotos. El grupo es correcto a menos que contenga una posición medida o mal corregida. A $b$ fijo la cota tiende a cero eligiendo $\varepsilon\to0$ suficientemente despacio. Sobre grupos disjuntos se ejecuta un protocolo finito sobre $b$ copias cercano a $\dist(\rho_x)$. Entre lotes independientes, las salidas de cada grupo fijo son independientes y se puede aplicar hashing después de isotropizar. En dimensión local $2^l$, el coste entrópico del error $\zeta$ es a lo sumo $h_2(\zeta)+2l\zeta$. Las correlaciones entre grupos del mismo lote se tratan destilando por posición y sumando los errores a $n$ fijo. Se deja crecer $n$ y después se aproxima la tasa cruda con $b$ y precisión adecuados. Esto prueba (10). \fin
+
+La afirmación (10) toma $n\to\infty$ a ruido fijo. Para una sola salida en la ventana crítica, (7) controla además el error conjunto y su dependencia de $n$.

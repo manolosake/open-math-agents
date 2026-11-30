@@ -1,0 +1,227 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.83in,bottom=.84in,left=.92in,right=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,xcolor,fancyhdr}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\definecolor{ink}{HTML}{164B64}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Reducción finita de la capacidad cuántica bidireccional cerca del umbral},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\itshape Capacidad cuántica bidireccional cerca del umbral}
+\rhead{\small Manuel Alejandro Ponce Martínez}\cfoot{\small\thepage}
+\setlength{\headheight}{15pt}\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}\setlength{\emergencystretch}{2em}
+\newcommand{\sectionx}[1]{\section*{\color{ink}#1}}
+\newcommand{\newsection}[1]{\clearpage\sectionx{#1}}
+\newcommand{\D}{E_{\mathrm D}}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ee}{\mathbb E}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\half}{\tfrac12}
+\newcommand{\fin}{\hfill$\square$}
+\begin{document}
+\thispagestyle{plain}
+{\small\color{ink} INFORMACIÓN CUÁNTICA \enspace / \enspace NOTA DE INVESTIGACIÓN}\\[6pt]
+{\LARGE\bfseries Reducción finita de la capacidad cuántica\\ bidireccional cerca del umbral}\\[5pt]
+{\large Manuel Alejandro Ponce Martínez}\\[2pt]
+{\small Investigador independiente \hfill 29 de noviembre de 2026}
+
+\sectionx{1. Una condición equivalente para todos los protocolos}
+Alicia y Bob se comunican por el canal óptico $\Zed_{1-\delta}$ de desplazamientos gaussianos independientes. Cada uso añade, en promedio, $1-\delta$ fotones al vacío. En $\delta=0$ el canal rompe el entrelazamiento. Sea $Q(\delta)$ su capacidad de distribuir pares de Bell casi perfectos por uso. Se permiten operaciones cuánticas locales arbitrarias, memorias y comunicación clásica ilimitada en ambos sentidos (LOCC), sin entrelazamiento inicial ni cota de energía. La pregunta es si existe una constante $c>0$ con $Q(\delta)\ge c\delta^2$ para todo $\delta>0$ suficientemente pequeño.
+
+Sea $\D(\rho)$ el número asintótico de pares de Bell por copia de $\rho$ que se puede destilar con LOCC. Para cada entero $j\ge3$, la sección~3 da una matriz de densidad explícita $\kappa_j$ de dimensión local $12j$. Ponemos $s_j=2^{-j}$. Se cumplen los siguientes resultados.
+\begin{equation}
+ \boxed{\quad\liminf_{\delta\downarrow0}\frac{Q(\delta)}{\delta^2}>0
+ \quad\Longleftrightarrow\quad
+ \liminf_{j\to\infty}4^j\D(\kappa_j)>0.\quad}                       \label{equiv}
+\end{equation}
+En particular, a distancia $s_j$ bastan $12j$ niveles por laboratorio para decidir la cuestión del \emph{orden}. Se pueden procesar conjuntamente cuantas copias se desee. El factor $12$ es una elección suficiente. En la sección~5 se obtiene una aproximación a la capacidad en el mismo valor de $\delta$, con error $O(\delta^{5/2}\ln(1/\delta))$, mediante una matriz de mayor dimensión local. La sección~5.1 caracteriza también $Q(\delta)$ para cualquier $0<\delta<1$ por un límite monótono de estados de energía finita.
+
+\textbf{Qué queda por demostrar.} El criterio \eqref{equiv} aún exige construir protocolos con un rendimiento uniforme o demostrar que ese rendimiento falla a lo largo de una sucesión. Las secciones~6 y 7 prueban que para distinguir el estado de cualquier alternativa separable con ambos errores a lo sumo del $10\,\%$ se necesitan y bastan, salvo constantes, $s_j^{-2}$ copias. Las mediciones de este test consumen los pares.
+
+\textbf{Antecedentes.} La cota de Pirandola, Laurenza, Ottaviani y Banchi es $Q(\delta)\le[-\delta-\ln(1-\delta)]/\ln2$ \cite{plob}. Mele, Lami y Giovannetti establecen positividad bajo el umbral \cite{mele}. La nota anterior de este proyecto alcanza $c'\delta^{19/5}$ \cite{prev}. La asistencia PPT permite operaciones más amplias \cite{ppt}. El resultado de continuidad usado para controlar el error de dimensión es el teorema~1.2 de Schmitt y Sutter \cite{ss}.
+
+\newsection{2. Del canal a estados de energía finita y de vuelta}
+Usamos varianza del vacío $1/2$ y orden de cuadraturas $(q_A,p_A,q_B,p_B)$.
+Para $M\ge1$, $0\le s\le1/8$, $Z=\operatorname{diag}(1,-1)$ e $I=I_2$, sea $\omega_{s,M}$ el estado gaussiano centrado con covarianza
+\begin{equation}
+ V_{s,M}=(1-s)
+ \begin{pmatrix}(M+\half)I&MZ\\ MZ&(M+\half)I\end{pmatrix},
+ \qquad C=M(1-s),\quad N=C-s/2 .                                   \label{cov}
+\end{equation}
+Cada marginal tiene $N$ fotones de media. El autovalor simpléctico doble es $(1-s)\sqrt{M+1/4}>1/2$. Para $s=0$ se obtiene una mezcla de estados coherentes producto de amplitudes conjugadas y varianza compleja $M$.
+
+\textbf{Proposición.} Para
+\begin{equation}
+ \gamma(s,M)=(N+1)\big[1-(N/C)^2\big]
+ =s+\frac{s(1-3s/4)}C-\frac{s^2(1-s/2)}{4C^2},                    \label{gamma}
+\end{equation}
+se tiene
+\begin{equation}
+  Q(s)\le\D(\omega_{s,M})\le Q(\gamma(s,M)),
+  \qquad s\le\gamma(s,M)\le s(1+2/M).                               \label{sand}
+\end{equation}
+
+\textit{Simulación.} La teleportación continua de Braunstein y Kimble a ganancia uno, usando una copia de \eqref{cov}, añade los ruidos $q_B-q_A$ y $p_B+p_A$. Estas dos cuadraturas conmutan y tienen una ley gaussiana centrada con covarianza $(1-s)I$. El canal simulado es exactamente $\Zed_{1-s}$ sobre cualquier entrada, incluso si está correlacionada con una memoria. Sustituir cada uso de un protocolo adaptativo por esta operación local con mensajes conserva la salida. La simulación gaussiana con recursos finitos se estudia en \cite{sim}.
+
+\textit{Preparación.} Alicia prepara un vacío comprimido de dos modos con $N$ fotones de media en cada modo. Envía uno por $\Zed_{1-\gamma}$ y Bob aplica pérdida pura de transmisividad $h=C^2/[N(N+1)]$. El valor pertenece a $(0,1]$, ya que
+\[
+ N(N+1)-C^2=(1-s)^2(M+1/4)-1/4>0 .
+\]
+La correlación de salida es $\sqrt{hN(N+1)}=C$ y la media de Bob es $h(N+1-\gamma)=N$. Se reproduce así la covarianza completa. Un canal con margen $\delta\ge\gamma$ permite también la preparación, agregando el ruido $\delta-\gamma$ antes de la pérdida. Esta degradación prueba asimismo que $Q$ es creciente en sentido débil.
+
+Al expandir \eqref{gamma}, el término adicional a $s$ es $(s/C)[1-3s/4-s(1-s/2)/(4C)]$. El corchete está entre cero y uno pues $C\ge7M/8\ge7/8$ y $s\le1/8$. Como $1/C\le2/M$, se obtiene \eqref{sand}. \fin
+
+\newsection{3. Qué matriz hay que destilar}
+Sea $P_L$ el proyector sobre los números de fotones $0,\ldots,L-1$. Cada parte aplica un canal local que conserva $P_L X P_L$, elimina las coherencias con el complemento y envía $\tr[(I-P_L)X]$ a una nueva bandera ortogonal $\ket{\bot}$. Denotamos la salida conjunta por $\sigma_{s,M,L}$. El resultado en que ambos caben en el corte tiene bloque, probabilidad y estado condicionado
+\[
+ B=P_L^{\otimes2}\omega_{s,M}P_L^{\otimes2},\qquad
+ p=\tr B,\qquad \kappa_{s,M,L}=B/p .
+\]
+Usaremos $\kappa_j=\kappa_{s_j,1,12j}$. Esta matriz tiene $(12j)^2$ filas y cada lado dispone de $12j$ niveles.
+
+Con $T=(N+1)^2-C^2$, $H=1-(N+1)/T$ y $J=C/T$, todas las entradas tienen la fórmula
+\begin{equation}
+ B_{ab,cd}=\frac{\sqrt{a!\,b!\,c!\,d!}}{T}
+ \sum_{\substack{u+p'=a,\ v+p'=b\\ u+q'=c,\ v+q'=d}}
+ \frac{H^{u+v}J^{p'+q'}}{u!\,v!\,p'!\,q'!},\quad 0\le a,b,c,d<L. \label{entries}
+\end{equation}
+Los índices de la suma son enteros no negativos. Para verificarla, evalúese el elemento de matriz entre vectores coherentes no normalizados. La función de Husimi gaussiana en la diagonal determina, por expansión en monomios, el núcleo polarizado
+\[
+ T^{-1}\exp\{H(\bar z z'+\bar w w')+J(\bar z\bar w+z'w')\}.
+\]
+Comparar los coeficientes da \eqref{entries}. Sólo se acoplan índices con $a-b=c-d$. En la familia $M=1$ se tiene $N=1-3s/2$, $C=1-s$ y $T=(1-s/2)(3-5s/2)$. En particular, las entradas para $s=s_j$ son algebraicas.
+
+\textbf{Lema de las banderas.} Escribamos $d(s,M,L)=\D(\sigma_{s,M,L})$. Entonces
+\begin{equation}
+ d(s,M,L)=p\,\D(\kappa_{s,M,L}),\qquad
+ 1-p\le2\left(\frac{M}{M+1}\right)^L .                              \label{flags}
+\end{equation}
+Se pueden leer las banderas sin tocar el bloque de éxito. Cada rama de fallo es separable, pues al menos uno de los dos sistemas es una bandera pura. Seleccionar los éxitos en muchas copias independientes da la cota inferior. Recíprocamente, con $\lceil (p+\epsilon)n\rceil$ copias buenas, las partes pueden muestrear juntas las banderas de $n$ preparaciones, insertar una copia en cada éxito y preparar localmente las ramas de fallo. El desbordamiento tiene probabilidad tendiente a cero. Componer con cualquier destilador de la mezcla y dejar $\epsilon\downarrow0$ da la cota superior. Cada marginal es térmico con cola $(N/(N+1))^L$ y $N\le M$. La cota de unión da el segundo resultado. \fin
+
+\newsection{4. El error al descartar niveles}
+Para estados en dimensión local finita mínima $d$ y distancia de traza $\tfrac12\|\rho-\tau\|_1\le\epsilon<1/16$, el teorema~1.2 de Schmitt y Sutter \cite{ss} da
+\begin{equation}
+ |\D(\rho)-\D(\tau)|\le4\sqrt{\epsilon}\log_2 d+4h_2(\sqrt{\epsilon}), \label{cont}
+\end{equation}
+donde $h_2(x)=-x\log_2x-(1-x)\log_2(1-x)$. Vamos a aplicarlo sólo a pares de cortes \emph{finitos}.
+
+La distancia de traza entre $\omega$ y $\sigma_L$, encajadas con una bandera común, es a lo sumo $b_L=\sqrt{2r^L}+r^L$, con $r=M/(M+1)$. En efecto, la desigualdad de medición suave da $\|\omega-B\|_1/2\le\sqrt{1-p}$ y las ramas restantes tienen traza $1-p$. Además, $d(s,M,L)$ crece débilmente en $L$ por procesamiento local y converge a $\D(\omega)$. Para esta última afirmación, fíjese un código de $n$ copias con salida de $k$ pares y solapamiento conjunto al menos $1-e$. El mismo código funciona en los cortes suficientemente grandes, pues la distancia de las últimas entradas al original es a lo sumo $nb_L$ (se extiende el código localmente a las banderas). Cada par marginal tiene error a lo sumo $e+nb_L$. Al repetir el bloque, aleatorizar los tres errores de Bell y aplicar \emph{hashing} a cada posición \cite{hash}, la tasa por copia es al menos $k[1-h_2(e+nb_L)-(e+nb_L)\log_2 3]/n$ para error pequeño. Cada posición ve bloques independientes. Para un número fijo $k$ de posiciones, la cota de unión de las pruebas de Bell asegura fidelidad conjunta tendiente a uno. Se elige primero un código de tasa próxima a $\D(\omega)$ y error pequeño, y después el corte.
+
+\textbf{Cola uniforme.} Para $v=L/(M+1)\ge32$ y una constante absoluta $A$,
+\begin{equation}
+ 0\le\D(\omega_{s,M})-d(s,M,L)
+ \le A e^{-v/4}\big[\log_2(2L+1)+v+1\big].                        \label{tail}
+\end{equation}
+En efecto, $r^L\le e^{-v}$. Entre los cortes $2^iL$ y $2^{i+1}L$ la distancia es a lo sumo $2(\sqrt{2}+1)e^{-2^iv/2}$, en dimensión local $2^{i+1}L+1$. Al insertar ese mayorante en \eqref{cont} y usar $h_2(x)\le x\log_2(\mathrm e/x)$, la diferencia es a lo sumo una constante por $e^{-2^iv/4}[\log_2(2L+1)+i+2^iv+1]$. La suma queda controlada por el primer término, pues $2^i-1\ge i$ y $\sum_{i\ge0}2^i e^{-8i}<\infty$.
+
+Para $M=1$, se puede conservar la cola exacta $r^L=2^{-L}$ en el mismo argumento. Esto da
+\begin{equation}
+  0\le\D(\omega_{s,1})-d(s,1,L)\le A'(L+1)2^{-L/4} .              \label{tail2}
+\end{equation}
+Basta que $L$ sea suficientemente grande, uniformemente en $s$.
+
+\newsection{5. Demostración de la equivalencia y aproximación puntual}
+Sea $d_j=d(s_j,1,12j)$. Por \eqref{sand} y \eqref{tail2},
+\[
+ Q(s_j)-O(j2^{-3j})\le d_j\le Q(3s_j).
+\]
+El error dividido por $s_j^2$ tiende a cero. Si $Q(\delta)\ge c\delta^2$, la desigualdad izquierda implica $d_j\ge(c/2)4^{-j}$ para $j$ grande. Recíprocamente, si $d_j\ge c'4^{-j}$, elija $j$ tal que $3s_j\le\delta<6s_j$. La monotonía da $Q(\delta)\ge d_j\ge c'\delta^2/36$. La probabilidad de éxito en \eqref{flags} tiende a uno, lo que prueba \eqref{equiv} para los estados normalizados.
+
+\textbf{Un criterio con salidas observables.} Equivalentemente, deben existir $b>0$ y, para todo $j$ suficientemente grande, un bloque de $n_j$ copias de $\kappa_j$ y un protocolo LOCC que entregue $k_j\ge1$ pares con fidelidad conjunta al menos $0.90$ y $k_j/n_j\ge b4^{-j}$. La necesidad se sigue de la definición asintótica, con margen en $b$. Para la suficiencia, la repetición y el \emph{hashing} de la sección~4 recuperan una fracción $1-h_2(0.1)-0.1\log_2 3>0.3725$ de esa tasa. No se exige que $n_j4^{-j}$ esté acotado.
+
+\textbf{Aproximación al mismo margen físico.} Para $0<\delta\le1/8$, elija
+\[
+ M=\lceil\delta^{-4}\rceil,\qquad
+ u=\frac{\delta}{1+2/M},\qquad L=\lceil32(M+1)\ln(1/\delta)\rceil .
+\]
+Entonces $\sigma_{u,M,L}$ se prepara con un uso del canal de margen $\delta$, y
+\begin{equation}
+  0\le Q(\delta)-d(u,M,L)=O\big(\delta^{5/2}\ln(1/\delta)\big).     \label{point}
+\end{equation}
+Para demostrarlo, \eqref{sand} y $\gamma(u,M)\le\delta$ dan la preparabilidad y el signo. Para la otra desigualdad partimos de $Q(\delta)\le\D(\omega_{\delta,M})$. A $M$ fijo, \eqref{cov} se diagonaliza para todos los $s$ por la misma compresión de dos modos, con parámetro $\frac14\ln(4M+1)$. En esa base la ley es producto de dos geométricas de media $a=(1-s)\sqrt{M+1/4}-1/2$. Una geométrica de media $a$ tiene puntuación $(k-a)/[a(a+1)]$ respecto de su media y varianza $a(a+1)$. La información de Fisher del producto respecto de $s$ es por tanto
+\[
+ I_M(s)=\frac{2(M+1/4)}{(M+1/4)(1-s)^2-1/4}\le4.
+\]
+La cota sigue de $M+1/4\ge5/4$ y $(1-s)^2\ge49/64$. Por Cauchy--Schwarz, la velocidad en distancia de variación total es a lo sumo $\sqrt{I_M(s)}/2$. Integrar y aplicar el corte da distancia de traza entre las dos $\sigma$ de parámetros $\delta,u$ a lo sumo $\delta-u\le2\delta/M$. Por \eqref{cont}, el coste de cambiar el parámetro es $O(\delta^{5/2}\ln(1/\delta))$. La cola \eqref{tail} a $\delta$ es $O(\delta^8\ln(1/\delta))$. La suma prueba \eqref{point}. \fin
+
+\newsection{5.1. Capacidad a un nivel arbitrario de ruido}
+La simulación y la preparación permiten también dar la capacidad completa mediante un límite monótono. Ahora se fija cualquier $0<\delta<1$, incluso lejos del umbral. Para $M\ge M_0(\delta)=\lceil(1-\delta)^{-2}\rceil$ se define $\omega_{\delta,M}$ por la misma matriz \eqref{cov}. Entonces
+\begin{equation}
+ \boxed{\quad Q(\delta)
+    =\lim_{M\to\infty}\D(\omega_{\delta,M})
+    =\inf_{M\ge M_0(\delta)}\D(\omega_{\delta,M}) .\quad}            \label{exact}
+\end{equation}
+Cada término es una cota superior obtenida con un estado de energía finita que simula el canal exactamente. Para $\delta$ fijo el exceso sobre la capacidad está acotado por $O_\delta(M^{-1/2}\ln M)$ cuando $M\to\infty$. La fórmula aún contiene una optimización LOCC sobre las copias del estado.
+
+\textit{Orden.} Si $M_2>M_1$, las partes sortean una amplitud gaussiana compleja de varianza $(M_2-M_1)(1-\delta)$ y aplican desplazamientos locales de amplitudes conjugadas. Al olvidar la amplitud, la covarianza pasa exactamente de $V_{\delta,M_1}$ a $V_{\delta,M_2}$. Esto demuestra que $\D(\omega_{\delta,M})$ decrece en sentido débil con $M$. Las diferencias $q_B-q_A$ y $p_B+p_A$ conservan su ley, por lo que ambos recursos simulan el mismo canal.
+
+\textit{Ajuste del margen.} Para $0\le s\le\delta$ y $M\ge M_0(\delta)$ se tiene $C\ge1$ y $(M+1/4)(1-s)^2\ge1$. La matriz es física y la preparación de la sección~2 sigue siendo válida. En \eqref{gamma} el corchete $1-3s/4-s(1-s/2)/(4C)$ está entre cero y uno. Así
+\[
+ s\le\gamma(s,M)\le s\bigg(1+\frac{1}{M(1-\delta)}\bigg)<1 .
+\]
+La última cota usa $s\le\delta$ y $\delta(2-\delta)<1$. Elija
+\[
+ u=\frac{\delta}{1+1/[M(1-\delta)]},
+ \qquad L=\big\lceil 32(M+1)\ln(M+1)\big\rceil .
+\]
+La desigualdad $\gamma(u,M)\le\delta$ implica $d(u,M,L)\le Q(\delta)$.
+
+\textit{Error.} En $[0,\delta]$ se cumple $I_M(s)\le4/(1-\delta)^2$ por la fórmula de la sección~5. La distancia de traza de los dos estados con bandera y márgenes $\delta,u$ es $O_\delta(1/M)$, integrando la velocidad de las leyes geométricas. La cota \eqref{cont} estima $|d(\delta,M,L)-d(u,M,L)|$ por $O_\delta(M^{-1/2}\ln M)$. La prueba de \eqref{tail} sigue aplicando porque $N\le M$ y sólo usó las colas de ambas marginales. El coste del corte es $O(M^{-8}\ln M)$. Estas estimaciones, junto con $Q(\delta)\le\D(\omega_{\delta,M})$, dan la tasa de aproximación indicada y prueban \eqref{exact}. \fin
+
+\newsection{6. Una prueba local a la escala cuadrática}
+Sobre $\kappa_{s,1,L}$, $L\ge2$, ambas partes conservan los niveles $0,1$ por una proyección local. En la rama conjunta de éxito se mide el testigo $W=2\Phi_2-I_4$, donde $\Phi_2$ es el proyector sobre $(\ket{00}+\ket{11})/\sqrt2$. En el resto de la entrada el observable vale cero. Para la fuente original se obtiene directamente de \eqref{entries}
+\begin{equation}
+ \tr(W\omega_{s,M})=\frac{2(J-H)}T
+  =\frac{s}{(1-s/2)^2(N+1+C)} .                                     \label{w}
+\end{equation}
+En efecto, $T=(1-s/2)(N+1+C)$ y $H-J=1-1/(1-s/2)$. Para $M=1$ la media es al menos $s/3$. En el estado condicionado se divide por $p\le1$, de modo que subsiste esa cota.
+
+Alicia y Bob eligen al azar la misma base de Pauli $X,Y,Z$, con signo opuesto para Bob en $Y$. En un éxito de las dos proyecciones registran $S=(3t-1)/2$, donde $t$ es el producto de los dos signos corregidos. En un fallo registran cero. Así $-2\le S\le1$ y $\ee S=\tr(W\rho)$, pues $W=(X\otimes X-Y\otimes Y+Z\otimes Z-I)/2$ en el bloque. Toda entrada separable tiene media no positiva. Esto vale también para una entrada con transpuesta parcial positiva (PPT), pues $W^\Gamma$ es el intercambio menos la identidad dentro del bloque.
+
+En $n$ copias se acepta si el promedio de los $S$ es al menos $s/6$. Los dos errores, rechazar $\kappa_{s,1,L}^{\otimes n}$ y aceptar una entrada separable a través de la partición de los laboratorios, están acotados por
+\[
+                         \exp(-ns^2/162).
+\]
+La segunda cota admite correlaciones arbitrarias entre las $n$ posiciones. Condicionadas las mediciones locales anteriores, el estado que queda sigue siendo separable, así que cada nueva media condicional es a lo sumo cero. La desigualdad exponencial de Hoeffding para diferencias acotadas en un intervalo de longitud $3$ da $\exp[-2n(s/6)^2/9]$. Para las copias de la fuente se usa su media al menos $s/3$. El mismo argumento se aplica a alternativas PPT por preservación condicional bajo LOCC.
+
+\textbf{Por qué el test no termina la demostración.} Después de la lectura, cada posición que pasó el filtro tiene resultados clásicos de mediciones locales de rango uno. El protocolo descarta las posiciones fallidas. Por tanto su salida consiste en una lista de resultados. A partir de esa lista, las operaciones locales sólo pueden preparar estados separables. El criterio de la sección~5 pide una salida cuántica conservada, con un número de pares por copia al menos proporcional a $s^2$. Éste es el paso pendiente incluso con la descripción matricial explícita.
+
+\newsection{7. Cuántas copias exige cualquier medición}
+Para los estados $\kappa_{s,1,L}$, con $L\ge2$, la escala $s^{-2}$ de la sección~6 es también necesaria para distinguir la fuente de las alternativas separables con dos errores menores o iguales a $0.1$. La necesidad admite mediciones globales arbitrarias.
+
+\textit{Demostración.} Consideremos como alternativa concreta el estado $\kappa_{0,1,L}$. Es separable, por la preparación de $\omega_{0,1}$ con amplitudes coherentes conjugadas y por el carácter local de la proyección. Usamos entropía relativa $D$ en logaritmos naturales. El núcleo espectral común de la sección~5 permite evaluar $D(\omega_{s,M}\|\omega_{0,M})$ como el doble de la divergencia entre dos geométricas de medias $a=a(s)$ y $b=a(0)$,
+\[
+  D(P_a\|P_b)=\ln\frac{b+1}{a+1}+a\ln\frac{a(b+1)}{b(a+1)} .
+\]
+Su segunda derivada en $a$ es $1/[a(a+1)]$. Como $a$ depende linealmente de $s$, la segunda derivada de la divergencia de las dos fuentes respecto de $s$ es precisamente $I_M(s)\le4$. El valor y la primera derivada se anulan en cero. En consecuencia,
+\[
+ D(\omega_{s,M}\|\omega_{0,M})\le2s^2,\qquad
+ D(\kappa_{s,1,L}\|\kappa_{0,1,L})\le4s^2.
+\]
+Para la segunda desigualdad se aplica procesamiento de datos a la medición de las banderas. La regla de la cadena en bloques ortogonales incluye el término $p_sD(\kappa_s\|\kappa_0)$ y todos los demás términos, incluida la divergencia de las probabilidades de bandera, son no negativos. Además $p_s\ge1/2$ por \eqref{flags}. La aditividad en copias y la desigualdad de Pinsker dan distancia de traza a lo sumo $\sqrt{2n}\,s$ entre las dos entradas producto. La suma de los dos errores de cualquier medición es al menos $1-\sqrt{2n}\,s$. Exigir dos errores a lo sumo $0.1$ fuerza $n\ge 0.32/s^2$. La sección~6 da suficiencia para $n\ge162\ln(10)/s^2$. \fin
+
+\textbf{Una comparación operativa.} Si se amplía la operación final a un canal que preserve los estados y los efectos separables (clase DNE de \cite{dne}), el test sí admite una conversión cuantificable. Con efecto de aceptación $T_n$, el canal de medida y preparación entrega $\Phi_K$ si acepta y $(I-\Phi_K)/(K^2-1)$ si rechaza. Tómese $K=\lfloor\exp(ns^2/162)\rfloor\ge2$. En una entrada separable la fidelidad de la salida isotrópica es como máximo $1/K$, por lo que la salida es separable. Esto se ve promediando productos bajo $U\otimes\bar U$, que da cualquier fidelidad entre $0$ y $1/K$. Además, el adjunto lleva cualquier efecto positivo a una combinación no negativa de $T_n$ e $I-T_n$, dos efectos separables por su medición local. Esto justifica la clase de la operación. En la fuente la fidelidad tiende a uno y se alcanzan $s^2/(162\ln 2)$ ebits por copia asintóticamente en esa clase. Preparar el estado entrelazado de la rama aceptada requiere una implementación física adicional para usar este argumento con LOCC.
+
+\newsection{Referencias y alcance}
+\textbf{Vínculo con los canales térmicos.} Para el atenuador de transmisividad fija $0<h<1$ que añade $h(1-\delta)$ fotones al vacío y el amplificador de ganancia fija $g>1$ que añade $g-\delta$, la composición con pérdida o amplificación ideales da
+\[
+ Q(h\delta)\le Q_{2}(\mathcal L_h(\delta))\le Q(\delta),
+ \qquad Q(\delta/g)\le Q_{2}(\mathcal A_g(\delta))\le Q(\delta).
+\]
+En efecto, las parejas de ganancia y ruido en fotones se componen por $(a_2,v_2)\circ(a_1,v_1)=(a_2a_1,a_2v_1+v_2)$. El atenuador es el canal aditivo seguido de pérdida $h$, y preceder el atenuador por un amplificador ideal de ganancia $1/h$ da el canal aditivo de margen $h\delta$. El amplificador térmico es un amplificador ideal seguido del canal aditivo, y posponer una pérdida $1/g$ al amplificador térmico da el canal aditivo de margen $\delta/g$. El criterio \eqref{equiv} decide así la pregunta del orden para las tres familias, con constantes que pueden depender de la ganancia. La aproximación puntual \eqref{point} se ha probado para el canal aditivo.
+
+\textbf{Alcance de las verificaciones.} La prueba de los límites de dimensión y de capacidad se encuentra en las secciones~2--5.1. Lean verifica la preparación, las cotas algebraicas del margen y de Fisher, la señal del test y el paso de la malla a todos los márgenes pequeños bajo las hipótesis de la sección~5. El verificador en Python usa aritmética racional para contrastar las entradas con una representación independiente de la transpuesta parcial, además de las probabilidades del filtro. Estas verificaciones no evalúan $\D(\kappa_j)$. La prioridad bibliográfica de las reducciones específicas queda sin establecer.
+
+\begingroup\small\makeatletter\renewcommand\section[2]{} \makeatother
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi. \emph{Fundamental limits of repeaterless quantum communications}. Nature Communications 8, 15043 (2017). \href{https://www.nature.com/articles/ncomms15043}{Artículo}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti. \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. Nature Photonics (2025). \href{https://arxiv.org/abs/2303.12867}{Prepublicación}.
+\bibitem{sim} S. Tserkis, J. Dias y T. C. Ralph. \emph{Simulation of Gaussian channels via teleportation and error correction of Gaussian states}. Physical Review A 98, 052335 (2018). \href{https://arxiv.org/abs/1803.03516}{Prepublicación}.
+\bibitem{ss} L. Schmitt y D. Sutter. \emph{Distillable entanglement is continuous}. Prepublicación, teorema 1.2 (2026). \href{https://arxiv.org/html/2610.35722v1}{arXiv:2610.35722v1}.
+\bibitem{hash} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters. \emph{Mixed-state entanglement and quantum error correction}. Physical Review A 54, 3824 (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{Prepublicación}.
+\bibitem{ppt} M. Barber y S. Pirandola. \emph{PPT-assisted capacities of bosonic Gaussian channels}. Prepublicación (2026). \href{https://arxiv.org/abs/2610.26783}{arXiv:2610.26783}.
+\bibitem{dne} L. Lami y B. Regula. \emph{Distillable entanglement under dually non-entangling operations}. Nature Communications 15, 10120 (2024). \href{https://arxiv.org/abs/2307.11008}{Prepublicación}.
+\bibitem{prev} M. A. Ponce Martínez. \emph{Destilación de pares de Bell con ruido gaussiano aditivo cerca del umbral}. Nota de trabajo del proyecto, 29 de noviembre de 2026. Para los protocolos de destilación adaptativa previos, véase M. Barber y S. Pirandola. \emph{Improved lower bound for the two-way-assisted quantum capacity of the bosonic thermal-loss channel}, apéndice B. \href{https://arxiv.org/html/2609.27792v2}{Prepublicación (2026)}.
+\end{thebibliography}\endgroup
+\end{document}

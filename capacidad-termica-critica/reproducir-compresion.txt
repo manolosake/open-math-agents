@@ -1,0 +1,40 @@
+Compresión gaussiana y códigos de entrada cerca del umbral de entrelazamiento
+Cuaderno privado de Manuel Alejandro Ponce Martínez, 29 de noviembre de 2026.
+
+El PDF presenta las demostraciones. Las secciones 1 a 4 prueban el límite tras
+un prefijo gaussiano. Las secciones 5 a 11 estudian la entropía de la entrada y
+los códigos aleatorios. Para reconstruir los pares después de controles
+prescritos conviene empezar por las secciones 12, 13 y 19. Los resultados sobre
+el uso posterior del síndrome están en las secciones 14 a 17. La sección 20
+explica cómo depende el coste de la dimensión del qudit.
+
+Con Python 3.10 o posterior y NumPy, desde el directorio extraído:
+
+    python3 verificar-reparacion.py
+    python3 verificar-entropia-codigos.py
+    python3 verificar-fases.py
+    python3 verificar-bases.py
+    python3 verificar-pilotos-opticos.py
+
+El cuarto script reutiliza las funciones gamma del verificador histórico
+verificar-paridades-y-codigos.py. Esta copia está incluida en el ZIP.
+Las comparaciones finitas usan sumas exactas de fracciones o diagonalización
+numérica independiente según se indica en cada archivo. El verificador de
+bases enumera conjuntos de columnas, compara las leyes reales con los
+comparadores de síndrome y prueba los dos enteros junto a cada corte gamma.
+
+Con Lean 4.20.0 y Mathlib del proyecto umbral-fotonico-lean:
+
+    lake env lean /ruta/a/CompresionYMascaras.lean
+
+Se formalizan cinco identidades o desigualdades sobre el orden posterior, las
+probabilidades de borrado y el cambio de ley en la lectura adaptativa. Las
+pruebas sobre canales, estados, códigos y tasas están en el manuscrito.
+
+Para recompilar, colocar juntos todos los archivos TeX y ejecutar:
+
+    tectonic compresion-y-codigos.tex
+
+El ZIP incluye el índice en la revisión que acompaña este cuaderno, el PDF
+de la reducción óptica por retículas y un manifiesto SHA256SUMS. Los enlaces
+del índice a otros cuadernos conservan sus rutas en la carpeta de investigación.

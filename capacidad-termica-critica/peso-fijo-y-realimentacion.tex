@@ -1,0 +1,196 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.77in,bottom=.78in,left=.91in,right=.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,hypertexnames=false,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\DeclareMathSizes{10.95}{10.95}{8}{8}\DeclareMathSizes{10}{10}{8}{8}
+\input{ot1lmr.fd}
+\DeclareFontShape{OT1}{lmr}{bx}{n}{<-11>rm-lmbx10<11->rm-lmbx12}{}
+\DeclareFontShape{T1}{lmr}{bx}{n}{<-11>ec-lmbx10<11->ec-lmbx12}{}
+\hypersetup{pdftitle={Lo que conserva una primera medición de peso en qubits},pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{mar}Capacidad cuántica bidireccional}\rhead{\small Cuaderno de investigación}\cfoot{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\pag}[1]{\clearpage\section*{\color{mar}#1}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\I}{\mathbb I}\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathcal D_\alpha}\newcommand{\dt}{D_{\leftrightarrow}}
+\newcommand{\id}{\mathrm{id}}\newcommand{\fin}{\hfill$\square$}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Lo que conserva una primera\\[2pt] medición de peso en qubits}\\[7pt]
+Cuaderno de investigación de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[2pt]
+29 de noviembre de 2026
+\end{center}
+La reducción óptica de \emph{Capacidad adaptativa a energía fija y destilación de un único sector} sugiere probar una primera medición colectiva que fuerce un código y deje a los laboratorios decidir qué hacer después. Analizamos la fuente de qubits $\rho_x=(1+x)\Phi/2+(1-x)(\I-\Phi)/6$, donde $\Phi$ es el estado de Bell y $0\le x\le1/4$. Si $n$ es grande y $x$ es del orden de $1/\sqrt n$, obtener un par con fidelidad superior a $0.9$ y probabilidad uniformemente positiva bastaría para la cota cuadrática de este modelo. La preparación óptica anterior tiene coste acotado por par y exceso $x$ proporcional al margen óptico.
+
+\textbf{Una primera operación universal.} Tras una operación inicial de Bob, cada rama con su memoria local se representa mediante una entrada codificada en $n$ qubits y el canal despolarizante. En particular, Bob puede imponer un peso de Hamming de su elección, con probabilidad uno tras comunicar una corrección.
+
+\textbf{Un sector que conserva la señal.} Si se elige $k=n/2+O(\sqrt n)$, usando $m\asymp n^{3/4}$ parejas para estimar la fase se recuperan las otras $n-m$ en un estado a distancia de traza conjunta $O(n^{-1/4})$ de $\rho_x^{\otimes(n-m)}$. Esto conserva la tasa de destilación ordinaria a $x$ fijo, y controla el error de una sola tentativa cuando $x$ decrece con $n$.
+
+\textbf{Dos limitaciones.} Si la entrada codificada tiene ocupación media $\kappa$ en las bases locales menos pobladas, la tasa que permite cualquier destilación posterior está acotada por $Cnx^2v\log(e/v)$, donde $v=\kappa(1-\kappa)$. Si Bob elige un peso central y después sólo Alicia envía mensajes hasta fijar su qubit de salida, el exceso de Bell ponderado de un par anunciado tiende a cero siempre que $x\to0$. En este segundo enunciado Bob puede decidir localmente el éxito al final. La demostración construye extensiones simétricas aproximadas del sector. La retroalimentación posterior que cambie el qubit de Alicia queda disponible en la tarea general.
+
+En los códigos completamente simétricos obtenemos una limitación que incluye toda la realimentación. El canal restringido a un bloque está a distancia de canal $O(\sqrt x)$ de uno que rompe el entrelazamiento, uniformemente en el número de qubits. Un exceso de Bell ponderado fijo requiere al menos del orden de $1/x$ bloques simétricos de tamaños prefijados. Además, las ramas típicas de espín rompen exactamente el entrelazamiento. De aquí se obtiene $o(x^2)$ por entrada si las longitudes de todos los bloques crecen, aun con cualquier número de bloques y toda la realimentación (secciones 8 a 11).
+
+\pag{1. Elegir la entrada con un resultado de Bob}
+Sea $\alpha=(1+2x)/3$ y $\D(Y)=\alpha Y+(1-\alpha)\Tr(Y)\I/2$. Tenemos $\rho_x=(\D\otimes\id)(\Phi)$. Sea $\theta$ una densidad sobre $n$ qubits, $d=2^n$ y $|\psi_\theta\rangle=(\sqrt{d\theta}\otimes\I)|\Phi_d\rangle$. Denotemos por $\Gamma_\theta=(\D^{\otimes n}\otimes\id)(\psi_\theta)$ su salida. Se entiende que al aplicar un canal a un vector se usa su proyector.
+
+Cualquier rama del primer instrumento de Bob puede purificarse guardando su entorno en su laboratorio. Antes del canal en Alicia, esa rama deja una purificación de una densidad $\theta$ en las entradas. La unicidad de la purificación da $\Gamma_\theta$ salvo una isometría local de Bob. Si descarta su entorno se obtiene una transformación local adicional. Recíprocamente, sobre el par ideal, Bob puede escoger los Kraus proporcionales a $(U\sqrt\theta\,)^T$ con $U$ recorriendo los Paulis de $n$ qubits y posterior corrección conjugada apropiada. Una forma explícita es $K_U=\sqrt{d/4^n}\,(\sqrt{\theta})^T U^T$. Su efecto promediado suma $\I$, pues $\sum_U U\theta U^\dagger/4^n=\I/d$, tomando transpuestas. La rama produce $(U\sqrt\theta\otimes\I)|\Phi_d\rangle$ salvo el factor de normalización. Tras comunicar $U$, Alicia deshace $U$ por covariancia local del canal; cada rama tiene probabilidad $4^{-n}$. Se obtiene exactamente $\Gamma_\theta$. Los unitarios locales previos de ambas partes también pueden incluirse en la descripción si se fija el lado en que actúa el ruido.
+
+En particular, para el proyector $P_k$ de peso $k$ y $d_k=\binom nk$, basta que Bob use $2^n$ traslaciones binarias $X^z$. Puede medir con los Kraus $P_k X^z/\sqrt{d_k}$, pues $\sum_z X^zP_kX^z=d_k\I$. Tras enviar $z$, Alicia corrige $X^z$ y se obtiene el estado
+\[
+  \omega_{n,k}=(\D^{\otimes n}\otimes\id)(\Psi_k),\qquad
+  |\Psi_k\rangle=d_k^{-1/2}\sum_{|b|=k}|b,b\rangle .
+\]
+La medida sólo requiere una respuesta de Bob antes de los pasos de polarización descritos a continuación.
+
+\textit{Un código orientado al azar.} Para $\alpha<1/2$, enrútese por coordenada la señal de una de dos preparaciones independientes de $\psi_\theta$ con probabilidades $\alpha,\alpha$ y rellénese con $\I/2$ en el caso restante. La salida junto a las dos referencias es simétrica. Dado el conjunto $T$ enrutado desde la primera, su marginal con esa referencia difiere del término correspondiente de $\Gamma_\theta$ sólo en las señales espectadoras. Éstas tienen estado despolarizado de factor $\alpha/(1-\alpha)$ sobre $\theta_{T^c}$, mientras el término ideal tiene $\I/2^{|T^c|}$. Por expansión de Pauli, Cauchy--Schwarz y promedio sobre $T$, la distancia de traza a un estado con extensión doble es a lo sumo
+\[
+ \tfrac12\sqrt{\sum_{P\ne\I}
+  (\alpha^2/(1-\alpha))^{|P|}\,|\Tr(\theta P)|^2}.
+\]
+Para una orientación Clifford global uniforme, el promedio del radicando es $(d\Tr\theta^2-1)[(1+3\alpha^2/(1-\alpha))^n-1]/(d^2-1)$, por transitividad sobre los Paulis no triviales. Cerca de $x=0$ decrece exponencialmente. La selección de una orientación especial y la realimentación de Bob requieren otro análisis.
+
+\pag{2. Localizar la fase de un peso central}
+Identifiquemos $|b,b\rangle$ con el valor de un espín lógico. El vector $\Psi_k$ es el estado simétrico de Dicke de $n$ espines con $k$ unos. En $m_X$ posiciones se miden $X_A,X_B$ y en $m_Y$ otras $Y_A,X_B$, conservando el producto de los dos signos para cada posición. Así se miden las componentes lógicas $X,Y$ con visibilidad $\alpha$ después de despolarizar los qubits de Alicia. Condicionado a los signos, puede considerarse el ruido de las posiciones restantes como posterior. En cada espín no medido sea $v=(v_X,v_Y,v_Z)$ el vector de Bloch antes de ese ruido. La simetría hace que sea común a todos esos espines. Bob obtiene los signos de Alicia y calcula $v$ de la ley conjunta conocida.
+
+Pongamos $m=m_X+m_Y$ y sea $z$ el vector de medias de signos por eje divididas por $\alpha$. Evaluar dos espines distintos en $\Psi_k$ da
+\[
+ \langle X_iX_j\rangle=\langle Y_iY_j\rangle
+   =\frac{2k(n-k)}{n(n-1)}=a/2 .
+\]
+En efecto, el producto intercambia un cero y un uno; sus dos orientaciones tienen el mismo peso. Los signos medidos incorporan sus factores de visibilidad independientes. Por la regla de probabilidad total,
+\[
+ \E(z\cdot v_\perp)=a,\qquad
+ \E|z|^2=a+(\alpha^{-2}-a/2)(m_X^{-1}+m_Y^{-1}).
+\]
+Como $|v_\perp|\le1$, $\E |v_\perp|\ge \E |v_\perp|^2\ge 2\E(z\cdot v_\perp)-\E|z|^2$. Después de la rotación local en Bob que alinea $v_\perp$ con $X$, la infidelidad de cada espín respecto de $(|00\rangle+|11\rangle)/\sqrt2$ es $(1-|v_\perp|)/2$. El peso $k=n/2+O(\sqrt n)$ da $a=1+O(1/n)$. Con $m_X,m_Y\asymp m$, la esperanza del número $J$ de defectos de Bell en los $l=n-m$ sitios después de una desfasación local bilateral en Bell es $O(1+n/m)$. Los únicos defectos antes del ruido son de fase, ya que el estado vive en las cadenas de $|00\rangle,|11\rangle$. Todos estos promedios incluyen todos los signos.
+
+Unilateralmente puede hacerse la rotación en Bob. Desfasar bilateralmente, isotropizar y permutar exige azar compartido, que Alicia puede remitir a Bob. Las operaciones conmutan con el ruido de Alicia por covariancia. Si $j$ sitios tienen defecto, después de una permutación uniforme y del ruido las etiquetas de Bell obedecen una mezcla de la ley producto buena $P$ y la ley de sitio defectuoso $Q$ en un subconjunto uniforme de $j$ sitios. Ambas leyes tienen soporte en cuatro etiquetas y $\chi^2(Q\Vert P)=b$ está acotada uniformemente en el intervalo de $x$ estudiado. En particular $\min P\ge1/8$.
+
+\pag{3. Error conjunto y pesos no centrales}
+Sea $L_S$ el cociente de la ley con sustituciones en $S$ respecto de $P^{\otimes l}$. Para $S,T$ uniformes independientes de tamaño $j$,
+\[
+  1+\chi^2=\E_{S,T}\E_{P^{\otimes l}} L_S L_T
+        =\E (1+b)^{|S\cap T|}\le(1+bj/l)^j\le e^{bj^2/l}.
+\]
+La desigualdad se obtiene expandiendo los momentos factoriales de la hipergeométrica, pues la probabilidad de que $u$ posiciones dadas caigan en $T$ es $(j)_u/(l)_u\le(j/l)^u$. Si $j\le\sqrt l$ la distancia de variación está acotada por $Cj/\sqrt l$ y para $j>\sqrt l$ por uno. Para los estados diagonales en Bell ésta es la distancia de traza. Al promediar sobre $J$, si $m=o(n)$ y $m_X,m_Y\asymp m$, resulta
+\[
+  T\bigl(\Lambda(\omega_{n,k}),\rho_x^{\otimes(n-m)}\bigr)
+    \le C_R(\sqrt n/m+n^{-1/2}),\qquad |k-n/2|\le R\sqrt n .
+\]
+Elegir $m\asymp n^{3/4}$ prueba la afirmación de portada. Como Bob puede preparar $\omega_{n,k}$ a partir de $n$ copias, las tasas por entrada coinciden al crecer $n$. En sentido inverso se aplica un protocolo de destilación de las copias recuperadas y el lema de destilación por posiciones de la nota óptica. La cota conjunta permite además transferir cualquier protocolo de un solo bloque con un error aditivo conocido.
+
+\textbf{Densidad interior distinta de $1/2$.} Sea $\kappa=k/n$ en un intervalo compacto interior de $(0,1)$, $z_0=1-2\kappa$ y $R=2\sqrt{\kappa(1-\kappa)}$. La ley no condicionada del número de unos descartados es hipergeométrica. Si $v_Z$ es el valor posterior del espín que queda, la varianza de la esperanza condicionada no excede la varianza total; por ello
+\[
+  \E v_Z=z_0,\qquad \E(v_Z-z_0)^2=O(m/(n-m)^2).
+\]
+La estimación anterior da $\E(1-|v|^2)\le O(1/m+1/n)$ porque $\E|v_\perp|^2\ge a-O(1/m)$ y $\E v_Z^2\ge z_0^2$. Para $u=|v_\perp|$, $R^2-u^2=(1-|v|^2)+(v_Z^2-z_0^2)$. Dividir por $R+u\ge R$ y acotar el segundo término en valor absoluto da $R(R-\E u)=O(1/m+\sqrt m/n)$ para $m=o(n)$. Tras alinear la fase, la infidelidad media respecto a $|\varphi_\kappa\rangle=\sqrt{1-\kappa}|00\rangle+\sqrt\kappa|11\rangle$ es $(1-R\E u-z_0^2)/2$.
+
+Bob filtra diagonalmente cada sitio para convertir $\varphi_\kappa$ en $\Phi$ con probabilidad $s=2\min(\kappa,1-\kappa)$. El efecto de defecto y éxito es positivo, acotado por la identidad y anula $\varphi_\kappa$. La cuenta esperada de tales defectos es $O(n/m+\sqrt m)$. La media de éxitos es $s(n-m)$ y su varianza es $O(n)$: en la marginal diagonal se muestrea una cadena uniforme de peso $k$ y se adelgaza independientemente cada símbolo con su probabilidad de filtro. Los signos omitidos y la rotación diagonal no alteran esta marginal. Se anuncian a Alicia las primeras $\lfloor s(n-m)-n^{2/3}\rfloor$ posiciones exitosas, con relleno producto si faltan. Por Chebyshev el fracaso tiene probabilidad $O(n^{-1/3})$. Permutar estas posiciones y repetir la cota de sustituciones, con $m\asymp n^{2/3}$, da error conjunto $O(n^{-1/6})$. En este caso la elección final de posiciones usa un nuevo mensaje de Bob.
+
+\pag{4. Cuánta señal cabe en una entrada poco ocupada}
+Sea $\kappa=n^{-1}\sum_i \Tr(\theta N_i)$ la ocupación media en una base local por qubit, $N_i=|1\rangle\langle1|_i$. Sea $\rho_{x,\kappa}=(\D\otimes\id)(\varphi_\kappa)$. Entonces
+\[
+       \dt(\Gamma_\theta)\ \le\ n\,\dt(\rho_{x,\kappa}).              \tag{1}
+\]
+Para probarlo invertimos el papel físico de quien tiene la referencia, de modo que el canal simulado parte de quien prepara la señal y la referencia de $\psi_\theta$ y termina en el otro laboratorio. El canal despolarizante en cada sitio es covariante bajo permutaciones de sitios y rotaciones de fase locales independientes. Este grupo, actuando en el sector de peso $h$ de $s$ qubits, es irreducible: las fases distinguen las cadenas y las permutaciones actúan transitivamente sobre ese peso. Los dos lemas de la nota óptica se aplican con esta representación. El reparto exige además $s-h\ge t-j$ para dejar suficientes ceros en el resto.
+
+Escojamos un protocolo finito que destile $b$ pares con error $\epsilon$ a partir de $a$ copias de $\Gamma_\theta$. En $r$ réplicas precisamos $t=nar$ señales y $p_r=\lceil\sqrt r\rceil$ pilotos $|+\rangle$. Partimos de $s=\lceil(1+\eta)nar\rceil$ copias de $\rho_{x,\kappa}$ y medimos el peso en su referencia. El resultado es binomial de media $s\kappa$. En las $ar$ copias de $\psi_\theta$ preparadas localmente, el total de unos por cada grupo de $n$ es una variable acotada con media $n\kappa$. Antes de simular el canal medimos sólo el total conjunto, incluidos los pilotos. Este total dividido por $t$ converge a $\kappa$. Si $0<\kappa<1$, habrá suficientes ceros y unos con probabilidad tendiente a uno. Tras olvidar el total de la señal hay una fase común. En el receptor se miden $X,Y$ en sendas mitades de los pilotos; sus medias estiman $(\alpha\cos\phi,\alpha\sin\phi)$ con error que tiende a cero. Cada grupo de $a$ salidas produce entonces los $b$ pares con error medio a lo sumo $\epsilon+o(1)$ por continuidad a $a,n$ fijos. Se repiten lotes independientes y se destila por posiciones. Tras tomar $r$ grande, $\epsilon,\eta$ pequeñas y códigos próximos a la tasa se obtiene (1). Los extremos $\kappa=0,1$ corresponden a entradas puras producto.
+
+La covariancia bajo rotaciones diferentes en cada qubit permite tomar $\kappa=n^{-1}\sum_i\lambda_{\min}(\theta_i)$, diagonalizando cada marginal de la entrada. La purificación correspondiente difiere sólo por operaciones locales conocidas. (1) permite cualquier coherencia o entrelazamiento entre posiciones de la señal y cualquier protocolo bilateral posterior.
+
+\textbf{Comparación separable.} Pongamos $v=\kappa(1-\kappa)$, $q=(1-x)/3$, $A=1-q$. En la base $00,01,10,11$ la diagonal de $\rho_{x,\kappa}$ es $(A(1-\kappa),q\kappa,q(1-\kappa),A\kappa)$. La única coherencia no diagonal es $\alpha\sqrt v$ entre $00,11$ y su conjugada. Sea $\tau$ la matriz con igual diagonal y coherencia $q\sqrt v$. Es positiva y su transpuesta parcial es positiva porque el determinante del bloque central es cero. El criterio PPT en dos qubits asegura separabilidad. Por la cota de entropía relativa para destilación \cite{rains}, basta evaluar $D(\rho_{x,\kappa}\Vert\tau)$.
+
+\pag{5. Una cota uniforme y un filtro con una sola respuesta}
+Definamos $C_s=\left(\begin{smallmatrix}1-\kappa&s\sqrt v\\s\sqrt v&\kappa\end{smallmatrix}\right)$, $f(s)=\Tr C_s\ln C_s$, $g=\alpha/A$, $h=q/A$. Sólo cambia el bloque de traza $A$, así que la divergencia en nats vale $A[f(g)-f(h)-(g-h)f'(h)]$. En efecto, $C_s$ es afín en $s$, y la derivada de la traza de $C_s\ln C_s$ es $\Tr C'_s\ln C_s$. Si $u=\sqrt{1-4v(1-s^2)}$, los autovalores de $C_s$ son $(1\pm u)/2$. Diferenciar proporciona
+\[
+ f''(s)=\frac{(4vs/u)^2}{1-u^2}
+       +\frac{4v(1-4v)\operatorname{atanh}(u)}{u^3}.
+\]
+En $0\le x\le1/4$ se cumple $1/3\le h\le g\le2/3$, $g-h=x/A$, $u\ge1/3$ y $1-u^2\ge(20/9)v$. Estas desigualdades acotan $f''(s)$ por $Cv\log(e/v)$ uniformemente. Taylor con resto integral, (1) y la conversión a bits dan
+\[
+     \dt(\Gamma_\theta)\le C n x^2 v\log(e/v).                      \tag{2}
+\]
+Así, si $\kappa\to0$, todo protocolo de códigos de este tipo pierde el coeficiente cuadrático por entrada, aunque concentre muchas salidas en raros éxitos. Esta afirmación concierne a la tasa de los estados elegidos; la densidad de un conjunto de qubits no es la energía fotónica del canal original.
+
+\textbf{Teorema de extensibilidad.} Para todo $K\ge2$ fijo, $|k-n/2|\le R\sqrt n$ y $0\le x\le1/(2K)$, el estado $\omega_{n,k}$ está a distancia de traza $o_{K,R}(1)$ de un estado que admite $K$ copias simétricas del lado de Bob con igual marginal en Alicia y cada copia. El límite es uniforme en $k,x$ en ese dominio. La norma de traza se denota por $\|\cdot\|_1$ y la distancia entre estados por su mitad.
+
+Para construir la extensión usamos el clonador simétrico universal de un qubit a $K$ \cite{werner}. Es el canal $Y\mapsto 2\Pi_{\rm sim}(Y\otimes\I^{\otimes K-1})\Pi_{\rm sim}/(K+1)$. En una marginal el parámetro despolarizante es $(1+2/K)/3$. Sea $\eta_x$ su Choi normalizado mezclado con $\I/2^{K+1}$ con fracción de clonador $\lambda=(1+2x)/(1+2/K)$. El estado es real, simétrico en las copias, invariante por intercambio global de ceros y unos y por fase conjugada en Alicia y fase directa en los clones. Su marginal en $A,B_1$ es $\rho=\rho_x$ y $1-\lambda\ge1/(K+2)$.
+
+Escribamos $d=K-1$. Con $N_2,\ldots,N_K$ los observables de ocupación de los demás clones, definamos
+\[
+ B(t)=\Tr_{B_{2:K}}\!\big[(\I\otimes e^{i t\cdot N})\eta_x\big],
+ \qquad t\in[-\pi,\pi]^d .
+\]
+Sean $H_{ab}=\E[N_2\mid A=a,B_1=b]$ en la ley diagonal y $H$ la matriz diagonal de estos números. Por complementación $H_{ab}=h_0+h_Aa+h_B b$. Para cada clon omitido, $\partial_jB(0)=i(H\rho+\rho H)/2$. En la diagonal es la definición de $H$. Fuera de ella sólo pueden aparecer $00,11$ y su conjugada por simetría de fase. La realidad y la complementación dan que el bloque de ocupación uno tiene exactamente la mitad de esa coherencia. Además $H_{00}+H_{11}=1$. Esto prueba la identidad completa.
+
+\pag{6. Proyección simultánea de todos los clones}
+Sea $U_t=e^{i(\sum_jt_j)H/2}$ y $f(t)=\Tr[U_t^\dagger B(t)U_t^\dagger]$. Es la función característica del vector centrado $N_{2:K}-H_{ab}{\bf1}$ para la distribución diagonal. Su covarianza $V_x$ tiene autovalores en un compacto interior de $(0,\infty)$ uniformemente para los parámetros fijados, pues la componente blanca da masa mínima uniforme a todas las configuraciones. Cerca del origen $\log f(t)=-t^TV_xt/2+O_K(|t|^3)$. También $\bar B=U_t^\dagger B(t)U_t^\dagger/f(t)=\rho+\Delta$ con $\Tr\Delta=0$ y $\|\Delta\|_2=O_K(|t|^2)$ por la identidad diferencial. La norma $\|\cdot\|_2$ es la de Hilbert--Schmidt. Sobre el cubo completo,
+\[
+ \|B(t)\|_1\le\lambda+(1-\lambda)\prod_j|\cos(t_j/2)|
+              \le e^{-c_K|t|^2}.
+\]
+El primer sumando usa contractividad de la traza parcial en norma de traza y la unitariedad de la fase. En el segundo se usa la componente blanca y compacidad. Las separaciones espectrales y los restos son uniformes en $x$.
+
+Sea $P=P_\ell^A\otimes P_k^{B_1}$ para las sumas de $n$ sitios. Escribamos $\sigma_{\ell k}=P\rho^{\otimes n}P$ y $\mu_{\ell k}$ para la marginal en $AB_1$ después de proyectar $\eta_x^{\otimes n}$ a peso $\ell$ en Alicia y peso $k$ en \emph{todos} los clones. Esta última rama tiene una extensión simétrica por construcción. Por proyección de Fourier,
+\[
+ \mu_{\ell k}=(2\pi)^{-d}\int e^{-ik\sum_jt_j}P B(t)^{\otimes n}P\,dt.
+\]
+En el rango de $P$ la suma de los $H$ es el escalar $\nu_{\ell k}=nh_0+h_A\ell+h_B k$. Sea $p_k=2^{-n}\binom nk$. Para $X=\bar B^{\otimes n}-\rho^{\otimes n}$,
+\[
+ \Tr X^\dagger(\rho^{\otimes n})^{-1}X
+ \le (1+C_K|t|^4)^n-1,\qquad
+ \sum_\ell\|P X P\|_1\le\sqrt{p_k}\sqrt{(1+C_K|t|^4)^n-1}.
+\]
+La primera cota factoriza $\Tr\bar B^\dagger\rho^{-1}\bar B=1+\Tr\Delta^\dagger\rho^{-1}\Delta$ y usa $\lambda_{\min}(\rho)\ge1/8$ en el dominio. La segunda aplica Cauchy--Schwarz a $P(\rho^{\otimes n})^{1/2}$ y $(\rho^{\otimes n})^{-1/2}XP$, y de nuevo sobre las proyecciones ortogonales.
+
+Sea $a_{\ell k}$ la integral de $(2\pi)^{-d} f(t)^n e^{-i(k-\nu_{\ell k})\sum_jt_j}$ en una bola simétrica fija suficientemente pequeña. Es real por conjugación en $-t$. Resulta
+\[
+ \sum_\ell\|\mu_{\ell k}-a_{\ell k}\sigma_{\ell k}\|_1
+     \le C_K n^{-d/2}\sqrt{p_k/n}+C_K e^{-c_K n}.
+\]
+En la bola se usa $|f|^n\sqrt{(1+C|t|^4)^n-1}\le C\sqrt n\,|t|^2 e^{-cn|t|^2}$; fuera se aplica la cota de $\|B(t)\|_1^n$ y la contractividad de la proyección por bloques. Con $y=\sqrt n\,t$, $f(y/\sqrt n)^n$ converge en el sentido de diferencia $L^1(dy)$ a $\exp(-y^TV_xy/2)$ uniformemente en $x$ por la expansión con resto y dominación gaussiana. Por inversión de Fourier, $n^{d/2}a_{\ell k}$ difiere en $o(1)$ de la densidad normal de covarianza $V_x$ en $(k-\nu_{\ell k}){\bf1}/\sqrt n$, uniformemente en el argumento.
+
+\pag{7. Cuándo hay que volver a escuchar a Bob}
+Si $|\ell-n/2|\le R'\sqrt n$, $|k-n/2|\le R\sqrt n$, entonces $|k-\nu_{\ell k}|\le C_{K,R,R'}\sqrt n$ por $h_0+(h_A+h_B)/2=1/2$. La densidad normal queda acotada inferiormente en ese compacto. Para $n$ grande $a_{\ell k}\ge c_{K,R,R'}n^{-d/2}$. Para matrices positivas $M,S$ y $a>0$ vale
+\[
+ (\Tr S)\|M/\Tr M-S/\Tr S\|_1\le (2/a)\|M-aS\|_1 .
+\]
+Aquí todas las ramas tienen traza positiva por la componente blanca. El estado $\omega_{n,k}$ es $\rho^{\otimes n}$ proyectado en el peso $k$ de Bob y dividido por $p_k$. Ya conmuta con el número total de Alicia: la diferencia de los dos totales es una simetría y el total de Bob ya está fijado. Podemos por tanto mezclar las extensiones de $\mu_{\ell k}/\Tr\mu_{\ell k}$ con pesos $\Tr(\sigma_{\ell k})/p_k$. La distancia en norma de traza al estado objetivo es a lo sumo
+\[
+ C_{K,R,R'}/\sqrt{np_k}
+   +2\PP(|\ell-n/2|>R'\sqrt n\mid k)+o(1).
+\]
+El término exponencial del cálculo previo está incluido en $o(1)$. Para $k$ en la banda, $p_k\asymp_R n^{-1/2}$ por Stirling. La ley de $\ell$ dado $k$ es la suma de binomiales independientes de parámetros $(k,(1+\alpha)/2)$ y $(n-k,(1-\alpha)/2)$. Su media difiere de $n/2$ en $O_R(\sqrt n)$ y su varianza es $O(n)$. Primero $n\to\infty$ y luego $R'\to\infty$ prueban el teorema. \fin
+
+\textbf{Consecuencia operacional.} Supongamos ahora $x_n\to0$. Después de fijar el peso central se deja actuar a Alicia con una salida designada de un qubit. Hasta que Alicia fija ese qubit sólo ella puede remitir mensajes. Bob puede aplicar operaciones locales y declarar éxito o fracaso al final. Denotemos por $P$ la probabilidad de éxito y por $F$ la fidelidad condicionada de su par con $\Phi$. Entonces $\limsup P(2F-1)\le0$ uniformemente sobre estos protocolos. En particular la parte positiva tiende a cero.
+
+Sobre una extensión simétrica, la emisión de Alicia puede entregarse a los $K$ receptores. Una vez conocidos los receptores que declaran éxito, todos comparten el mismo qubit de Alicia. Para $u\ge1$ receptores la norma de la suma de los $u$ proyectores de Bell con ese qubit es a lo sumo $(u+1)/2$ \cite{jv}. También se obtiene por la matriz de Gram de las isometrías que insertan $\Phi$ con el receptor designado: los bloques diagonales son identidad y los cruzados tienen norma $1/2$. El exceso sumado sobre los exitosos es por tanto a lo sumo uno incluso condicionado a sus banderas. El promedio da $KP(2F-1)\le1$. En el estado físico se suma un error $o_{K,R}(1)$ por contractividad; el observable de la rama exitosa tiene norma uno. Para cada $K$ fijo $x_n\le1/(2K)$ finalmente. Tomar $n\to\infty$ y luego $K\to\infty$ concluye la prueba.
+
+La recuperación de pares de la sección 2 y este teorema son compatibles. En la recuperación se entregan muchos pares crudos. Para destilarlos a un solo par con exceso uniforme a margen decreciente, una intervención posterior de Bob que pueda alterar la elección de Alicia es el recurso que esta cota deja abierto.
+
+\input{codigo-simetrico.tex}
+\input{ramas-de-espin.tex}
+\pag{Referencias y comprobaciones}
+\renewcommand{\refname}{}
+\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{4pt}
+\bibitem{kw} M. Keyl y R. F. Werner. \emph{Estimating the spectrum of a density operator}. Phys. Rev. A 64, 052311 (2001). \href{https://arxiv.org/abs/quant-ph/0102027}{arXiv:quant-ph/0102027}.
+\bibitem{werner} R. F. Werner. \emph{Optimal cloning of pure states}. Phys. Rev. A 58, 1827 (1998). \href{https://doi.org/10.1103/PhysRevA.58.1827}{doi:10.1103/PhysRevA.58.1827}.
+\bibitem{jv} P. D. Johnson y L. Viola. \emph{Compatible quantum correlations: Extension problems for Werner and isotropic states}. Phys. Rev. A 88, 032323 (2013). \href{https://arxiv.org/abs/1305.1342}{arXiv:1305.1342}.
+\bibitem{rains} E. M. Rains. \emph{Bound on distillable entanglement}. Phys. Rev. A 60, 179 (1999). \href{https://arxiv.org/abs/quant-ph/9809082}{arXiv:quant-ph/9809082}.
+\bibitem{kl} S. Khatri y N. Lütkenhaus. \emph{Numerical evidence for bound secrecy from two-way post-processing in quantum key distribution}. Phys. Rev. A 95, 042320 (2017). \href{https://arxiv.org/abs/1612.07734}{arXiv:1612.07734}. Antecedente sobre filtros de código y extensibilidad en protocolos de clave.
+\bibitem{cd} Y. Castin y J. Dalibard. \emph{Relative phase of two Bose--Einstein condensates}. Phys. Rev. A 55, 4330 (1997). \href{https://doi.org/10.1103/PhysRevA.55.4330}{doi:10.1103/PhysRevA.55.4330}. Antecedente físico sobre localización de fase por mediciones.
+\end{thebibliography}
+\texttt{verificar-peso.py} compara los momentos del estado de Dicke con una enumeración independiente. Calcula las probabilidades posteriores de experimentos que usan ambos ejes y los segundos momentos de la ley de sustituciones.
+
+\texttt{verificar-codigo-simetrico.py} compara las identidades binomiales y el número de excitaciones con las ramas explícitas de medición del Choi simétrico.
+
+\texttt{verificar-espin.py} comprueba las multiplicidades de Schur, las probabilidades de cada rama y la simulación con dos copias. Contrasta por una suma independiente la identidad para la divergencia condicionada.
+
+\texttt{verificar-espin-matrices.py} aplica el canal de Pauli al Choi completo, diagonaliza el espín recibido y contrasta el espectro de la transpuesta parcial en 33 ramas. En las 15 ramas que el teorema identifica como separables, el control obtuvo transpuesta positiva.
+
+\texttt{verificar-reparto.py} enumera las particiones de cadenas de peso fijo y contrasta la fórmula de divergencia con logaritmos matriciales calculados por diagonalización.
+
+\texttt{verificar-clones.py} construye los operadores del clonador, comprueba la identidad del primer orden y compara las proyecciones de varios clones mediante enumeración directa e inversión discreta de Fourier. Los experimentos finitos verifican identidades en tamaños pequeños. Las conclusiones uniformes proceden de las estimaciones de las secciones 2 a 7.
+\end{document}

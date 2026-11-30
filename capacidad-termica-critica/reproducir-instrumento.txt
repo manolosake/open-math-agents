@@ -1,0 +1,33 @@
+Destilación cuadrática con operaciones separables y pérdida al revelar el conteo
+Cuaderno de Manuel Alejandro Ponce Martínez · 29 de noviembre de 2026
+
+En la carpeta extraída con SHA256SUMS, comprobación de integridad y aritmética
+    shasum -a 256 -c SHA256SUMS
+    python3 verificar-instrumento.py
+    python3 verificar-histograma.py
+
+Python 3.10 o posterior. Los dos programas anteriores usan sólo la biblioteca
+estándar. El primero contrasta 440 igualdades racionales de expansión del efecto,
+además de las leyes del filtro activo y de la respuesta sobre la fuente producto.
+El segundo comprueba 818 coeficientes y 454 espacios de polinomios. La tabla de
+tamaños grandes usa suma de probabilidades binomiales alrededor de la moda
+en coma flotante. Los límites y las cotas uniformes se demuestran en el PDF.
+
+Cálculo independiente de matrices, con NumPy
+    python3 verificar-histograma.py --hilbert
+
+Compilación en el proyecto umbral-fotonico-lean de la base (Lean 4.20.0
+y su Mathlib). Desde la raíz de ese proyecto, pasar la ruta del archivo local
+    lake env lean /ruta/al/archivo/InstrumentoYConteo.lean
+
+La prueba de Lean cubre marcas, reescalamiento del filtro y la rigidez de un
+polinomio a partir de dos divisibilidades. Los soportes de operadores, el paso
+al límite, la tasa y la frontera entre SEP y LOCC se demuestran en la nota.
+
+Desde la carpeta del archivo TeX
+    tectonic instrumento-separable-y-conteo.tex
+
+El PDF de antecedentes documenta la preparación óptica del par crudo.
+Las cantidades por bloque deben multiplicarse por la frecuencia de preparación,
+dividirse entre los dos usos ópticos y entre el número de pares crudos.
+El teorema 1 usa SEP. La conjetura de capacidad usa LOCC bidireccional.

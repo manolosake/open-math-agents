@@ -1,0 +1,38 @@
+\pag{19. Controles colectivos para el canal óptico completo}
+Sea $d$ primo y $h=\sqrt{2\pi/d}$. Se redondea una normal real de varianza $t$ al múltiplo de $h$ más próximo y se reduce su índice módulo $d$. Denotemos por $p_{d,t}$ la ley. En un qudit se aplican dos errores de Weyl con índices independientes de esa ley. Sea $\tau_{d,t}$ su Choi normalizado. La simulación en ambas direcciones de las secciones 5 y 6 del cuaderno \emph{Dilución y retículas} (teorema 3) establece $\lim_{d\to\infty}\dist(\tau_{d,t})=Q_2(\mathcal Z_t)$ para todo $0<t<1$. Utilizamos la subsucesión de primos. Un qudit de la aproximación se prepara, hasta cualquier precisión a $d$ fijo, con un uso del canal óptico.
+
+Para cada $d,n$ elíjanse $m_{d,n}$ operadores de Weyl independientes que conmutan, y un sector propio conjunto. Llámese $\Gamma_{d,n,t}$ al Choi de la señal restringida a ese código de dimensión $d^{n-m_{d,n}}$ y transmitida por el canal discreto. La selección del sector se implementa localmente con certeza mediante las clases laterales y sus correcciones. Para \emph{cualquier} elección de los controles, si $m_{d,n}=o(n)$ para cada $d$ fijo, se tiene
+\[
+  Q_2(\mathcal Z_t)=
+      \lim_{\substack{d\to\infty\\ d\ \mathrm{primo}}}
+      \ \lim_{n\to\infty}\frac{\dist(\Gamma_{d,n,t})}{n} .        \tag{11}
+\]
+Por tanto la equivalencia cubre el canal óptico sin cota de energía y con toda la comunicación bidireccional. Se toma la tasa a ruido fijo antes de estudiar $t\uparrow1$.
+
+\textit{Prueba.} En característica prima los caracteres de los estabilizadores y la base de Bell de Weyl dan, después del desfasado bilateral, el mismo modelo de máscara uniforme sobre $\mathbb F_d^{m_{d,n}}$. Las mediciones locales en base computacional y de Fourier leen, por suma o diferencia de etiquetas, una coordenada de la máscara más ruido de ley $p_{d,t}$ (una reflexión da la misma ley). Para $d$ suficientemente grande todas sus traslaciones son distintas, por la estimación de Fourier de la página siguiente. Si una letra posterior tiene error óptimo mayor que $\varepsilon/2$, leerla da al menos $c(d,t,\varepsilon)>0$ bits de información mutua. En efecto, la información es continua en la distribución de entrada y sólo se anula cuando todas las letras con probabilidad positiva tienen la misma distribución de salida. La condición cerrada de error al menos $\varepsilon/2$ excluye las distribuciones puntuales. Por compacidad hay un mínimo positivo. El presupuesto entrópico de la máscara es $m_{d,n}\log_2 d$. A $d,t,\varepsilon$ fijos permite $o(n)$ pilotos medios. Corrigiendo las dos coordenadas en cada sitio como en (10), cualquier grupo finito prefijado, tras permutar, queda a distancia $O(b\varepsilon)+o(1)$ del producto. Para una tolerancia dada se elige primero el protocolo crudo finito de $b$ entradas y después $\varepsilon$. El mismo agrupamiento y hashing prueba el límite interior de (11) igual a $\dist(\tau_{d,t})$. El techo se sigue de la simulación por teleportación con $n$ copias crudas. \fin
+
+\pag{20. Coste explícito en una retícula de dimensión creciente}
+La construcción con bases disjuntas también controla toda la palabra. Definamos
+\[
+ A_d=\max_{z\ne0}\sum_{j\in\mathbb F_d}\sqrt{p_{d,t}(j)p_{d,t}(j-z)} .
+\]
+Al sacrificar a lo sumo $2mL$ sitios y leer los pilotos en las dos bases apropiadas, la distancia conjunta a los pares de qudits sin codificar es a lo sumo
+\[
+                   2\big[(1+(d-1)A_d^L)^m-1\big].               \tag{12}
+\]
+En el argumento de bases disjuntas, cada matriz de evaluación transforma las formas lineales en todas las palabras de $\mathbb F_d^r$. La suma de $A_d^{L\,\mathrm{peso}}$ es ahora $(1+(d-1)A_d^L)^r$. El coeficiente de Bhattacharyya acota la confusión de cualesquiera dos palabras mediante sus coordenadas distintas. Esto prueba (12).
+
+Uniformemente para $1/2\le t\le1$ y $d$ grande existen constantes $c,C>0$ con
+\[
+                   \frac c d\le 1-A_d\le\frac C d .
+\]
+En efecto, el coeficiente entre normales reales de varianza $t$ separadas por $h$ es $\exp(-h^2/(8t))$. El redondeo y la reducción módulo $d$ aumentan ese coeficiente y dan las dos leyes separadas por un índice. Esto da la cota superior en $1-A_d$.
+
+Para la otra desigualdad, sea $J$ el índice redondeado antes de reducirlo. Se cumple $\E J^2\le C_1d$ porque $|J|\le |Z|/h+1/2$. La parte real de $\widehat p(k)=\E\exp(2\pi i kJ/d)$ es al menos $1-2\pi^2 k^2\E J^2/d^2$, por tanto $\ge1/2$ cuando $1\le k\le c_1\sqrt d$ con $c_1$ suficientemente pequeño. Para cada desplazamiento no nulo elijamos su representante de magnitud $j\le d/2$. Si $j\ge\sqrt d$, tomamos $k=1$. Si $j<\sqrt d$ tomamos $k=\lfloor c_1\sqrt d\rfloor$, reduciendo $c_1$ a lo sumo $1/4$. En ambos casos $|\sin(\pi k j/d)|\ge c_2/\sqrt d$. La función de prueba exponencial implica
+\[
+  \operatorname{TV}(p,p(\cdot-j))\ \ge\ |\widehat p(k)\sin(\pi k j/d)|
+      \ge c_3/\sqrt d .
+\]
+Para dos leyes de coeficiente $B$ se cumple $\operatorname{TV}\le\sqrt{1-B^2}$ por Cauchy--Schwarz. Se obtiene $1-B\ge c_3^2/(2d)$ para toda traslación. El argumento de $k=1$ da traslaciones distintas a $t>0$ fijo y $d$ grande aun fuera del intervalo uniforme.
+
+Por ejemplo, $L$ de orden $d\ln(dn)$ con constante suficientemente grande da error $O(n^{-2})$ para $m\le n$. Si $m d\ln(dn)=o(n)$ quedan $n-o(n)$ qudits con control conjunto. Esta condición es para la recuperación finita simultánea. La equivalencia (11) permite fijar $d$ y enviar primero $n$ a infinito. En ninguno de los dos órdenes se ha obtenido todavía el rendimiento $\Omega((1-t)^2)$ de la destilación.

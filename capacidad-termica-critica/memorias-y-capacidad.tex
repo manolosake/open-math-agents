@@ -1,0 +1,327 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.85in,bottom=.86in,left=.90in,right=.90in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Capacidad cerca del umbral y memorias de destilación},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{mar}Capacidad cuántica bidireccional}\rhead{\small Cuaderno de investigación}\cfoot{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\pag}[1]{\clearpage\section*{\color{mar}#1}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Id}{\mathbb I}
+\newcommand{\E}{\mathbb E}\newcommand{\fin}{\hfill$\square$}
+\newcommand{\sm}{s_{\mathrm M}}\newcommand{\sciso}{s_{\mathrm{iso}}}
+\newcommand{\Ph}{\Phi}
+\newcommand{\iso}{\mathcal I}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Capacidad cerca del umbral y memorias\\ de destilación}\\[8pt]
+Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[3pt]
+29 de noviembre de 2026 \enspace$\cdot$\enspace Nota privada de investigación
+\end{center}
+
+\textbf{Resumen.} Construimos un protocolo bidireccional de 688 tipos que garantiza una tasa de al menos $c\delta^{\sm}$ para el canal gaussiano de ruido aditivo a distancia $\delta$ del umbral que rompe el entrelazamiento. El exponente satisface $3.65582406<\sm<3.65582467$. Para una sola copia isotrópica calculamos la frontera exacta entre probabilidad y fidelidad al reducir su dimensión mediante operaciones locales. Con ella resolvemos el problema de rendimiento de un modelo auxiliar que isotropiza globalmente cada fusión de registros. Su exponente exacto es $1+\ln9/\ln(130/81)=5.64445755\ldots$ y la dimensión local ocho lo alcanza. Una memoria que recibe sus qubits de uno en uno puede alcanzar en una rama la constante $\ln13$ con sólo un número logarítmico de qubits almacenados. Estudiamos también controles débiles de Pauli que conservan las dos respuestas de la medición. La cota inferior cuadrática con LOCC general sigue abierta.
+
+\section*{\color{mar}1. La pregunta de capacidad}
+Cada uso de $\mathcal Z_{1-\delta}$ añade un desplazamiento gaussiano independiente, con varianza $1-\delta$ por cuadratura y varianza de vacío $1/2$. Escribimos $Q(\delta)=Q_2(\mathcal Z_{1-\delta})$. Se permite energía sin cota, memoria cuántica local y mensajes clásicos en ambos sentidos. Se parte sin entrelazamiento compartido y se toman primero muchos usos a $\delta$ fijo. La pregunta es si existe una misma $c>0$ con $Q(\delta)\ge c\delta^2$ para todo $\delta>0$ suficientemente pequeño. La positividad puntual y la cota superior están publicadas \cite{mele,plob}. La asistencia PPT estudiada en \cite{ppt} permite una clase más amplia de operaciones. Nuestro intervalo es
+\[
+ c_0\delta^{\sm}\ \le\ Q(\delta)\ \le\
+ \frac{-\delta-\ln(1-\delta)}{\ln2}
+ =\frac{\delta^2}{2\ln2}+O(\delta^3).
+\]
+La prueba inferior ocupa la sección 2. El resto investiga la posibilidad de cerrar esa distancia con registros que combinan pares y procesan el resultado en línea. En todas las cotas de rendimiento se cuenta la frecuencia de los resultados descartados. Los resultados de fidelidad condicionada indican aparte qué probabilidad o qué restricción de memoria se impone.
+
+\pag{2. Una mejora de la cota para el canal completo}
+Usamos el protocolo físico y la notación de \cite{recup}. Se transmite un fotón en superposición de dos modos, entrelazado con un qubit local; Bob atenúa a la mitad y proyecta en el sector de un fotón. Tras dos usos, el éxito tiende a $8/27$. El par isotropizado tiene exceso $x=2F-1=\delta(3-\delta)/[2(3-3\delta+\delta^2)]\sim\delta/2$. Una forma de error $z$ tiene tres entradas positivas ordenadas de suma uno. La distribución de Bell de tipo $(z,t)$ es $\big((1+t)/2,(1-t)z_1/2,(1-t)z_2/2,(1-t)z_3/2\big)$.
+
+El archivo \texttt{certificado-memorias.json} especifica la política. Cada fila mide primero una paridad $X$ colectiva en dos o cuatro pares. El archivo decide, rama por rama, cuándo medir otra paridad, separar dos bloques o esperar otro registro del mismo historial para combinarlos. Hay 75 filas que comienzan con dos pares y 613 que comienzan con cuatro. Para una hoja se calculan en $t=0$ el retorno por entrada $c_\ell$, la derivada del exceso $g_\ell$ y la forma de error $w_\ell$. Los registros que esperan un compañero son independientes entre repeticiones. Reagrupar consume dos registros de esa clase, con la frecuencia correspondiente a cada paso. La asignación al siguiente tipo $j$ usa la ganancia
+\[
+ a_\ell=g_\ell\,\frac{999999}{1000000}
+ \min\!\left(1,\frac{z_{j1}}{w_{\ell1}},
+                 \frac{z_{j1}+z_{j2}}{w_{\ell1}+w_{\ell2}}\right).
+\]
+Se implementa mezclando permutaciones de los errores y estados separables de la cara. La holgura permite mantener el tipo prescrito para $t$ positivo pequeño \cite[secs.~7--8]{recup}. Se puede preparar el tipo de inicio desde la fuente isotrópica a una fracción positiva fija del exceso, porque sus tres coordenadas son estrictamente positivas.
+
+Sea $M(s)_{ij}=\sum_{\ell:i\to j}c_\ell a_\ell^s$. La política tiene 688 tipos y 4\,127 transiciones retenidas. El grafo es fuertemente conexo y $a_\ell>1.2625$ en todas sus transiciones. Para un vector positivo $v$ de enteros, el verificador certifica
+\[
+ \max_i (M(l)v)_i/v_i<0.999999880,\qquad
+ \min_i (M(h)v)_i/v_i>1.000000117,
+ \quad l=\tfrac{30667275}{8388608},\quad h=\tfrac{1916705}{524288}.
+\]
+Collatz--Wielandt, continuidad y monotonía estricta sitúan la única raíz $\rho(M(\sm))=1$ en $(l,h)$. Para el vector de Perron de esa raíz se usa el valor por entrada $v_i t^{\sm} e^{Kt}$. Las frecuencias reales son $c_\ell+O(t)$ y los excesos de salida $a_\ell t+O(t^2)$. Como la lista es finita y la ganancia supera uno con margen uniforme, un mismo $K$ grande compensa las desviaciones relativas $O(t)$ hasta una frontera pequeña fija. Al cruzarla se destila una fracción positiva por recurrencia y \emph{hashing} \cite{bdsw}. Para $t$ inicial fijo hay profundidad finita. La ley de los grandes números en cada lote y el rendimiento de la preparación física dan la cota de la sección 1. El buscador numérico escogió la política; las desigualdades finales usan raíces y productos enteros con redondeo exterior.\fin
+
+\pag{3. Comprimir un registro isotrópico}
+En esta nota $\iso_d(Y)$ es isotrópico con fidelidad $F=Y/d$ respecto del Bell $\Ph_d$, con $1\le Y\le d$. Así, $\iso_2(1+x)$ es el par crudo. Si $Y\le1$ el isotrópico es separable. La isotropización por $U\otimes\bar U$ con azar compartido olvida la rotación elegida. Definimos
+\[
+ s_d=\frac{d-1}{d+1},\qquad S_d(Y)=\frac{Y-1}{d-1},\qquad
+ r_d(Y)=\frac1{s_d}\frac{Y-1}{Y+1}.
+\]
+\textbf{Teorema 1.} Sea $2\le k\le d$, $1<Y\le d$, y sea $Z=kF_{\rm sal}>1$ el objetivo condicionado a un anuncio de éxito. Si $b_{d,k}=(d-k)/(dk-1)$ y $Z_*=(Y+b_{d,k})/(1+b_{d,k}Y)$, la mayor probabilidad LOCC es
+\[
+ p_{\rm opt}(Z)=
+ \begin{cases}
+ \min\{1,S_d(Y)(k-1)/(Z-1)\},&1<Z\le Z_*,\\
+ 0,& Z>Z_* .
+ \end{cases}                                                     \tag{1}
+\]
+La fidelidad se refiere al estado de la bandera anunciada. Se permiten banderas que agrupen resultados internos. La parte determinista coincide con el teorema 18 de Regula, Fang, Wang y Gu para las operaciones de su teorema \cite{regula}; aquí se especifican el instrumento LOCC y la frontera condicionada.
+
+\textit{Cota para cualquier operación separable.} Escribamos $\rho=(F-b)\Ph_d+b\Id$, $b=(1-F)/(d^2-1)$, $\theta=(F-b)/(db)\ge1$. Para un Kraus producto $\bar A\otimes B$ hacia dimensión $k$, pongamos
+\[
+ T=\Tr(A^\dagger A)\Tr(B^\dagger B),\quad S=\|AB^\dagger\|_2^2,\quad
+ U=|\Tr(AB^\dagger)|^2,\quad V=\Tr(AA^\dagger BB^\dagger).
+\]
+La norma es la de Hilbert--Schmidt. Su peso $p$ y su fidelidad escalada cumplen $p=b(T+\theta S)$ y $pZ=b(V+\theta U)$. Tenemos $U\le T$ por Cauchy--Schwarz, y $U\le mS$ con $m=\min(k,d)$ por el rango y la norma de traza. Además $V+U\le T+S$ porque en $Y=1$ se tiene $\theta=1$ y el estado de salida es separable. Ahora
+\begin{align*}
+ (1+m\theta)(T+\theta S) -(m+\theta)(V+\theta U)
+ ={}&(m+\theta)(T+S-U-V)\\[-2pt]
+ &+(\theta-1)\{(m-1)(T-U)+(\theta+1)(mS-U)\}\ \ge0 .
+\end{align*}
+Así $Z\le(1+m\theta)/(m+\theta)$. Para $k\le d$ da $Z_*$, y para $k\ge d$ da $Z\le Y$. También $p(Z-1)\le b(\theta-1)(U-S)\le b(\theta-1)(k-1)S$. La probabilidad de ese Kraus en $\Ph_d$ es $S/d$, luego al sumar sobre cualquier instrumento, incluso con diferentes dimensiones $k_i$, resulta
+\[
+ \sum_i p_i [S_{k_i}(Z_i)]_+\le S_d(Y),\qquad [a]_+=\max(a,0).       \tag{2}
+\]
+Las cotas pasan a ramas agrupadas por linealidad o convexidad de la parte positiva. El extremo puro sigue por continuidad.
+
+\pag{4. El instrumento y las fusiones}
+\textit{Realización de (1).} Alicia elige mediante un POVM un subespacio coordenado de dimensión $k$ entre todos los subconjuntos de tamaño $k$. Sus efectos son los proyectores $P$ divididos por $\binom{d-1}{k-1}$. Bob proyecta en el mismo subespacio comunicado. En la coincidencia identifican ambos espacios con $\mathbb C^k$ y corrigen el marco de Bell. Para $\Ph_d$ siempre hay coincidencia; para la identidad no normalizada el peso de coincidencia es $dk$. Por tanto
+\[
+ p_*=(F-b)+bdk=\frac{dY-1+k(d-Y)}{d^2-1},\qquad
+ p_* Z_*=k(F-b)+bd .
+\]
+En particular
+\[
+ p_*\frac{Z_*+1}{k+1}=\frac{Y+1}{d+1},\qquad
+ p_* S_k(Z_*)=S_d(Y),\qquad r_k(Z_*)=r_d(Y).                    \tag{3}
+\]
+Se agregan a la bandera de éxito tantos fallos como convenga, reemplazándolos por el isotrópico separable con $Z=1$. Al ajustar su peso se obtiene (1), incluida probabilidad uno para los objetivos menores. Para $k>d$, una inclusión local en $\mathbb C^k$ e isotropización alcanza determinísticamente $Z=Y$. De las cotas y (3) se deduce, en cualquier rama con $Z>1$ y cualquier $k\ge2$, que $r_k(Z)\le r_d(Y)$ y $Z\le Y$.\fin
+
+\textbf{Modelo de fusión.} Los registros activos son individualmente isotrópicos e independientes una vez fijado su historial completo. Se pueden escoger dos registros y aplicar la isotropización global de su producto. La salida es exactamente $\iso_{de}(Y_1Y_2)$, pues $\Phi_{de}=\Phi_d\otimes\Phi_e$. En un registro se admite cualquier instrumento LOCC que entregue a lo sumo un registro isotropizado de dimensión elegida por rama. Se permiten auxilios separables, banderas, parada, reinicio y elección adaptativa de las dimensiones. Se cuenta el número medio de pares de qubits anunciados con fidelidad al menos $f$, donde $1/2<f<1$ es fijo, dividido por el número de pares crudos. Este modelo exige perder la orientación después de cada fusión. La política de la sección 2 conserva distinciones entre los errores.
+
+\textbf{Teorema 2.} Para este modelo el rendimiento óptimo a partir de $\iso_2(1+x)$ satisface, cuando $x\downarrow0$,
+\[
+ R_f(x)=\Theta_f(x^{\sciso}),\qquad
+ \sciso=1+\frac{\ln9}{\ln(130/81)}=5.64445755\ldots.                \tag{4}
+\]
+La tasa se entiende primero en lotes grandes a $x$ fijo. Si además se permite dividir determinísticamente un registro en un producto prescrito de registros de dimensiones al menos la original mediante la dilución exacta de \cite{dil}, la misma cota superior permanece válida. El enunciado sólo cuenta las salidas especificadas. Una operación conjunta arbitraria sobre varios registros sin isotropizar su producto amplía el modelo.
+
+\pag{5. Por qué aparece la dimensión ocho}
+Sea $\gamma=\ln(130/81)/\ln9=1/(\sciso-1)$ y $h(d)=(d-1)^{1+\gamma}/(d+1)$. Para todos los enteros $d,e\ge2$ se cumple
+\[
+ h(d)+h(e)\le h(de).                                                \tag{5}
+\]
+Hay igualdad en $(8,8)$ y un margen relativo uniforme en todos los demás. Damos los detalles del certificado finito para que esta afirmación sobre dimensiones sin cota se pueda reproducir.
+
+El cociente $h(d)/h(m)$, $m>d$, decrece en $\gamma$. Usamos $\gamma_0=3527/16384<\gamma$, por $9^{3527}81^{16384}<130^{16384}$. La cantidad $h(d)/d^\gamma=(1-1/d)^{1+\gamma}/(1+1/d)$ crece en $d$. Para $32\le d\le e$, la razón de (5) es a lo sumo $2\cdot32^{-\gamma_0}$. Para $2\le d<32$ y $e\ge128$, es a lo sumo $d^{-\gamma_0}[1+h_0(d)/h_0(128)]$ con $h_0$ evaluado en $\gamma_0$. Para $d\le e<128$, $d<32$, se comprueban los cocientes directamente salvo $(8,8)$. En total 3\,375 comparaciones exteriores racionales dan como máximo $0.999742058$ en los tres grupos. Para $(8,8)$, $h(64)/(2h(8))=81\cdot9^\gamma/130=1$.
+
+Escribiendo $t=\ln Y$ y $K_d=s_d^{1-s}/(d-1)$ con $s=\sciso$, Hölder y (5) dan
+\[
+ K_{de}(t+u)^s\le K_d t^s+K_e u^s,\qquad t,u\ge0,                 \tag{6}
+\]
+porque $K_d^{-1/(s-1)}=h(d)$. Para $(d,e)\ne(8,8)$ el factor de razón máximo en (6) es estrictamente menor que uno con margen uniforme. Para $(8,8)$ la única igualdad no trivial requiere $t=u$. Si $t/(t+u)\notin[2/5,3/5]$, la continuidad en $[0,1]$ vuelve a dar un margen uniforme.
+
+\textbf{Construcción que alcanza (4).} Insertamos el par crudo en ocho niveles e isotropizamos. Dadas dos copias independientes de $\iso_8(Y)$ isotropizamos su producto y comprimimos de 64 a 8 niveles como en (3). Cerca de $Y=1$ el exceso se multiplica por $130/81+O(Y-1)$ y la probabilidad de retención es $9/65+O(Y-1)$. La razón de supervivientes por entrada en cada ronda es la mitad de esa probabilidad. El exponente es
+\[
+ \frac{\ln(2\cdot65/9)}{\ln(130/81)}=1+\frac{\ln9}{\ln(130/81)}.
+\]
+Hasta alcanzar un exceso pequeño fijo, los errores acumulados en los logaritmos son $O(1)$ al sumar los excesos en una progresión geométrica invertida. La actualización $Y\mapsto(Y^2+b)/(1+bY^2)$, $b=8/73$, aumenta estrictamente en el sentido $Y_{\rm nuevo}>Y$ para $1<Y<8$; sus puntos fijos positivos son $1/8,1,8$. Así se obtiene el $f$ fijado en un número adicional finito de rondas y una compresión de 8 a 2. Esto prueba la mitad inferior de (4).\fin
+
+\pag{6. Un presupuesto para los historiales adaptativos}
+Para $t=\ln Y\ge0$ fijemos $T=t/s_d$, un $\eta>0$ pequeño y
+\[
+ f_\eta(T)=w^{s-1}e^{-5w},\quad w=\min(T,\eta),\qquad
+ \Psi_d(Y)=S_d(Y) f_\eta(T).
+\]
+En estados separables ponemos $\Psi=0$. Tomamos $\eta$ tan pequeño que $v^{s-1}e^{-5v}$ crezca hasta $6\eta$. En una compresión a $k\le d$, de $r_k(Z)\le r_d(Y)$ se sigue $\ln Z/s_k\le\ln Y/s_d$, porque $\operatorname{arctanh}(ar)/a$ crece en $a$ para $0\le r<1$ y $a<1$. En una expansión, $Z\le Y$ y $s_k\ge s_d$. Por (2) el valor esperado del presupuesto no aumenta bajo ningún instrumento de un solo registro.
+
+En una fusión denotemos $t=\ln Y_1,u=\ln Y_2$. Si ambos argumentos del factor $f_\eta$ alcanzan el corte, $S_{de}(Y_1Y_2)\le\max(S_d(Y_1),S_e(Y_2))$. En efecto, si el máximo es $v\le1$, el producto es a lo sumo $[1+(d-1)v][1+(e-1)v]\le1+(de-1)v$. Si sólo el primero alcanza el corte, $S_e(Y_2)\le\eta e^\eta/(e+1)$ mientras que $d(1-e^{-t})/(d-1)\ge\eta e^{-\eta}d/(d+1)$. Para $\eta<(\ln2)/2$ esto da $S_e(Y_2)\le d(1-e^{-t})/(d-1)$, que equivale a $S_{de}(Y_1Y_2)\le S_d(Y_1)$. El término cortado paga toda la salida.
+
+Si ambos argumentos son menores que $\eta$, la razón entre el presupuesto de salida y la suma de entrada queda acotada por la razón de (6) multiplicada por
+\[
+ \exp[t+u-5(T_{\rm sal}-\max\{t/s_d,u/s_e\})],\qquad
+ T_{\rm sal}=(t+u)/s_{de}.
+\]
+Para verlo se usa $v\le e^v-1\le v e^v$; evaluar el factor de salida sin el corte sólo puede aumentarlo, porque $T_{\rm sal}\le6\eta$. El factor exponencial es $1+O(\eta)$ uniformemente. Fuera del caso equilibrado de dimensión ocho se absorbe en el margen de (6). Dentro de ese caso $T_{\rm sal}-\max\{t/s_8,u/s_8\}\ge(t+u)(1/s_{64}-3/(5s_8))>(t+u)/5$. Esto prueba subaditividad incluso en el punto crítico. Un factor separable en la fusión puede acotarse reemplazando $Y$ por uno; si ambas entradas son separables la salida también lo es.
+
+Se suman presupuestos de los registros activos y los ya entregados. Cada entrada cruda aporta $O(x^s)$ y los pares por encima de cualquier $f'>1/2$ cuestan una cantidad positiva fija. Se puede llevar el historial refinado aunque el protocolo oculte banderas. Si una salida agrupada tiene media $F\ge f$, la fracción con $F\ge f'$, $1/2<f'<f$, es al menos $(f-f')/(1-f')$. La linealidad de los instrumentos permite esta contabilidad sin cambiar su ejecución. La independencia condicional sigue de los registros de partida disjuntos y del consumo de ambos en cada fusión. Para tiempos sin cota se trunca y se usa Fatou. En una dilución en producto con $d_i\ge d$, $\prod_iY_i\le Y$ implica $\sum_i(Y_i-1)\le Y-1$ y $\ln Y_i/s_{d_i}\le\ln Y/s_d$; también se preserva el presupuesto. Esto completa (4).\fin
+
+\pag{7. Una memoria que recibe un par a la vez}
+Conservamos un registro isotrópico de dimensión local a lo sumo $D$ entre llegadas. Cada par nuevo es $\iso_2(1+x)$. La operación binaria primero isotropiza el producto de la memoria y el par nuevo. Se pueden usar cualesquiera instrumentos de un solo registro de la sección 4, adaptar la dimensión y reiniciar. Se cuenta la memoria retenida entre llegadas. El procesamiento de la siguiente entrada requiere también la dimensión local del par que acaba de llegar.
+
+\textbf{Teorema 3.} Póngase $\xi=x/(2+x)$, $0<x<1$, y $\Delta_d=s_{2d}-s_d=2d/[(2d+1)(d+1)]$. El supremo sobre toda duración y rama de $r$ en un registro de dimensión $k$, $2\le k\le D$, es la raíz $r_D^*\in(0,1)$ de
+\[
+        \Delta_D r(1-3\xi r)=\xi(1-r^2).                            \tag{7}
+\]
+La fidelidad suprema es $(1+s_k r_D^*)/[k(1-s_k r_D^*)]$.
+
+En efecto, al multiplicar $Y$ por $1+x$ y usar (3), cada actualización desde dimensión $d$ satisface
+\[
+ r'\le T_d(r)=\frac{s_d r+\xi}{s_{2d}(1+\xi s_d r)} .
+\]
+La igualdad se logra al comprimir de $2D$ a $D$ con la coincidencia. Se incluye $d=1$ con $s_1=0$ para iniciar directamente con un par crudo. La ecuación de punto fijo usa $1-s_{2d}s_d=3\Delta_d$. El numerador de $T_d(r)-r$ es $\xi(1-r^2)-\Delta_dr(1-3\xi r)$; antes de reordenarlo es una cuadrática con coeficiente lineal $-\Delta_d$ y coeficiente cuadrático $-\xi s_{2d}s_d$. Tiene una única raíz positiva, menor que uno para $x<1$. Como $\Delta_d$ decrece y $3\xi<1$, las raíces crecen con $d$. Cada $T_d$ es no decreciente y deja el intervalo $[0,r_D^*]$ invariante. Iterar $T_D$ desde cero se aproxima a su extremo con probabilidad positiva en cada tiempo finito. Comprimir hasta $k$ conserva $r$. Una memoria separable se puede iniciar en el borde. Si se conserva un estado isotrópico con $Y<1$, tras la fusión su $Y$ no supera el de una entrada de borde en la misma dimensión. Esto también cubre esos reinicios.\fin
+
+Para un qubit al $90\,\%$ se necesita $r=6/7$. En el escalamiento $Dx\to a$ con $0<a<\infty$, (7) se convierte en $2r=a(1-r^2)$. El valor crítico es $a=84/13$. Por debajo es imposible en esta arquitectura, incluso si se espera una rama muy rara durante tiempo ilimitado. Por encima hay una rama de duración finita. En igualdad el enunciado es sobre el límite de las fidelidades supremas. La cota es sobre dimensión local, que corresponde a $\lceil\log_2D\rceil$ qubits.
+
+\pag{8. Longitud y probabilidad de la rama}
+En la coincidencia repetida de $2D$ a $D$ se inicia gratuitamente $Y_0=1$ y se obtiene
+\[
+ Y_{j+1}=\frac{(1+x)Y_j+b}{1+b(1+x)Y_j},\qquad b=\frac{D}{2D^2-1}.
+\]
+Si $nx\to\lambda<\infty$, $Y_j\le(1+x)^j$ asegura una cota uniforme. Para $Dx\to a\in(0,\infty]$, cada incremento dividido por $x$ converge, uniformemente en ese intervalo de $Y$, a $Y+(1-Y^2)/(2a)$, interpretando $1/\infty=0$. La aproximación de Euler, con el campo localmente Lipschitz, da
+\[
+ y'(t)=y(t)+(1-y(t)^2)/(2a),\qquad y(0)=1,\quad Y_n\longrightarrow y(\lambda).
+\]
+Cuando $a=\infty$ se obtiene $e^\lambda$. Al comprimir por último de $D$ a $k$ fijo, la fidelidad converge a $(e^\lambda+1/k)/(e^\lambda+k)$. Para $k=2$ se cruza el $90\,\%$ cuando $\lambda>\ln13$. La misma constante para transcripciones de Pauli sobre pares crudos ya se había calculado en el cuaderno \cite{ventana}. Esta realización procesa los pares uno a uno. Basta, por ejemplo, tomar
+\[
+ D=2^{\lceil\log_2(\ln(1/x)/x)\rceil}
+\]
+para $x$ suficientemente pequeño. La memoria de borde se prepara localmente promediando estados producto conjugados. Para dimensiones potencia de dos el promedio isotrópico de entradas diagonales en Bell se puede hacer con Clifford bilaterales; una elección uniforme del Clifford permuta transitivamente las etiquetas de error no idénticas.
+
+A $\lambda$ fijo, la probabilidad de coincidencia en cada paso es $1/2+O(1/D)$ uniformemente por (3). La de la compresión final es $\Theta_\lambda(1/D)$ para $k$ fijo. Cuando $x\ln D\to0$ se cumple para este protocolo
+\[
+                 -x\ln p_{\rm rama}\longrightarrow\lambda\ln2 .
+\]
+La ganancia de memoria reduce cuántos qubits se almacenan durante el experimento. La probabilidad anterior sigue pagando las coincidencias requeridas. El qubit nuevo utiliza además dos usos ópticos por intento de preparación en la sección 2.
+
+\textbf{Repercusión de la sección 2 en la ventana crítica.} Aplicar al nuevo catálogo la construcción de intentos de \cite[sec.~8]{recup} da, en $O(\delta^{-2})$ usos, un par al $90\,\%$ con
+\[
+ p\ \ge\ \exp[-C\delta^{-\nu}],\qquad \nu=(\sm-2)/(\sm-1)\simeq0.62347.
+\]
+La construcción reúne a exceso intermedio bloques de entradas independientes y completa el último tramo por postselección colectiva. El argumento sólo usa una lista finita de amplificaciones uniformemente mayores que uno y sus frecuencias físicas. La ley exacta de (4) muestra el coste de imponer isotropía global a todas las fusiones. El código de la sección 2 mejora esa ley porque utiliza el historial y la forma de los errores para decidir cómo procesar las ramas.
+
+\pag{9. Controles débiles que conservan las dos respuestas}
+Hay una alternativa físicamente distinta a isotropizar primero el producto. Sea $D=2^h\ge2$ y $P$ un Pauli hermítico no trivial en la memoria. En cada laboratorio el nuevo qubit controla $U=\cos\theta\,\Id+i\sin\theta\,P$ (su conjugado del lado de Alicia). Se mide el qubit nuevo en la base $X$. Se conocen los dos resultados y su producto $\epsilon=\pm1$. Se permite escoger la intensidad $w=\sin^2\theta$ según el historial, corregir la etiqueta de Bell, volver a isotropizar la memoria y hacer cualquier conversión de un registro de la sección 4, incluso con cambio de dimensión.
+
+\textbf{Teorema 4.} Para cualquier $1<L\le2$ fijo y $x$ pequeño, en a lo sumo $N$ qubits crudos la probabilidad de alcanzar alguna memoria con $Y\ge L$ es a lo sumo
+\[
+          (1+e^{1/16}N)\exp[-(L-1)/(16x)].                         \tag{8}
+\]
+En particular, en $O(x^{-2})$ entradas esta política no entrega con probabilidad uniforme un qubit al $90\,\%$. En un presupuesto entre $C_1/x$ y una potencia fija de $1/x$, para $C_1$ suficientemente grande, el orden de $-\ln p$ para ese objetivo es exactamente $1/x$ dentro de esta arquitectura.
+
+\textit{Ley de una medición.} Para la memoria escribimos $\rho=\alpha\Phi_D+\beta\Id$, $\alpha=(DY-1)/(D^2-1)$, $\beta=(1-Y/D)/(D^2-1)$, y para el qubit $\zeta=(1+2x)/3$. Póngase $H=D^2\beta$, $A=D\alpha(1-\zeta)/2$. El peso de $\epsilon$ y la fidelidad escalada en el marco de entrada son
+\[
+ p_\epsilon=\tfrac12[1+\epsilon\zeta(1-Hw)],\qquad
+ Y_\epsilon=\frac{Y(1+\epsilon\zeta)-Aw}{1+\epsilon\zeta(1-Hw)}.    \tag{9}
+\]
+Los resultados locales individuales de producto igual dan el mismo estado normalizado. Para verificarlo se aplican las contracciones locales $[\Id,\pm U]/\sqrt2$ (y sus conjugadas). Los bits iguales del qubit entrante tienen masa $(1+\zeta)/2$, los diferentes $(1-\zeta)/2$ y la coherencia entre $00$ y $11$ es $\zeta/2$. Las dos rotaciones opuestas en la parte de bits diferentes cancelan las coherencias entre $\Phi_I$ y $\Phi_P$. Sobre la identidad de la memoria el término de interferencia es proporcional a $(1-w)\Id+w\bar P\otimes P$. La salida antes de la corrección es diagonal en Bell.
+
+Para precisar la corrección, antes de dividir por $2p_\epsilon$ las masas llevan el fondo $\beta[1+\epsilon\zeta(1-w+w\chi)]$, donde $\chi=\pm1$ es el carácter de conmutación de la etiqueta con $P$. A la identidad se añade $\alpha[1+\epsilon\zeta-(1-\zeta)w/2]$, y a $P$ se añade $\alpha(1-\zeta)w/2$. Para $Y\ge1$ la primera adición es la mayor. Con $\epsilon=+$ la etiqueta identidad maximiza la fidelidad. Con $\epsilon=-$ las otras etiquetas que podrían superarla tienen exceso nulo o negativo: su masa escalada es a lo sumo $(1+\zeta)/[(D+1)(1-\zeta)]\le1$ para $\zeta\le1/2$. El mayor solapamiento sobre cualquier marco local está acotado por la mayor masa de Bell, y un Pauli la alcanza.
+
+\pag{10. Contar todos los intentos y volver a la tasa}
+Antes de llegar a $L$, tenemos $1\le Y<L\le2$. Como $YH\le D\alpha\le Y$ y $D\alpha\ge D/(D+1)$, (9) implica
+\[
+ Y_+-Y\le 2xw,\qquad Y_- -Y\le-w/6,\qquad p_+\le3/4
+\]
+en el marco de entrada, para $x\le1/4$. La corrección alternativa en el signo negativo puede reemplazarse por un reinicio en $Y=1$ al acotar el máximo. Las conversiones individuales tampoco pueden aumentar $Y$ por encima de $\max(1,Y)$. Sea $a=1/16$ e introdúzcase $V(Y)=\exp(a[Y-1]_+/x)$. El factor de crecimiento condicional antes del reinicio está acotado por
+\[
+          \tfrac34 e^{2aw}+\tfrac14 e^{-aw/(6x)}\ \le\ 1 .
+\]
+La función es convexa en $w\in[0,1]$, vale uno en cero y menos que uno en uno para $x\le1/144$. Al reiniciar o rectificar un valor bajo el borde, el coste aditivo en $V$ es a lo sumo uno. Si se parte de un isotrópico con $Y<1$, éste es separable; se trata entonces de una sola entrada cruda asistida por un auxiliar separable y la sección 3 da $Y'\le1+x$. Crear directamente una memoria desde una entrada también cuesta a lo sumo $e^a$ en $V$. Por inducción, deteniendo el proceso cuando alcanza $L$, $\E V\le1+e^aN$. Markov da (8). El mismo argumento cubre una bandera final agrupada de fidelidad media fija tomando un umbral ligeramente menor y usando la fracción de masa de la sección 6.
+
+Para la cota en sentido opuesto se elige siempre $w=1$ y se retienen los signos positivos hasta $n=\lceil\lambda/x\rceil$. Tomemos $D$ potencia de dos de orden $x^{-2}$. En (9), uniformemente para $Y$ acotado, $D\alpha=Y+O(D^{-1})$, $H=1+O(D^{-1})$ y la actualización favorable es $Y'=(1+x)Y+O(D^{-1})$ con probabilidad $1/2+O(D^{-1})$. La fórmula de incrementos da una cota $Y_j\le (1+C x)^j$ para $jx$ acotado, o se trunca primero en un intervalo compacto mayor que $e^\lambda$ y se aplica la estimación iterada. Así $Y_n\to e^\lambda$. Para $\lambda>\ln13$ y la compresión final del teorema 1 se obtiene el par pedido con probabilidad $\exp[-O(1/x)]$. Las técnicas de bombeo con pocos registros tienen antecedentes en \cite{jiang}; la cota (8) utiliza el instrumento, las correcciones y el promedio posterior especificados aquí.\fin
+
+\textbf{Qué falta para la conjetura.} La cota verificable mejora la tasa del canal. El modelo de la sección 4 queda resuelto y el de la sección 9 tampoco alcanza el rendimiento necesario. La sección 11 conserva las masas diferentes de los errores que conmutan y anticonmutan con $P$ y da la regla exacta incluso para sondas débiles. Sigue por determinarse cómo combinar registros independientes en función de esas masas a rendimiento suficiente. Para que ello demuestre la conjetura bastaría, por ejemplo, entregar un par con fidelidad fija $>1/2$ y probabilidad fija positiva en $O(\delta^{-2})$ usos. Una tasa proporcional al número de salidas en bloques mayores también serviría.
+
+\pag{11. Conservar la distribución completa de errores}
+Se puede eliminar el promedio isotrópico posterior al control y desfasar únicamente en la base de Bell con Paulis bilaterales. La memoria lleva entonces una distribución arbitraria $p_e$ en $e\in\mathbb F_2^{2h}$. La dimensión y el número de sondas pueden crecer. Se puede elegir un Pauli $P$ distinto en cada paso y aprovechar todos los signos previos.
+
+\textbf{Teorema 5.} Sobre estas memorias, cualquier medición débil de la sección 9, incluido su signo público y todo el estado diagonal de salida, se puede simular exactamente eligiendo al azar entre la medición de intensidad uno y un paso de intensidad cero, seguido de un Clifford bilateral aleatorio. Por tanto optimizar el ángulo continuo no amplía los instrumentos realizables en esta clase. El supuesto de desfasado en Bell es necesario para el argumento.
+
+Escribamos $\chi=(-1)^{[P,e]}$. Partiendo de la etiqueta $e$, el nuevo error es $e$ o $e+P$. El cálculo de Kraus de la sección 9, ahora con la entrada $\Phi_e$, da
+\begin{align*}
+ \Pr(\epsilon\mid e)&=[1+\epsilon\zeta(1-w+w\chi)]/2,\\
+ \Pr(\epsilon,e+P\mid e)&=(1-\zeta)w/4+
+             \mathbf1_{\chi=-1}(1+\zeta)w(1-w)/2 .
+\end{align*}
+En particular, el término del segundo sumando procede de la rotación de $UEU^\dagger$ cuando $P$ anticonmuta con $E$. La mezcla que elige intensidad uno con probabilidad $w$ tiene la misma ley del signo y sólo el primer sumando de la ley de cambio. Tras observar $\epsilon$, se aplica la transvección $e\mapsto e+[P,e]P$ con probabilidad
+\[
+ t_+=w,\qquad t_-=\frac{(1+\zeta)w(1-w)}{(1-\zeta)(1-w)+2\zeta w}.
+\]
+Es un Clifford bilateral generado por $P$ con ángulo $\pi/4$. El denominador de $t_-$ menos su numerador es $(1-\zeta)(1-w)^2+2\zeta w^2\ge0$. En la clase que anticonmuta se intercambian las dos masas de la mezcla con la probabilidad indicada; el incremento de la masa de cambio es exactamente el segundo sumando. La clase que conmuta queda fija. Se oculta el azar adicional y se obtiene el mismo instrumento incluso si se elige adaptativamente la siguiente sonda.\fin
+
+\textbf{Un cálculo con dos pares almacenados.} En intensidad uno, para el resultado $\epsilon$, la nueva masa sin normalizar es
+\[
+ q^\epsilon_e=A^\epsilon_e\,p_e+B p_{e+P},\qquad
+ B=(1-x)/6,\quad A_e^\epsilon=
+ \begin{cases}(1+x)/2,&\epsilon=(-1)^{[P,e]},\\ B,&\epsilon\ne(-1)^{[P,e]}.\end{cases}
+\]
+Partimos de dos pares crudos independientes. Se permiten hasta $n-2$ sondas sucesivas del tipo anterior, siempre en la misma memoria de dos pares, y se acaba con una comprobación bilateral de Pauli y la mejor corrección del qubit restante. En cada historial es posible detenerse. El programa exacto maximiza la derivada en $x=0^+$ del exceso positivo ponderado por éxito. Para cada signo terminal con masas $q_j$ y derivadas $\dot q_j$, sólo aportan los máximos con $2q_j=\sum_iq_i$, con valor $[2\dot q_j-\sum_i\dot q_i]_+$. Se suman ambos signos y se maximiza sobre las 15 comprobaciones. Hacia atrás se suman los hijos y se maximiza sobre las 15 sondas o la parada.
+\[
+ \begin{array}{c|cccccc}
+ n&2&3&4&5&6&7\\ \hline
+ \mathrm{pendiente}&1&10/9&31/27&94/81&94/81&850/729
+ \end{array}
+\]
+La tabla es para una política con esta inicialización y esta lectura terminal. Una entrada adicional después de la sexta vuelve a aumentar la pendiente. El criterio del par oculto de \cite{ventana} necesitaría crecimiento al menos proporcional a $\sqrt n$ en todos los tamaños diádicos grandes.
+
+\pag{12. La contribución exacta de la coherencia}
+El instrumento de la sección 11 admite una identidad de canales en entradas que pueden tener coherencias y estar correlacionadas con una referencia externa. Sea $0\le\theta\le\pi/2$, $c=\cos\theta$, $G=\bar P\otimes P$ y $\rho_{\rm cr}=(\rho-G\rho G)/2$, la suma de los dos bloques fuera de la diagonal de la paridad. Aquí $G$ actúa como identidad en cualquier referencia. Denotemos por $\mathcal M_{\epsilon,\theta}$ el operador de salida \emph{sin normalizar} tras el control, la medida del signo y la rotación local bilateral inversa de medio ángulo. Para toda $\rho$ se cumple
+\[
+ \mathcal M_{\epsilon,\theta}(\rho)=
+ c^2\mathcal M_{\epsilon,0}(\rho)+(1-c^2)\mathcal M_{\epsilon,\pi/2}(\rho)
+ +\frac{1+\epsilon\zeta}{2}\,c(1-c)\rho_{\rm cr}.                   \tag{10}
+\]
+Así, si la memoria conmuta con $G$, la simulación por los dos extremos es exacta \emph{antes} de desfasar. Incluye las coherencias dentro de cada subespacio de paridad. Para un estado arbitrario la distancia de traza de las salidas con bandera entre el instrumento y esta mezcla concreta es $c(1-c)\|\rho_{\rm cr}\|_1/2$.
+
+\textit{Prueba.} Sean $L=\bar P\otimes\Id$ y $R=\Id\otimes P$; conmutan y $LR=G$. Se aplica después de la medida la rotación $\exp[-i\theta(R-L)/2]$. Para las dos posibilidades de bits iguales las rotaciones resultantes son $\exp[\pm i\theta(R-L)/2]$; para los distintos son $\exp[\pm i\theta(R+L)/2]$. Escribamos $C_\pm=\cos[\theta(R\pm L)/2]$ y $D_\pm=\sin[\theta(R\pm L)/2]$. Con $a=(1+\zeta)/4$, $b=(1-\zeta)/4$, $j=\zeta/2$, el instrumento vale
+\[
+ (a+\epsilon j)\,C_-\rho C_-+(a-\epsilon j)\,D_-\rho D_-
+                  +b(C_+\rho C_++D_+\rho D_+).
+\]
+Si $\Pi_\pm=(\Id\pm G)/2$, $C_-=\Pi_++c\Pi_-$ y $C_+=c\Pi_++\Pi_-$. Cada seno se anula sobre uno de los subespacios y es $\sin\theta$ por una involución en el otro. En cada bloque diagonal la salida es afín en $c^2$ y resulta la interpolación entre los extremos. En los dos bloques cruzados sólo actúan los cosenos y el coeficiente es $(a+b+\epsilon j)c$. La mezcla de los extremos tiene ahí coeficiente $(a+b+\epsilon j)c^2$. Restando se obtiene (10). La norma de traza se suma sobre las banderas ortogonales y $\sum_\epsilon(1+\epsilon\zeta)/2=1$.\fin
+
+En una política adaptativa se pueden reemplazar los controles uno a uno. Por contractividad de la distancia de traza, la diferencia en una probabilidad final queda acotada por la suma de los costes de (10), promediados en los historiales que llegan a cada reemplazo. Para una cota usando la trayectoria física original se reemplazan los pasos desde el último hacia el primero. La fórmula identifica un recurso concreto que la descripción clásica de la sección 11 omite. Para emplearlo en la conjetura todavía habría que preparar las coherencias con las señales permitidas y mostrar un beneficio en pares de Bell por uso. La sola existencia de un sumando en (10) no prueba tal beneficio.
+
+\pag{13. Cuánto acoplamiento se necesita con las señales}
+La misma identidad da un límite para cualquier protocolo cuya única interacción con cada par crudo sea el control de Pauli de las secciones 9 y 12. Entre usos se permiten LOCC arbitrarias, conservación de coherencias, otras memorias, mediciones y comunicación adaptativa. La entrada cruda de cada paso es independiente y se consume en él. Los controles pueden actuar sobre un registro local dentro de una memoria mayor, y se permiten cambios de marco locales conocidos. Todo entrelazamiento procede de esos pares crudos.
+
+\textbf{Proposición.} Si el protocolo parte de un estado separable, anuncia con probabilidad $p$ un qubit de fidelidad condicional $f>1/2$ y emplea intensidades $w_i=\sin^2\theta_i$, entonces
+\[
+        p(2f-1)\ \le\ 3x\,\E_{\rm real}\sum_i w_i .                 \tag{11}
+\]
+En $O(x^{-2})$ entradas, para alcanzar probabilidad y ventaja de fidelidad fijas la intensidad media por entrada ha de ser al menos de orden $x$. El presupuesto se refiere a este puerto de entrada de la señal; una interacción local diferente con el par recién recibido queda fuera de la proposición.
+
+\textit{Prueba.} Escribamos $\mathcal M^x_{\epsilon,\theta}$ para el instrumento corregido a exceso $x$. En el modelo de comparación se prepara un par isotrópico de borde, que es separable, y se ejecuta el mismo control. Tras observar el signo menos, se lo cambia por un signo más con probabilidad $x$, sin tocar la memoria. Si $R_x$ denota esa operación clásica, la simulación completa $\widetilde{\mathcal M}^x_\theta=R_x\mathcal M^0_\theta$ es LOCC sobre la memoria sin ningún par entrante entrelazado. En ángulo cero, la probabilidad del signo menos a $x=0$ es $1/3$; el cambio clásico reproduce exactamente los dos pesos $a^x_\epsilon=(1+\epsilon\zeta_x)/2$ a exceso $x$. En particular $R_x(a^0)=a^x$ y los instrumentos de ángulo cero coinciden. En (10) se cancelan tanto esos términos como el término de coherencia. Como aplicaciones con bandera se obtiene la identidad exacta
+\[
+ \mathcal M^x_\theta-\widetilde{\mathcal M}^x_\theta
+     = w\,(\mathcal M^x_{\pi/2}-R_x\mathcal M^0_{\pi/2}).             \tag{12}
+\]
+Las rotaciones conocidas de medio ángulo pueden invertirse en ambos modelos antes de la siguiente decisión. La identidad se entiende en el marco corregido para cada intensidad.
+
+A intensidad uno, cambiar el par de exceso $x$ por el separable de borde cuesta $x/2$ en distancia de traza aun en presencia de cualquier referencia, pues los pares son independientes y el instrumento completo es contractivo. El cambio clásico posterior de signo cuesta a lo sumo $x$. Por (12), la distancia entre los instrumentos reales y simulados sobre cualquier entrada normalizada es a lo sumo $3xw/2$, incluida la bandera. Al reemplazar los pasos del último al primero, la distribución que llega al paso reemplazado es la del protocolo real. Se obtiene una distancia final acotada por $(3x/2)\E_{\rm real}\sum_iw_i$. El test firmado que asigna $2\Phi_2-\Id$ a la bandera de éxito y cero en los fallos tiene norma de operador uno y media no positiva en la simulación separable. Su media real es $p(2f-1)$, lo que da (11). Si hay parada impredecible se trunca el historial y se hace crecer el horizonte siempre que el protocolo anuncie su entrega en tiempo finito.\fin
+
+En particular, una interacción que conserve la coherencia entre paridades puede distinguirse de la mezcla discreta de la sección 12 aun con una sonda separable. En (12) se elimina esa contribución que ya puede generar el protocolo de referencia. La desigualdad deja abierta una elección de intensidad grande junto con registros de errores completos, o una interacción óptica directa con cada uso del canal.
+
+\clearpage\renewcommand{\refname}{\color{mar}Referencias y comprobación}
+\small
+\begin{thebibliography}{12}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi.
+\emph{Fundamental limits of repeaterless quantum communications}.
+Nature Communications 8, 15043 (2017). \href{https://arxiv.org/abs/1510.08863}{arXiv:1510.08863}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti.
+\emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. Nature Photonics (2025).
+\href{https://doi.org/10.1038/s41566-024-01595-9}{Artículo}.
+\bibitem{ppt} M. Barber y S. Pirandola. \emph{PPT-assisted capacities of bosonic Gaussian channels}.
+\href{https://arxiv.org/abs/2610.26783}{arXiv:2610.26783} (2026).
+\bibitem{regula} B. Regula, K. Fang, X. Wang y M. Gu. \emph{One-shot entanglement distillation beyond local operations and classical communication}. New Journal of Physics 21, 103017 (2019), teorema 18. \href{https://arxiv.org/abs/1906.01648}{arXiv:1906.01648}.
+\bibitem{roz} F. Rozp\k{e}dek et al. \emph{Optimizing practical entanglement distillation}.
+Physical Review A 97, 062333 (2018). \href{https://doi.org/10.1103/PhysRevA.97.062333}{Artículo}.
+\bibitem{bdsw} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters.
+\emph{Mixed-state entanglement and quantum error correction}. Physical Review A 54, 3824 (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{Preprint}.
+\bibitem{jiang} L. Jiang et al. \emph{Distributed quantum computation based on small quantum registers}. Physical Review A 76, 062323 (2007).
+\href{https://doi.org/10.1103/PhysRevA.76.062323}{Artículo}.
+\bibitem{greedy} D. Abdelhadi, T. Jochym-O'Connor, V. Siddhu y J. Smolin.
+\emph{Adaptive Channel Reshaping for Improved Entanglement Distillation}.
+Physical Review Research 8, 013018 (2026). \href{https://arxiv.org/abs/2410.22295}{arXiv:2410.22295}.
+\bibitem{recup} M. A. Ponce Martínez. \emph{Recuperación de paridades y supresión de errores de Bell}. Nota privada y certificado, 2026.
+\bibitem{ventana} M. A. Ponce Martínez. \emph{Síndromes, fidelidad óptima y la ventana crítica de destilación}. Nota privada, 2026.
+\bibitem{dil} M. A. Ponce Martínez. \emph{Dilución exacta de pares y códigos de retícula en el canal gaussiano}. Nota privada, 2026.
+\end{thebibliography}
+\normalsize
+El trabajo de \cite{roz} estudia la frontera probabilidad--fidelidad para otros instrumentos y entradas, y \cite{greedy} desarrolla recurrencias adaptativas. El caso determinista isotrópico está en \cite{regula}. La comprobación bibliográfica no establece prioridad mundial para los demás enunciados.
+
+\texttt{verificar-memorias.py} reconstruye las ramas físicas del certificado y comprueba las comparaciones sobre dimensiones mediante aritmética racional. \texttt{contraste-memorias.py} aplica por separado matrices locales complejas, incluidas las entradas con coherencia entre paridades de la sección 12.
+
+\texttt{MemoriasYCapacidad.lean} formaliza identidades escalares de las secciones 3, 4, 7 y 9. Las pruebas de realizabilidad LOCC, el presupuesto para la fusión y los límites asintóticos están desarrollados en este manuscrito.
+\end{document}

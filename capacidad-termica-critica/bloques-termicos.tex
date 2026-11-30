@@ -1,0 +1,265 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=.96in,right=.96in,top=.84in,bottom=.84in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174E65}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Cuándo puede un bloque térmico preparar un par con un error pequeño},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\itshape Preparación de pares cerca del umbral térmico}
+\rhead{\small Información cuántica}\cfoot{\small\thepage}
+\setlength{\headheight}{15pt}\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}\setlength{\emergencystretch}{1.5em}
+\newcommand{\secx}[1]{\section*{\color{ink}#1}}
+\newcommand{\pag}[1]{\newpage\secx{#1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\mathbb I}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\LO}{\mathcal L}
+\newcommand{\Am}{\mathcal A}
+\newcommand{\Puro}{\mathcal P}
+\newcommand{\zq}{Z}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\fin}{\hfill$\square$}
+\begin{document}
+\thispagestyle{plain}
+{\small\color{ink} INFORMACIÓN CUÁNTICA \enspace / \enspace NOTA DE INVESTIGACIÓN}\\[5pt]
+{\LARGE\bfseries Cuándo puede un bloque térmico preparar\\ un par con un error pequeño}\\[5pt]
+{\large Capacidad bidireccional cerca del umbral de entrelazamiento}\\[5pt]
+{\small 29 de noviembre de 2026}
+
+\textbf{Resumen.} Estudiamos si la capacidad cuántica bidireccional de un canal térmico, a distancia relativa $\delta$ del umbral que rompe el entrelazamiento, es al menos $c\delta^2$. Reducimos la pregunta de los atenuadores y amplificadores a la misma pregunta para desplazamientos gaussianos aleatorios. Si uno de los errores de Bell está acotado por un múltiplo fijo del exceso de fidelidad, cualquier preparación adaptativa de un par con hasta $\delta^{-1/6}$ usos tiene exceso medio $O(\delta^{25/24})$. La proyección sobre dos niveles fotónicos realiza esa condición con exceso exponencialmente pequeño. Para bloques de pares isotrópicos de tamaño arbitrario, demostramos además un límite para las comprobaciones adaptativas de paridad en una sola base. La cota inferior cuadrática para la capacidad general sigue pendiente.
+
+\secx{1. Tres canales y una sola pregunta de orden}
+Sea $\Zed(\delta)$ el desplazamiento gaussiano circular que añade $1-\delta$ fotones de media. Denotemos por $\Puro_h$ la pérdida pura de transmisividad $h$ y por $\Am_g^0$ el amplificador ideal de ganancia $g$. Escribimos $\LO_h(\delta)$ para el atenuador térmico de transmisividad $0<h<1$ que añade $h(1-\delta)$ fotones sobre vacío, y $\Am_g(\delta)$ para el amplificador térmico de ganancia $g>1$ que añade $g-\delta$. En los tres modelos $\delta=0$ es el umbral. Por convención, la composición se lee de derecha a izquierda.
+\begin{align}
+ \LO_h(\delta)&=\Puro_h\circ\Zed(\delta),&
+ \Zed(h\delta)&=\LO_h(\delta)\circ\Am^0_{1/h},\notag\\
+ \Am_g(\delta)&=\Zed(\delta)\circ\Am_g^0,&
+ \Zed(\delta/g)&=\Puro_{1/g}\circ\Am_g(\delta). \label{eq:canales}
+\end{align}
+En efecto, las parejas $(a,v)$ de ganancia y ruido añadido se componen por la regla $(a_2a_1,a_2v_1+v_2)$. Esos parámetros determinan la acción en los operadores de desplazamiento, y con ello el canal en todas las entradas. Cada igualdad usa un solo canal no local. Para la capacidad $Q$ con operaciones locales y comunicación clásica ilimitada en ambos sentidos (LOCC), sin entrelazamiento inicial ni límite de energía, se obtiene
+\begin{align*}
+ Q(\Zed(h\delta))&\le Q(\LO_h(\delta))\le Q(\Zed(\delta)),\\
+ Q(\Zed(\delta/g))&\le Q(\Am_g(\delta))\le Q(\Zed(\delta)).
+\end{align*}
+Así, la existencia de una cota inferior cuadrática en cualquiera de estas familias fijas equivale a su existencia en todas. Las constantes pueden depender de la ganancia. Las cotas superiores cuadráticas y la positividad bajo LOCC ya tienen antecedentes \cite{plob,mele,barber,ppt}.
+
+\pag{2. El exceso medio que puede entregar un bloque}
+Un bloque de $b\ge1$ usos puede intercalar medidas locales, memorias cuánticas, mensajes en ambas direcciones y operaciones condicionadas. Al terminar, puede anunciar un fallo o una clase $i$ y entregar un solo par de qubits. En la clase $i$, de probabilidad $p_i$, sea $F_i$ su solapamiento con un estado de Bell elegido y sea $e_i$ el solapamiento con otra de las tres etiquetas. El exceso $x_i=2F_i-1$ es positivo en las clases que contamos. Suprimimos las demás banderas del recuento. El argumento permite estados con elementos fuera de la diagonal.
+
+\textbf{Teorema.} Fíjense $C<\infty$, $\gamma>0$ y un número real $s>1$ con $\gamma(s+1)<1$. En cualquiera de los tres modelos de la sección~1, supóngase que $b\le\delta^{-\gamma}$ y que en cada clase contada $e_i\le Cx_i$. Entonces, uniformemente sobre los protocolos y el número de clases,
+\begin{equation}
+ X:=\sum_i p_i x_i
+ \ \le\ K_{C,\gamma,s}\,\delta^{s[1-\gamma(s+1)]}
+ \qquad(\delta\downarrow0). \label{eq:principal}
+\end{equation}
+Las sumas pueden sustituirse por integrales. Se carga al bloque su presupuesto de $b$ usos. Un protocolo puede rellenar con vacío los usos sobrantes. El teorema no supone que los pares obtenidos en distintos usos de un mismo bloque sean independientes.
+
+Para $0<\gamma<1/3$, la elección $s=(1-\gamma)/(2\gamma)>1$ da el exponente
+\[
+ \beta(\gamma)=\frac{(1-\gamma)^2}{4\gamma}.
+\]
+Es mayor que uno cuando $\gamma<3-2\sqrt2=0.171572875\ldots$. En particular, al tomar $\gamma=1/6$ y $s=5/2$ se obtiene la cota $X=O(\delta^{25/24})$. Por tanto, con ese presupuesto resulta imposible que la probabilidad de éxito permanezca por encima de $p_*>0$ y que los pares aceptados tengan $x_i\ge a\delta$ y $e_i\le Cx_i$, para constantes $a>0$ y $C$ independientes del ruido.
+
+Si $\log b/\log(1/\delta)\to0$, entonces $X=o(\delta^k)$ para todo $k>0$. Basta tomar $\gamma>0$ lo bastante pequeño para que $\beta(\gamma)>k$ y observar que, eventualmente, $b\le\delta^{-\gamma}$. Esto incluye todo tamaño de bloque fijo.
+
+\textbf{Por qué interesa esa forma del error.} Para copias independientes, diagonales en Bell, con $e\le Cx$, la recurrencia con un eje fijo seguida de destilación alcanza un rendimiento de orden $x^2$ por par (sección~8 de \textit{El caso general de la conjetura cuadrática}). La estimación \eqref{eq:principal} limita la preparación del par que necesitaría esa construcción. En la sección~6 se incluye la tasa de cualquier destilación posterior sobre bloques independientes con esas salidas diagonales.
+
+\pag{3. Simulación y un lema sobre operaciones locales}
+Use unidades con varianza de vacío $1/2$. Sea $\tau_t=(1-t)\sum_{k\ge0}t^k\ket{k}\langle k|$ para $0\le t<1$. Fijemos $0<q<1$, escribamos $r=\operatorname{arctanh}q$, y sea $S_r$ el compresor de dos modos que reduce las varianzas de $q_A-q_B$ y $p_A+p_B$. Introducimos estados que conmutan para $q$ fijo,
+\[
+ \rho_t=S_r(\tau_t\otimes\tau_t)S_r^\dagger,\qquad
+ t_\delta=\frac{2q-(1+q)\delta}{2-(1+q)\delta}.
+\]
+En la teleportación de Braunstein y Kimble con ganancia uno, el ruido añadido en cada cuadratura es la varianza EPR $(1+t)e^{-2r}/(1-t)$. Los dos ruidos conmutan y tienen ley gaussiana circular. Por tanto $\rho_{t_\delta}$ simula exactamente $\Zed(\delta)$ cuando $t_\delta\ge0$, por la identidad
+\[
+ \frac{1+t_\delta}{1-t_\delta}\frac{1-q}{1+q}=1-\delta .
+\]
+En particular, $\rho_q$ simula el umbral. Es separable porque su covarianza menos la del vacío es semidefinida positiva, de modo que es una mezcla gaussiana de desplazamientos locales del vacío. Es válido elegir $q$ en función de $\delta$. Este uso de una simulación gaussiana de energía finita sigue el marco de \cite{sim}.
+
+Tras sustituir los $b$ usos por copias, el protocolo es una operación LOCC $\Lambda$ sobre $\sigma_{t_\delta}=\rho_{t_\delta}^{\otimes b}$, con salida subnormalizada de dos qubits. En cada clase, una Pauli en un solo laboratorio lleva el objetivo a $\Phi^+$, y una operación $U\otimes\bar U$ de Clifford permite alinear el error con otra etiqueta fija. Se suman las clases contadas. Si $\Phi$ es el proyector objetivo, $E$ el otro proyector y $W=2\Phi-\id$, entonces
+\[
+ X=\tr W\Lambda(\sigma_{t_\delta}),\qquad
+ v_\delta=\tr E\Lambda(\sigma_{t_\delta})=\sum_i p_i e_i\le CX .
+\]
+
+\textbf{Lema de filtrado.} Sea $G=G_A\otimes G_B$ positivo de traza uno y $0\le H\le aG$. Para cualquier operación separable que no aumente la traza, con salida de dos qubits,
+\begin{equation}
+ \tr W\Lambda(H)\le4a\,\tr E\Lambda(G). \label{eq:fil}
+\end{equation}
+En dimensión finita escriba un operador de Kraus como $A\otimes B$ y absorba $G_A^{1/2},G_B^{1/2}$ en $A,B$. En sus soportes, el nuevo operador de entrada satisface $0\le H'\le a\id$. Por descomposición polar los filtros son $\sqrt{S}\,V,\sqrt{T}\,U$, donde $S,T$ son matrices de orden dos y $V,U$ contracciones. La compresión de $H'$ por $V\otimes U$ tiene traza a lo sumo $4a$. Para un vector unitario de matriz de coeficientes $D$, se tiene $2|\det D|\le1$. Tras los filtros, el exceso no normalizado del vector es a lo sumo $2|\det(\sqrt S D\sqrt T^{\,\mathsf T})|\le\sqrt{\det S\det T}$. La primera cota se sigue de las dos singularidades y del solapamiento máximo con Bell. Entretanto $\tr E(S\otimes T)\ge\sqrt{\det S\det T}$ por la media aritmético-geométrica. Sumando la descomposición espectral y los operadores producto se obtiene \eqref{eq:fil}.
+
+\pag{4. Dos comparaciones gaussianas uniformes en el bloque}
+Para entradas de dimensión infinita en el lema, comprímanse $G$ y $H$ con proyecciones producto finitas que crezcan a la identidad. La entrada de referencia comprimida sigue siendo producto y la prueba vale también con traza menor que uno. La aplicación LOCC restringida tiene matriz de Choi separable entre los laboratorios, obtenida con dos referencias locales, y por tanto admite Kraus producto en las dimensiones finitas resultantes. El paso al límite se justifica por convergencia en norma de traza. Esta justificación abarca protocolos adaptativos con resultados continuos.
+
+Póngase $y=\delta^\gamma$, $q=y^{s+1}$ y $t_1=y^s$. Así $b\le1/y$, $\delta/q\to0$ y $q/2\le t_\delta<q<t_1$ para $\delta$ pequeño. Para $t>q$ el estado $\rho_t$ tiene una representación por estados coherentes con densidad gaussiana. Las dos varianzas de desplazamiento, cada una con multiplicidad dos, son
+\[
+ \ell(t)=\frac{t-q}{(1-t)(1+q)},\qquad
+ u(t)=\frac{t+q}{(1-t)(1-q)} .
+\]
+Resultan de restar $1/2$ a $(1+t)e^{\mp2r}/[2(1-t)]$. Definamos $t_2$ por $\ell(t_2)=u(t_1)$ y sea $G_1$ el producto térmico cuyos desplazamientos tienen varianza $u(t_1)$ en las cuatro cuadraturas. Entonces
+\[
+ d=\frac{2q}{1+q^2},\qquad t_2=\frac{t_1+d}{1+t_1d},\qquad
+ t_1\le t_2\le t_1+2q .
+\]
+Comparar los determinantes y los exponentes de las densidades normales da
+\[
+ \rho_{t_1}\le\frac{u(t_1)}{\ell(t_1)}G_1,\qquad
+ G_1\le\frac{u(t_2)}{\ell(t_2)}\rho_{t_2}.
+\]
+Las desigualdades de densidades se integran contra los mismos proyectores coherentes. Además $\rho_q\le[(1-q)/(1-t_1)]^2\rho_{t_1}$ por diagonalización común. En el bloque, $G=G_1^{\otimes b}$ es producto entre los dos laboratorios. Se obtiene una constante $A_s$ independiente de $b,\delta$ con
+\begin{equation}
+ \sigma_q\le A_s G,\qquad G\le A_s\sigma_{t_2}. \label{eq:gauss}
+\end{equation}
+En efecto, los logaritmos de los factores elevados a $b$ son $O_s(b t_1+bq/t_1)=O_s(1)$. Aquí es esencial que la comparación permanezca uniforme mientras crece el bloque.
+
+Para todo efecto $0\le M\le\id$, escribamos $v_t(M)=\tr M\sigma_t$. En la base propia común son esperanzas de una misma función entre cero y uno, bajo $2b$ geométricas de parámetro $t$. Hölder con exponente $s$ da
+\begin{equation}
+ v_{t_2}(M)\le B_s\,v_{t_\delta}(M)^{\,1-1/s}. \label{eq:holder}
+\end{equation}
+El momento de orden $s$ del cociente de las dos leyes es
+\[
+ \left[\frac{(1-t_2)^s}{(1-t_\delta)^{s-1}}\,
+ \frac{1}{1-t_2^s/t_\delta^{s-1}}\right]^{2b}.
+\]
+El primer factor interior es a lo sumo uno y $t_2^s/t_\delta^{s-1}=O_s(y)$, ya que $s^2-(s+1)(s-1)=1$. Como $by\le1$, el momento está uniformemente acotado.
+
+\pag{5. Demostración de la cota de preparación}
+Denótese por $K$ el número total de excitaciones de las $2b$ geométricas en la base común del simulador. Para comparar la entrada real con la separable, el cociente espectral es
+\[
+ R(K)=\left(\frac{1-t_\delta}{1-q}\right)^{2b}
+       \left(\frac{t_\delta}{q}\right)^K,\qquad
+ q-t_\delta=\frac{(1-q^2)\delta}{2-(1+q)\delta}.
+\]
+Es decreciente en $K$. Para un entero $L$ fijo que elegiremos abajo, sean $\lambda=\min(1,R(L))$ y $H_+,H_-$ las partes positiva y negativa de $\sigma_{t_\delta}-\lambda\sigma_q$. Se tiene
+\begin{align}
+ 0\le H_+&\le a_L\sigma_q,\qquad a_L=O_L(\delta/q),\label{eq:pos}\\
+ \tr H_-&\le \Pr_q(K>L)\le C_L(bq)^{L+1}
+              \le C_L y^{s(L+1)}. \label{eq:neg}
+\end{align}
+Para \eqref{eq:pos}, $R(0)\le\exp(O(b\delta))$ y $R(L)\ge(t_\delta/q)^L\ge1-O_L(\delta/q)$. Además $bq\le1$ y $b\delta\to0$, por lo que $a_L=R(0)-\lambda$ cumple la cota. Para \eqref{eq:neg}, la parte negativa vive en $K>L$ y es a lo sumo $\lambda\sigma_q$. Del generador $\E_q(1+z)^K=[1-qz/(1-q)]^{-2b}$ resulta
+\[
+ \Pr_q(K>L)\le \E_q{K\choose L+1}
+ ={2b+L\choose L+1}\left(\frac{q}{1-q}\right)^{L+1}.
+\]
+La constante en \eqref{eq:neg} puede depender de $L$ y permanece uniforme en $b\ge1$.
+
+La entrada $\sigma_q$ es separable, por lo que $\tr W\Lambda(\sigma_q)\le0$. Usando $\|W\|_\infty=1$, la monotonía de la traza para la rama aceptada y el lema \eqref{eq:fil}, se deduce
+\begin{align*}
+ X&\le \tr W\Lambda(H_+)+\tr H_-\\
+  &\le 4a_L A_s\,\tr E\Lambda(G)+C_L y^{s(L+1)}\\
+  &\le K_{s,L}(\delta/q)\,v_\delta^{\,1-1/s}+C_L y^{s(L+1)} .
+\end{align*}
+En la última línea se aplicaron \eqref{eq:gauss} y \eqref{eq:holder} al efecto $M=\Lambda^*(E)$. Esta operación tiene en cuenta la probabilidad de la bandera, incluso si es muy pequeña.
+
+Elija $L$ de modo que $\gamma s(L+1)\ge s[1-\gamma(s+1)]$. Si el término de cola es al menos $X/2$, ya se obtiene \eqref{eq:principal}. En el otro caso, para $X>0$, se usa $v_\delta\le CX$ y se divide por $X^{1-1/s}$. Resulta $X\le K(\delta/q)^s=K\delta^{s[1-\gamma(s+1)]}$. Esto prueba el teorema para $\Zed(\delta)$. Las primeras igualdades de cada fila de \eqref{eq:canales} extienden la prueba a los canales térmicos, uso por uso. \fin
+
+\pag{6. Tasa de bloques independientes tras anunciar la clase}
+Supongamos que cada intento usa un presupuesto $b$ y que al terminar se conservan sólo la bandera y su par diagonal en Bell, con $e_i\le Cx_i$ en todas las clases conservadas. Los fallos se descartan. Los intentos se repiten sobre bloques independientes. Después pueden destilarse todas las clases conjuntamente con LOCC. Si $b\le\delta^{-\gamma}$ con $\gamma<3-2\sqrt2$, la tasa de esta construcción por uso presupuestado satisface
+\[
+                         R_{\mathrm{bloques}}=o(\delta^2).
+\]
+Esto comprende éxitos de probabilidad pequeña y fidelidad alta, además de éxitos frecuentes y débiles.
+
+\textbf{Control de las clases raras.} En la representación por desplazamientos de $\Zed(\delta)$, sea $P_\delta$ la ley clásica real de los $b$ desplazamientos complejos, y $P_0$ la del umbral. Si $R=dP_0/dP_\delta$ y $S$ es la suma de sus energías dividida por $1-\delta$, bajo $P_\delta$ se tiene $S\sim\mathrm{Gamma}(b,1)$ (escala uno). Por consiguiente
+\[
+ R=(1-\delta)^b e^{\delta S},\qquad
+ \E_\delta R^j=\left[\frac{(1-\delta)^j}{1-j\delta}\right]^b,\quad 0\le j\le4,\quad 4\delta<1.
+\]
+Para $b\delta^2\le1$, $\E_\delta(1-R)^4=O(b^2\delta^4)$. En efecto, uniformemente en los cinco enteros $j$, el momento se desarrolla como
+\[
+ 1+\tfrac b2(j^2-j)\delta^2+\tfrac b3(j^3-j)\delta^3+O(b^2\delta^4).
+\]
+La cuarta diferencia finita anula los polinomios en $j$ de grado menor que cuatro.
+
+Dados los desplazamientos, sean $r_i$ la probabilidad de la bandera $i$ y $w_i$ el exceso no normalizado para ella. Son las mismas funciones en ambas leyes, $|w_i|\le r_i$ y $\E_0 w_i\le0$ por separabilidad. Así $p_i x_i\le\E_\delta[r_i|1-R|]$. Jensen dentro de la bandera y $\sum_i r_i\le1$ dan
+\[
+ \sum_i p_i x_i^4\le \E_\delta|1-R|^4=O(b^2\delta^4).
+\]
+Interpolando por Hölder y usando $X=o(\delta)$ de la sección~2,
+\[
+ \sum_i p_i x_i^2\le X^{2/3}\left(\sum_i p_i x_i^4\right)^{1/3}
+                  =o(b\delta^2),\qquad b\ge1.
+\]
+Para cada distribución de Bell, compárese con la distribución separable de fidelidad $1/2$ que conserva las proporciones de los errores. Para $F_i=1$ elíjase cualquier reparto del peso de error de la referencia. La entropía relativa es $1-h_2(F_i)\le\log_2(1+x_i^2)\le x_i^2/\ln2$. Al conservar las banderas con idénticas probabilidades en la referencia y tomar sus productos entre bloques, la entropía relativa de entrelazamiento acota la tasa bidireccional por $\sum_i p_i x_i^2$ dividida por $b\ln 2$ \cite{plob}. Esto prueba el resultado. Cargar el tiempo real de una regla de parada o conservar sistemas cuánticos adicionales entre bloques cambia la hipótesis de este corolario.
+
+\pag{7. Un código colectivo en una sola base}
+Para poner a prueba la escala $b\asymp\delta^{-2}$ directamente, considérense $n$ pares isotrópicos independientes con probabilidades de Bell $a=(1+x)/2$ para la etiqueta ideal y $v=(1-x)/6$ para cada error. Esta fuente se puede preparar a frecuencia positiva por uso. En la sección~8 basta tomar $m=1$ y permutar aleatoriamente los tres errores. Sus fórmulas dan $P\to17/27$ y $x\sim9\delta/34$.
+
+Alicia y Bob pueden aplicar circuitos bilaterales de CNOT y permutaciones coordinadas, medir pares en la base computacional y adaptar sus siguientes comprobaciones a todos los resultados. Supóngase que miden $n-1$ pares y conservan a lo sumo uno. Se permiten correcciones de Pauli conocidas. Para $0<x\le1/4$, el exceso de cualquier rama entrelazada de este código es a lo sumo $2x$. Si después se destilan conjuntamente las salidas de bloques independientes, la tasa por par inicial es como máximo $4x^2/(n\ln2)$. En particular, cuando $n\to\infty$ esta clase de códigos da $o(\delta^2)$ por uso, incluso para $n$ del orden de $\delta^{-2}$ o mayor. La descripción binaria de circuitos bilaterales tiene su origen en \cite{bennett}.
+
+\textit{Demostración.} Condicionemos en una hoja del protocolo, fijando también los resultados locales de Alicia. Las etiquetas de entrada son dos vectores binarios $u,z$ de errores de bit y fase. Las mediciones fijan $n-1$ paridades independientes de $u$. En efecto, en esa hoja las operaciones sobre cadenas clásicas forman una matriz invertible $L$ sobre $\mathbb F_2$, con una fila por medida y otra por el bit conservado. Cada medida fija la diferencia de los bits de los laboratorios. Los bits locales de Alicia son uniformes independientemente de las etiquetas. Las dos configuraciones posibles de $u$ difieren por un vector $v_0$ de peso $w\ge1$ en el núcleo de las filas medidas. El error de fase lógico es $v_0\cdot z$, salvo una corrección conocida. Esto se ve escribiendo el par de cadenas como una suma sobre $j$ con amplitudes $(-1)^{z\cdot j}\ket j\ket{j+u}$ y cambiando la variable a $Lj$.
+
+En un sitio con error de bit, la fase es equiprobable. Si las dos configuraciones posibles contienen algún error de bit dentro del soporte de $v_0$, la fase lógica es uniforme para ambas y la salida es separable. En la otra situación, sus restricciones al soporte son las cadenas de ceros y de unos. Los sitios exteriores tienen el mismo patrón y se cancelan al condicionar. Sean
+\[
+ A=a+v=(2+x)/3,\quad B=2v=(1-x)/3,\quad J=a-v=(1+2x)/3 .
+\]
+Los pesos lógicos son proporcionales a $(A^w+J^w,A^w-J^w,B^w,B^w)$. Esta es la distribución conocida del paso $B_w$ de repetición cuando coinciden las paridades \cite{ranade}. La reducción de cada hoja adaptativa a su soporte da
+\[
+ x_w=\frac{J^w-B^w}{A^w+B^w}
+ \le\frac{x}{A}\,w(J/A)^{w-1}\le 2x .
+\]
+Se usó $J-B=x$, $A\ge2/3$, $J/A\le2/3$ y $w(2/3)^{w-1}\le4/3$ para enteros $w\ge1$, por el cociente de términos consecutivos. La cota vale incluso en hojas raras y para la elección adaptativa del soporte. El argumento de entropía relativa de la sección~6 da la tasa indicada. Los protocolos que intercalan comprobaciones de fase y bit o que retienen varios qubits lógicos quedan fuera de esta prueba. \fin
+
+\pag{8. Una preparación física y su precio en fidelidad}
+En el atenuador $h=1/2$, Alicia prepara un vacío comprimido de dos modos con un fotón promedio por modo. Envía uno por el canal y aplica una pérdida pura de transmisividad $t=1-\delta/2$ al modo que conserva. Ambos modos quedan con $t$ fotones promedio. El bloque cruzado de su covarianza es $\sqrt t\,\mathrm{diag}(1,-1)$, pues antes de la pérdida local su coeficiente era uno. Alicia y Bob proyectan localmente sobre $\mathrm{span}\{\ket0,\ket m\}$, $m\ge1$, y conservan los éxitos conjuntos sin medir cuál de los dos niveles ocurrió. Finalmente diagonalizan en Bell por azar compartido.
+
+Escribamos $D=1+t+t^2$, $H=t^2/D$ y $J=\sqrt t/D$. En la base lógica $(00,0m,m0,mm)$ la salida proyectada antes de la aleatorización, sin normalizar, es
+\[
+ \frac{1}{D}\begin{pmatrix}
+ 1&0&0&J^m\\ 0&H^m&0&0\\ 0&0&H^m&0\\ J^m&0&0&T_m
+ \end{pmatrix},\qquad
+ T_m=\sum_{\ell=0}^m{m\choose\ell}^{\!2} H^{2(m-\ell)}J^{2\ell}.
+\]
+Para obtener sus entradas, úsense vectores coherentes no normalizados $\ket{z)}=\sum_{n\ge0}z^n\ket n/\sqrt{n!}$. El núcleo es
+\[
+ (z,w|\rho|z',w')=D^{-1}\exp\!\left[H(\bar z z'+\bar w w')+
+                                      J(\bar z\bar w+z'w')\right].
+\]
+En la diagonal, multiplicarlo por $e^{-|z|^2-|w|^2}$ reproduce la densidad de Husimi salvo el factor convencional $\pi^{-2}$, al invertir la matriz de covarianza heterodina con entradas diagonales $1+t$ y correlación $\sqrt t$. La expansión determina las entradas por polarización y comparación de coeficientes.
+
+Sea $P$ la probabilidad de éxito, $x=2F-1$ para $\Phi^+$ y $e$ la probabilidad de la etiqueta $\Psi^+$, que es igual a la de $\Psi^-$. Con $B_m=1+2H^m+T_m$ se tiene
+\[
+ P=\frac{B_m}{D},\qquad x=\frac{2(J^m-H^m)}{B_m},\qquad
+ e=\frac{H^m}{B_m},\qquad
+ \frac{x}{e}=2\big[t^{-3m/2}-1\big].
+\]
+Por tanto, al elegir $m=\lceil 2\ln2/(-3\ln t)\rceil$, se cumple $e\le x/2$ con un único uso. Como $m\sim4\ln2/(3\delta)$, $H,J\to1/3$ y $T_m\le(H+J)^{2m}$, obtenemos
+\begin{equation}
+ P\longrightarrow\tfrac13,\qquad
+ \lim_{\delta\downarrow0}\delta\ln x=-\frac{4\ln2\,\ln3}{3}
+                                     =-1.015333347\ldots. \label{eq:fock}
+\end{equation}
+En efecto, $(J/H)^m\to2$, de modo que el factor $1-(H/J)^m$ de la diferencia se mantiene lejos de cero. Se alcanza la geometría de errores buscada a frecuencia positiva. La ventaja de fidelidad tiene el coste exponencial de \eqref{eq:fock}.
+
+\pag{9. Valores reproducibles y alcance}
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Distancia $\delta$ & Nivel $m$ & Éxito $P$ & Exceso $x=2F-1$ & Cociente $e/x$\\
+\midrule
+0.10 & 10 & 0.350591 & $2.329\,10^{-5}$ & 0.431604\\
+0.05 & 19 & 0.341807 & $1.120\,10^{-9}$ & 0.472753\\
+0.02 & 46 & 0.336689 & $1.420\,10^{-22}$ & 0.499674\\
+0.01 & 93 & 0.335006 & $5.386\,10^{-45}$ & 0.493953\\
+\bottomrule
+\end{tabular}
+\end{center}
+Por ejemplo, al aceptar un par para $\delta=0.10$, la fidelidad es aproximadamente $0.50001164$. El $35.06\,\%$ de éxitos mide la frecuencia con que se conservan los dos niveles. El exceso sobre la fidelidad separable determina cuánto se puede destilar de esas salidas.
+
+\textbf{Comprobaciones.} El programa \texttt{verificar-bloques.py} contrasta 96 elementos del núcleo gaussiano con la propagación en número de fotones mediante pérdidas y un amplificador ideal. Para cada elemento y diferencia de índices fija, la cola omitida a partir de $n=101$ es a lo sumo $2^{-101}$, por la suma geométrica de amplitudes iniciales y Cauchy--Schwarz para los canales. Comprueba además 120 parámetros racionales del simulador, 16 cuartos momentos y la elección de $m$ por $4t^{3m}\le1$. En 756 ramas de códigos de hasta seis pares, enumera todos los errores de Pauli y compara la distribución lógica con la predicción de la sección~7. El archivo Lean verifica diez enunciados algebraicos. Los argumentos de análisis y de LOCC están desarrollados en las secciones~3--7.
+
+\textbf{Alcance.} El límite de preparación se aplica incluso cuando las entradas tienen energía arbitraria y los dos laboratorios se comunican después de cada uso. El corolario de tasa requiere bloques independientes que entreguen a lo sumo un par diagonal por éxito y que satisfaga la condición sobre los errores. Queda abierta la construcción de un protocolo colectivo que alcance $Q\ge c\delta^2$, así como una cota para $Q$ que descarte tal ley. La literatura citada establece los antecedentes. La prioridad bibliográfica de la cota \eqref{eq:principal} requiere una revisión independiente.
+
+\begingroup\small\renewcommand{\refname}{Referencias}
+\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi. \emph{Fundamental limits of repeaterless quantum communications}. Nat. Commun. 8, 15043 (2017). \href{https://arxiv.org/abs/1510.08863}{arXiv:1510.08863}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti. \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. Nat. Photonics 19, 329--334 (2025). \href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\bibitem{barber} M. Barber y S. Pirandola. \emph{Improved lower bound for the two-way-assisted quantum capacity of the bosonic thermal-loss channel} (2026). \href{https://arxiv.org/html/2609.27792v2}{arXiv:2609.27792v2}.
+\bibitem{ppt} M. Barber y S. Pirandola. \emph{PPT-assisted capacities of bosonic Gaussian channels} (2026). \href{https://arxiv.org/html/2610.26783v2}{arXiv:2610.26783v2}.
+\bibitem{sim} P. Liuzzo-Scorpo, A. Mari, V. Giovannetti y G. Adesso. \emph{Optimal continuous variable quantum teleportation with limited resources}. Phys. Rev. Lett. 119, 120503 (2017). \href{https://arxiv.org/abs/1705.03017}{arXiv:1705.03017}.
+\bibitem{bennett} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters. \emph{Mixed state entanglement and quantum error correction}. Phys. Rev. A 54, 3824 (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{arXiv:quant-ph/9604024}.
+\bibitem{ranade} K. S. Ranade y G. Alber. \emph{Asymptotic correctability of Bell-diagonal quantum states and maximum tolerable bit-error rates}. J. Phys. A 39, 1701--1716 (2006). \href{https://arxiv.org/abs/quant-ph/0510041}{arXiv:quant-ph/0510041}.
+\end{thebibliography}\endgroup
+\end{document}

@@ -1,0 +1,98 @@
+\pag{5. La entropía que conserva un código de qubits}
+Sea $\mathcal D_\alpha$ el canal que contrae el vector de Bloch por $\alpha=(1+2x)/3$. Su estado de Choi es $\rho_x=(1+x)\Phi_2/2+(1-x)(I-\Phi_2)/6$. La preparación óptica de los cuadernos de capacidad entrega copias independientes con $x$ de orden $\delta$ y probabilidad acotada por debajo al acercarse al borde. La reducción a estos qubits da una vía suficiente para una cota inferior óptica.
+
+Sea $\psi_\theta$ cualquier purificación de la entrada de $n$ qubits $\theta$ y sea $\Gamma_{\theta,x}=(\id\otimes\mathcal D_\alpha^{\otimes n})(\psi_\theta)$. Esta forma también representa la rama refinada de una primera operación local sobre la mitad de $n$ copias de $\rho_x$, intercambiando los papeles de referencia y receptor. La identidad de transposición en $\Phi_{2^n}$ permite pasar el filtro al lado de la preparación antes del ruido. Si hay varias operaciones de Kraus se conserva su etiqueta local o su purificación.
+
+\textbf{Teorema 2.} En una base producto arbitraria, sea $X$ la cadena clásica de probabilidades $P(w)=\langle w|\theta|w\rangle$. Para $0<x\le1/8$,
+\[
+ \dist(\Gamma_{\theta,x})\le\er^\infty(\Gamma_{\theta,x})
+              \le 750\,x^2 H(X),                               \tag{3}
+\]
+donde $\er^\infty(\rho)=\lim_L\er(\rho^{\otimes L})/L$. Vale por tanto el ínfimo sobre todas las bases producto. En particular, el soporte en $K$ configuraciones da la cota $750x^2\log_2K$. Una base entrelazada sobre posiciones distintas queda fuera del ínfimo.
+
+\textit{Una descomposición física.} Por covarianza podemos trabajar en $Z$. Sea $\mathcal M_Z$ la medición y nueva preparación de la misma letra binaria. Escribamos $\mathcal D_\alpha=p\mathcal M_Z+(1-p)T_x$, $p=1/6$. El canal residual $T_x$ tiene probabilidades de Pauli, en orden $I,X,Y,Z$,
+\[
+ \tfrac12+\tfrac35x,\quad (1-x)/5,\quad (1-x)/5,\quad
+ \tfrac1{10}-\tfrac15x.
+\]
+Podemos informar a ambos laboratorios del conjunto aleatorio $S$ de sitios medidos por $\mathcal M_Z$ y de las letras $X_S$. Borrar estos datos recupera el estado original. En cada rama la entrada restante está purificada por la referencia y en los sitios $S^c$ actúa $T_x$. La probabilidad de que el sitio $i\notin S$ tenga letra uno, condicionada a $X_S$, coincide con la probabilidad clásica correspondiente de $P$.
+
+\textbf{Lema 2.} Para cualquier canal de qubit $T$ covariante bajo fases en $Z$, cualquier entrada pura con referencia en $k$ sitios de señal y poblaciones individuales $\kappa_i$, se cumple
+\[
+ \er^\infty((\id\otimes T^{\otimes k})\psi)
+ \le \sum_{i=1}^k \er(\chi_{\kappa_i}),\quad
+ \chi_\kappa=(\id\otimes T)(\varphi_\kappa),\quad
+ |\varphi_\kappa\rangle=\sqrt{1-\kappa}|00\rangle+\sqrt\kappa|11\rangle .
+\]
+
+\pag{6. Demostración de la cota entrópica}
+\textit{Prueba del lema 2.} En $L$ réplicas del estado de salida se desfasa el número total de unos de cada posición $i$ entre sus $L$ réplicas. Es una mezcla de a lo sumo $(L+1)^k$ conjugaciones unitarias locales, obtenida por fases discretas. Para esta operación $\mathcal P$, $\er(\sigma)\le\er(\mathcal P\sigma)+k\log_2(L+1)$. En efecto, un comparador separable óptimo aproximado para $\mathcal P\sigma$ puede escogerse invariante por $\mathcal P$, y la diferencia en entropía relativa es $S(\mathcal P\sigma)-S(\sigma)$, acotada por el logaritmo del número de conjugaciones. La covarianza permite efectuar el desfasado en la señal antes del canal.
+
+Condicionada al vector de pesos $(h_1,\ldots,h_k)$, la entrada vive en el producto de los espacios de peso $h_i$ de $L$ qubits. En cada espacio, los cambios independientes de signo distinguen las cadenas y las permutaciones actúan transitivamente. Por tanto el promedio de estas conjugaciones es el canal completamente despolarizante del sector. Se puede teleportar la señal de ese sector por su estado de Choi restringido $J_{L,h}$ y corregir en la salida. En detalle, los vectores máximamente entrelazados rotados por el grupo forman una medida de Bell con factor $\dim(\mathcal H_{L,h})^2/|G|$ gracias al promedio anterior. La corrección tras el canal es una permutación y rotación de fases conocida. La simulación conserva cualquier referencia e incluso correlaciones entre sitios. Por convexidad y subaditividad de $\er$ resulta una cota igual a $\sum_i\E\er(J_{L,h_i})$. Para cada $i$ su peso marginal es binomial $(L,\kappa_i)$ aun si los pesos están correlacionados. Es la misma ley que se obtiene midiendo el peso de la referencia de $\chi_{\kappa_i}^{\otimes L}$, con estado posterior $J_{L,h_i}$. La monotonía media da $\E\er(J_{L,h_i})\le L\er(\chi_{\kappa_i})$. Dividir por $L$ y tomar $L\to\infty$ a $k$ fijo prueba el lema. \fin
+
+Para $T=T_x$ pongamos $q=2(1-x)/5$, $A=1-q$, $g=(2+4x)/(5A)$, $h=q/A$, $v=\kappa(1-\kappa)$. En $\chi_\kappa$ el bloque $00,11$ vale $AC_g$, con $C_s=\bigl(\begin{smallmatrix}1-\kappa&s\sqrt v\\s\sqrt v&\kappa\end{smallmatrix}\bigr)$. Las dos diagonales restantes son $q\kappa,q(1-\kappa)$. Cambiar $g$ por $h$ hace positiva la trasposición parcial y da un comparador separable de dos qubits. Para $b(s)=\Tr C_s\ln C_s$, la divergencia en nats es $A[b(g)-b(h)-(g-h)b'(h)]$. Los extremos $\kappa=0,1$ son producto.
+
+Para $0<v\le1/4$ y $1/2\le h\le s\le g\le4/5$, sea $u=\sqrt{1-4v(1-s^2)}\ge1/2$. Diagonalizando $C_s$ se obtiene
+\[
+ b''(s)=\frac{(4vs/u)^2}{1-u^2}
+           +4v(1-4v)\frac{\operatorname{atanh}u}{u^3}
+       \le 40v\ln(e/v).
+\]
+El primer término es $\le(100/9)v$ y el segundo $\le16v\ln(25/(9v))$, pues $1-u^2\ge 36v/25$. Además $A(g-h)^2/2\le1.2x^2$. Para $a=\min(\kappa,1-\kappa)$, $v\ln(e/v)\le a\ln(e/a)\le 3h_2(\kappa)\ln2$. Luego $\er(\chi_\kappa)\le150x^2 h_2(\kappa)$.
+
+\pag{7. Muestreo de letras y errores de fase}
+\textit{Conclusión de (3).} Sea $S_b$ la muestra independiente de cada posición con probabilidad $b$ y $a(b)=\E H(X_{S_b})$. La submodularidad de la entropía implica $a''(b)\le0$, al expresar la derivada segunda como suma de diferencias mixtas sobre parejas de posiciones distintas. La derivada primera suma las entropías condicionales de cada letra dadas las demás letras reveladas. Por tanto
+\[
+ \E\sum_{i\notin S_p} H(X_i\mid X_{S_p},S_p\text{ fijado})
+  =(1-p)a'(p)\le\frac{1-p}{p}a(p)\le5H(X).
+\]
+La esperanza exterior en esta expresión promedia el conjunto. Para usar el lema con etiquetas, en $L$ bloques independientes se agrupan las copias con la misma etiqueta $(S,X_S)$. Por subaditividad se suman los costes de cada grupo. La frecuencia converge a su probabilidad y todas las dimensiones y el número de etiquetas son finitos a $n$ fijo. Esto acota la $\er^\infty$ del estado completo con banderas por el promedio de las cotas regularizadas de las ramas. Combinando con el lema se obtiene (3). \fin
+
+Si un protocolo anuncia un par al $90\,\%$ con probabilidad $p$, se puede repetir, isotropizar y destilar los éxitos a tasa de hashing $1-h_2(0.9)-0.1\log_2 3>0$ \cite{bdsw}. Por (3), en una ventana $nx^2=\Theta(1)$ un $p$ uniformemente positivo exige $H(X)=\Omega(n)$ en toda base producto. Con etiquetas iniciales se aplica el mismo argumento, agrupándolas si son finitas o usando límites finitos para la estimación operacional. Para un solo intento de dimensión finita con etiquetas generales, se puede fijar cualquier subconjunto de ramas de fidelidad y éxito uniformes y aplicar la cota a cada rama por repetición independiente.
+
+\textbf{Códigos lineales.} Sea $G$ una matriz binaria $k\times n$ de rango $k$, $C$ su espacio de filas. La entrada de prueba es $|\Psi_C\rangle=2^{-k/2}\sum_{a\in\F^k}|a\rangle|aG\rangle$, donde la primera base es lógica. El estado después del canal permite simular cualquier entrada con referencia soportada en $\operatorname{span}\{|w\rangle:w\in C\}$. En efecto, las traslaciones lógicas son productos físicos $X^{aG}$, y los signos lógicos pueden realizarse con $Z^b$ puesto que $G$ es sobreyectiva como mapa a $\F^k$. Se hace una teleportación lógica y se corrige el Pauli en la salida por covarianza. Una traslación fija del código se trata por conjugación. En pares crudos, la proyección a un código prescrito puede hacerse con probabilidad uno midiendo la clase lateral en la referencia y corrigiendo su etiqueta en ambos lados.
+
+Cada sitio sufre un error $X^{d_i}Z^{e_i}$. Aquí $d_i$ es Bernoulli de parámetro $q=(1-x)/3$, distinto del $q$ de la prueba anterior. Condicionada a $d_i=1$, la fase $e_i$ es uniforme. Condicionada a $d_i=0$ su sesgo, definido como $\PP(0)-\PP(1)$, es $g=\alpha/(1-q)$. Consideremos otro canal de Pauli con el mismo $q$ y con este último sesgo reducido a $h=q/(1-q)$. Su probabilidad de identidad es $1/2$ y ninguna otra excede $1/2$. Es un canal que rompe el entrelazamiento. En el borde $x=0$ se tiene $g=h=1/2$.
+
+\pag{8. Cuándo un código aleatorio borra la señal}
+\textbf{Teorema 3.} Sea $H_*=\tfrac13+\tfrac23h_2(1/4)=0.874185\ldots$. Para todo $R<H_*$ hay $c,C,x_0>0$ tales que, si $k\le Rn$ y $G$ es uniforme de rango completo, para todo $0<x\le x_0$,
+\[
+  \E_G\,\er(\Gamma_{C,x}) \ \le\ Cn^2 x^2 e^{-cn}.              \tag{4}
+\]
+En particular, la fracción de códigos que exceden $Cn^2 x^2e^{-cn/2}$ es a lo sumo $e^{-cn/2}$ para cada ruido, con constantes uniformes. Por la simulación lógica, el mismo código bueno sirve para todas las entradas soportadas en su espacio, y para cualquier LOCC posterior. Primero se elige un código. El enunciado sobre la fracción es de probabilidad sobre ese diseño.
+
+\textit{Prueba.} Para un error $(d,e)$, los estados correspondientes a pares de etiquetas $(d,Ge)$ distintos son ortogonales. En efecto, la referencia lógica fuerza el mismo $a$ en un producto escalar. En el receptor se necesita la misma traslación $d$ y la suma de signos sobre $a$ es cero para fases lógicas desiguales. Así el Choi codificado y el comparador separable con sesgo $h$ se diagonalizan en la misma base. Su divergencia es exactamente la divergencia clásica media entre las leyes de $Ge$ condicionadas a $d$.
+
+Damos los detalles que conservan el factor $x^2$ incluso si $x$ es muy pequeño frente a $1/n$. Fijemos $d$. Para $s\in[h,g]$, sea $\mu_s(e\mid d)$ la ley producto de fases con sesgo $s$ en los ceros de $d$ e imparcial en los unos. Su derivada $\nu_s=\partial_s\mu_s$ tiene masa cero y $|\nu_s(e)|\le Cn\mu_s(e\mid d)$, uniformemente para $x$ pequeño. Elegimos $\eta>0$ y después $x_0>0$ suficientemente pequeños para que, si $||d|/n-q|\le\eta$, la sorpresa media $n^{-1}\E_{\mu_s}[-\log_2\mu_s(e\mid d)]$ exceda $R+3\eta$ para todo $s\in[h,g]$. Esto sigue por continuidad en $(q,s)=(1/3,1/2)$. La sorpresa es suma de letras independientes acotadas. Por Hoeffding, excepto en un conjunto de masa $\le Ce^{-cn}$, $\mu_s(e\mid d)\le2^{-n(R+2\eta)}$. Los $d$ atípicos también tienen probabilidad $\le Ce^{-cn}$.
+
+Para una medida real con signo $\nu$ y una matriz $G$ de entradas independientes uniformes, sean $U_k$ la uniforme lógica y $b=\sum_e\nu(e)$. La colisión de dos palabras distintas tiene probabilidad $2^{-k}$, por lo que
+\[
+  \E_G\|G_*\nu-bU_k\|_2^2=(1-2^{-k})\sum_e\nu(e)^2 .
+\]
+En el conjunto típico, la suma de cuadrados de $\nu_s$ truncada está acotada por $C^2n^2 2^{-n(R+2\eta)}$. Se pasa a norma uno con factor $2^{k/2}$, se devuelve la cola y se usa que la masa total es cero. Promediando también sobre $d$ resulta
+\[
+       \E_{G,d}\|G_*\nu_s\|_1 \le Cn e^{-cn}.                  \tag{5}
+\]
+Condicionar $G$ a rango completo modifica esta cota por un factor acotado, ya que la probabilidad de rango completo está acotada por debajo por una constante absoluta.
+
+Para $a_s=G_*\mu_s$ se cumple $|\partial_s\ln a_s(j)|\le Cn$ en el soporte, por la cota puntual de la derivada antes de agrupar. La divergencia en nats se acota por su simetrización, y ésta por $Cn|g-h|\|a_g-a_h\|_1$. Se integra (5) en $s$. Como $g-h=x/(1-q)$, se obtiene (4), incluyendo la conversión a bits en $C$. \fin
+
+\pag{9. Una recuperación constructiva con mediciones locales}
+\textbf{Teorema 4.} Sea $R>h_2(1/3)=0.9182958\ldots$, $k/n\to R$, y fijemos
+\[
+         \frac{1-R}{1-h_2(1/3)}<\beta<1 .
+\]
+En un código lineal uniforme de rango $k$, con probabilidad $1-e^{-\Omega(n)}$ respecto de su elección, una operación LOCC sobre el Choi codificado recupera $n-\lfloor\beta n\rfloor$ pares físicos. Su distancia de traza a $\rho_x^{\otimes(n-\lfloor\beta n\rfloor)}$ es $\le e^{-\Omega(n)}$, uniformemente para $0\le x\le1/8$. Aquí la distancia es la mitad de la norma de traza.
+
+\textit{Prueba.} Sea $H$ una matriz de $m=n-k$ filas que genera $C^\perp$. Identifiquemos la referencia lógica con el código en $n$ qubits locales. Por la identidad de caracteres, antes del ruido
+\[
+ |\Psi_C\rangle=2^{-m/2}\!\sum_{u\in\F^m}
+ \bigotimes_{i=1}^n (I\otimes Z^{(H^Tu)_i})|\Phi_2\rangle .
+\]
+Se miden $X$ en ambos laboratorios en un conjunto prefijado $P$ de $t=\lfloor\beta n\rfloor$ posiciones. Los signos del producto entregan $z=H_P^Tu+e_P$ con $e_P$ ruido binario independiente de tasa $q=(1-x)/3$. La fórmula como mezcla se justifica como sigue. Los efectos de los signos son diagonales en la base de Bell. Con los errores de Pauli fijados, la traza de una coherencia entre dos palabras de Bell distintas en $P$ es cero. Si el mapa $u\mapsto H_P^Tu$ es inyectivo, todos los términos cruzados desaparecen. Condicionada a $z$, la salida restante es exactamente la mezcla de los productos $\rho_x^{\otimes(n-t)}$ rotados por sus máscaras de fase, con los pesos posteriores de ese canal binario. Se puede olvidar cualquier signo individual adicional. Tras estimar $u$ y corregir, la distancia de traza queda acotada por la probabilidad de error de la decodificación clásica.
+
+Para $H$ con entradas independientes uniformes, cualquier diferencia no nula de mensajes tiene palabra piloto uniforme. Escojamos $b>1/3$ con $m/t<1-h_2(b)$ con margen fijo para $n$ grande. La probabilidad de más de $bt$ errores es exponencialmente pequeña. Una bola de Hamming de radio $bt$ tiene a lo sumo $2^{th_2(b)}$ elementos cuando $b<1/2$. La unión sobre las demás palabras acota por $2^{m-t[1-h_2(b)]}$ la probabilidad media de una colisión en esa bola. También es exponencialmente rara una máscara no inyectiva en $P$. Tras condicionar a rango completo, $C$ es uniforme. Markov da una probabilidad de código malo exponencialmente pequeña. Para cada código usado, la decodificación por vecino más próximo de un código lineal tiene probabilidad de error no decreciente en el ruido binario hasta $1/2$. Esto también se deduce por degradación y optimalidad de la misma regla de máxima verosimilitud a todo ruido en ese intervalo. Basta por ello el diseño a $q=1/3$. \fin
+
+El procedimiento incluye todos los resultados. A $x$ fijo permite recuperar en tasa al menos $(1-\beta)\dist(\rho_x)$ pares por posición inicial, como límite inferior a lo largo de los códigos buenos. Para verlo, se elige primero un protocolo finito cercano a la tasa de $\rho_x$, se aplica a grupos disjuntos de las salidas y se destilan los errores residuales por lotes independientes y por posición. La distancia conjunta anterior controla el error de cada grupo. Se hace crecer $n$ y después se reduce el error del protocolo elegido. En una ventana $nx^2=\Theta(1)$ también se transfiere cualquier experimento finito sobre las $n-t$ posiciones con error de probabilidad exponencialmente pequeño. La recuperación preserva pares con la fidelidad de entrada.
+
+\input{estabilizadores-y-fuentes}

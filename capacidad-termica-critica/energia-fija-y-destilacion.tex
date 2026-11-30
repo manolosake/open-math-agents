@@ -1,0 +1,166 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.78in,bottom=.79in,left=.91in,right=.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,hypertexnames=false,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\input{ot1lmr.fd}
+\DeclareFontShape{OT1}{lmr}{bx}{n}{<-11>rm-lmbx10<11->rm-lmbx12}{}
+\DeclareFontShape{T1}{lmr}{bx}{n}{<-11>ec-lmbx10<11->ec-lmbx12}{}
+\hypersetup{pdftitle={Capacidad adaptativa a energía fija y destilación de un único sector},pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{mar}Capacidad cuántica bidireccional}\rhead{\small Cuaderno de investigación}\cfoot{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4.3pt}
+\newcommand{\pag}[1]{\clearpage\section*{\color{mar}#1}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\I}{\mathbb I}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathcal Z_\xi}\newcommand{\can}{\mathcal Z}
+\newcommand{\dt}{D_{\leftrightarrow}}\newcommand{\J}{\mathcal J}
+\newcommand{\id}{\mathrm{id}}\newcommand{\TMSV}{\mathrm{TMSV}}
+\newcommand{\fin}{\hfill$\square$}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Capacidad adaptativa a energía fija\\[3pt] y destilación de un único sector}\\[8pt]
+Cuaderno de investigación de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[2pt]
+29 de noviembre de 2026
+\end{center}
+\textbf{Problema.} El canal $\can_\xi$ desplaza un modo óptico por una amplitud gaussiana compleja centrada de varianza $\xi$ en unidades de fotones. Para $0<\delta<1$ ponemos $\xi=1-\delta$. Buscamos $c>0$ tal que $Q_2(\can_{1-\delta})\ge c\delta^2$ para todo $\delta$ suficientemente pequeño. La unidad es un par de Bell de dos qubits por uso. Se permite comunicación clásica en ambas direcciones y se parte sin entrelazamiento compartido.
+
+\textbf{Resultado de esta nota.} Sea $0<N<\infty$ el presupuesto medio de fotones transmitidos por uso y $\omega_{N,\xi}=(\id\otimes\Z)(\TMSV_N)$ la salida obtenida al enviar la mitad de un vacío comprimido de dos modos. Sea $\J_{s,h}$ la salida correspondiente al estado máximamente entrelazado sobre todas las ocupaciones de $s$ modos que suman $h$. Escribimos $\dt$ para la tasa ordinaria de destilación con comunicación clásica bidireccional. Demostramos la reducción operacional
+\begin{equation}
+ Q_2(N,\Z)=\dt(\omega_{N,\xi})
+     =\lim_{s\to\infty}\frac{\dt(\J_{s,\lfloor Ns\rfloor})}{s}.        \tag{1}
+\end{equation}
+También se alcanza esta tasa al procesar un solo sector creciente. El primer término permite escoger cada señal según todos los mensajes y mediciones anteriores. El estado del último término tiene un total prefijado en la entrada. El ruido y la energía coinciden en los tres términos.
+
+La simulación LOCC de una señal de número fijo mediante $\J_{s,h}$ figura en Pirandola \cite{pir}. El argumento adicional reparte un sector en recursos independientes según las peticiones de cada ronda y recupera después la referencia de fase. El coste de ambos pasos se incluye en la demostración. La igualdad (1) identifica una tarea de destilación. Su valor cerca del umbral sigue por calcular. Las operaciones colectivas PPT alcanzan una tasa explícita en la clase de asistencia del trabajo de Barber y Pirandola \cite{bp}.
+
+\textbf{Consecuencia.} A energía uno basta estudiar $\J_{s,s}$ para la pregunta cuadrática del canal sin cota de energía. Siempre se toma $s\to\infty$ a $\delta$ fijo antes de $\delta\downarrow0$. La sección 6 da un criterio con un objetivo finito que incluye los fracasos. La nota complementaria estudia los códigos de peso fijo en la reducción a qubits.
+
+\pag{1. Estados, operaciones y coste}
+El canal actúa por
+\[
+ \can_\xi(X)=\int_{\mathbb C}D(z)X D(z)^\dagger
+                  e^{-|z|^2/\xi}\frac{d^2z}{\pi\xi},\qquad \xi>0 .
+\]
+Cualquier interferómetro pasivo $U$ sobre $s$ modos rota el vector de desplazamientos por una matriz unitaria. La densidad gaussiana producto es invariante y por tanto $\can_\xi^{\otimes s}$ conmuta con esa conjugación. No se restringen los osciladores locales, las memorias ni las operaciones cuánticas dentro de un laboratorio. La energía contabilizada es la de las señales que cruzan el canal, incluidos todos los resultados anteriores con su probabilidad real.
+
+Para $L$ usos, denotemos por $e_i$ el número medio de fotones en la entrada $i$ sin condicionar. Se exige $\sum_i e_i\le LN$. La salida evaluada es el estado reducido de los registros designados de Alicia y Bob. Su fidelidad con $\Phi_{2^b}$ tiende a uno a medida que crece $L$ en la definición de $Q_2(N,\Z)$. Aquí $\Phi_d$ denota el proyector del vector uniforme de Schmidt de rango $d$. La definición de $\dt$ es análoga, con copias de un estado en lugar de usos de canal.
+
+Sea $\mathcal H_{s,h}$ el espacio generado por $|n_1,\ldots,n_s\rangle$ con $\sum_i n_i=h$. El sector tiene dimensión $d_{s,h}=\binom{s+h-1}{h}$ y proyector $\Pi_{s,h}$. Ponemos
+\[
+ |\Phi_{s,h}\rangle=d_{s,h}^{-1/2}\sum_{|\mathbf n|=h}
+       |\mathbf n\rangle_R|\mathbf n\rangle_S,\qquad
+ \J_{s,h}=(\id_R\otimes\can_\xi^{\otimes s})(\Phi_{s,h}).
+\]
+El número fijo se refiere a la referencia de Alicia o, equivalentemente, a la señal antes del ruido. Bob recibe modos con número fluctuante. Si $\lambda=N/(N+1)$, el vector antes del ruido para $s$ fuentes comprimidas es
+\[
+ \sum_{h\ge0}\sqrt{d_{s,h}(1-\lambda)^s\lambda^h}\,
+     |\Phi_{s,h}\rangle .
+\]
+Al medir en la referencia sólo el total $H$, se obtiene exactamente $\J_{s,H}$. La ley tiene media $sN$ y varianza $sN(N+1)$ por ser la suma de $s$ variables geométricas independientes.
+
+La acción de $U(s)$ en $\mathcal H_{s,h}$ es irreducible. Las fases independientes distinguen cada configuración y fuerzan a cualquier operador del conmutante a ser diagonal. Las rotaciones entre dos modos tienen generadores $a_j^\dagger a_k$ en el álgebra complejificada. Estos conectan dos configuraciones que difieren por mover un fotón. El grafo de configuraciones es conexo, así que los coeficientes diagonales son iguales. Por el lema de Schur, el promedio de las conjugaciones de cualquier operador del sector es su traza multiplicada por $\Pi_{s,h}/d_{s,h}$.
+
+\pag{2. Dos operaciones locales exactas}
+\textbf{Lema 1 (reparto de un sector).} Dados $1\le t<s$ y $0\le j\le h$, una operación LOCC determinista transforma
+\[
+  \J_{s,h}\ \longmapsto\ \J_{t,j}\otimes\J_{s-t,h-j}.
+                                                                  \tag{2}
+\]
+Las salidas son independientes incluso condicionado al resultado comunicado. Se puede elegir $t,j$ a partir de la historia previa si el sector disponible está en el estado indicado.
+
+\textit{Demostración.} En $\mathcal H_{s,h}$ sea $P=\Pi_{t,j}\otimes\Pi_{s-t,h-j}$, de rango $a=d_{t,j}d_{s-t,h-j}$. Por irreducibilidad, el promedio de $UPU^\dagger$ es $(a/d_{s,h})\Pi_{s,h}$. En dimensión finita existe una combinación convexa finita exacta $\sum_\ell w_\ell U_\ell P U_\ell^\dagger$ con ese promedio, por compacidad y el teorema de Carathéodory. En la base de Fock $P=\bar P$. Alicia aplica al registro $R$ los Kraus
+\[
+ K_\ell=\sqrt{w_\ell d_{s,h}/a}\,P U_\ell^T .
+\]
+Su suma de efectos es la identidad en el sector. Sobre el vector máximamente entrelazado, cada rama produce la superposición uniforme de las configuraciones en $P$ con $U_\ell$ aplicado en el otro laboratorio. Bob aplica $U_\ell^\dagger$ a todos sus modos después del ruido. La covariancia permite trasladar esta corrección a la entrada. El vector en $P$ factoriza en $|\Phi_{t,j}\rangle|\Phi_{s-t,h-j}\rangle$ y el canal es producto. La rama tiene probabilidad $w_\ell$. \fin
+
+\textbf{Lema 2 (teleportación en el sector)} \cite{pir}. Con una copia de $\J_{t,j}$ y LOCC se simula exactamente $\can_\xi^{\otimes t}$ sobre cualquier entrada en $\mathcal H_{t,j}$, incluidas sus correlaciones con referencias arbitrarias.
+
+\textit{Demostración.} Pongamos $d=d_{t,j}$. En la base de ocupaciones usemos los vectores de coeficientes $U_{ab}/\sqrt d$ para el resultado $U$ de la medida de Bell en señal y referencia. La integral de sus proyectores es $\I/d^2$ por la identidad de promedio precedente, aplicada a unidades matriciales. De nuevo existe un promedio finito exacto. Con un recurso ideal, la contracción en ese resultado deja en Bob $U^\dagger$ aplicado a la señal, con la normalización escalar de la rama. La corrección física es $U$ actuando en todos los modos recibidos, en la representación pasiva completa. La covariancia demuestra la identidad incluso con recurso ruidoso. La linealidad da la afirmación con referencias. \fin
+
+La medida de Bell utiliza la base conjugada implícita en los coeficientes. Por ejemplo, para un vector de entrada $\sum_a c_a|a\rangle$ la amplitud de Bob en $b$ antes de corregir es proporcional a $\sum_a\bar U_{ab}c_a$. El número de mensajes puede crecer con el sector. La capacidad considerada sólo cobra los usos del canal.
+
+\pag{3. Restaurar una fase en un protocolo adaptativo}
+Fijemos un protocolo de $L$ usos, error pequeño y $b$ pares objetivo. Primero supongamos que cada señal del uso $i$ se restringe a $0,\ldots,M_i$ fotones. Se ejecutan $r$ réplicas del protocolo en paralelo. Las operaciones de cada réplica utilizan su propia historia clásica y cuántica. Para cada columna $i$ se preparan además $p_r=\lceil\sqrt r\rceil$ modos piloto coherentes $|\beta\rangle$, con $\beta>0$ fijo.
+
+Alicia mide conjuntamente el número total $J_i$ de los $t=r+p_r$ modos de la columna. Extrae mediante (2) un recurso $\J_{t,J_i}$ de la reserva y aplica el lema 2. El entero $J_i$ se usa sólo para administrar la reserva. Bob mide los pilotos por heterodino y rota las señales recibidas por el negativo de la fase estimada. Continúan los pasos LOCC de las réplicas. Ante falta de recursos se declara fracaso y se rellenan con una salida producto todos los objetivos del lote.
+
+\textbf{Experimento de comparación.} De momento suministremos cada sector pedido, sin límite, para calcular la ley marginal del proceso. Al olvidar $J_i$, la medición no selectiva es la integral sobre una fase común $\phi_i$ uniforme aplicada a los $t$ modos antes del canal. Las fases pueden tomarse independientes en las distintas rondas. Condicionadas a la fase, las lecturas heterodinas de los pilotos son gaussianas complejas independientes de media $\beta e^{i\phi_i}$ y varianza finita $1+\xi$. Estimar la fase por el argumento de la media de las lecturas deja un error angular $\Delta_i$ que converge en probabilidad a cero. Basta una versión discreta de la estimación, por ejemplo informes de fase redondeados en una malla de paso $o(1)$. El dato heterodino continuo puede procesarse localmente.
+
+Condicionados a las fases y las estimaciones de las primeras $i$ columnas, los $r$ protocolos siguen siendo independientes e idénticos. Cada uno ve el canal previsto seguido de la rotación de salida $\Delta_i$ en esa columna. Para cualquier $L$ fijo, el estado de una réplica converge en norma de traza al estado del prototipo cuando $(\Delta_1,\ldots,\Delta_L)\to0$. Para una rotación fuertemente continua la afirmación vale primero sobre operadores de rango finito y después sobre todo operador de clase traza por aproximación. Se admiten referencias externas. Iterar la contractividad de las operaciones intermedias prueba la afirmación en todas las rondas. La media del error de Bell de cada réplica es por tanto a lo sumo la del prototipo más $o_r(1)$.
+
+Esta representación se usa para las marginales. Medir $J_i$ y condicionar simultáneamente al valor oculto de la fase del mismo paso definiría otro experimento. Para analizar $J_i$ se olvidan sólo las mediciones de total \emph{anteriores} y se calcula la distribución predictiva del total actual. Para analizar la salida del protocolo ilimitado se olvidan todas. El acoplamiento con una reserva finita se hace con el registro físico de los totales.
+
+\pag{4. Coste de fotones y tratamiento de las colas}
+Denotemos por $e_i$ la media original del prototipo acotado. Dadas las fases y estimaciones anteriores, los $r$ resultados que daría una lectura individual del número de cada señal son independientes, están entre $0$ y $M_i$, y su media por señal converge en probabilidad a $e_i$ por la continuidad anterior. La distribución de su suma es exactamente la de una medición del total de las señales, aunque sólo se mida el total. Los pilotos añaden una variable de Poisson de media $p_r|\beta|^2=o(r)$. La desigualdad de Chebyshev condicional implica
+\[
+      J_i/r\ \xrightarrow{\ \PP\ }\ e_i,\qquad
+      (J_1+\cdots+J_L)/r\ \xrightarrow{\ \PP\ }\ \sum_i e_i .      \tag{3}
+\]
+La segunda afirmación usa la cota de unión con $L$ fijo. No requiere independencia entre peticiones sucesivas.
+
+Sea $\eta>0$, $s=\lceil(1+\eta)Lr\rceil$ y $j=\lfloor Ns\rfloor$. La reserva $\J_{s,j}$ dispone de más de $L(r+p_r)$ modos para $r$ grande y queda al menos un modo al final para los fotones sobrantes. Si el prototipo cumple $\sum_i e_i<LN(1+\eta)$, la probabilidad de que falten fotones tiende a cero por (3). Hasta el fracaso, la reserva restante está en el sector exacto prescrito y separada del resto de la rama por (2). Por inducción el proceso se acopla al ilimitado en todas las ramas aceptadas. Como todos los $J_i$ son no negativos, la probabilidad de fracaso es la probabilidad de exceder el presupuesto total en el experimento ilimitado. Rellenar la salida de los fracasos aumenta el error medio a lo sumo esa probabilidad.
+
+\textbf{Lema 3 (señales con colas).} Un prototipo finito con $\sum e_i\le LN$ puede sustituirse por uno de entradas acotadas con aumento arbitrariamente pequeño en el error final y en $\sum e_i$.
+
+\textit{Demostración.} La operación local de corte conserva el bloque de números $\le M$ y en el bloque complementario sustituye la señal por vacío, reteniendo su referencia con la traza parcial correspondiente. Sobre cualquier estado normal fijo, incluida su referencia, la perturbación en norma de traza tiende a cero cuando $M\to\infty$. Esto se sigue aproximando por rango finito o usando la desigualdad de medición suave y la cola. El corte reduce la media del uso actual. Instálese en orden $L,L-1,\ldots,1$. Antes de insertar el corte en $i$, la entrada de ese uso aún tiene la distribución original. Si la perturbación actual es $\epsilon_i$, el incremento en los usos posteriores es a lo sumo $\epsilon_i\sum_{\ell>i}M_\ell$ por contractividad y la norma del observable acotado. La perturbación final crece a lo sumo $\epsilon_i$. Cada suma de $M_\ell$ ya está fijada al escoger $M_i$. Pueden hacerse ambas sumas totales tan pequeñas como se quiera. \fin
+
+El lema controla también protocolos que transmitirían señales muy energéticas de manera excepcional después de recibir un mensaje. Para la simulación basta elegir un corte que deje holgura estricta en (3).
+
+\pag{5. Pasar de fidelidades marginales a tasas}
+\textbf{Lema 4 (destilación por posiciones).} Supongamos que un bloque produce $u$ parejas de qubits, con probabilidades marginales de error de Bell $a_1,\ldots,a_u$. Sobre bloques independientes del mismo tipo se alcanza una tasa, por bloque, de al menos
+\[
+  \sum_{j=1}^u g(a_j)\ \ge\ u\,g\!\left(u^{-1}\sum_{j=1}^u a_j\right),
+  \quad g(a)=\max\{0,1-h_2(a)-a\log_2 3\}.
+\]
+Tras isotropizar cada par, las etiquetas de Bell de una misma posición son independientes a través de las repeticiones y tienen entropía $h_2(a_j)+a_j\log_2 3$. El protocolo de \emph{hashing} corrige esas etiquetas a cualquier tasa estrictamente inferior a la indicada \cite{hash}. Se trabaja en cada posición por separado. Para $u$ fijo, la cota de unión da fidelidad conjunta tendiente a uno aunque las posiciones de un bloque estén correlacionadas. La convexidad prueba la desigualdad. En las aplicaciones los errores medios son pequeños, intervalo en que $g$ es decreciente.
+
+\textbf{Demostración de (1).} Preparar $\omega_{N,\xi}$ consume un uso de media $N$, así que $\dt(\omega_{N,\xi})\le Q_2(N,\Z)$. Preparar $\J_{m,\lfloor Nm\rfloor}$ usa $m$ transmisiones con energía total $\lfloor Nm\rfloor$. Ejecutar varias preparaciones y destilar da igualmente $\dt(\J_{m,\lfloor Nm\rfloor})/m\le Q_2(N,\Z)$.
+
+En sentido inverso, escojamos cualquier prototipo de $L$ usos, $b$ pares, y error $\epsilon$ que se aproxime a la tasa de capacidad. Con el lema 3 y $\eta>0$ fijo, el procedimiento de las secciones 3 y 4 opera sobre una reserva de $s=\lceil(1+\eta)Lr\rceil$, $j=\lfloor Ns\rfloor$. El bloque entrega $rb$ pares cuya media de errores es $\le 2\epsilon+o_r(1)$, eligiendo la perturbación del corte por debajo de $\epsilon$. Fijemos $r$ lo bastante grande. La destilación por posiciones en reservas independientes alcanza $rb\,g(3\epsilon)$ pares por reserva en el límite de repeticiones.
+
+Para obtener estas reservas a partir de un sector $\J_{m,h_m}$ con $h_m/m\to N$, fijemos $s,j$ anteriores y $\gamma>0$. Para $m$ grande, $q=\lfloor(1-\gamma)m/s\rfloor$ cumple $qs<m$ y $qj\le h_m$. El lema 1 divide de forma determinista el sector en $q$ reservas independientes y un sobrante. Por tanto \emph{un solo} sector creciente alcanza al menos $(1-\gamma)rb\,g(3\epsilon)/s$ por modo, con error de bloque que tiende a cero. En particular, la misma cota vale para el límite inferior de $\dt(\J_{m,\lfloor Nm\rfloor})/m$: el lema 4 aplicado a las salidas finales de un solo sector con error decreciente permite pasar a copias si se usa esa definición.
+
+Finalmente, partiendo de $\omega_{N,\xi}^{\otimes m}$ se mide el total $H$. Con probabilidad tendiente a uno se cumple $qj\le H$, y se obtiene el mismo producto de reservas en toda rama aceptada. El fracaso se cuenta como error. Se concluye pasando sucesivamente a $m$ grande para cada $r$, a $r$ grande para cada prototipo, a prototipos de error decreciente y $\eta,\gamma\downarrow0$. Esto da las dos cotas inferiores de (1). Para $h_m/m\to N$ desde arriba también se cumple la cota superior por modo, añadiendo $o(m)$ transmisiones de vacío si hacen falta para respetar el presupuesto. \fin
+
+\pag{6. El margen crítico y un protocolo que sí bastaría}
+Sea $Q(\delta)=Q_2(\can_{1-\delta})$ sin cota de energía. En la nota sobre sectores de fotones, sección 3, se probó
+\[
+ Q(\delta/2)\ \le\ \dt(\omega_{1,1-\delta})\ \le\ Q(\delta).
+                                                                    \tag{4}
+\]
+Para verificar el lado izquierdo, escribamos $t=N/(N+1)$. La teleportación continua con el recurso comprimido ideal y ganancia de amplitud $1/\sqrt t$ simula el amplificador ideal de ganancia $1/t$. El ruido en fotones sobre vacío es $N+(N+1)/t-2\sqrt{N(N+1)/t}=1/t-1$. Usando el recurso ya transmitido se añade $\xi$ en la salida porque el canal aditivo conmuta con los desplazamientos correctores. Bob termina con pérdida pura de transmisividad $t$. La ganancia total es uno y el ruido final es $t[(1/t-1)+1-\delta]=1-t\delta$. Para $N=1$ se obtiene el canal del lado izquierdo de (4) por LOCC usando una copia del recurso por uso simulado. La preparación física del recurso da el lado derecho.
+
+En consecuencia el límite inferior del cociente $Q(\delta)/\delta^2$ es positivo exactamente cuando lo es
+\[
+ \liminf_{\delta\downarrow0}\frac1{\delta^2}
+        \lim_{s\to\infty}\frac{1}{s}\dt\!\left(\J_{s,s}(1-\delta)\right).
+                                                                    \tag{5}
+\]
+Aquí el ruido de todas las copias del recurso es el mismo que en el canal a energía uno. Este criterio permite usar todas las salidas fotónicas y toda la realimentación del protocolo original.
+
+\textbf{Prueba constructiva suficiente.} A margen fijo, escojamos cualquier longitud entera $s(\delta)$, que puede depender del ruido. Supongamos que con un único sector de $s$ fotones y $s$ modos se retienen $b$ pares que, en promedio sobre los pares y sobre \emph{todas} las ramas, tienen error $\bar a$. Repetir y aplicar el lema 4 da
+\[
+   Q(\delta)\ \ge\ \frac{b\,g(\bar a)}{s}.
+\]
+También sirve un protocolo con una bandera y un único par de fidelidad $F$ en el éxito de probabilidad $p$. Seleccionar una fracción $p-o(1)$ de éxitos en bloques independientes da $Q(\delta)\ge p\,g(1-F)/s$. En particular, $s\le C/\delta^2$, $p\ge p_0>0$ y $F\ge0.9$ bastarían, con $g(0.1)\simeq0.372508$. Una tasa cuadrática podría alcanzarse también en bloques más largos con salidas extensivas. La equivalencia (5) permite ambas opciones.
+
+La cota inferior ordinaria justificada en el cuaderno es $c'\delta^{15300551/4194304}$; la cota superior publicada es $[-\delta-\ln(1-\delta)]/\ln2$ \cite{plob}. Establecer (1) conserva ambas. Los filtros SEP del cuaderno producen una bandera suficientemente probable y un buen par en un modelo con operaciones separables, cuya realización local sobre la salida cuántica queda pendiente. La documentación adjunta distingue identidades exactas, controles numéricos y el paso que falta.
+
+\pag{Referencias y controles reproducibles}
+\renewcommand{\refname}{}
+\begin{thebibliography}{9}\setlength{\itemsep}{6pt}
+\bibitem{pir} S. Pirandola. \emph{Energy-constrained two-way capacity bounds for noisy Gaussian channels}. Sección II.4 y apéndices B y D. \href{https://arxiv.org/html/2610.08786v2}{arXiv:2610.08786v2}.
+\bibitem{bp} M. Barber y S. Pirandola. \emph{PPT-assisted capacities of bosonic Gaussian channels}. Sección III y apéndices J--N. \href{https://arxiv.org/html/2610.26783v2}{arXiv:2610.26783v2}.
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi. \emph{Fundamental limits of repeaterless quantum communications}. Nat. Commun. 8, 15043 (2017). \href{https://arxiv.org/abs/1510.08863}{arXiv:1510.08863}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti. \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. Nat. Photonics 19 (2025). \href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\bibitem{hash} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters. \emph{Mixed-state entanglement and quantum error correction}. Phys. Rev. A 54, 3824 (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{arXiv:quant-ph/9604024}.
+\end{thebibliography}
+El programa \texttt{verificar-sector-optico.py} comprueba con enteros y fracciones la dimensión del subespacio de reparto y la distribución térmica condicionada. En dos modos construye las matrices pasivas sobre las configuraciones de hasta cuatro fotones. Integra la órbita de una proyección y la medida de Bell, y contrae directamente la teleportación de una señal entrelazada con una referencia. Las cotas de colas, las peticiones adaptativas y los límites de tasa se justifican analíticamente en las secciones 3 a 5.
+
+La nota \emph{Lo que conserva una primera medición de peso en qubits} trata la localización de fase, los filtros de entrada de baja ocupación y la extensibilidad tras medir un peso central. En sus secciones 10 y 11 se demuestra que los códigos completamente simétricos de longitud creciente dan $o(x^2)$ por transmisión aun con realimentación arbitraria. El archivo de fuentes contiene los programas y el manifiesto de integridad. La prioridad frente a otros trabajos requiere revisión bibliográfica y matemática independiente.
+\end{document}

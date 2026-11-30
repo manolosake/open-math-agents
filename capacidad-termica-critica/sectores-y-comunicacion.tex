@@ -1,0 +1,220 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.81in,bottom=.85in,left=.91in,right=.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\definecolor{ink}{HTML}{164B64}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Destilación por sectores de fotones con comunicación bidireccional},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\itshape Destilación por sectores de fotones}
+\rhead{\small Manuel Alejandro Ponce Martínez}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\secx}[1]{\section*{\color{ink}#1}}
+\newcommand{\nextsec}[1]{\clearpage\secx{#1}}
+\newcommand{\ED}{E_{\mathrm D}}
+\newcommand{\ER}{E_{\mathrm R}}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tcal}{\mathcal T}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\newcommand{\fin}{\hfill$\square$}
+\begin{document}
+\thispagestyle{plain}
+{\small\color{ink} INFORMACIÓN CUÁNTICA \enspace / \enspace NOTA DE INVESTIGACIÓN}\\[5pt]
+{\LARGE\bfseries Destilación por sectores de fotones\\ con comunicación bidireccional}\\[5pt]
+{\large Manuel Alejandro Ponce Martínez}\\[2pt]
+{\small Investigador independiente \hfill 29 de noviembre de 2026}
+
+\secx{1. Del canal general a los sectores del artículo}
+Sea $Q(\delta)=Q_2(\Zed_{1-\delta})$ la capacidad de distribuir pares de Bell por uso de un canal de desplazamientos gaussianos independientes con ruido $\xi=1-\delta$ en fotones, $0<\delta<1$. Se permiten operaciones locales arbitrarias, memorias y mensajes clásicos en ambos sentidos (LOCC), sin entrelazamiento inicial ni cota de energía. Buscamos una constante $c>0$ con $Q(\delta)\ge c\delta^2$ cerca de $\delta=0$. La cota superior cuadrática es conocida \cite{plob}. En este proyecto se alcanza $c'\delta^{19/5}$.
+
+Para $N>0$, Alicia prepara un vacío comprimido de dos modos de media $N$ y envía uno por el canal. Sea $\chi_{N,\delta}$ la salida compartida. En $d$ copias, los totales locales de fotones son $m$ para Alicia y $r$ para Bob, de ley conjunta $p_d(m,r)$ con $N,\delta$ implícitos. Tras medir sólo esos totales, el estado condicionado $\rho_{d,m,r}(\delta)$ coincide con el sector del apéndice K de Barber y Pirandola \cite{bp}. Alicia conserva los modos en superposición. Escribamos $\ED$ para la tasa LOCC bidireccional por copia de un estado y
+\[
+ \Tcal_d=\{(m,r): |m-dN|\le d^{2/3},\quad |r-d(N+\xi)|\le d^{2/3}\}.
+\]
+\textbf{Teorema 1.} A $N,\delta$ fijos se cumple
+\begin{equation}
+ S(N,\delta):=\lim_{d\to\infty}\frac1d
+       \sum_{(m,r)\in\Tcal_d} p_d(m,r)\,\ED(\rho_{d,m,r}(\delta))
+       =\ED(\chi_{N,\delta}).                                        \label{sect}
+\end{equation}
+Además $Q(\delta)=\lim_{N\to\infty}S(N,\delta)$ y
+\begin{equation}
+                   Q(\delta/2)\ \le\ S(1,\delta)\ \le\ Q(\delta).    \label{scale}
+\end{equation}
+Por tanto $\liminf_{\delta\downarrow0}Q(\delta)/\delta^2>0$ equivale a la misma desigualdad para $S(1,\delta)$. Cada sector conserva su probabilidad física. La tasa $\ED$ de los sectores sigue siendo la incógnita. La norma de un proyector transpuesto del primer artículo y el valor exacto bajo asistencia PPT corresponden a otras cantidades.
+
+\textbf{Resultado constructivo.} Con una señal de un fotón en dos modos, la rama de dos fotones recibidos también produce pares destilables. Las dos primeras ramas aumentan en un $22.34\,\%$ el coeficiente inferior certificado, en el límite y con el mismo destilador. El exponente demostrado sigue siendo $3.8$. Las secciones~4 y 5 detallan la operación local y sus límites.
+
+\nextsec{2. Demostración de la fórmula por sectores}
+Fijemos $N,\delta$. El bloque de $d$ pares comprimidos tiene amplitud constante en las palabras de ocupación con el mismo total $m$. Condicionar la medida de Alicia a $m$ equivale a enviar la mitad de un estado máximamente entrelazado de dimensión $D_m=\binom{d+m-1}{m}$. La covariancia por rotación de fase del canal garantiza que, fijado $m$, la salida ya es diagonal por totales $r$. El promedio de fase de las $d$ copias coincide así con la mezcla en bloques $(m,r)$,
+\[
+ \Omega_d=\int_0^{2\pi}\chi_\theta^{\otimes d}\,\frac{d\theta}{2\pi}
+          =\bigoplus_{m,r}p_d(m,r)\rho_{d,m,r},\qquad
+ \chi_\theta=(e^{i\theta\hat n_A}\otimes I)\chi_{N,\delta}
+                    (e^{-i\theta\hat n_A}\otimes I).
+\]
+Ambas etiquetas pueden leerse localmente y comunicarse. Las marginales individuales son térmicas de medias $N$ y $N+\xi$, y varianza $v(1+v)$ para media $v$. Por Chebyshev y la cota de unión, $p_d(\Tcal_d^c)=O_{N,\delta}(d^{-1/3})$. La entrada $\chi^{\otimes d}$ puede transformarse por LOCC en $\Omega_d$ y después clasificarse por etiqueta. Repetir bloques y destilar cada uno de los tipos finitos de $\Tcal_d$ da la cota superior de la suma en \eqref{sect} por $d\ED(\chi)$. Se usa sólo la homogeneidad en potencias tensoriales de una misma fuente.
+
+\textit{Recuperación de la fase.} Elija un código LOCC para $n$ copias de $\chi$ que entregue $k$ pares de Bell con solapamiento conjunto al menos $1-e$. Aquí $n,k$ se fijan antes de hacer crecer $d$. En $\Omega_d$, el ángulo desconocido es común a las $d$ posiciones. Ambas partes miden por heterodino las primeras $\lfloor\sqrt d\rfloor$ y comparten sus resultados $\alpha,\beta$. A ángulo fijo, el producto tiene media $e^{i\theta}\sqrt{N(N+1)}$ en la convención de la rotación anterior y segundo momento finito. El argumento de la media empírica estima $\theta$ con error angular que tiende a cero en probabilidad. Alicia deshace la fase estimada en las posiciones restantes. Esta operación usa osciladores locales y mensajes ordinarios, admitidos en LOCC. La estrategia de usar una referencia de fase se relaciona con \cite{ref}.
+
+Se dividen las copias restantes en grupos de $n$ y se ejecuta el mismo código. La continuidad en norma de traza de la rotación sobre $n$ copias fijas y la convergencia del estimador implican que cada par de salida tiene error medio a lo sumo $e+o_d(1)$. Esto se calcula en la representación integral de $\Omega_d$. No hace falta que los grupos sean independientes después de estimar una fase común. El número de posiciones de salida es $L=k\lfloor(d-\lfloor\sqrt d\rfloor)/n\rfloor$.
+
+\nextsec{3. Destilar dentro de cada sector}
+Aplíquese el protocolo anterior a un sector fijo $(m,r)$ y llámese $e_{i,m,r}$ al error de Bell en la posición $i$ de la salida. La linealidad identifica la media sobre sectores con la calculada para $\Omega_d$. Descartar el conjunto de probabilidad $o_d(1)$ fuera de $\Tcal_d$ da
+\[
+ \bar e=\frac{\sum_{(m,r)\in\Tcal_d}p_d(m,r)\sum_{i=1}^Le_{i,m,r}}
+                 {L\,p_d(\Tcal_d)}\le e+o_d(1).
+\]
+Sobre copias independientes del \emph{mismo} sector, se isotropiza cada par y se destila por \emph{hashing} cada posición a través de las repeticiones \cite{hash}. Su tasa es al menos $g(x)=\max\{0,1-h_2(x)-x\log_2 3\}$ para error $x$. Hay $L$ posiciones fijas al repetir y las fidelidades de los objetivos simultáneos tienden a uno por la cota de unión. Por ello $\ED(\rho_{d,m,r})\ge\sum_i g(e_{i,m,r})$. La convexidad de $g$ y la desigualdad de Jensen dan una suma ponderada sobre los sectores típicos de al menos $p_d(\Tcal_d)Lg(\bar e)$. Dividir por $d$, hacer crecer $d$ y elegir códigos con $e\downarrow0$ y $k/n$ próximo a $\ED(\chi)$ prueba \eqref{sect}. Este paso demuestra que la separación en lotes de cada tipo recupera la tasa en el límite. No supone aditividad de $\ED$ para estados diferentes.
+
+\textit{Volver al canal.} Preparar $\chi_{N,\delta}$ consume un uso. Con este recurso, la teleportación de Braunstein y Kimble a ganancia uno simula el mismo canal con ruido adicional $\epsilon_N=(\sqrt{N+1}-\sqrt N)^2$. Las densidades gaussianas de desplazamiento de varianzas $\xi+\epsilon_N$ y $\xi>0$ convergen en $L^1$. Su distancia de variación acota el error de simulación incluso con memoria, pues se integran los mismos canales unitarios \cite{wilde}. Para un código de $n$ usos fijos, sustituir sucesivamente los usos causa un error a lo sumo $n$ veces esa distancia. Repetir ese bloque y aplicar el argumento de \emph{hashing} prueba $\liminf_N\ED(\chi_{N,\delta})\ge Q(\delta)$. La preparación da la desigualdad inversa.
+
+Para $t=N/(N+1)$, con ganancia de amplitud $1/\sqrt t$ el recurso comprimido puro simula el amplificador ideal de ganancia $1/t$. Su ruido en fotones es $N+(N+1)/t-2\sqrt{N(N+1)/t}=1/t-1$. Usar el recurso ya transmitido conmuta la corrección con el canal aditivo. Bob termina con pérdida pura $t$. La ganancia total es uno y el ruido es $t[(1/t-1)+1-\delta]=1-t\delta$. Así $Q(t\delta)\le\ED(\chi_{N,\delta})$. Para $N=1$ esto da \eqref{scale}. El orden de los límites en \eqref{sect} es esencial. \fin
+
+\textit{Probabilidades para reproducir la suma.} $p_d(m)=D_mN^m/(1+N)^{d+m}$. Póngase $G=1+\xi$, $\lambda=1/G$. Tras la pérdida ideal sobreviven $\ell$ de $m$ fotones con ley binomial. En la amplificación ideal, llegar a $r\ge\ell$ tiene probabilidad $\binom{d+r-1}{r-\ell}(G-1)^{r-\ell}/G^{d+r}$. Promediar sobre $\ell$ da $p_d(r\mid m)$ sin medir qué modo contenía los fotones.
+
+\nextsec{4. Una operación local que entrega un par}
+Después del canal puede aplicarse una pérdida pura de transmisividad $0<\eta\le1$. La sección~1 usa $\eta=1$. Aquí la ganancia del canal compuesto es $\eta$ y el ruido en fotones es $v=\eta(1-\delta)$. Pongamos
+\[
+ z=(1-\delta)(1-\eta\delta),\qquad u=z^{-1}-1,\qquad A=d+m+r-1 .
+\]
+Nuestro $z^{-1}$ es el parámetro llamado $z$ en la ecuación K1 de \cite{bp}. Si $m,r\ge1$, cada parte identifica localmente su espacio de Fock con tensores simétricos y retiene un solo factor. Esto es una traza parcial local tras una isometría. Conserva la superposición de modos. Por invariancia bajo $\bar U\otimes U$, el par de salida es isotrópico de dimensión local $d$. Sean $F$ su solapamiento con $\Phi_d$ y $x=dF-1$. Para todo sector,
+\begin{equation}
+ x=\frac{d-1}{mr}\,\frac{\sum_{j=0}^q j w_j}{\sum_{j=0}^q w_j},
+ \quad w_j=\frac{u^j\fall mj\fall rj}{j!\fall Aj},\quad q=\min(m,r);
+ \qquad
+ \frac{(d-1)u}{A+u(m+r)}\le x\le\frac{(d-1)u}{A}.                \label{pair}
+\end{equation}
+Por tanto todos los sectores con $m,r>0$ entregan un par con $F>1/d$.
+
+\textit{Demostración.} Defínanse $C_-=\sum_i a_i b_i$, $C_+=C_-^\dagger$ y $C_j=C_+^j C_-^j$. Sumar el proyector de Bell sobre las $mr$ parejas de posiciones da $C_1/d$ en el subespacio simétrico, luego $dF=\langle C_1\rangle/(mr)$. Sea $\sigma$ la mezcla separable de condensados alineados. El espectro y la expansión K5, K9 y K13--K14 de \cite{bp} dan $\langle C_j\rangle_\sigma=\fall mj\fall rj$ y
+\[
+ \rho \ \propto\ \sigma\sum_{j=0}^q\frac{u^j C_j}{j!\fall Aj},\qquad
+ C_1 C_j=C_{j+1}+j(A-j) C_j .
+\]
+La última identidad también se obtiene de los autovalores $\fall hj\fall{(A-h)}j$ en la componente $h$. Al evaluar la traza en $\sigma$, el cociente $\langle C_1 C_j\rangle_\sigma/\langle C_j\rangle_\sigma$ vale $(m-j)(r-j)+j(A-j)=mr+j(d-1)$. Se obtiene la igualdad en \eqref{pair}.
+
+Si $J$ tiene pesos proporcionales a $w_j$, la razón de pesos da $\E J=u\,\E[(m-J)(r-J)/(A-J)]$, con cociente cero en $J=q$. La función $(m-j)(r-j)/(A-j)$ es a lo sumo $mr/A$, pues $(m-j)/(A-j)\le m/A$ y $r-j\le r$. También es al menos $[mr-(m+r)j]/A$. Tomar esperanza y despejar $\E J$ prueba ambas cotas, uniformes en los números de modos y fotones. \fin
+
+\nextsec{5. Recuperar la rama que antes se descartaba}
+Para un fotón de señal, $m=1$, la expresión exacta de \eqref{pair} se reduce a
+\[
+ x_r=\frac{(d-1)(1-z)}{dz+r},\qquad r\ge1 .
+\]
+Con $G=1+v$, $\lambda=\eta/G$ y $q_r=v^r/G^{d+r}$, la probabilidad de $r$ fotones es
+\[
+ p_r=D_r q_r(1-\lambda)\big[1+r/(dz)\big].
+\]
+Se obtiene separando la pérdida del fotón inicial y su supervivencia antes de la amplificación. Equivalentemente, en la fórmula binomial de la sección~3 se toman $m=1$ y estos nuevos $G,\lambda$.
+
+En el protocolo anterior $d=2$, $\eta=1/2$ y sólo se conservaba $r=1$. Al recibir dos fotones, Bob también puede extraer un qubit y anunciar esa etiqueta. Los datos que entran en la tasa son
+\[
+ \begin{array}{c|cc}
+  r & p_r(0)&\displaystyle\lim_{\delta\downarrow0}x_r/\delta\\ \hline
+  1&8/27&1/2\\
+  2&16/81&3/8
+ \end{array}
+\]
+El destilador de la nota de cuatro pares garantiza $Y(x)\ge Cx^{19/5}$ para todo $x>0$ suficientemente pequeño. Esto se aplica a pares isotrópicos con una constante común. Los ajustes locales iniciales de aquella nota conservan una fracción fija del exceso. Con lotes independientes de cada etiqueta, el rendimiento anterior $p_1Y(x_1)/2$ se incrementa al menos en $p_2 Cx_2^{19/5}/2$. El denominador dos cuenta los usos ópticos por bloque. Para la envolvente inferior $C[p_1x_1^{19/5}+p_2x_2^{19/5}]/2$, el factor respecto a la misma envolvente con sólo $r=1$ tiende a
+\[
+                1+\frac23(3/4)^{19/5}=1.2234300289\ldots .
+\]
+Esta comparación concierne al coeficiente garantizado. La razón entre las tasas reales puede ser diferente.
+
+\textbf{Aumentar los fotones y reducir cada salida a una pareja.} Para el estado isotrópico obtenido en \eqref{pair}, la entropía relativa respecto del estado isotrópico separable con fidelidad $1/d$ es a lo sumo $x^2/[(d-1)\ln2]$, por la cota de Pearson para dos probabilidades. Esta cantidad acota $\ED$. Tras dividir entre $d$ usos, la contribución al rendimiento de un sector (sin su probabilidad) es a lo sumo $(d-1)u^2/[dA^2\ln2]$. Aun emparejando $L=\min(m,r)$ posiciones y destilando cada marginal por separado, la suma por uso es a lo sumo $u^2/(8d\ln2)$, ya que $A^2\ge8(d-1)L$. Este último cálculo exige que no se use información de una salida hermana para destilar la otra. El teorema~1 permite tratar conjuntamente todas las correlaciones.
+
+\nextsec{5.1. Retener varios fotones y probar un objetivo colectivo}
+Sean $1\le t\le\min(m,r)$. Cada laboratorio conserva $t$ factores simétricos. Su dimensión local es $D_t=\binom{d+t-1}{t}$. Sea $F_t$ la fidelidad con el estado máximamente entrelazado de esos dos espacios simétricos. Con la variable $J$ de \eqref{pair} y $b^{\overline i}=b(b+1)\cdots(b+i-1)$ se tiene
+\begin{equation}
+ D_tF_t=\sum_{i=0}^t\binom ti(d-1)^{\overline i}
+                  \frac{\E[\fall Ji]}{\fall mi\fall ri}
+       \ \le\ (1+u)^t .                                             \label{several}
+\end{equation}
+En particular para $t=2$ los primeros dos sumandos dan $1+2x$ y el restante vale $d(d-1)\E[J(J-1)]/[m(m-1)r(r-1)]$. El término restante es de orden $O(u^2)$ uniformemente.
+
+\textit{Demostración.} En $t$ qudits por lado, proyectar $\ket{\Phi_d}^{\otimes t}$ a los dos espacios simétricos produce $\sqrt{D_t/d^t}\ket{\Phi_{D_t}}$. Por simetría, al sumar sobre posiciones ordenadas se tiene $D_tF_t=\langle C_t\rangle_\rho/(\fall mt\fall rt)$. En el condensado alineado de la primera dirección, denotado por $\ket{\Omega}$, el vector $C_j\ket{\Omega}/(\fall mj\fall rj)$ tiene amplitud
+\[
+ \frac{\fall ji}{\sqrt{\fall mi\fall ri}}
+\]
+en cada configuración con $i$ fotones desplazados a las otras $d-1$ direcciones en cada lado, con la misma ocupación en esas direcciones para ambos. En efecto, $C_-^j$ actúa sólo en la primera dirección. En la expansión multinomial de $C_+^j$, los factoriales de las ocupaciones nuevas se cancelan contra sus factores de creación en los dos laboratorios. Quedan $\binom{d+i-2}{i}$ configuraciones para cada $i\le j$. El producto interior de los vectores reescalados de índices $t,j$ da la suma de esas multiplicidades por $\fall ti\fall ji/(\fall mi\fall ri)$. Su media con los pesos $w_j$ da la igualdad en \eqref{several}, por la mezcla alineada y la expansión de la sección~4.
+
+Desplazar $i$ lugares la razón de pesos demuestra $\E[\fall Ji]\le u^i\fall mi\fall ri/\fall Ai$. Término a término se usa $(m-j-k)/(A-j-k)\le(m-k)/(A-k)$ con $0\le k<i$, en el soporte no nulo. Además $(d-1)^{\overline i}\le\fall Ai$ porque $m+r\ge2i$. El binomio da la cota superior.
+
+\textbf{Consecuencia para una estrategia colectiva.} Supóngase que, dados los totales, sólo se conserva esa salida de $t\le Bd$ fotones por lado (con $B$ fijo) y se isotropiza \emph{conjuntamente} en dimensión $D_t$. La tasa ulterior, con cualquier destilación y banderas de los totales, es $O_B(\delta^2/d)$ por uso. En efecto, su entropía relativa al isotrópico separable está acotada por $[(1+u)^t-1]^2/[(D_t-1)\ln2]$. Ahora $D_t\ge[1+1/(2B)]^t$ para $d\ge2$ y $(1+u)^t-1\le tu(1+u)^{t-1}$. Para $u$ pequeño, la razón entre $(1+u)^2$ y $1+1/(2B)$ es a lo sumo una constante $q_B<1$. Se usa $\sup_t t^2q_B^t<\infty$, $u=O(\delta)$ y se divide entre $d$. La cota vale en cada bandera y se conserva al promediar. El teorema~1 permite usar el estado completo antes de isotropizar. \fin
+
+\nextsec{6. Cuánto puede rendir un solo fotón de señal}
+En la entrada máximamente entrelazada de un fotón sobre $d$ modos se puede acotar incluso el procesamiento conjunto de todas las salidas. Para cada $r\ge1$ defínase $C:\operatorname{Sym}^{r-1}\to\mathbb C^d\otimes\operatorname{Sym}^{r}$ por $C=\sum_i\ket i\otimes b_i^\dagger$. Como $C^\dagger C=(d+r-1)I$, $P_r=CC^\dagger/(d+r-1)$ es un proyector. La rama de pérdida seguida de amplificación y la de supervivencia tienen suma sin normalizar
+\[
+ \frac{q_r}{d}\left[(1-\lambda)I+\frac{\lambda}{v}CC^\dagger\right].
+\]
+Esto se ve en la base de ocupación. El amplificador sobre vacío pesa $q_r$ por palabra final. Sobre $\ket i\!\bra j$ da $(q_r/v)b_i^\dagger I_{r-1}b_j$. Por tanto el estado es escalar en $P_r$ y $I-P_r$. Sea $a_r=r/(d+r-1)$ y $f_r=\tr P_r\rho_{d,1,r}$. El rango de $P_r$ es $D_{r-1}$, y al tomar trazas se obtiene
+\[
+ f_r=a_r(1+x_r),\qquad x_r=\frac{(d-1)(1-z)}{dz+r}.
+\]
+
+Un estado producto asigna a $P_r$ una probabilidad a lo sumo $a_r$: fijado el vector unitario de Alicia, la contracción sobre Bob es el número de ocupación de un modo dividido por $d+r-1$, y éste es a lo sumo $r/(d+r-1)$. En el umbral se alcanza $a_r$ con una mezcla separable uniforme en ambos bloques. Medir matemáticamente $\{P_r,I-P_r\}$ da una cota inferior sobre la entropía relativa a cualquier estado separable por monotonía. Comparar con ese estado del umbral da igualdad, pues ambas matrices son escalares en los dos bloques. Así, con $D_2$ la divergencia binaria en bits,
+\begin{align}
+ \ER(\rho_{\rm salida})&=\sum_{r\ge1}p_r D_2(f_r\|a_r),\\
+ D_2(f_r\|a_r)&\le\frac{r(d-1)(1-z)^2}{(dz+r)^2\ln2}
+                \le\frac{(d-1)(1-z)^2}{4dz\ln2}.                    \label{one}
+\end{align}
+La primera línea usa las banderas de Bob. El comparador separable puede usar los mismos $p_r$ y la rama $r=0$ es separable. Es la especialización a $m=1$ del teorema K.2 de Barber y Pirandola \cite{bp}. Su uso aquí exhibe el coste en modos incluso al conservar todos los fotones. Para $0<\delta\le1/8$, $z\ge(1-\delta)^2$ y $1-z\le2\delta$. Así, $\ED/d=O(\delta^2/d)$ para esta codificación de un único fotón. No hay una restricción análoga sobre la entrada en la definición de $Q$.
+
+\nextsec{7. Un requisito de comunicación para cualquier código}
+Supóngase que cada uso de un canal hacia Bob admite una extensión a $k$ receptores con las mismas marginales, o que la fuente inicial admite tal extensión. Sea $b$ el máximo número de bits de Bob a Alicia por ejecución. Las decisiones de parada o temporización que transmitan información han de codificarse en ese árbol binario público. Las operaciones locales, los usos del canal hacia Bob, las memorias y los mensajes de Alicia a Bob son arbitrarios. Para un objetivo determinista $\Phi_D$ en dimensión local $D\ge2$, con fidelidad definida como solapamiento,
+\begin{equation}
+     F\le \frac1D+\left(1-\frac1D\right)\min(1,2^b/k).               \label{feedback}
+\end{equation}
+
+\textit{Demostración.} Elija en secreto un índice $I$ uniforme entre $k$ receptores virtuales y use la extensión del canal en cada transmisión. Todos los receptores que han emitido las mismas respuestas que $I$ siguen el protocolo y reciben las mismas instrucciones. Los demás pueden descartarse. Cada receptor activo utiliza su propio registro. Sólo las respuestas de $I$ se entregan a Alicia. Al olvidar a los demás, el estado de Alicia y del receptor elegido tiene la ley original por no señalización. La simulación es un instrumento de prueba para obtener una cota.
+
+Condicionada toda la historia ampliada de resultados clásicos, $I$ es uniforme en el grupo activo. En efecto, antes de usar un bit de vuelta se ejecutan los instrumentos de todos los receptores activos. Sus resultados tienen la misma ley conjunta para cualquier elección de $I$ en el grupo, puesto que hasta entonces coinciden todas las respuestas enviadas a Alicia. Tras ver el bit de $I$, sólo se elimina el subgrupo incompatible. Las operaciones de Alicia y sus mensajes siguientes dependen del historial transmitido, común a los supervivientes. Si un grupo de tamaño $l$ se divide en grupos no vacíos $l_j$, la esperanza del inverso del tamaño elegido es $\sum_j(l_j/l)/l_j\le2/l$. Tras $b$ bits la esperanza final es a lo sumo $\min(1,2^b/k)$. Las ramas cortas pueden rellenarse con bits constantes.
+
+Para un estado cualquiera de Alicia y $l$ receptores, el promedio de sus fidelidades de Bell es a lo sumo $1/D+(1-1/D)/l$ \cite{jv}. En efecto, si $V_i$ inserta $\ket{\Phi_D}$ en Alicia y el receptor $i$, la matriz de Gram de las isometrías $V_i$ tiene bloques diagonales identidad y los bloques fuera de la diagonal tienen norma $1/D$ por contracción de índices. Así $\|\sum_i V_i V_i^\dagger\|\le1+(l-1)/D$, aplicando Cauchy--Schwarz a las normas de los $l$ bloques de un vector. Aplíquese al estado condicionado y promédiese sobre el grupo final. Esto prueba \eqref{feedback}. \fin
+
+\nextsec{8. Alcance del requisito y cuestiones abiertas}
+La dependencia de $b$ en \eqref{feedback} es exacta si sólo se especifica la existencia de la extensión. Para verlo, divida $k$ receptores en $M=\min(k,2^b)$ grupos no vacíos, con tamaños $l_g$. Alicia tiene un registro por grupo. Para cada grupo de tamaño $l$, distribuya el estado normalizado proporcional a $\sum_{i=1}^l v_i$, donde $v_i$ empareja a Alicia y al receptor $i$ en $\ket{\Phi_D}$ y coloca $\ket0$ en los otros receptores. Los $v_i$ tienen productos interiores $1/D$ entre índices distintos y $V_iV_i^\dagger v_j=v_i/D$ para $j\ne i$. Cada marginal tiene fidelidad $1/D+(1-1/D)/l$. Permute al azar los receptores, enviando a cada uno la etiqueta de su grupo como registro clásico. El estado extendido es simétrico. Bob puede comunicar esa etiqueta en $b$ bits y Alicia conserva el registro correspondiente. Promediando con pesos $l_g/k$ se alcanza \eqref{feedback}. El ejemplo es una fuente abstracta.
+
+El canal aditivo admite $k=\lfloor1/\delta\rfloor$ receptores, conforme a la condición S63 de Lami et al. \cite{ext}. Para construirlos se amplifica idealmente con ganancia $k$ y se divide la salida por igual entre $k$ modos con vacíos auxiliares. Cada marginal tiene ganancia uno y añade $1-1/k$ fotones. Añadir localmente $1/k-\delta$ reproduce el canal deseado sobre cada marginal. En consecuencia, para entregar un par de qubits con solapamiento al menos $0.90$ se requieren $2^b\ge0.8\lfloor1/\delta\rfloor$. Para $\delta=1/64$ hacen falta al menos seis bits de vuelta en el bloque entero. La cota no limita el número de copias ni la clase de operaciones cuánticas locales. Al dejar libres los bits de vuelta, tampoco reduce la cota superior general conocida. Un bloque puede entregar muchos pares y amortizar el coste de los mensajes.
+
+\textbf{La cuestión que deja el cálculo.} La fórmula \eqref{sect} permite buscar un instrumento colectivo en sectores típicos con fotones de señal a densidad positiva. La sección~5.1 muestra el precio de conservar muchos fotones y reducir toda su información al solapamiento con un único objetivo simétrico. Un candidato distinto es medir, en cada laboratorio, sólo la paridad de la ocupación de la mitad de los modos. Esta medida conserva superposiciones de repartos que difieren en dos fotones. El paso pendiente consiste en identificar una salida cuántica útil en las ramas de paridad, calcular con qué frecuencia se entrega y demostrar un rendimiento proporcional a $\delta^2$ por uso. También permanece abierta una refutación mediante un techo uniforme para todos los protocolos.
+
+\textbf{Comprobación.} El programa adjunto contrasta la identidad \eqref{pair} con el espectro por sectores mediante enteros y fracciones, la preparación de un fotón por dos cálculos y el ejemplo de monogamia en espacios pequeños. Lean comprueba identidades y desigualdades escalares auxiliares. Las demostraciones operacionales están en el texto. No se ha establecido prioridad mundial para las consecuencias específicas.
+
+\nextsec{8.1. Primera prueba de una medida de paridad}
+En dos modos, se envía la mitad de un estado máximamente entrelazado en el sector local de $m=2$ fotones. Bob conserva la salida de total $r=2$. Después, ambos miden la paridad del número de fotones del primer modo. Una respuesta par conserva el qubit lógico de base $\ket{20},\ket{02}$. Una respuesta impar deja sólo $\ket{11}$. En la rama par en ambos laboratorios quedan dos qubits, sin medir cuál es su estado lógico.
+
+Póngase $a=1/z=1+u$ en la notación de la sección~4. Por K5--K7 de \cite{bp}, la matriz del sector es proporcional a $I+aC_1+a^2C_2/4$. En las cuatro palabras lógicas con ambas paridades pares, $C_1$ comprimido es diagonal con peso cuatro en las dos palabras alineadas y cero en las otras dos. Además $C_-^2$ lleva cada palabra alineada a dos veces el vacío y anula las otras. Los pesos de Bell sin normalizar de la rama son por tanto
+\[
+       (1+4a+2a^2,\ \ 1+4a,\ \ 1,\ \ 1)
+\]
+en el orden $\Phi^+,\Phi^-,\Psi^+,\Psi^-$. Las componentes espectrales del sector original tienen dimensiones $5,3,1$. Sus autovalores de $C_1$ son $0,4,6$ y los de $C_2$ son $0,0,12$. Se obtiene
+\[
+ p_{\rm pp\mid r=2}=\frac{4+8a+2a^2}{9+18a+3a^2},\qquad
+ x_{\rm pp}=2F_{\rm pp}-1=\frac{2(a^2-1)}{4+8a+2a^2}>0
+ \quad(a>1).
+\]
+A ruido crítico, la rama aceptada pesa $7/15$ dentro del sector y sus errores de Bell tienen probabilidades $5/14,1/14,1/14$. Para el canal aditivo sin pérdida local, $a=(1-\delta)^{-2}$ y $x_{\rm pp}\sim4\delta/7$. La fórmula de ocupaciones de la sección~3 da $p(r=2\mid m=2)=5/32$ en el umbral. Así la rama ocurre con probabilidad que tiende a $7/96$ por intento de dos usos. Sus pares se pueden isotropizar localmente y destilar desde el exceso positivo mediante el protocolo previo. Las otras paridades tienen un laboratorio de dimensión uno en este ejemplo.
+
+El cálculo identifica una salida útil con un fotón de señal por modo en promedio. En dos modos el menor de los tres errores de Bell al umbral es $1/14$, mientras el exceso tiende a cero. Todavía se necesita un rendimiento uniforme en los sectores típicos de bloques crecientes del teorema~1. En más modos, una misma paridad conserva muchos repartos y permite utilizar sus correlaciones.
+
+\nextsec{Fuentes}
+\begingroup\small\makeatletter\renewcommand\section[2]{}\makeatother
+\begin{thebibliography}{10}\setlength{\itemsep}{5pt}\setlength{\parskip}{0pt}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi. \emph{Fundamental limits of repeaterless quantum communications}. Nature Communications 8, 15043 (2017). \href{https://arxiv.org/abs/1510.08863}{Prepublicación}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti. \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. Nature Photonics (2025). \href{https://arxiv.org/abs/2303.12867}{Prepublicación}.
+\bibitem{bp} M. Barber y S. Pirandola. \emph{PPT-assisted capacities of bosonic Gaussian channels}, apéndices K y O (2026). \href{https://arxiv.org/html/2610.26783v2#A11}{Sectores y comparación separable}.
+\bibitem{barber} M. Barber y S. Pirandola. \emph{Improved lower bound for the two-way-assisted quantum capacity of the bosonic thermal-loss channel}, apéndice B (2026). \href{https://arxiv.org/html/2609.27792v2}{Prepublicación}.
+\bibitem{ref} S. D. Bartlett, A. C. Doherty, R. W. Spekkens y H. M. Wiseman. \emph{Entanglement under restricted operations: Analogy to mixed-state entanglement}. Physical Review A 73, 022311 (2006). \href{https://arxiv.org/abs/quant-ph/0412158}{Prepublicación sobre simetrías y referencias}.
+\bibitem{wilde} M. M. Wilde. \emph{Strong and uniform convergence in the teleportation simulation of bosonic Gaussian channels}. Physical Review A 97, 062305 (2018). \href{https://arxiv.org/abs/1712.00145}{Prepublicación}.
+\bibitem{hash} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters. \emph{Mixed-state entanglement and quantum error correction}. Physical Review A 54, 3824 (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{Prepublicación}.
+\bibitem{ext} L. Lami, S. Khatri, G. Adesso y M. M. Wilde. \emph{Extendibility of bosonic Gaussian states}, ecuación S63. Physical Review Letters 123, 050501 (2019). \href{https://arxiv.org/pdf/1904.02692}{Artículo y suplemento}.
+\bibitem{jv} P. D. Johnson y L. Viola. \emph{Compatible quantum correlations: Extension problems for Werner and isotropic states}. Physical Review A 88, 032323 (2013). \href{https://arxiv.org/abs/1305.1342}{Prepublicación}.
+\end{thebibliography}\endgroup
+La codificación de fotones en varios modos y su destilación tiene antecedentes en \cite{mele,barber}. Para reproducir la comparación del coeficiente se usa la nota previa del proyecto \emph{Destilación de pares de Bell con ruido gaussiano aditivo cerca del umbral}, secciones 3--5. El índice de la base de investigación enlaza esa nota, el primer manuscrito de umbrales y los verificadores.
+\end{document}

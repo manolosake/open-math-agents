@@ -1,0 +1,495 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.83in,bottom=.82in,left=.92in,right=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor,graphicx}
+\DeclareMathSizes{10.95}{10.95}{8}{8}\DeclareMathSizes{10}{10}{8}{8}
+\definecolor{mar}{HTML}{174B61}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Dilución exacta de pares y códigos de retícula en el canal gaussiano},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\itshape Dilución exacta y códigos de retícula}\rhead{\small Manuel Alejandro Ponce Martínez}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\pag}[1]{\clearpage\section*{\color{mar}#1}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Id}{\mathbb I}\newcommand{\E}{\mathbb E}\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ED}{D_{\leftrightarrow}}\newcommand{\ZZ}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\ph}{\Phi}\newcommand{\sg}{\sigma}\newcommand{\fin}{\hfill$\square$}
+\renewcommand{\refname}{Fuentes}\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}\thispagestyle{plain}
+{\small\color{mar} INFORMACIÓN CUÁNTICA \enspace / \enspace CUADERNO DE INVESTIGACIÓN}\\[7pt]
+{\LARGE\bfseries Dilución exacta de pares y códigos de retícula\\[2pt]en el canal gaussiano}\\[7pt]
+{\large Manuel Alejandro Ponce Martínez}\\[2pt]
+{\small Investigador independiente \hfill 29 de noviembre de 2026}
+
+\textbf{Resumen.} Determinamos cuándo una sola copia de un estado isotrópico mixto puede producir exactamente un producto prescrito de estados isotrópicos mediante operaciones locales. La cota necesaria de negatividad se alcanza mediante codificación por repetición en un subconjunto aleatorio. Esto impone un tamaño mínimo a los bloques interactivos, incluso si cada bloque conserva su salida cuántica entera para una destilación unilateral posterior. Para el canal óptico completo damos un modelo equivalente de pares de Bell de dimensión creciente con errores independientes de posición y momento. En los códigos de Gottesman, Kitaev y Preskill que entregan un qubit, el número mínimo de modos para una rama al 90\,\% es asintótico a $\ln(13)/\delta$. Para una sola lectura de un modo y un qubit, el entrelazamiento relativo óptimo es asintótico a $0.42558940\ldots\,\delta^3$ y la forma hexagonal maximiza el coeficiente. También determinamos un umbral de información clásica para registros lógicos extensos.
+
+\section*{\color{mar}1. La tasa que se busca}
+Escribimos $Q(\delta)=Q_2(\mathcal Z_{1-\delta})$. Cada uso desplaza aleatoriamente un modo, con varianza $1-\delta$ en cada cuadratura y varianza de vacío $1/2$. Se admite energía sin cota, LOCC en ambos sentidos, memoria local y cero entrelazamiento inicial. Se toman primero muchos usos independientes a ruido fijo. La pregunta es si existe $c>0$ tal que $Q(\delta)\ge c\delta^2$ para todo $\delta>0$ suficientemente pequeño. La cota superior publicada vale $[-\delta-\ln(1-\delta)]/\ln 2$, y la positividad puntual está establecida \cite{plob,mele}. En el cuaderno la mejor cota inferior es $c_1\delta^{3.66248373\ldots}$ \cite{recup}. La asistencia PPT de \cite{ppt} permite más operaciones.
+
+En la primera parte, $x$ mide el exceso de fidelidad de un par crudo de qubits. Una preparación de dos usos ópticos da esos pares con éxito tendente a $8/27$ y $x\sim\delta/2$ \cite{recup}. En la segunda parte volvemos a los modos físicos, sin pasar por la preparación de qubits. Distinguimos la fidelidad condicional de un solo resultado, el peso de todos los resultados y la tasa después de procesar el registro que queda. Un éxito de fidelidad $0.9$ y frecuencia constante en $O(\delta^{-2})$ usos bastaría para la cota cuadrática. La construcción del cuaderno sigue sin alcanzar esa frecuencia.
+
+\pag{2. De una copia mixta a varios pares independientes}
+Sea $\Phi_d$ el proyector sobre $d^{-1/2}\sum_{j=0}^{d-1}|jj\rangle$. Escribimos $I_d(x)$ para el estado isotrópico con fidelidad $(1+x)/d$ y las demás masas de Bell iguales, $0\le x\le d-1$. Al umbral $x=0$ se prepara promediando $|\bar z,z\rangle$ con $z$ puro uniforme. El promedio por $U\otimes\bar U$ que define la isotropización es local con azar compartido.
+
+\textbf{Teorema 1.} Sean $d_i\ge d\ge2$, $0\le y\le d-1$ y $0\le x_i\le d_i-1$. Existe una LOCC determinista que realiza exactamente
+\begin{equation}
+ I_d(y)\ \longrightarrow\ \bigotimes_{i=1}^n I_{d_i}(x_i)
+ \quad\Longleftrightarrow\quad \prod_{i=1}^n(1+x_i)\le 1+y.    \label{dil}
+\end{equation}
+En particular, el destino puede tener dimensiones mayores que las de la entrada. Se pide un producto exacto después de olvidar el azar compartido.
+
+\textit{Necesidad.} La transpuesta parcial de $\Phi_d$ es el intercambio de los dos sistemas dividido entre $d$. Diagonalizar en las partes simétrica y antisimétrica da $\|I_d(y)^{\Gamma_B}\|_1=1+y$. Esa norma es multiplicativa y no aumenta en una LOCC determinista, por contractividad tras conjugación con la transposición parcial \cite{vidal}. Se obtiene \eqref{dil}.
+
+\textit{Construcción.} Reducimos localmente $y$ a $y'=\prod_i(1+x_i)-1$ mezclando con $I_d(0)$. A continuación llamamos $y$ a $y'$. El caso $y=0$ sólo requiere preparaciones separables. Para $y>0$ ponemos
+\[
+ h=\frac{2+y}{d+1},\qquad a=1-h,\qquad b=1+y-h.
+\]
+$h$ es la probabilidad de que ambos resultados computacionales de $I_d(y)$ coincidan. Para cada subconjunto no vacío $T$ se usa la probabilidad
+\begin{equation}
+ w_T=\frac{\prod_{i\in T}x_i}{b^2-a^2}
+       \left[b-\frac{a(1+y)(-1)^{|T|}}{\prod_{i\in T}(1+x_i)}\right].  \label{pesos}
+\end{equation}
+Es no negativa, pues $b-a(1+y)=(2y+y^2)/(d+1)>0$. Elegido $T$, las partes aplican la misma isometría de repetición $|j\rangle\mapsto\bigotimes_{i\in T}|j\rangle_i$, $0\le j<d$. En el complemento preparan $|00\rangle$ por sitio. Isotropizan independientemente cada sitio y olvidan $T$.
+
+Para verificar el resultado, para todo $S\subseteq[n]$ midamos matemáticamente el producto de proyectores de Bell en $S$ y multipliquemos su esperanza por $\prod_{i\in S}d_i$. En el destino prescrito debe valer $P(S)=\prod_{i\in S}(1+x_i)$. En una rama $T$, el valor es $1$ cuando $S\cap T$ está vacío y $1+y$ cuando $T\subseteq S$. Si la intersección es no vacía y propia, trazar un sitio activo destruye las coherencias entre palabras repetidas. El valor restante es $h$. Las dimensiones cancelan las normalizaciones de los vectores de Bell.
+
+\pag{3. Por qué las salidas son independientes}
+Si $A(S)=\sum_{\varnothing\ne T\subseteq S}w_T$, la condición para los momentos es
+\[
+ b A(S)+a A(S^c)=P(S)-h .
+\]
+La solución simultánea para $S,S^c$ es
+\[
+ A(S)=\frac{bP(S)-aP(S^c)-(b-a)h}{b^2-a^2}.
+\]
+Satisface $A(\varnothing)=0$ y $A([n])=1$. Su inversión de Möbius en el retículo de subconjuntos da exactamente \eqref{pesos}; así queda también verificada la normalización. La isotropización independiente deja una combinación de los $2^n$ proyectores producto que distinguen $\Phi_{d_i}$ de su complemento. Las probabilidades conjuntas de todos esos sucesos quedan determinadas por los momentos de todos los subconjuntos, por inclusión y exclusión. La salida es el producto pedido. \fin
+
+Con cuatro salidas qubit de igual exceso $x=1/10$ basta una sola entrada qubit con $y=(11/10)^4-1=0.4641$. En una realización se repite el qubit de entrada en un subconjunto común a los dos laboratorios. Si se guardase esa etiqueta las salidas podrían estar correlacionadas; después de promediar, las cuatro tienen exactamente la ley producto. El criterio de negatividad aquí es de conversión exacta en esta familia. La literatura distingue el número de Schmidt, el coste de preparación asintótico y la convertibilidad de estados individuales \cite{terhal,yue,fang,liang}.
+
+\textbf{Consecuencia para la preparación exacta.} Con una sola pareja de Bell qubit ($y=1$), \eqref{pesos} se reduce a $w_T=\prod_{i\in T}x_i$ en el extremo $\prod_i(1+x_i)=2$. Si el producto no supera dos se puede usar la misma pareja, primero diluida. Si lo supera, ni siquiera un estado de número de Schmidt dos puede ser el destino, pues todo estado de número de Schmidt $r$ tiene norma de la transpuesta parcial a lo sumo $r$ por convexidad y por la fórmula para vectores puros. Para estas salidas de $d_i\ge2$, con al menos un $x_i>0$, el número de Schmidt es exactamente dos si y sólo si $\prod_i(1+x_i)\le 2$. Esto es consistente con la dilución exacta de estados con correlaciones máximas estudiada en \cite{yue}.
+
+\textbf{El sentido inverso.} Para $x_i=x$ y $n$ del orden de $1/x$, el teorema da una manera de simular toda la entrada con una sola pareja de intensidad fija. Al ejecutar la simulación sus etiquetas se olvidan. Las partes que reciben el producto físico carecen de esa información. Por ello \eqref{dil} no ofrece una inversión determinista que concentre $n$ entradas en la pareja inicial. En el bloque óptico crítico el número de pares es del orden de $1/x^2$, donde caben del orden de $1/x$ grupos de longitud $1/x$.
+
+\pag{4. Un límite para bloques con salida cuántica arbitraria}
+Un estado es extensible hacia Bob si admite otro registro de Bob con la misma marginal junto a Alicia, en una extensión simétrica. Cualesquiera productos de estados extensibles lo siguen siendo, aun con banderas clásicas compartidas. Toda operación con mensajes sólo de Alicia a Bob preserva esa propiedad. La fidelidad de una salida extensible con un Bell de dimensión $D$ no supera $(1+1/D)/2$, por la norma de la suma de los dos proyectores de Bell que comparten el registro de Alicia \cite{jv}. En particular la destilación unilateral tiene tasa cero.
+
+\textbf{Lema.} Para $0\le y\le1/2$, toda rama de un instrumento LOCC sobre un solo $I_2(y)$, con cualesquiera ancillas locales separables y dimensiones de salida, es extensible hacia Bob y, por separado, hacia Alicia.
+
+\textit{Prueba.} Refinamos en operadores producto $A\otimes B$. Basta aplicar primero $B$, ya que después la operación de Alicia se puede hacer sobre el registro común. Las ancillas producto y las isometrías locales sólo cambian la presentación de la rama. La simetría de la entrada permite tomar $B^\dagger B=\operatorname{diag}(u,v)$, $u,v\ge0$. Sean $r=(2+y)/6$, $s=(1-y)/6$, $t=(1+2y)/6$. La matriz de entrada tiene diagonal $(r,s,s,r)$ y coherencias $t$ entre $00$ y $11$. El criterio de Chen y colaboradores para el estado filtrado subnormalizado $\sigma$ pide $\Tr\sigma_B^2-\Tr\sigma^2+4\sqrt{\det\sigma}\ge0$ \cite{chen}. Su lado izquierdo vale
+\[
+ 2rs(u^2+v^2)-2t^2uv+4uvs\sqrt{r^2-t^2}.
+\]
+Es al menos $uv$ multiplicado por el valor de la expresión sin filtro, porque $u^2+v^2\ge2uv$. $I_2(y)$ es extensible hasta $y=1/2$ por la extensión isotrópica \cite{jv}; también se verifica poniendo $u=v=1$ en la fórmula. Las ramas de rango uno y las mezclas se incluyen por continuidad y convexidad. La simetría de la hipótesis da la otra dirección. \fin
+
+\textbf{Teorema 2.} Si $\prod_i(1+x_i)\le3/2$, \emph{toda} salida anunciada por LOCC sobre el producto de qubits $I_2(x_i)$ es extensible en ambas direcciones por separado. Se permiten salidas cuánticas colectivas de dimensión arbitraria. Basta anteponer la simulación del teorema 1 desde $I_2(1/2)$ al instrumento y aplicar el lema.
+
+En particular, si cada bloque interactivo consume a lo sumo $m$ pares independientes $I_2(x)$ y $(1+x)^m\le3/2$, ningún destilador unilateral conjunto posterior tiene tasa positiva. Los bloques pueden elegirse mediante el historial \emph{clásico} de los bloques acabados y pueden entregar todos sus registros conservados. Condicionadas las etiquetas, los recursos de bloques cerrados admiten extensiones producto; los sistemas cuánticos de un bloque cerrado no entran en un nuevo bloque interactivo. La misma conclusión vale intercambiando el sentido unilateral final. Para $x\to0$ hacen falta, por esta vía, más de $(\ln(3/2)+o(1))/x$ entradas en algún bloque. En la dirección constructiva, con $O(1/x)$ entradas ya se puede producir un par al 90\,\% con probabilidad positiva y tasa unilateral positiva por éxito \cite{decod}. Por tanto el orden mínimo del tamaño para \emph{algún} rendimiento unilateral positivo después de esos bloques es $\Theta(1/x)$. La tasa física debe multiplicar todavía por la frecuencia de éxito.
+
+\pag{5. El canal completo como dos errores enteros}
+Fijemos una dimensión impar $d$, $h=\sqrt{2\pi/d}$, $L=dh$ y $\xi=1-\delta>0$. Para $j$ en el grupo cíclico $\ZZ_d$ ponemos
+\[
+ p_{d,\xi}(j)=\sum_{k\equiv j\ (d)}
+ \int_{(k-1/2)h}^{(k+1/2)h} \frac{e^{-q^2/(2\xi)}}{\sqrt{2\pi\xi}}\,dq .
+\]
+En un sistema con $d$ niveles, $X|j\rangle=|j+1\rangle$ y $Z|j\rangle=e^{2\pi i j/d}|j\rangle$. Se sortea un error $X^j Z^k$ con las dos coordenadas independientes de ley $p_{d,\xi}$. Denotamos este canal por $\mathcal P_{d,\xi}$ y por $\tau_{d,\xi}$ su estado de Choi normalizado. Las probabilidades de sus $d^2$ etiquetas de Bell son $p_{d,\xi}(j)p_{d,\xi}(k)$. La teleportación estándar de dimensión $d$ con este estado simula el canal exactamente; enviar la mitad de un Bell lo prepara en un uso. De aquí $Q_2(\mathcal P_{d,\xi})=\ED(\tau_{d,\xi})$.
+
+\textbf{Teorema 3.} Para todo $\xi=1-\delta$ con $0<\delta<1$,
+\[
+ \lim_{d\to\infty,\ d\ {\rm impar}}\ED(\tau_{d,1-\delta})=Q(\delta).
+\]
+Más precisamente, con $0<\delta\le1/8$, hay una $C$ independiente de $\delta,d$ tal que para $d$ impar suficientemente grande
+\begin{equation}
+ Q(\delta/2)-C d^{-1/4}\ln d
+ \ \le\ \ED(\tau_{d,1-\delta})\ \le\ Q(\delta).                \label{red}
+\end{equation}
+Así basta $d_j=2^{12j}+1$ y $\delta_j=2^{-j}$ para que el límite inferior positivo de $4^j\ED(\tau_{d_j,1-\delta_j})$ sea equivalente a la conjetura. La matriz de transición es la misma en ambas coordenadas. El exponente 12 es suficiente para la estimación, sin pretensión de minimizar la dimensión.
+
+\textit{Del oscilador a la cuadrícula lógica.} Usamos $[q,p]=i$. Los desplazamientos por $(L,0)$ y $(0,L)$ conmutan. Al diagonalizarlos simultáneamente, sus dos fases parametrizan una celda $[-h/2,h/2)^2$ y cada fibra tiene dimensión $d$. Es la codificación de Gottesman, Kitaev y Preskill (GKP) \cite{gkp,conrad}. Una construcción de la representación escribe $q=s+h(j+dm)$, con $s$ en una celda unidimensional, $j$ módulo $d$ y $m\in\ZZ$. La transformada de Fourier en $m$ introduce la segunda coordenada $t$ de periodo $2\pi/L=h$. En la fibra del origen los desplazamientos de un paso $h$ son $X,Z$. Elegimos la base de la fibra $(s,t)$ transportando la del origen por el desplazamiento de Weyl $D(s,t)$. Al cruzar una cara de celda aparece el Pauli correspondiente, con una fase escalar irrelevante.
+
+Para preparar un qudit físico se usa la isometría que en esas fibras pone su mismo vector lógico multiplicado por una envolvente suave normalizada de soporte compacto dentro de la celda. Da una función en $L^2(\R)$ de energía finita a $d$ fijo: el soporte evita las costuras y la suavidad en la segunda coordenada hace decrecer rápidamente los coeficientes en $m$. El desplazamiento real $\alpha$ lleva la fibra inicial $\epsilon$ a $\alpha+\epsilon$ módulo la celda. La ley de Weyl da en el registro un Pauli con los índices redondeados de $(\alpha+\epsilon)/h$. Al medir u olvidar la etiqueta de fibra, las probabilidades son promedios sobre el cuadrado de la envolvente. Concentrándola en el origen se obtienen los pesos $p_{d,\xi}(j)p_{d,\xi}(k)$ en variación total por convergencia dominada. La distancia diamante de los canales lógicos está acotada por la distancia $\ell^1$ de sus pesos. Esto permite aproximar cualquier código lógico finito con un uso físico por entrada; la repetición y el \emph{hashing} eliminan el error de aproximación. Se obtiene la desigualdad superior de \eqref{red} sin requerir un estado de energía infinita.
+
+\pag{6. De la cuadrícula al oscilador}
+En sentido inverso, representamos $|j\rangle$ por la función constante normalizada en el intervalo de ancho $h$ centrado en $hj$, para los $d$ índices enteros centrados. Sea $V_d$ esa isometría. Al codificar se proyecta en su imagen y se asigna el fallo a un vector fijo del código. Al decodificar se aplica $V_d$. Los desplazamientos cíclicos son traslaciones de celdas en la ventana de largo $L$ y $Z^k$ es una modulación de fase constante en cada celda.
+
+Acoplemos los índices lógicos con dos gaussianas reales usando redondeo antes de reducir módulo $d$. Para $\psi$ suave de soporte compacto, $V_dV_d^\dagger\psi\to\psi$ en norma. A desplazamiento fijo, la traslación de celdas converge a la traslación verdadera, la modulación converge a $e^{ipq}$ y el borde periódico acaba fuera del soporte. Las fases globales de los operadores de Weyl se cancelan. Por densidad y contractividad, la simulación converge en distancia de traza sobre todo estado fijo, incluido un sistema de referencia: se aproxima por combinaciones finitas de productos de vectores. La integral gaussiana se trata por convergencia dominada. En cada código óptico finito adaptativo se sustituyen los usos uno por uno, evaluando el error en las entradas ideales fijas y contrayendo en el resto del circuito. Para una salida de $k$ pares de solapamiento $1-e$ que se repite independientemente, el \emph{hashing} devuelve al menos $k-h_2(e)-e\log_2(4^k-1)$ pares por repetición \cite{dw}. Tomar primero $d$ grande para el código finito y después códigos de tasa óptima prueba el límite puntual.
+
+\textit{Control uniforme para una fuente de energía fija.} Como entrada de la simulación anterior tomamos un brazo de un vacío comprimido de población media uno, incluyendo el otro brazo como referencia. En la variable de señal, el vector purificador $\psi$ tiene $\|q\psi\|,\|\partial_q\psi\|=O(1)$. El error de proyección sobre las celdas es $O(h+1/L)=O(d^{-1/2})$ en norma de vectores por la desigualdad de Poincaré en cada celda y la cola exterior acotada con el segundo momento de posición. Tras un desplazamiento $(z,w)$, redondear la traslación cuesta $O(h\|\partial_q\psi\|)$; redondear la modulación, $O(h\|q\psi\|)$ si se modula antes de trasladar. Reemplazar la modulación por su valor en cada celda cuesta $O(h(|w|+h))$. Las celdas que cruzarían el borde periódico tienen masa pequeña: si $|z|\le L/4$, proceden de $|q|>L/4-O(h)$ y su norma es $O(1/L)$. El complemento tiene probabilidad gaussiana $O(e^{-cL^2})$, uniformemente para $7/8\le\xi\le1$. La proyección fallida pesa $O(d^{-1})$. Sumando estas estimaciones se obtiene distancia de traza $O(d^{-1/2})$ para la salida con referencia.
+
+Bob aplica ahora pérdida de transmisividad $1/(2-\delta)$. La fuente óptica ideal $\omega$ tiene marginales térmicos de media uno y correlación $\langle ab\rangle=\sqrt{2/(2-\delta)}$. A ganancia uno simula un canal de margen $2(\sqrt{2/(2-\delta)}-1)\ge\delta/2$, luego $\ED(\omega)\ge Q(\delta/2)$ \cite{perm}. Esta pérdida es local y preserva la cota de error. Se retienen en ambos lados los primeros $\ell=\lceil\log_2 d\rceil$ niveles de Fock, con una bandera adicional de fallo. La pérdida de tasa de $\omega$ por este corte es $O((\ell+1)2^{-\ell/4})$: la distancia al corte es $O(2^{-\ell/2})$ por medición suave, se comparan los cortes $\ell,2\ell,\ldots$ por continuidad y se suman las cotas geométricas \cite{finita}. El límite de cortes recupera la tasa por el argumento de código finito y \emph{hashing} anterior. Entre la simulación y la fuente ideal ya cortadas, el teorema de Schmitt y Sutter \cite{schmitt} acota la diferencia de tasas por $4\sqrt\epsilon\log_2(\ell+1)+4h_2(\sqrt\epsilon)$ con $\epsilon=O(d^{-1/2})$. La fuente simulada se produjo mediante una copia de $\tau_{d,\xi}$. Esto prueba \eqref{red}. En los puntos diádicos el error es $O(j2^{-3j})$; la monotonicidad de $Q$ completa el criterio. \fin
+
+\pag{7. La mejor fidelidad de una lectura de retícula}
+En $n$ modos, sea $\Lambda\subset\R^{2n}$ una retícula de estabilizadores de rango completo y $\Xi=\Lambda^\perp$ su dual simpléctica, definida por $\omega(\lambda,z)\in 2\pi\ZZ$ para todo $\lambda\in\Lambda$. Se requiere $\Lambda\subseteq\Xi$. La dimensión lógica es $D=\vol(\Lambda)/(2\pi)^n$ y $|\Xi/\Lambda|=D^2$. Enviar la mitad de un Bell lógico y leer los estabilizadores da como síndrome el desplazamiento módulo $\Xi$. Fijado el síndrome $s$, el estado lógico es diagonal en Bell, con pesos, para $e\in\Xi/\Lambda$,
+\[
+ p_e(s;\xi)=\frac{G_{\Lambda,\xi}(s+e)}{G_{\Xi,\xi}(s)},\qquad
+ G_{K,t}(z)=\sum_{v\in K}\exp[-\|z+v\|^2/(2t)],\qquad
+ \Theta_K(t)=G_{K,t}(0).
+\]
+Es la ley condicional de una gaussiana real con covarianza $\xi\Id$ \cite{gkp,conrad}. El mismo transporte por fibras que en la sección 5, tras un cambio canónico de base de la retícula integral, da la aproximación física para cualquier bloque y precisión fijos. Equivale a usar formas normales simplécticas, codificaciones cuadradas de dimensiones elementales y una unitaria gaussiana antes del canal. Las fórmulas del síndrome ideal se entienden en ese límite. Al aceptar regiones abiertas con margen estricto de fidelidad bastan preparaciones de energía finita.
+
+\textbf{Teorema 4.} La máxima fidelidad con una etiqueta corregida, sobre todos los síndromes de esta retícula, es
+\begin{equation}
+ F_\Lambda(\xi)=\frac{\Theta_\Lambda(\xi)}{\Theta_\Xi(\xi)}
+ =\frac{\Theta_\Lambda(\xi)}{D\,\xi^n\,\Theta_\Lambda(1/\xi)} .
+                                                               \label{central}
+\end{equation}
+En particular $F_\Lambda(1)=1/D$. Para dimensión lógica fija $D\ge2$, $n\to\infty$ y $n\delta\to\lambda\in[0,\infty)$,
+\begin{equation}
+ \sup_{\Lambda\,:\,\dim_{\rm log}=D} F_\Lambda(1-\delta)
+       \ \longrightarrow\ \frac{e^\lambda+1/D}{e^\lambda+D}.
+                                                               \label{maxf}
+\end{equation}
+La fidelidad aquí es la del registro lógico entregado por la lectura de síndrome y la corrección de etiqueta. Se cuentan todos los modos físicos.
+
+\textit{Máximo a ruido fijo.} La desigualdad de Regev y Stephens-Davidowitz \cite{regev} implica
+\[
+ \tfrac12[G_{\Lambda,t}(s+e)+G_{\Lambda,t}(s-e)]
+ \ge G_{\Lambda,t}(s)G_{\Lambda,t}(e)/\Theta_\Lambda(t)
+\]
+por media aritmética y geométrica. Sumando sobre los representantes de $\Xi/\Lambda$ se obtiene $G_{\Xi,t}(s)\ge G_{\Lambda,t}(s)\Theta_\Xi(t)/\Theta_\Lambda(t)$. Se aplica también con $s+e$ en lugar de $s$. La igualdad para el máximo se alcanza en cero. Poisson y la ortogonalidad de la rotación simpléctica ordinaria dan $\Theta_\Xi(t)=Dt^n\Theta_\Lambda(1/t)$ y prueban \eqref{central}. En particular $D F_\Lambda(1-\delta)\le(1-\delta)^{-n}$.
+
+\pag{8. El extremo asintótico y el número mínimo de usos}
+Muestreemos los puntos de $\Lambda$ en ruido uno con pesos proporcionales a $e^{-\|v\|^2/2}$ y pongamos $Y=\|v\|^2/(2n)$; para $\Xi$ definimos la segunda ley de la misma manera. Para cualquier retícula $K$, Poisson y monotonía dan $\Theta_K(t)/\Theta_K(1)\le t^n$ para $t\ge1$. Así $\E e^{cnY}\le(1-c)^{-n}$ para $0<c<1$. Chernoff da masa exponencialmente pequeña arriba de $1+\epsilon$, y los momentos exponenciales $\E e^{tY}$ se controlan uniformemente para todo $t$ fijo. En cualquier subsucesión se pueden extraer dos leyes límite $\mu,\nu$ sobre $[0,1]$, respectivamente. Evaluar Poisson en $e^{t/n}$ y dividir por el valor en uno da
+\[
+ \int e^{ty}\,d\nu(y)=e^t\int e^{-ty}\,d\mu(y).
+\]
+Así $\nu$ es el reflejo de $\mu$ en $1/2$. Además $\mu\le D\nu$ por la inclusión $\Lambda\subseteq\Xi$ y $\Theta_\Xi(1)=D\Theta_\Lambda(1)$. Por reflexión también $\nu\le D\mu$. Si $\pi=(D\mu-\nu)/(D-1)$ y $\check\pi$ es su reflejo, se tiene $\mu=(D\pi+\check\pi)/(D+1)$ y $\nu=(\pi+D\check\pi)/(D+1)$. El cociente entre las integrales de $e^{-\lambda y}$ en $\pi$ y en $\check\pi$ es a lo sumo $e^\lambda$ por $0\le y\le1$. Insertando en \eqref{central} se obtiene la cota superior de \eqref{maxf} para cualquier sucesión de retículas.
+
+\textit{Existencia.} Tomemos una retícula simpléctica autodual $\Gamma$ de volumen $(2\pi)^n$ con la medida invariante y una subretícula marcada $\Lambda$ de índice $D$ y cociente cíclico. Por ejemplo se impone que la primera coordenada entera sea múltiplo de $D$ y se promedia la marca en su órbita entera finita. Entonces $\Lambda\subset\Gamma\subset\Xi\subset D^{-1}\Gamma$. El promedio de Siegel sobre retículas simplécticas \cite{harrington,kelmer} y su versión marcada dan
+\[
+ \E\Theta_\Lambda(t)=1+t^n/D,\qquad \E\Theta_\Xi(t)=1+Dt^n.
+\]
+Para justificar la marca, el promedio de la medida de puntos no nulos es invariante bajo el grupo simpléctico real, transitivo en los vectores no nulos. Es localmente finito por las inclusiones y el promedio de la retícula autodual. La medida invariante en ese espacio homogéneo es única salvo escala, luego es múltiplo de Lebesgue. El múltiplo es el inverso del covolumen por el límite de conteo en bolas grandes. Para intercambiar promedio y límite se cubre la bola de radio $R$ con $O_n(R^{2n})$ cubos de diámetro uno. Cada cubo ocupado contiene a lo sumo tantos puntos como hay en la bola centrada de radio uno de $D^{-1}\Gamma$, al tomar diferencias. Este mayorante normalizado es integrable para cada $n,D$.
+
+Por promedio del numerador menos un múltiplo del denominador existe una retícula con $F_\Lambda(\xi)\ge (1+\xi^n/D)/(1+D\xi^n)$. Se alcanza así el límite superior. Para $D=2$ y $1/2<f<1$, si $m_f(\delta)$ es el menor número de usos que admite algún conjunto de síndromes de probabilidad positiva y fidelidad media al menos $f$, resulta
+\begin{equation}
+ \lim_{\delta\downarrow0}\delta m_f(\delta)
+       =\ln\frac{2f-1/2}{1-f}.                               \label{minimo}
+\end{equation}
+Un margen estricto en cero da un abierto de probabilidad positiva por continuidad. Si $n\delta$ queda por debajo del valor crítico, \eqref{central} excluye $n$ acotado y \eqref{maxf} excluye los $n$ crecientes. Al $90\,\%$ la constante es $\ln13$. La constante de un cálculo previo en qubits crudos era para $x$ y mediciones de Pauli \cite{sind}; aquí es para $\delta$ y modos ópticos directos. \fin
+
+\pag{9. Una regla de aceptación con probabilidad calculable}
+Fijemos otra varianza $t>0$. Después de observar el síndrome $s$, las partes eligen la corrección $e$ con probabilidad $G_{\Lambda,t}(s+e)/\Theta_\Xi(t)$; la probabilidad que sobra anuncia fallo. La suma sobre $e$ no supera uno porque una gaussiana periodizada tiene su máximo en cero, como se ve tomando la serie de Fourier con coeficientes positivos. Sean $p$ la probabilidad total de aceptación y $F$ la fidelidad de Bell condicionada a ella. Entonces
+\begin{align}
+ p&=\left(\frac{t}{\xi+t}\right)^n
+          \frac{\Theta_\Xi(\xi+t)}{\Theta_\Xi(t)},&
+ pF&=\left(\frac{t}{\xi+t}\right)^n
+          \frac{\Theta_\Lambda(\xi+t)}{\Theta_\Xi(t)}.        \label{suave}
+\end{align}
+
+En efecto, la densidad del síndrome en una celda de $\Xi$ es $G_{\Xi,\xi}(s)/(2\pi\xi)^n$. Para $p$ se integra el producto de las dos gaussianas periodizadas en esa celda. Desplegando una de las sumas se obtiene la convolución ordinaria, de varianza $\xi+t$. Para $pF$ sólo cuentan iguales las etiquetas del error y de la corrección, con la convención de etiquetar por el error que se cancela. La colección de las celdas $s+e$ cubre una celda de $\Lambda$. Se obtiene la segunda identidad por el mismo despliegue. Así la fidelidad de las ramas aceptadas es exactamente $F_\Lambda(\xi+t)$.
+
+Si $t\ge\delta$ y $\xi=1-\delta$, esta regla no supera $1/D$: el canal con ruido $\xi+t\ge1$ rompe el entrelazamiento, y su fidelidad central es el límite de las de abiertos de síndrome. Para $D=2$, $n\delta\to\lambda$ y $\lambda$ estrictamente superior al umbral de \eqref{minimo}, elijamos $0<a<1$ con $\lambda(1-a)$ todavía por encima del umbral y $t=a\delta$. El teorema 4 proporciona retículas con $F>f$. Por monotonía de $\Theta_\Xi$, \eqref{suave} da además
+\[
+ \ln p\ \ge\ n\ln\big(t/(\xi+t)\big)=-n\ln(1/\delta)+O(n).
+\]
+La región exacta de fidelidad máxima, reducida a un punto en el cálculo de existencia, se ha sustituido por una regla con frecuencia explícita. Para cualquier bloque físico finito, la concentración de la envolvente y la convergencia de integrales acotadas permiten aproximar $p,pF$ tanto como se quiera. A margen estricto se puede preservar, por ejemplo, la mitad de la probabilidad y la fidelidad prescrita.
+
+\textbf{Cómo se mide el rendimiento medio.} Usaremos $E_R$, la distancia en entropía relativa al conjunto separable, en bits \cite{vedral}. No aumenta bajo LOCC y es subaditiva sobre productos. Con banderas clásicas compartidas vale el promedio sobre las ramas: medir de nuevo la bandera reduce la comparación a bloques, y la entropía relativa clásica entre sus probabilidades se minimiza igualándolas. En particular una probabilidad $p$ de producir un par de qubits de fidelidad $f>1/2$ exige $E_R\ge p[1-h_2(f)]$. Se puede isotropizar localmente y usar el estado separable de fidelidad $1/2$ que minimiza en la familia isotrópica.
+
+\pag{10. Cuánto entrelazamiento queda en una retícula aleatoria}
+En esta sección se promedia sobre la retícula simpléctica con marca de la sección 8. Sea $V=(2\pi)^n D$ y $U$ la probabilidad uniforme en el toro $\R^{2n}/\Lambda$. La ley del desplazamiento verdadero módulo $\Lambda$ describe simultáneamente la etiqueta lógica de Bell y el síndrome. Para la densidad uniforme las etiquetas de Bell son uniformes a cada síndrome, de modo que el recurso con síndrome público es separable. Este comparador se puede usar aunque las partes conserven el registro lógico completo.
+
+Si $g$ es una subdensidad determinista en $\R^{2n}$ de masa $m$ y cuadrado integrable, escribamos $g_\Lambda(s)=\sum_{v\in\Lambda}g(s+v)$. Entonces
+\[
+ \E_\Lambda\int (Vg_\Lambda-m)^2\,dU=V\int_{\R^{2n}}g^2 .
+\]
+Los términos diagonales en el cuadrado se despliegan a la integral del lado derecho. Los restantes dan, tras el promedio de puntos no nulos de la sección 8, $\int g(z)g(z+v)\,dz\,dv=m^2$. Las sumas no negativas justifican el intercambio y la resta del cuadrado de la media da la identidad. Para una gaussiana de covarianza $\xi\Id$ resulta $D(2\xi)^{-n}$. La entropía relativa respecto de $U$ está acotada por la divergencia $\chi^2/\ln2$. La comparación cuántica se diagonaliza en Bell a síndrome fijo y por tanto se acota por esa misma distancia clásica.
+
+\textbf{Teorema 5.} Escribamos $R=(\ln D)/n$. Para $7/8\le\xi\le1$ y $R\le 1+\ln\xi-\eta$ con $\eta>0$ fijo, el recurso óptico con todos los síndromes y todos los qudits lógicos satisface
+\begin{equation}
+       \E_\Lambda E_R\ \le\ C_\eta(1+\ln D)e^{-c_\eta n}.
+                                                               \label{plano}
+\end{equation}
+Para la prueba, $S=\|z\|^2/(2\xi)$ tiene ley gamma de forma $n$ y escala uno. El suceso $S<n(1-\epsilon)$ tiene probabilidad $\le e^{-c_\epsilon n}$ por Chernoff. Su recurso normalizado tiene $E_R\le\log_2 D$ por convexidad y descomposición pura a cada síndrome. En el resto, de masa $m$, la subdensidad $g$ satisface
+\[
+ V\sup g\le D\,\xi^{-n}e^{-n(1-\epsilon)} .
+\]
+Aplicando la identidad a $g/m$, con $m\to1$, y escogiendo $\epsilon<\eta$ se obtiene \eqref{plano} por convexidad. Así, para $D$ fijo, incluso el procesamiento colectivo bidireccional de registros de códigos independientes típicos tiene un presupuesto de entrelazamiento exponencialmente pequeño por bloque. También para un código fijado y repetido la cota por copia es su $E_R$ de un bloque. La conclusión probabilística usa Markov. No se extrapola el promedio a retículas diseñadas expresamente.
+
+\textit{Ramas buenas en un conjunto de retículas de peso positivo.}
+Sea $D$ fijo y $Z=\Theta_\Lambda(v)-f\Theta_\Xi(v)$ con $v=1-O(1/n)$ en el régimen en que el cociente de medias supera $f$ por un margen fijo. Entonces $\E Z\ge c>0$ y $Z_+\le\Theta_\Gamma(v)$. La cota cuadrática de Kelmer y Yu para la suma primitiva \cite{kelmer}, aplicada a las gaussianas de todos los múltiplos y sumada por Minkowski, da para $n\ge2$
+\[
+ {\rm Var}\,\Theta_\Gamma(v)\le
+ \frac{4\zeta(n)^2}{\zeta(2n)}(v/2)^n .
+\]
+La parte de los múltiplos $k$ tiene norma $L^2$ proporcional a $k^{-n}$. La normalización física es el reescalamiento de una retícula de covolumen uno por $\sqrt{2\pi}$. El segundo momento queda acotado, y Cauchy--Schwarz implica $\Pr(Z>0)\ge c'>0$. Por \eqref{plano} y Markov existe simultáneamente una rama central de alta fidelidad y un peso medio de entrelazamiento exponencialmente pequeño, con una fracción positiva de las retículas en esta ventana.
+
+\pag{11. Decisiones después de observar el síndrome}
+Podemos empezar con una retícula lógica de dimensión grande. Supongamos que los siguientes mensajes comparan mediciones bilaterales de Weyl lógicos que conmutan con los ya medidos. Se permite elegir cada nuevo operador según todo el historial. Cada grupo final corresponde a una superretícula integral $\Lambda'\supseteq\Lambda$ y a su dual $\Xi'\subseteq\Xi$. La dimensión que queda es $D'=\vol(\Lambda')/(2\pi)^n$. Correcciones conocidas de Weyl y cambios de base de Clifford con registro clásico se absorben al describir los operadores en el sistema original.
+
+Si se fijan de antemano todos los operadores de una rama, la comparación pública de sus dos valores revela el carácter del error sobre el grupo adicional. El carácter y el síndrome previo son exactamente el desplazamiento módulo $\Xi'$. El error que queda en el registro es la clase módulo $\Lambda'$. Esto se ve en una base conjunta de las comparaciones, o conjugando los generadores a operadores diagonales en los factores lógicos correspondientes. El resultado local de Alicia, condicionado al error, es uniforme entre los caracteres compatibles, porque su marginal inicial es completamente mezclada. Al medir un subgrupo en etapas, los resultados adicionales son extensiones uniformes del carácter previo.
+
+\textbf{Consecuencia para una lista de grupos de salida.} Fijemos antes de sortear la geometría una lista de $L_n$ posibles subgrupos terminales en la retícula marcada abstracta. La política puede escoger entre ellos usando la geometría observada y todos los resultados intermedios. Si cada $D'$ cumple la hipótesis de \eqref{plano}, y $D_{\max}$ es el mayor de ellos, entonces la media sobre la geometría del $E_R$ de la salida con todo su historial es a lo sumo
+\[
+ L_n C_\eta(1+\ln D_{\max})e^{-c_\eta n}.
+\]
+Para un subgrupo final dado, ejecutar de antemano su medición conjunta reproduce todas las historias que terminan en él: del carácter conjunto se leen sus restricciones a todos los subgrupos intermedios contenidos en él. Se sortea, además, el carácter uniforme local de Alicia y las monedas independientes de la política. Para cada síndrome final y carácter local la trayectoria reconstruida es única; si sale del subgrupo se descarta. Los factores de aceptación suman a lo sumo uno. Las etiquetas locales intermedias no cambian entonces la distribución lógica condicional. Por ello la contribución conjunta de esas historias a $E_R$ está acotada por la de medir ese grupo final siempre. El promedio de puntos no nulos se aplica a cada $\Lambda'$ por invariancia de la marca, con un mayorante dado por un reescalamiento racional de $\Gamma$ para cada lista finita. La constante de \eqref{plano} depende sólo del margen y no del tipo del grupo. Sumar las contribuciones prueba la cota.
+
+Así, a $n$ del orden de $\delta^{-2}$, una lista subexponencial de tales elecciones, todas con $R'$ por debajo del umbral por un margen, deja una cantidad media que tiende a cero aun contando toda la salida. Una lista exponencial, una geometría optimizada o una medición local distinta quedan fuera del argumento. Un procedimiento que mezcle cuánticamente salidas antes de haber medido esos grupos tampoco está descrito por este árbol clásico.
+
+\textit{La frontera en dimensión alta.} Resulta importante saber si el valor crítico $R=1$ es un artefacto de la estimación de \eqref{plano}. La siguiente sección demuestra que sí hay una transición en la información clásica del desplazamiento conservada por el registro lógico y el síndrome juntos. Leer una etiqueta completa de Bell sobre un par distante requiere en general acceso conjunto de los dos laboratorios. La transición clásica no constituye todavía una destilación local.
+
+\pag{12. La transición para una lectura conjunta de Bell}
+Supongamos ahora $\ln D=n+\beta\sqrt n+o(\sqrt n)$ y $\xi=1-u/\sqrt n$, con $\beta\in\R$ y $u\ge0$ fijos. Leer el síndrome y la etiqueta de Bell completa equivale a observar $z\bmod\Lambda$. Sea $P_{\xi,\Lambda}$ esta ley y $\Phi_{\rm N}$ la función de distribución normal estándar. En media absoluta y en probabilidad sobre la retícula marcada se cumplen
+\begin{align*}
+ {\rm TV}(P_{\xi,\Lambda},U)&\ \longrightarrow\ \Phi_{\rm N}(\beta+u),\\
+ {\rm TV}(P_{\xi,\Lambda},P_{1,\Lambda})&\ \longrightarrow\
+       \Phi_{\rm N}(m+u)-\Phi_{\rm N}(m),\qquad m=\min\{\beta,-u/2\}.
+\end{align*}
+Una interpretación es que, en el límite, se observa el valor normalizado de la energía si queda por debajo de $\beta$ y se recibe una misma señal de borrado por encima. Esta afirmación se refiere a la ventaja de discriminación binaria especificada en las fórmulas.
+
+\textit{Demostración.} Sea $E=\|z\|^2/2$, $\ell=\ln D$, $b_n=n^{1/4}$. La bola $B$ de energía hasta $\ell-b_n$ tiene volumen relativo $\vol(B)/V=(\ell-b_n)^n/(n!D)=o(1)$ por Stirling; el logaritmo es a lo sumo $-b_n+O(1)$ con $\beta$ acotado. Para cualquier $z\in B$ la probabilidad, sobre la retícula, de que otro representante de su clase esté en $B$ es a lo sumo $\vol(B)/V$, por el promedio de puntos no nulos. La masa de $B$ se recupera por el representante de menor norma, salvo probabilidad media $o(1)$, y su imagen en el toro tiene medida de Haar $o(1)$.
+
+Para $E\ge\ell+b_n$, la subdensidad gaussiana $g$ tiene $V\sup g\le e^{-b_n/2}$ para $n$ grande. En efecto $\xi(\ell-n\ln\xi)=\ell+O(1)$. La identidad cuadrática de la sección 10 y Cauchy--Schwarz aproximan esta componente, en variación total media, por su masa multiplicada por $U$. La franja intermedia pesa $o(1)$ por el límite central de la ley gamma. Para los dos ruidos, $(E-n)/\sqrt n$ converge respectivamente a $N(-u,1)$ y $N(0,1)$.
+
+En la componente baja la razón de las densidades reales es decreciente en $E$ cuando $u>0$ y cruza uno en $-n\xi\ln\xi/(1-\xi)=n-u\sqrt n/2+O(1)$. En la componente alta la masa para $\xi$ es menor que para uno. Por contractividad, retener el punto real en la bola baja y reemplazar la componente alta por su masa en una etiqueta común da, salvo $o(1)$ medio, una cota superior a la distancia buscada. La cota inversa la alcanza el test que acepta si la clase tiene un representante de energía menor que el mínimo entre el cruce y $\ell-b_n$. La componente alta casi uniforme casi nunca entra en esta imagen y los falsos positivos desde la componente baja cuestan $o(1)$ por el conteo de colisiones. Para el contraste con Haar basta aceptar la imagen de $B$. Estas discrepancias absolutas tienen esperanza que tiende a cero, lo que prueba las dos convergencias. El caso $u=0$ en la segunda es inmediato. \fin
+
+La detección se puede hacer a la escala inversa cuadrática si el registro lógico es grande y se dispone de una medición global. La lectura conjunta de una etiqueta de Bell y la entrega de un Bell compartido son tareas operativas distintas. Para la capacidad sigue siendo necesario un instrumento local que retenga entrelazamiento después de sus mensajes.
+
+\pag{13. Un modo y un qubit: la forma de la región entrelazada}
+Ahora $\Xi$ tiene área $\pi$ y $\Lambda=2\Xi$. Toda forma admite, tras una rotación, generadores $(b,0),(\gamma b,a)$ de $\Xi$, con $ab=\pi$ y $|\gamma|\le1/2$. Tomando $b$ igual a la longitud más corta se tiene $a/b\ge\sqrt3/2$. Usamos coordenadas físicas $(w,s)$. Sea $E_R(\Lambda,\delta)$ el entrelazamiento relativo del estado de dos qubits con su síndrome compartido. Para una distribución diagonal en Bell con máximo $F$, vale cero si $F\le1/2$ y $1-h_2(F)$ si $F>1/2$. En efecto se puede desfasar el comparador en Bell, la separabilidad en esta base equivale a masas $\le1/2$ y el mínimo clásico redistribuye el resto en sus proporciones originales \cite{vedral}. Basta promediar sobre el síndrome.
+
+\textbf{Teorema 6.} Sean $C_\Lambda$ la covarianza de la gaussiana discreta de varianza parámetro uno sobre $\Lambda$, $w_0=\Theta_\Xi(1)/(2\pi)$ y $g=1-\Tr C_\Lambda$. Para cada forma fija $g>0$ y, al tomar $\delta\downarrow0$,
+\begin{align*}
+ \Pr(F>1/2)&\sim 2\pi w_0\,\delta,\\
+ E_R(\Lambda,\delta)&\sim K(\Lambda)\delta^3,\qquad
+ K(\Lambda)=\frac{\pi w_0g^2}{3\ln2}.
+\end{align*}
+La optimización sobre \emph{todas} las formas, incluso dependientes de $\delta$, da
+\[
+ \lim_{\delta\downarrow0}\delta^{-3}\sup_{\Lambda}E_R(\Lambda,\delta)
+   =K(\Lambda_{\rm hex})=0.42558940\ldots
+\]
+La forma hexagonal es la única que maximiza el coeficiente, salvo isometría. La forma cuadrada da $0.39811550\ldots$. Se permite el uso colectivo posterior de todas las salidas con cualquier LOCC al usar $E_R$ como techo por entrada independiente.
+
+\textit{Una identidad al umbral.} Escribamos $\kappa=a^2+i\pi\gamma$, $z=a(s+iw)$ y
+\[
+ B_\kappa(z)=\sum_{j\in\ZZ+1/2}(-1)^{j-1/2}e^{-\kappa j^2+jz}.
+\]
+Al ruido uno se verifica exactamente
+\begin{equation}
+ G_{\Xi,1}(w,s)-2G_{\Lambda,1}(w,s)
+   =\frac{\sqrt{2\pi}}{b}e^{-s^2/2}|B_\kappa(z)|^2 .        \label{jac}
+\end{equation}
+Para verlo se suma primero por Poisson en la dirección horizontal. Tras quitar el factor $\sqrt{2\pi}e^{-s^2/2}/b$, el lado izquierdo es la suma sobre $m,k$ de paridades opuestas con término
+\[
+ (-1)^{m+1}\exp[-a^2(m^2+k^2)/2+mas+ik(aw-\pi\gamma m)].
+\]
+Poniendo $j=(m+k)/2$, $l=(m-k)/2$ se recorren independientemente los semienteros; la suma es el cuadrado absoluto de \eqref{jac}. Por el triple producto de Jacobi \cite{jacobi}, $B_\kappa$ tiene ceros simples exactamente en $2\kappa\ZZ+2\pi i\ZZ$. Así la etiqueta de identidad toca la fidelidad $1/2$ precisamente en $\Lambda$. Al variar las cuatro etiquetas hay un único punto de contacto en el toro de síndromes.
+
+\pag{14. Curvatura al umbral y forma óptima}
+Sea $P=G_{\Lambda,\xi}/G_{\Xi,\xi}$ para la etiqueta de identidad. Diferenciar Poisson en la representación de Fourier da, en el origen al ruido uno,
+\[
+ \nabla^2\ln P=-\Id+C_\Lambda+J C_\Lambda J^{\mathsf T}
+             =-(1-\Tr C_\Lambda)\Id ,
+\]
+donde $J$ es la rotación por $\pi/2$ y se usó que una matriz simétrica de orden dos cumple $C+JCJ^{\mathsf T}=(\Tr C)\Id$. Por \eqref{central}, $\partial_\delta\ln P(0;1-\delta)|_{\delta=0}=g$. El cero simple en \eqref{jac} da curvatura estricta, luego $g>0$. Simetría central y Taylor dan para $X=2P-1$ y $\rho^2=s^2+w^2$,
+\[
+ X=g(\delta-\rho^2/2)+O(\delta^2+\delta\rho^2+\rho^4).
+\]
+Las otras etiquetas están por debajo de $1/2$ en el origen, pues la etiqueta central pesa $1/2$ y las tres restantes tienen masa estrictamente positiva. La unicidad del contacto y la compacidad del toro excluyen un éxito lejos de ese punto para $\delta$ pequeño. Reescalar el disco por $\sqrt\delta$ y usar $1-h_2((1+X)/2)=X^2/(2\ln2)+O(X^4)$ da ambas equivalencias del teorema. En cualquier compacto de formas los errores son uniformes por convergencia normal de las series, positividad de $g$ y compacidad. La probabilidad de éxito de orden $\delta$ y el exceso de orden $\delta$ explican la potencia cúbica.
+
+Sea $\tau=\gamma+i t$, $t=a/b$. Por \eqref{jac} y la derivada en cero del mismo triple producto, $|B'_\kappa(0)|=|\eta(\tau)|^3$, con $\eta$ la función de Dedekind. Igualar los coeficientes de $\rho^2$ da
+\[
+ g=\frac{2\sqrt{2\pi}\,a^2}{b\Theta_\Xi(1)}|\eta(\tau)|^6,\qquad
+ K(\Lambda)=\frac{4\pi^2}{3\ln2}\,
+       \frac{\big(\sqrt t\,|\eta(\tau)|^2\big)^6}{\Theta_\Xi(1)} .
+\]
+En área fija, Osgood, Phillips y Sarnak maximizan el determinante del laplaciano del toro plano exactamente en la forma hexagonal. La fórmula de Kronecker para ese determinante da, salvo una constante común, $t|\eta(\tau)|^4$ \cite{ops}. A la misma área, Montgomery minimiza la suma theta gaussiana precisamente en la retícula hexagonal \cite{mont}. Ambas optimizaciones se aplican en el mismo punto y en los sentidos requeridos para el cociente. Esto calcula el máximo de $K$. El control uniforme cuando el aspecto diverge se demuestra en la sección siguiente.
+
+\textit{Una consecuencia operacional.} Usando sólo la mitad del radio límite del disco, por ejemplo, se preparan con frecuencia al menos $c\delta$ pares con $X\ge c'\delta$. Se corrigen e isotropizan y se aplica la destilación de \cite{recup}. Para cualquier forma fija, el rendimiento así construido es $\ge c''\delta^{1+s_{\rm R}}$ por uso. El techo de la sección 13 vale incluso para una geometría elegida a partir de banderas clásicas de entradas previas y destilación conjunta posterior de los pares leídos, siempre que cada nueva entrada óptica use independientemente este instrumento de un modo y un qubit. La preparación, el desplazamiento y la lectura se entienden en el modelo ideal de la sección 7; con envolventes de fibra la etiqueta inicial aleatoria representa un desplazamiento del origen lógico, y al olvidarla sólo se degrada localmente la salida ideal con bandera. Estas afirmaciones no abarcan una codificación arbitraria del oscilador.
+
+\pag{15. Control de retículas muy alargadas}
+Ponemos $T=a^2/2$, $\alpha=e^{-T/\xi}$, $v=e^{-\xi T}$, $z=as/\xi$, $\theta=aw$. Para calcular la contribución de \emph{cualquier} etiqueta basta recorrer un rectángulo fundamental de $\Lambda$, $|s|\le a$, $|w|\le b$, y usar la etiqueta de identidad: dividir este rectángulo en cuatro celdas de síndrome suma las cuatro contribuciones. A lo sumo una puede tener exceso positivo a cada síndrome. La medida de integración en cada celda es $G_{\Xi,\xi}/(2\pi\xi)$.
+
+La diferencia $G_{\Xi,\xi}-2G_{\Lambda,\xi}$, dividida por $\sqrt{2\pi\xi}\,e^{-s^2/(2\xi)}/b$, es la siguiente serie real
+\[
+ H(z,\theta)=\sum_{m+k\ {\rm impar}}(-1)^{m+1}
+       \alpha^{m^2}v^{k^2}\exp[mz+ik(\theta-\pi\gamma m)].
+\]
+Sus cuatro primeros términos suman $2\alpha\cosh z-2v\cos\theta$. Damos las cotas uniformes en el ángulo $|\gamma|\le1/2$, $7/8\le\xi\le1$, para $T$ grande. Si $\delta T\le c_0$ con $c_0>0$ pequeño, $\alpha$ y $v$ son comparables y $|v-\alpha|\le C\delta T\alpha$. En $|z|\le2T/\xi$, el resto tiene valor absoluto a lo sumo $C e^{-cT}(\alpha\cosh z+v)$. En efecto los impares $|m|\ge3$ relativos a $\alpha e^{|z|}$ aportan a lo sumo $\exp[-(|m|-1)^2 T/\xi]$ cada uno, y los pares $|m|\ge2$ van acompañados de $|k|\ge1$ y satisfacen la misma cota relativa con otro factor $v$. Los demás términos tienen $|k|\ge2$ y se suman por una serie gaussiana. Las fases de la cizalla tienen módulo uno.
+
+Para $|z|\ge1$ o $|\theta|\ge1$, $|\theta|\le\pi$, el término principal domina ese resto y es positivo si $c_0$ se toma suficientemente pequeño. En el cuadrado restante los segundos derivados del resto son $\le C\alpha e^{-cT}$ por la misma suma con factores polinomiales. Su gradiente en el origen se anula por simetría central. En el origen $H(0,0)=0$ a $\xi=1$ por \eqref{jac}, y diferenciar en $\xi$ da $|H(0,0)|\le C\delta T\alpha$ mientras $\delta T\le c_0$. Por ello $H(z,\theta)\ge -C\delta T\alpha+c\alpha(z^2+\theta^2)$ en el cuadrado. Para $X>0$ hacen falta $z^2+\theta^2\le C\delta T$. Allí el denominador $G_{\Xi,\xi}$, tras quitar el mismo prefactor, está entre dos constantes positivas por su expansión, y $X\le C\delta T e^{-cT}$. El jacobiano es $\xi/a^2$; la densidad física es $O(1/b)$. La masa útil es $\le C\delta\sqrt T$ y $E_R/\delta^3\le CT^{5/2}e^{-2cT}$.
+
+Si $\delta T>c_0$, el teorema 4 acota todo exceso por el central. La serie en el origen da $X_+\le C e^{-\xi T}$ uniformemente, sin requerir comparabilidad. Como $\delta^{-3}<(T/c_0)^3$, también aquí $E_R/\delta^3\to0$ al crecer $T$. Las formas restantes constituyen un compacto módulo rotaciones y cambios de base. Esto justifica intercambiar el límite y el supremo en el teorema 6. \fin
+
+\textit{Un número fijo de modos.} Para cualquier retícula fija en $n$ modos que entregue un qubit, el mismo recurso con síndrome cumple $E_R=o(\delta^2)$. Al ruido uno cada peso condicional es analítico real, $\le1/2$, y no puede ser idénticamente $1/2$ sobre el toro de $\Lambda$: integrando $G_{\Lambda,1}$ y $G_{\Xi,1}$ sobre ese toro sus integrales están en razón $1:4$. Así los contactos tienen medida cero. La ecuación \eqref{central} da $X_+=O_n(\delta)$ uniformemente en el síndrome. Convergencia dominada concluye, uniformemente también en compactos de formas por subsucesiones. La ley hexagonal prueba mucho más para $n=1$, incluidas las formas que se degeneran.
+
+\pag{15.1. Bloques de tamaño acotado y formas variables}
+\textbf{Proposición.} Para cada $n$ fijo, el entrelazamiento relativo del par lógico con su síndrome público satisface
+\[
+ \sup_{\Lambda\,:\,\dim_{\rm log}=2} E_R(\Lambda,\delta)=o_n(\delta^2)
+ \qquad (\delta\downarrow0).
+\]
+Se admiten todas las formas en $2n$ dimensiones y grados de compresión que diverjan al umbral. En particular, usar bloques independientes de longitud acotada con un sólo qubit lógico por bloque y entregar todas las banderas a una destilación colectiva pierde la escala cuadrática. Esta proposición extiende a las formas no compactas el último argumento de la sección 15.
+
+\textit{Demostración.} Considérese cualquier sucesión de pares $(\Lambda_j,\Xi_j)$ y de márgenes $\delta_j\downarrow0$. Las cuatro clases de $\Lambda_j$ en $\Xi_j$ dan cuatro medidas de conteo $\mu_{r,j}$, normalizadas \emph{todas} por el mismo divisor $\Theta_{\Xi_j}(1)$. Su suma es $\mu_j$. En una bola de radio uno con centro arbitrario, la masa normalizada está acotada por $e^2$: se restan los puntos de un punto fijo en la bola y se cuenta en la bola de radio dos en el origen, donde $e^{-\|v\|^2/2}\ge e^{-2}$. Así, tras extraer una subsucesión, las cuatro medidas tienen límites vagos $\mu_r$, y su suma tiene límite $\mu$. Este argumento incluye clases que escapan al infinito y clases que se funden. El orden elegido para las cuatro clases puede ser cualquiera.
+
+Escribamos $K_t(z)=e^{-\|z\|^2/(2t)}$. Las convoluciones $K_t*\mu_{r,j}$ y sus primeras derivadas en $t$ convergen localmente de manera uniforme para $t$ en un entorno compacto de uno. En efecto se cubre el espacio por cubos de masa uniformemente acotada y las colas gaussianas con cualquier factor polinomial son sumables. En compactos de $z$ complejo las mismas cotas, con un factor dependiente del compacto, dan analiticidad real en $z$. Se tiene $(K_1*\mu)(0)=1$ por la normalización y $K_t*\mu$ es estrictamente positiva en todo punto. En particular convergen, también con su primera derivada en $t$, los cocientes
+\[
+ f_{r,j}(z,t)=\frac{(K_t*\mu_{r,j})(z)}{(K_t*\mu_j)(z)}
+ \ \longrightarrow\ f_r(z,t).
+\]
+Para un desplazamiento físico $z$ las cuatro probabilidades, con posible permutación de nombres, son exactamente esos cocientes. Por el teorema 4, $f_{r,j}(z,1)\le1/2$.
+
+Si $f_r(\cdot,1)$ no es idénticamente $1/2$, es estrictamente menor casi en todo punto. Allí el exceso positivo de esa clase acaba siendo cero. En el caso contrario $K_1*(2\mu_r-\mu)=0$ en todo el espacio. La convolución por una gaussiana es inyectiva sobre estas medidas de crecimiento polinómico: en Fourier su multiplicador no se anula, y al probar contra funciones suaves de soporte compacto se puede dividir por él. Luego $2\mu_r=\mu$ y $f_r(z,t)=1/2$ para \emph{todas} las varianzas. La convergencia de las derivadas y la desigualdad al ruido uno implican que $(2 f_{r,j}(z,1-\delta_j)-1)_+/\delta_j\to0$ también en este caso. Se toma el máximo sobre sólo cuatro clases.
+
+Por \eqref{central}, todos esos cocientes de exceso por $\delta_j$ están acotados por $[(1-\delta_j)^{-n}-1]/\delta_j=O_n(1)$. Bajo el desplazamiento real, la densidad de ruido $1-\delta_j$ está dominada por $(1-\delta_j)^{-n}$ veces la del ruido uno. La fórmula de $E_R$ de dos qubits y la convergencia dominada concluyen en la subsucesión. Toda sucesión admite esta extracción, lo que prueba el supremo uniforme. \fin
+
+\pag{15.2. Qué se ve al medir un modo}
+La primera gráfica muestra una celda de síndrome de la retícula hexagonal, dibujada en coordenadas físicas de posición y momento. Cada desplazamiento, reducido módulo $\Xi$, da un punto de esta celda. Dentro del contorno azul el estado lógico está entrelazado al margen $1/32$. El contorno interior, de color cobre, da la misma condición al margen $1/128$. Al acercarse al umbral se reduce tanto el área aceptable como el entrelazamiento disponible en cada punto de esa área.
+
+\begin{center}
+\includegraphics[width=\linewidth]{lecturas-de-reticula.pdf}
+\end{center}
+
+A la derecha se integra sobre \emph{todos} los resultados del síndrome. Las curvas son los valores del entrelazamiento relativo dividido por $\delta^3$, en bits por modo codificado. Las rectas discontinuas son los respectivos coeficientes $K(\Lambda)$ calculados por las sumas theta al margen cero.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Margen $\delta$ & $\Pr(F>1/2)$ & $E_R$ en bits & $E_R/\delta^3$\\\midrule
+$1/32$  & $0.06181543$ & $1.35012\times 10^{-5}$ & $0.44240729$\\
+$1/128$ & $0.01563183$ & $2.04897\times 10^{-7}$ & $0.42969974$\\
+$1/512$ & $0.00391910$ & $3.17850\times 10^{-9}$ & $0.42661125$\\\bottomrule
+\end{tabular}
+\end{center}
+
+Los datos de la tabla son para la forma hexagonal. Se evaluó la suma gaussiana vertical y su expansión de Fourier horizontal, se ubicó por bisección el contorno $F=1/2$ y se aplicó cuadratura radial al interior en 64 direcciones. Se contrastaron por separado la suma física directa, la identidad \eqref{jac} y las dos fórmulas para $K$. El máximo sobre formas y el exponente cúbico se obtienen analíticamente en las secciones 13 a 15.
+
+En términos físicos, una lectura que devuelve un qubit cada vez pasa por esta pérdida antes de que empiece el protocolo de destilación entre Alicia y Bob. Conservar un registro lógico de dimensión creciente, como en la sección 5, permite aplazar esa reducción.
+
+\pag{16. Extensiones con más de dos receptores}
+El argumento de los bloques cortos tiene una versión para cualquier número fijo de receptores. Para cada entero $k\ge2$ existe $y_k>0$ tal que cada rama LOCC de $I_2(y)$, $0\le y\le y_k$, admite una extensión simétrica con $k$ registros de Bob. Por simetría vale también, separadamente, en el otro sentido. El teorema 1 transfiere esta conclusión a un producto de qubits con $\prod_i(1+x_i)\le1+y_k$. Para $k=2$ la sección 4 da el valor óptimo $y_2=1/2$ por el caso sin filtro.
+
+\textit{Prueba.} Basta considerar el filtro de Bob $B$, y normalizar $E=B^\dagger B$ a traza uno. Sea $S$ el producto del qubit de Alicia y la potencia simétrica $k$ del qubit de Bob. Para un operador hermítico $M$ en $S$, entendido como cero en su complemento, definimos
+\[
+ T_E(M)=\Tr_{B_2\cdots B_k}\big[(\Id_{AB_1}\otimes E^{\otimes(k-1)})M\big].
+\]
+Es sobreyectivo en los hermíticos de $AB_1$. Para cualquier vector unitario $z$ de Bob, $T_E$ envía $P_z^{\otimes k}$ en la parte de Bob a $\langle z|E|z\rangle^{k-1}P_z$, donde $P_z=|z\rangle\langle z|$. Los proyectores con coeficiente positivo generan todos los hermíticos: un polinomio cuadrático que se anule en ese abierto se anula en todas partes. Se tensoriza con cualquier hermítico de Alicia. Por continuidad, compacidad de los $E$ y sobreyectividad incluso en el borde, existen inversas derechas con norma acotada por una constante de $k$.
+
+La extensión separable sin filtro $\Omega_*=\int P_{\bar z}\otimes P_z^{\otimes k}\,dz$ es definida positiva en $S$, usando la probabilidad invariante. En efecto las coordenadas de $\bar z\otimes z^{\otimes k}$ son, salvo normalización, los monomios de bidegrado $(k,1)$ y son linealmente independientes como polinomios en las variables complejas y sus conjugadas. La homogeneidad permite probar la afirmación en la esfera. Para $q=\langle z|E|z\rangle$ la extensión separable ya filtrada es
+\[
+ \Omega_B=\int P_{\bar z}\otimes(BP_zB^\dagger)^{\otimes k}/q^{k-1}\,dz .
+\]
+Se usa cero a $q=0$; la traza del integrando es $q$ y la integral existe. Su primera marginal es el filtrado de $I_2(0)$. Como $q\le1$, $\Omega_B\succeq W\Omega_*W^\dagger$ con $W=\Id\otimes B^{\otimes k}$.
+
+Ahora tomamos una preimagen $M_E$ de $I_2(y)-I_2(0)$ por $T_E$, de norma $\le C_k y$. La corrección $WM_EW^\dagger$ tiene la marginal requerida por la definición de $T_E$. Para $y$ menor que el mínimo autovalor de $\Omega_*$ dividido por $C_k$, su suma con $\Omega_B$ sigue siendo positiva y simétrica. Normalizando la rama se obtiene la extensión deseada. Filtros de Alicia, isometrías y mezclas se tratan como en el teorema 2. \fin
+
+\pag{17. Qué puede aportar una memoria compartida}
+\textbf{Catalizador puro con devolución exacta.} En dimensiones finitas, supongamos que un protocolo LOCC de finitas rondas, incluidos todos los fallos, devuelve exactamente un catalizador puro $|\chi\rangle$ sobre una entrada de rango completo. Entonces el instrumento efectivo sobre la entrada ordinaria se puede ejecutar mediante LOCC sin el catalizador. El enunciado se aplica a cada bloque de la familia finita del teorema 3, cuyas probabilidades de Bell son todas positivas. Se trata aquí de igualdad exacta del instrumento; para tasas y catalizadores correlacionados véase \cite{ao}.
+
+\textit{Prueba.} La aplicación completamente positiva que mide el complemento de $\chi$ en la salida tiene probabilidad cero en una entrada fiel y por tanto en cualquier entrada, rama por rama. Refinemos los instrumentos locales en Kraus individuales, conservando los entornos si se precisa. Para toda entrada pura producto la salida de cada hoja con peso positivo es pura y contiene el factor $\chi$. Su rango de Schmidt no supera el de $\chi$, de modo que el resto de la hoja es producto. La entropía de entrelazamiento inicial y la de todas esas hojas valen $S(\chi_A)$. En cada nodo alcanzable hay igualdad en la monotonía media de la entropía, ya que cada hoja desciende de ese nodo y la media inicial ya es el mínimo necesario. Por la concavidad estricta, en una medición local las reducidas de la parte opuesta coinciden, condicionadas al resultado de peso positivo. Esto se aplica a toda entrada producto.
+
+En el primer paso de Alicia sea $K$ el Kraus, restringido al soporte de Schmidt, y $K_a v=K(a\otimes v)$. La igualdad de la reducida de Bob, usando que los coeficientes de Schmidt son positivos en el soporte, da $K_a^\dagger K_a=c(a)\Id$ para todo $a$; también cuando la rama tiene peso cero. Polarización en $a$ implica $K^\dagger K=M\otimes\Id$. Por descomposición polar se puede ejecutar el filtro local $\sqrt M$ sobre los datos y trasladar la isometría posterior a la descripción de los Kraus que siguen. Sus efectos forman una medición completa en el soporte alcanzable. Tras ese paso, cualquier vector en el rango de $\sqrt M$ es alcanzable, salvo un escalar. La misma inducción para nodos de Bob y Alicia realiza por LOCC ordinaria todos los filtros y sus probabilidades. Al final sólo quedan isometrías locales de los datos y los respectivos soportes de $\chi$. Para cada entrada producto alcanzable su salida, al trazar el catalizador, es pura producto; su marginal local depende sólo del dato local y de la marginal local de $\chi$. Sustituir $\chi$ por las dos marginales independientes en estas isometrías finales reproduce por tanto el mismo producto. Por linealidad sobre los proyectores producto se reproduce el instrumento entero. \fin
+
+\textbf{Una prueba suficiente que admite memoria mixta.} Sea un paso LOCC que consume $N$ entradas y devuelve una memoria finita con marginal estacionaria $\mu$. Supongamos que da, además, un par de fidelidad marginal $f$; puede haber correlaciones con la memoria. Entonces la tasa ordinaria es al menos $[1-h_2(f)-(1-f)\log_2 3]_+/N$ cuando $f\ge1/2$, para una fuente que ya tiene tasa positiva al ruido fijo. Se prepara una aproximación arbitraria de $\mu$ destilando primero suficientes pares y por teleportación. Se reutiliza durante $m$ pasos y se ejecutan muchas copias independientes de toda la cadena. A cada posición fija las copias son independientes y se aplica \emph{hashing} después de isotropizar. Para $m$ fijo, la suma de los $m$ errores tiende a cero y controla el error conjunto del blanco puro. Para preparar muchas memorias se destilan con error conjunto que tiende a cero, a un coste finito por cadena. Al crecer $m$ el coste por paso se anula. Esta prueba también funciona con un paso que devuelve banderas y rendimiento medio de \emph{hashing} positivo. En particular bastaría exhibir una memoria estacionaria de estas características con $f=0.9$ y $N=O(\delta^{-2})$ uniformemente.
+
+\pag{17.1. Intento con un solo par de memoria}
+Consideremos una realización concreta de la memoria estacionaria. Se retiene un par diagonal en Bell, se incorpora un nuevo $I_2(x)$ y se compara bilateralmente una paridad de Pauli que actúa en ambos pares. Se descarta el par usado en la lectura y se conserva el lógico resultante, con su síndrome y cualquier corrección de Clifford bilateral que permute etiquetas de Bell. Se permite elegir los ejes y la siguiente operación según toda la historia, esperar tanto como se quiera, reiniciar con entradas crudas y detenerse en cualquier historia. El estado inicial de la memoria es un par crudo o un Bell-diagonal separable.
+
+\textbf{Proposición.} En todas las ramas con probabilidad positiva, sea cual sea su longitud, la fidelidad máxima de Bell de la memoria satisface
+\[
+            2F_{\max}-1\ \le\ U(x)=\frac{3x}{1+2x},\qquad 0\le x<1 .
+\]
+Así, para $x<4/7$, esta estrategia no puede dar una salida al $90\,\%$ ni siquiera con probabilidad arbitrariamente pequeña. Un recurso compartido inicial de fidelidad superior queda fuera de la hipótesis; si el procedimiento parte de uno, la misma fórmula de un paso controla su relajación.
+
+\textit{Demostración.} Las masas crudas son $A=(1+x)/2$ y tres copias de $e=(1-x)/6$. Una paridad en ambos pares clasifica sus etiquetas mediante dos caracteres binarios; corregir sólo permuta la etiqueta del par lógico. Condicionadas las diferencias, quedan ocho combinaciones originales, dos por etiqueta lógica. Las dos combinaciones de cada etiqueta se intercambian por el Pauli medido, de modo que corresponden a masas de la memoria $a,b$ en una misma clase de su carácter y a las dos masas crudas correspondientes. Las otras combinaciones del mismo síndrome emparejan la otra clase de memoria con la otra clase cruda. Si los dos pesos crudos de una etiqueta son $e,e$, su contribución es $e(a+b)$ y el peso de su clase en el síndrome es al menos $2e(a+b)$, de modo que su fidelidad no puede exceder $1/2$.
+
+En el caso restante, escribamos $a$ para la masa de la memoria que se empareja con $A$ y $b$ para la que se empareja con $e$. La probabilidad del síndrome y la de esa etiqueta sin normalizar son
+\[
+ p=(A+e)(a+b)+2e(1-a-b),\qquad pF=Aa+eb .
+\]
+Entonces $2F-1=[2a-1+x(1+a-3b)]/(3p)$. Cuando el numerador es positivo, poner $b=0$ sólo aumenta el cociente. Escribiendo $m=2a-1$, la cota queda
+\[
+ H_x(m)=\frac{(2+x)m+3x}{3+(1+2x)m}.
+\]
+Es creciente en $m\in[-1,1]$ para $0\le x<1$, pues el numerador de su derivada es $6(1-x^2)$. Su punto fijo no negativo es $U(x)$: tras multiplicar el denominador la diferencia factoriza como $(1+m)((1+2x)m-3x)$. Si todas las masas de la memoria tienen exceso a lo sumo $U(x)$, también lo tienen todas las de la salida. El exceso crudo $x$ no supera $U(x)$ y una entrada separable tiene exceso no positivo. La inducción se hace historia por historia, por lo que permite todas las decisiones declaradas. Si se mide sólo el par nuevo o sólo el retenido, el par independiente que queda, tras corregir etiquetas, también respeta la cota. \fin
+
+La reducción a una sola variable mantiene el peso real de cada resultado. En particular, elegir el mejor de muchos intentos de esta misma forma conserva el techo. Una estrategia que prepara dos memorias con errores de tipos distintos y después las combina ya puede usar una entrada auxiliar distinta de $I_2(x)$; la desigualdad anterior explica exactamente dónde deja de aplicarse.
+
+\pag{17.2. Memoria con sondas preparadas por LOCC arbitraria}
+La obstrucción se extiende a sondas anisótropas. Cada sonda fresca es un par diagonal en Bell, independiente de la memoria al condicionar la historia clásica. Si su exceso positivo es $v$ y la menor masa de Bell es $d$, definamos $u=v/(v+2d)$ para una sonda entrelazada y $u=0$ para una separable. En cada comparación el exceso de la salida está acotado por el máximo entre el de la memoria y $u$.
+
+Para probarlo, trasladamos la etiqueta dominante de la sonda a cero. Sus restantes masas son $b_1,b_2,b_3$ y su estado se descompone con pesos $v$ y $2b_i$ en el Bell perfecto y en los tres puntos medios $\tfrac12(\Phi_0+\Phi_i)$. Si $g$ es la parte de la paridad que se mide sobre la sonda, el punto medio con $i=g$ tiene signo de sonda determinista. En un síndrome de probabilidad $q$ para el Bell perfecto, tiene la misma probabilidad $q$. Proyecta la memoria en una clase de dos errores; los dos valores equiprobables de la fase de la sonda dan pares de etiquetas lógicas equiprobables, por lo que la salida de esa componente es separable. Para cada $i\ne g$, ambas clases de sonda son equiprobables y cada signo tiene probabilidad $1/2$ independientemente de la memoria. Fijado el signo hay una única etiqueta de sonda por etiqueta de memoria. La correspondencia a las cuatro etiquetas lógicas es biyectiva: dos errores de memoria que difirieran por el Pauli medido en ella tienen el mismo signo y reciben la misma etiqueta de sonda, no dos etiquetas que difieran por $g$. Así la componente sólo permuta los pesos de la memoria.
+
+Escribiendo $X$ para el exceso positivo de la memoria, $X'$ para el de la salida y $w=\sum_{i\ne g}b_i$, la convexidad del exceso da
+\[
+ p=(v+2b_g)q+w,\qquad pX'\le vq+wX .
+\]
+Por tanto $X'\le\max\{X,v/(v+2b_g)\}$. Para una sonda separable cualquiera se mezclan puntos medios entre dos etiquetas de Bell. Según que su diferencia sea $g$ o no, devuelven un par separable o una permutación de la memoria, y tampoco aumentan $X$. La prueba vale con postselección adaptativa, etiquetas públicas y duraciones arbitrarias.
+
+Supongamos que cada sonda puede prepararse mediante \emph{cualquier} instrumento LOCC sobre un bloque nuevo de a lo sumo $k$ entradas crudas $I_2(x)$, con elección libre de rama y de marco de desfasado en Bell. El teorema 1 de \cite{recup} demuestra en toda rama entrelazada $1+v/(2d)\le[(1+2x)/(1-x)]^k$. Así, después de cualquier número de sondas y desde una memoria separable o preparada del mismo modo,
+\[
+ 2F_{\max}-1\ \le\
+ 1-\left(\frac{1-x}{1+2x}\right)^k .
+\]
+Para llegar al $90\,\%$ al menos un bloque de sonda debe tener
+$k\ge\ln5/\ln[(1+2x)/(1-x)]\sim\ln5/(3x)$. Incluso un número ilimitado de sondas preparadas en bloques de tamaño $o(1/x)$ no alcanza fidelidad fija superior a $1/2$ en este esquema. Para $k=1$ se recupera $U(x)$. Si se parte de una memoria más fuerte que las sondas crudas, la fórmula de la sección 17.1 da además
+\[
+ \frac{H_x(m)-U}{H_x(m)+1}
+ =\frac{2(1-x)}{3(1+x)}\,\frac{m-U}{m+1}
+ \quad(U=U(x)).
+\]
+Tras cada comparación cruda la posible ventaja por encima de $U$ se contrae en esa coordenada; no financia una frecuencia positiva sostenida de salidas más fuertes. Estos límites son sobre el par retenido. Una memoria cuántica con varios pares interactuando o una operación bilateral más general no obedece necesariamente la regla de dos clases usada aquí.
+
+\pag{17.3. El peso necesario de las sondas que ayudan}
+La desigualdad anterior permite contar la probabilidad de éxito de la memoria aunque se detenga en tiempos aleatorios. Sea $P$ una función convexa y no decreciente en $[0,1]$. Con $v,b_g,w$ como en la sección 17.2 y $u_g=v/(v+2b_g)$, una comparación con sonda entrelazada obedece
+\[
+ \sum_{s}p_s P(X'_s)
+ \ \le\ (1-v-2b_g)P(X)+(v+2b_g)P(u_g).
+\]
+En efecto, la cota de $X'_s$ es la combinación convexa de $X,u_g$ con pesos $w/p_s$ y $(v+2b_g)q_s/p_s$. Aquí $q_s$ es la probabilidad del síndrome para la componente perfecta. Después de multiplicar por $p_s$ y sumar se usa $\sum_s q_s=1$ y $2w=1-v-2b_g$. Para una sonda separable se puede sustituir el lado derecho por $P(X)$. El balance se cumple condicionalmente a cualquier historia anterior.
+
+En particular, tomemos $P(X)=(X-z)_+$ con $0<z<2f-1$. Sea $p_f$ la probabilidad de que un protocolo de duración arbitraria anuncie un par de fidelidad al menos $f>1/2$. Entonces
+\[
+  p_f(2f-1-z)
+   \ \le\ (X_0-z)_+
+       +\E\sum_{i\le T}\big[(1-z)v_i-2z d_i\big]_+ ,
+\]
+donde $T$ es el número de comparaciones y $d_i$ la menor masa de Bell real de la sonda $i$. La esperanza incluye la preparación y selección de las sondas y todas las ramas de fracaso. Para probarlo, se aplica el balance a cada paso activo hasta una fecha finita, se mantiene en el registro el valor de las ramas que ya se detuvieron y se suma por telescopado. Una memoria descartada puede reiniciarse separable con potencial cero. Se hace tender la fecha a infinito por convergencia monótona para el coste y para el evento de éxito ya anunciado. Cuando una sonda separable tiene $v_i=0$ su coste en la suma es cero.
+
+Si se entregan varios pares y se reinicia la memoria después de cada entrega, el lado izquierdo puede reemplazarse por $(2f-1-z)$ por el número \emph{esperado} de entregas al nivel $f$, contabilizando el potencial que sale en cada entrega. Para memorias iniciales separables el ensayo al $90\,\%$ con $z=1/2$ exige así al menos $0.3p_{0.9}$ de suma esperada de $(v_i/2-d_i)_+$. En particular anunciar una sonda excepcional de exceso diminuto tiene un peso proporcional a ese exceso. Elegir otras sondas en función de la historia no elude esta cuenta.
+
+Con $P(X)=X^2$, el aporte adicional por comparación es a lo sumo $v_i^2/(v_i+2b_g)$ y queda además el factor contractivo $1-v_i-2b_g$ delante del valor anterior. Estas cotas explican qué recursos debe suministrar una preparación de sondas para intentar el criterio estacionario de la sección 17. No se ha supuesto que las partes puedan elegir sin coste qué preparación tiene éxito.
+
+\pag{18. Qué falta para la cota cuadrática}
+El teorema 3 convierte la pregunta original en una sucesión explícita de distribuciones producto de errores de Weyl, conservando la posibilidad de operar sobre registros cuánticos grandes. Con $d_j=2^{12j}+1$, hay que obtener al menos $c4^{-j}$ pares por copia de $\tau_{d_j,1-2^{-j}}$, para todo $j$ grande. La continuidad y la comparación de márgenes en \eqref{red} justifican que ese objetivo equivale al original. Como forma concreta de certificar una tasa positiva en cualquier $j$, basta un instrumento sobre $N$ copias que produzca, contando todos los resultados, suficientes bits de \emph{hashing} al repetir el bloque. Para obtener una tasa comparable a $4^{-j}$, su rendimiento por bloque debe ser al menos $cN4^{-j}$.
+
+El cálculo de las secciones 13 a 15 descarta una forma de reducir esa memoria: leer el síndrome y guardar sólo un qubit por cada modo independiente pierde un factor de orden $\delta$ incluso para la mejor geometría de retícula. Un intento con un registro grande puede, en cambio, leer algunos generadores, conservar los demás y elegir la siguiente medición usando los mensajes. Las secciones 10 y 11 muestran que los grupos terminales de una lista subexponencial prefijada, a baja dimensión lógica por modo, tampoco conservan suficiente recurso en una retícula aleatoria típica. Una posibilidad aún abierta es una lectura interactiva que conserva y combina registros cuánticos extensos, o una geometría diseñada para ese propósito.
+
+Una segunda formulación concreta es la de la sección 17. Para un paso con memoria ya especificado, la condición de estacionariedad $\mathcal T(\mu)=\mu$ es lineal y la fidelidad marginal de Bell también lo es. Puede intentarse construir directamente el instrumento LOCC y una $\mu$ positiva que satisfagan estas condiciones. La dimensión de la memoria puede depender de $\delta$; crearla tiene coste amortizable porque se toma primero el límite de repeticiones a ruido fijo. Falta construir ese instrumento con rendimiento suficiente. Las secciones 17.1 y 17.2 prueban que guardar un único par y actualizarlo por paridades con sondas de tamaño $o(1/x)$ no alcanza fidelidad fija superior a $1/2$, incluso al permitir un número ilimitado de actualizaciones.
+
+\textbf{Estado de la demostración.} El exponente inferior uniforme obtenido en el cuaderno sigue siendo $s_{\rm R}=3.66248373\ldots$. El dos sigue siendo el exponente de la cota superior publicada. Los resultados de conversión exacta, retículas y memoria anteriores dejan entre ambas cotas la cuestión bajo LOCC general. Los coeficientes numéricos de la sección 13 corresponden a una medida superior del recurso de un código especificado. Para pares de Bell ruidosos de soporte pleno, el preprint de Barber y Pirandola \cite{rains} obtiene además una desigualdad estricta respecto del techo de Rains a ruido fijo, incluso bajo asistencia PPT. Eso deja por determinar el exponente LOCC del canal óptico.
+
+\textit{Expediente de verificación.} El verificador racional comprueba las mezclas de subconjuntos, sus momentos y el criterio de extensión en el extremo de dos receptores. Además enumera 23\,787 ramas de memoria y sonda mediante el cociente de etiquetas de Pauli. Un segundo programa construye operadores en el espacio de Hilbert y contrasta independientemente las sumas de retícula, el cuadrado de Jacobi, la forma óptima y las integrales de aceptación. Lean verifica identidades escalares identificadas en la guía de reproducción. Las demostraciones ópticas, los promedios de retículas, las cotas uniformes y la caracterización por LOCC están escritas en este manuscrito.
+
+\clearpage\small
+\begin{thebibliography}{29}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi. \emph{Fundamental limits of repeaterless quantum communications}. \href{https://arxiv.org/abs/1510.08863}{arXiv:1510.08863}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti. \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. \href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\bibitem{ppt} M. Barber y S. Pirandola. \emph{PPT-assisted capacities of bosonic Gaussian channels}. \href{https://arxiv.org/abs/2610.26783}{arXiv:2610.26783}.
+\bibitem{recup} M. A. Ponce Martínez. \emph{Supresión de errores de Bell y recuperación de paridades}. Cuaderno privado, secciones 7 a 9, 2026.
+\bibitem{vidal} G. Vidal y R. F. Werner. \emph{Computable measure of entanglement}. \href{https://arxiv.org/abs/quant-ph/0102117}{arXiv:quant-ph/0102117}.
+\bibitem{terhal} B. M. Terhal y P. Horodecki. \emph{Schmidt number for density matrices}. \href{https://arxiv.org/abs/quant-ph/9911117}{arXiv:quant-ph/9911117}.
+\bibitem{yue} Q. Yue y E. Chitambar. \emph{The zero-error entanglement cost is highly non-additive}. \href{https://arxiv.org/abs/1808.10516}{arXiv:1808.10516}.
+\bibitem{fang} K. Fang. \emph{Entanglement cost of quantum depolarization}. \href{https://arxiv.org/abs/2610.00187}{arXiv:2610.00187}.
+\bibitem{liang} Y.-C. Liang, Ll. Masanes y A. C. Doherty. \emph{Convertibility between two-qubit states using stochastic local quantum operations assisted by classical communication}. \href{https://doi.org/10.1103/PhysRevA.77.012332}{Phys. Rev. A 77, 012332}.
+\bibitem{jv} P. D. Johnson y L. Viola. \emph{Compatible quantum correlations: on extension problems for Werner and isotropic states}. \href{https://arxiv.org/abs/1305.1342}{arXiv:1305.1342}.
+\bibitem{chen} J. Chen, Z. Ji, D. Kribs, N. Lütkenhaus y B. Zeng. \emph{Symmetric extension of two-qubit states}. \href{https://arxiv.org/abs/1310.3530}{arXiv:1310.3530}.
+\bibitem{decod} M. A. Ponce Martínez. \emph{Destilación anunciada y mediciones colectivas cerca del umbral gaussiano}. Cuaderno privado, secciones 1 y 2, 2026.
+\bibitem{gkp} D. Gottesman, A. Kitaev y J. Preskill. \emph{Encoding a qubit in an oscillator}. \href{https://arxiv.org/abs/quant-ph/0008040}{arXiv:quant-ph/0008040}.
+\bibitem{conrad} J. Conrad, J. Eisert y F. Arzani. \emph{Gottesman-Kitaev-Preskill codes: a lattice perspective}. \href{https://arxiv.org/abs/2109.14645}{arXiv:2109.14645}.
+\bibitem{dw} I. Devetak y A. Winter. \emph{Distillation of secret key and entanglement from quantum states}. \href{https://arxiv.org/abs/quant-ph/0306078}{arXiv:quant-ph/0306078}.
+\bibitem{perm} M. A. Ponce Martínez. \emph{Permutaciones de copias y capacidad cuántica cerca del umbral gaussiano}. Cuaderno privado, sección 1, 2026.
+\bibitem{finita} M. A. Ponce Martínez. \emph{Reducción finita de la capacidad bidireccional}. Cuaderno privado, secciones 2 y 3, 2026.
+\bibitem{schmitt} L. Schmitt y D. Sutter. \emph{Distillable entanglement is continuous}. \href{https://arxiv.org/abs/2610.35722}{arXiv:2610.35722}, teorema 1.2.
+\bibitem{regev} O. Regev y N. Stephens-Davidowitz. \emph{An inequality for Gaussians on lattices}. \href{https://arxiv.org/abs/1502.04796}{arXiv:1502.04796}, teorema 2.1.
+\bibitem{harrington} J. Harrington y J. Preskill. \emph{Achievable rates for the Gaussian quantum channel}. \href{https://arxiv.org/abs/quant-ph/0105058}{arXiv:quant-ph/0105058}.
+\bibitem{kelmer} D. Kelmer y S. Yu. \emph{The second moment of the Siegel transform in the space of symplectic lattices}. \href{https://arxiv.org/abs/1802.09645}{arXiv:1802.09645}, teorema 1.
+\bibitem{sind} M. A. Ponce Martínez. \emph{Síndromes, fidelidad óptima y la ventana crítica de destilación}. Cuaderno privado, secciones 2 y 3, 2026.
+\bibitem{vedral} V. Vedral y M. B. Plenio. \emph{Entanglement measures and purification procedures}. \href{https://arxiv.org/abs/quant-ph/9707035}{arXiv:quant-ph/9707035}.
+\bibitem{jacobi} NIST Digital Library of Mathematical Functions. Funciones theta, \href{https://dlmf.nist.gov/20.5}{sección 20.5, productos de Jacobi}.
+\bibitem{ops} B. Osgood, R. Phillips y P. Sarnak. \emph{Extremals of determinants of Laplacians}. \href{https://doi.org/10.1016/0022-1236(88)90070-5}{J. Funct. Anal. 80, 148--211 (1988)}.
+\bibitem{mont} H. L. Montgomery. \emph{Minimal theta functions}. \href{https://doi.org/10.1017/S0017089500007047}{Glasgow Math. J. 30, 75--85 (1988)}.
+\bibitem{ao} J. Ao, A. Philip y A. Streltsov. \emph{Equivalence of correlated catalytic and marginal asymptotic transformations in quantum resource theories}. \href{https://arxiv.org/abs/2611.06573}{arXiv:2611.06573}.
+\bibitem{rains} M. Barber y S. Pirandola. \emph{When does a noisy Bell pair attain the Rains bound?} \href{https://arxiv.org/abs/2611.33317}{arXiv:2611.33317}.
+\end{thebibliography}
+\end{document}

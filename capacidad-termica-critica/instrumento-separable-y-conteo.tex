@@ -1,0 +1,235 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.79in,bottom=.80in,left=.92in,right=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,hypertexnames=false,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\hypersetup{pdftitle={Destilación cuadrática con operaciones separables y pérdida por conteo},pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{mar}Capacidad cuántica bidireccional}\rhead{\small Cuaderno de investigación}\cfoot{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4.6pt}
+\newcommand{\pag}[1]{\clearpage\section*{\color{mar}#1}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\I}{\mathbb I}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\Bin}{\operatorname{Bin}}\newcommand{\SEP}{\mathrm{SEP}}\newcommand{\CC}{\mathrm{LOCC}}
+\newcommand{\Ncdf}{\Phi_{\mathrm N}}\newcommand{\fin}{\hfill$\square$}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Destilación cuadrática con operaciones separables\\[3pt] y pérdida de entrelazamiento al contar}\\[9pt]
+Cuaderno de investigación de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[2pt]
+29 de noviembre de 2026
+\end{center}
+\textbf{Problema.} Alicia y Bob disponen del canal gaussiano de ruido aditivo $\mathcal Z_{1-\delta}$, inicialmente sin entrelazamiento compartido. Pueden operar en sus propios laboratorios, guardar sistemas cuánticos y enviarse mensajes clásicos en ambos sentidos. Se pregunta si $Q_2(\mathcal Z_{1-\delta})\ge c\delta^2$ con una constante común a todos los márgenes $\delta>0$ suficientemente pequeños. Primero se toman muchos usos independientes a ruido fijo. Sigue pendiente una demostración en esta clase (LOCC).
+
+\textbf{Resultado.} Construimos un instrumento separable completo, en el sentido de operadores de Kraus producto de Rains \cite{rains}. A cada bloque de $m^2$ pares ruidosos de qubits con fidelidad $(1+3/m)/2$ le asigna una bandera. En el éxito retiene un par cuya fidelidad tiende a $0.90460255$. La probabilidad de éxito tiende a $0.07729138$. Incluyendo los bloques descartados, la preparación óptica y la destilación final se obtiene
+\[
+ \liminf_{\delta\downarrow0}
+ \frac{Q_{\SEP}(\mathcal Z_{1-\delta})}{\delta^2}
+ \ \ge\ 0.00012549 .
+\]
+La cota se refiere a permitir instrumentos separables entre los usos. La capacidad PPT del teorema 3 de Barber y Pirandola da una cota superior de orden cuadrático en esta clase \cite{barber}.
+
+\textbf{Consecuencia para los laboratorios.} La probabilidad de la bandera admite una medición LOCC para cualquier entrada. Sin embargo, si se obtiene primero el conteo exacto de una comparación local concreta, el estado cuántico posterior, condicionado al número leído, resulta independiente del ruido para toda implementación separable de ese conteo. Permitir memorias cuánticas arbitrarias y mensajes posteriores conserva esta conclusión. El teorema 3 cuantifica la pérdida al revelar un intervalo de conteos.
+
+\textbf{Notación.} $\Phi_D$ es el proyector sobre $D^{-1/2}\sum_{i=1}^D|i,i\rangle$, $h_2$ es la entropía binaria en bits, $\Ncdf$ la distribución normal estándar y $\Gamma$ la transposición en Bob. Un instrumento es una familia de mapas completamente positivos cuya suma preserva la traza. Cada rama SEP tiene una descomposición en operadores $A_j\otimes B_j$, incluido el fracaso. LOCC exige además que dos laboratorios puedan ejecutar las ramas con mensajes clásicos \cite{locc}.
+
+\pag{1. La señal que entrega un bloque de qubits}
+Escribamos $\Phi=\Phi_2$ y
+\[
+ \rho_x=\tfrac{1+x}{2}\Phi+\tfrac{1-x}{6}(\I-\Phi),
+ \qquad \rho_x=(1-x)\rho_0+x\Phi .
+\]
+El estado $\rho_0$ es separable por isotropización del producto $|00\rangle$. Para una rama exitosa denotemos por $P$ su probabilidad, por $F$ la fidelidad de su salida con $\Phi$ y por $W=P(2F-1)$ su exceso ponderado. Tanto $P$ como $W$ son lineales en la entrada sin normalizar.
+
+En un subconjunto $T$ de $t\ge2$ posiciones, $D=2^t$, Alicia y Bob isotropizan en dimensión $D$ por azar bilateral conjugado. Cada uno proyecta sobre la misma partición de su espacio local en bloques ortogonales de dimensión dos. Si coinciden las etiquetas, identifican el bloque con un qubit y pueden isotropizar la salida. Es una operación LOCC ordinaria. Si $h=\Tr(\Phi_D\omega_T)$, su probabilidad y exceso son
+\begin{equation}
+ p_t=h+(1-h)\frac{2D-1}{D^2-1},\qquad
+ w_t=\frac{Dh-1}{D-1}.                                      \tag{1}
+\end{equation}
+El proyector de coincidencia tiene traza $2D$. El de Bell lógico, sumado sobre las etiquetas coincidentes, tiene traza $D/2$. Ambos valen uno sobre $\Phi_D$. Evaluarlos sobre la mezcla isotrópica da (1).
+
+Multipliquemos el mapa de éxito por $a_t=(D^2-1)/(D-2)$. Es aún un mapa completamente positivo con Kraus producto. Al construir el instrumento completo se controlará su traza. El efecto y el exceso pasan a ser
+\begin{equation}
+ c_t\I+D\Phi_D,\qquad
+ a_tw_t=\frac{D+1}{D-2}(Dh-1),\qquad
+ c_t=\frac{2D-1}{D-2}\le c=\tfrac72.                        \tag{2}
+\end{equation}
+Añadamos un mapa que prepara $\rho_0$ con efecto $(c-c_t)\I$. La preparación tiene exceso cero. Para $t=1$ se prepara $\rho_0$ con efecto $(c-1)\I+3M$, donde $M=(\I+2\Phi)/3$ es el efecto separable de coincidencia descrito más adelante. Para $t=0$ se usa $(c+1)\I$ con la misma preparación. En todos los tamaños el efecto total activo es $c\I+2^t\Phi_T$, con $\Phi_T=\bigotimes_{i\in T}\Phi_i$ y $\Phi_\varnothing=1$. Sólo la parte de (2) puede entregar exceso positivo.
+
+En la fuente producto, $Dh=(1+x)^t$. Para $t$ de orden $1/x$, este factor ya se distingue de uno por una cantidad fija. El coste físico al ejecutar sólo (1) es grande. Por ejemplo, a $x=3/m$ y $t=m$, $p_t\sim(2+e^3)2^{-m}$. La cuestión es cómo completar todos los efectos de (2) a la vez.
+
+\pag{2. Un instrumento separable que incluye el fracaso}
+Fijemos un entero $m\ge4$ y pongamos
+\[
+ n=m^2,\quad p=1/m,\quad r=(1-2p)/(1-p),\quad
+ L=\lceil n/3-m\rceil,\quad K=24 .
+\]
+En una posición espectadora se elige un eje de Pauli común, de manera uniforme, y se comparan las lecturas locales con la conjugación de base apropiada. La coincidencia tiene efecto $M=(\I+2\Phi)/3$ y la discrepancia $J=\I-M=2(\I-\Phi)/3$. Se marca cada discrepancia con probabilidad $r$. En $T^c$ se exige que las marcas sumen al menos $L$. Este filtro es LOCC. Para el conjunto activo, asignemos a cada $T$ el peso $p^{|T|}(1-p)^{n-|T|}$. Sumemos el producto del mapa de (2), con las preparaciones adicionales, y el filtro espectador, con dichos pesos. Denotemos por $E$ su efecto antes de dividir por $K$.
+
+\textbf{Lema 1.} Sea $G_y$ el producto tensorial de los efectos $M,J$ de todas las posiciones, donde $y$ especifica las discrepancias. Si $d=|y|$, entonces
+\begin{align}
+ E&=\sum_y e_n(|y|)G_y, \nonumber\\
+ e_n(d)&=c\,\PP\{\Bin(d,1-2p)\ge L\}
+ +(1+p)^{n-d}(1-2p)^d{\bf1}_{d\ge L},\quad 0\le e_n(d)<24. \tag{3}
+\end{align}
+\textit{Demostración.} En la base de efectos $M,J$, $\I=M+J$ y $\Phi=M-J/2$. En la parte $c\I$, una discrepancia aporta una marca con probabilidad $(1-p)r=1-2p$. En la parte $2^t\Phi_T$, una coincidencia da $1-p+2p=1+p$. En una discrepancia, el polinomio que cuenta las marcas mediante la variable $z$ es
+\[
+ (1-p)(1-r+rz)-p=(1-2p)z .
+\]
+El producto sobre posiciones y la suma de los coeficientes de grado al menos $L$ dan (3). Para $d\ge L$, el segundo término está acotado por $\exp[p(n-3d)]\le e^3$. Por tanto $e_n(d)\le 7/2+e^3<24$. \fin
+
+Cada sumando del mapa de éxito es separable. Como $\sum_yG_y=\I$, el efecto complementario $K\I-E=\sum_y(K-e_n(|y|))G_y$ es separable positivo. Medir ese efecto y preparar una bandera de fracaso en un estado producto define un mapa separable. En dimensiones finitas una descomposición de un efecto como suma de productos positivos proporciona Kraus producto para esa preparación, descomponiendo espectralmente los factores. Dividimos ambas ramas por $K$ y obtenemos un instrumento que preserva la traza para \emph{cualquier} entrada. Las isotropizaciones pueden expresarse con mezclas finitas por convexidad en dimensión finita.
+
+La distribución clásica de éxito y fracaso se obtiene también en LOCC midiendo todos los $G_y$ y aceptando con probabilidad $e_n(d)/K$. El comportamiento del qubit de salida exige especificar el instrumento cuántico.
+
+\pag{3. Probabilidad y fidelidad en la ventana crítica}
+\textbf{Teorema 1.} Para $x=3/m$, el instrumento de la sección 2 satisface
+\begin{equation}
+ P_m\longrightarrow P_*=\frac{\Ncdf(-\sqrt2)(c+e^3)}{24},
+ \qquad
+ F_m\longrightarrow F_*=\frac12\left(1+\frac{e^3-1}{c+e^3}\right). \tag{4}
+\end{equation}
+\textit{Demostración.} Para $t$ posiciones activas escribamos
+$b_t=\PP\{\Bin(n-t,r(1-x)/3)\ge L\}$. El número $t$ se distribuye como $\Bin(n,p)$ en la suma de mapas. Para $v>0$ se tiene
+\[
+ A(v)=\E[b_t v^t]=(1-p+pv)^n
+ \PP\!\left\{\Bin\left(n,\frac{s}{1-p+pv}\right)\ge L\right\},
+ \qquad s=(1-2p)(1-x)/3 .
+\]
+En cada posición las posibilidades son activa, espectadora marcada o espectadora sin marca. Ponderar la primera por $v$ prueba la identidad. Por (2),
+\begin{align*}
+ 24P_m&=c A(1)+A(1+x),\\
+ 24W_m&=\E\left[b_t{\bf1}_{t\ge2}
+       \frac{2^t+1}{2^t-2}\big((1+x)^t-1\big)\right].
+\end{align*}
+La diferencia absoluta entre $24W_m$ y $A(1+x)-A(1)$ es a lo sumo
+\[
+ xnp(1-p)^{n-1}+6\,[1-p+p(1+x)/2]^n .
+\]
+En efecto, falta el término $t=1$, y $3/(2^t-2)\le6/2^t$ para $t\ge2$. Para $x=3/m$ el error tiende a cero. En las dos colas binomiales $s$ y $s/(1+px)$ son $1/3-5/(3m)+O(m^{-2})$. La desviación estándar es asintótica a $m\sqrt2/3$ y el umbral está a $2m/3+O(1)$ por encima de la media. El teorema central del límite para las sumas de Bernoulli da el factor $\Ncdf(-\sqrt2)$. Asimismo $(1+px)^n\to e^3$. Dividir las dos expresiones prueba (4). \fin
+
+\begin{center}\begin{tabular}{rcc}
+\toprule $m$ & $P_m$ & Cota inferior calculada para $F_m$\\\midrule
+16 & 0.081300 & 0.886468\\
+64 & 0.078274 & 0.899702\\
+256 & 0.077536 & 0.903354\\
+1024 & 0.077352 & 0.904289\\
+Límite & 0.077291 & 0.904603\\\bottomrule
+\end{tabular}\end{center}
+Los decimales son aproximaciones. Las filas finitas usan el segundo renglón anterior con el factor $(2^t+1)/(2^t-2)$ sustituido por uno y deduciendo, conservadoramente, toda la contribución $t=1$. El límite se obtiene de la prueba.
+
+\pag{4. Volver al canal y al experimento del par oculto}
+Para cualquier $x>0$ pequeño se elige $m=\lceil3/x\rceil$ y se diluye independientemente cada par hasta $3/m$ mezclando con $\rho_0$. Entonces $m^2x^2\to9$. A $x$ fijo se repiten bloques independientes y se agrupan los éxitos. La ley de los grandes números y el \emph{hashing} para estados diagonales en Bell \cite{hash} dan rendimiento al menos $P_m H(F_m)/m^2$, con
+\[
+ H(f)=1-h_2(f)-(1-f)\log_2 3 .
+\]
+La fidelidad límite de (4) hace $H(F_*)>0$. La entropía relativa con el estado separable $\rho_0$ acota superiormente la tasa SEP por $1-h_2((1+x)/2)=O(x^2)$, pues es monótona bajo canales separables y acota la destilación \cite{rains}. El orden cuadrático vale así para esta fuente bajo SEP.
+
+Una preparación LOCC de dos usos ópticos del expediente \cite{flujos} tiene probabilidad $p_{\rm opt}(\delta)\to8/27$ y da, después de isotropizar, exceso
+\[
+ x(\delta)=\frac{\delta(3-\delta)}{2(3-3\delta+\delta^2)}
+ \ \sim\ \delta/2 .
+\]
+Se repite a margen fijo para reunir pares crudos independientes. Multiplicando por $p_{\rm opt}(\delta)/2$ y pasando al límite,
+\[
+ \liminf_{\delta\downarrow0}\frac{Q_{\SEP}(\mathcal Z_{1-\delta})}{\delta^2}
+ \ \ge\ \frac{P_* H(F_*)}{243}=0.0001254999\ldots .
+\]
+El tope PPT \cite{barber} es $[-\delta-\ln(1-\delta)]/\ln2$. Para LOCC, PLOB da el mismo techo \cite{plob} y la mejor garantía de este expediente sigue siendo $\Omega(\delta^{15300551/4194304})$ \cite{flujos}. La positividad a margen fijo también se conoce \cite{mele}.
+
+\textbf{Una inserción oculta.} Sustituyamos uniformemente uno de los $n$ pares de $\rho_0^{\otimes n}$ por $\Phi$. En el borde $W(0)=0$. Por linealidad, el exceso ponderado en esta mezcla es $W'(0)/n$. En la derivada de la sección 3 el factor $b'_t$ va multiplicado por cero. Además
+\[
+ \frac1m \E[t b_t(0)]=\PP\{\Bin(n-1,(1-2p)/3)\ge L\}\to\Ncdf(1/\sqrt2).
+\]
+Para verlo se distingue una posición activa y se suman las marcas de las restantes. El error por omitir $t=1$ y reemplazar $(2^t+1)/(2^t-2)$ por uno, después de dividir por $m$, tiende a cero, pues $\E[t2^{-t}]=(m/2)(1-p/2)^{n-1}$. La señal SEP alcanza $(\Ncdf(1/\sqrt2)/24+o(1))/\sqrt n$. Para tamaños intermedios basta el mayor cuadrado que cabe en el bloque. La fracción de posiciones usadas tiende a uno.
+
+\pag{5. Qué queda al revelar el número de discrepancias}
+Sea $H_d=\sum_{|y|=d}G_y$. Es la medición del conteo con sus efectos fijados sobre \emph{todas} las entradas. Un instrumento PPT completo aquí significa que el mapa de cada rama y el conjugado por las transpuestas parciales de entrada y salida son completamente positivos. Todo instrumento SEP cumple esta propiedad.
+
+\textbf{Teorema 2.} En cualquier implementación PPT del POVM $(H_d)_{d=0}^n$, el estado completo retenido sobre $\rho_x^{\otimes n}$, condicionado al valor $d$, es el mismo para todos los $-1<x<1$. Esto incluye todas las memorias y registros que se decida retener. En una implementación SEP el estado condicionado es separable. La afirmación se extiende por continuidad a extremos con probabilidad positiva.
+
+\textit{Demostración.} Sea $\Lambda_d$ el mapa de esa rama. Para un proyector producto de salida $B$, tomemos $E=\Lambda_d^\dagger(B)$. Tanto $0\le E\le H_d$ como $0\le E^\Gamma\le H_d^\Gamma$ se deducen de positividad, aplicándola también a $\I-B^\Gamma$. Definamos
+\begin{equation}
+ g_E(z)=\Tr E[\Phi+z(\I-\Phi)]^{\otimes n}
+       =2^{-n}\sum_{j=0}^n q_j(1+z)^{n-j}(3z-1)^j ,          \tag{5}
+\end{equation}
+donde $q_j=\Tr(E^\Gamma\Pi_j)$ y $\Pi_j$ proyecta sobre exactamente $j$ singletes entre los $n$ pares al transponer. En efecto, $\Phi^\Gamma=S/2$ para el intercambio $S$, con autovalores $\pm1$. En el lado físico $H_d$ se anula en toda palabra de Bell con menos de $d$ letras ortogonales a $\Phi$, pues cada factor $J$ se anula en $\Phi$. Por la dominación de $E$, $z^d$ divide a $g_E(z)$. En el lado transpuesto, $M^\Gamma=(\I+S)/3$ anula el singlete. Luego $q_j=0$ para $j>d$. Así $(1+z)^{n-d}$ también divide a $g_E$. Los dos divisores son coprimos y sus grados suman $n$. En consecuencia
+\[
+ g_E(z)=a_E z^d(1+z)^{n-d},\qquad a_E=2^{d-n}\Tr E .
+\]
+Como $\rho_x=\frac{1+x}{2}[\Phi+z(\I-\Phi)]$ con $z=(1-x)/(3(1+x))$, la probabilidad condicional de $B$ es $\Tr E/\Tr H_d$, independiente de $x$. Los proyectores producto determinan cualquier estado bipartito. Para SEP, evaluar en $\rho_0^{\otimes n}$ prueba la separabilidad. \fin
+
+\textbf{Basta conocer la ley clásica.} La conclusión vale incluso si el instrumento reproduce la ley del conteo sólo en $n+1$ valores distintos de $x$ en $(-1,1)$. Para el efecto real $H'_d$, la identidad $g_{H'_d}=g_{H_d}$ se sigue por interpolación en $z$. Los coeficientes físicos nulos imponen la misma exclusión de sectores por positividad. La expansión (5) es única, pues las potencias de $(3z-1)/(1+z)$ son linealmente independientes. Por tanto los $q_j$ nulos imponen la misma exclusión transpuesta. Así se aplica la prueba a $H'_d$. El argumento vale también para las mezclas de conteos de la sección 6. Una coincidencia de probabilidades en un único ruido fijado carece de esta implicación.
+
+\pag{6. Una lectura con precisión finita}
+\textbf{Teorema 3.} Sea una primera medición con efectos $H_b=\sum_d a_{bd}H_d$, donde $a_{bd}\ge0$, $\sum_b a_{bd}=1$ y cada fila no nula está soportada en un intervalo $[\ell_b,h_b]$ de enteros, $h_b-\ell_b\le w$. Sea cual sea su implementación SEP, seguida de LOCC arbitraria, la probabilidad $P$ y fidelidad media $F$ del par anunciado satisfacen, para $0<x\le1/4$ y $w\ge1$,
+\begin{equation}
+ P(F-\tfrac12)\le C x w\log(ew)                              \tag{6}
+\end{equation}
+con una constante absoluta independiente de la dimensión de la memoria y de $n$. En $x=3/\sqrt n$, un éxito uniforme con fidelidad fija superior a $1/2$ exige $w\log(ew)=\Omega(\sqrt n)$.
+
+\textit{Demostración.} Fijemos $b$ y escribamos $\ell=\ell_b$, $h=h_b$. El razonamiento de (5) para un proyector producto da
+$g_E(z)=z^\ell(1+z)^{n-h}P_E(z)$, $\deg P_E\le h-\ell$. La identidad polinómica se extiende por linealidad a cualquier efecto de salida, porque los proyectores producto generan el espacio de operadores. En la entrada física $q=(1-x)/3$ es la probabilidad de discrepancia y $\theta=q/(1-q)=2z/(1+z)$. Tras retirar el factor común $(1-q)^n\theta^\ell$, la probabilidad condicional para cualquier efecto $0\le B\le\I$ es $N(\theta)/D(\theta)$, con
+\[
+ \deg N,\deg D\le w,\qquad
+ D(\theta)=\sum_{k=0}^{h-\ell}a_{b,\ell+k}\binom n{\ell+k}\theta^k .
+\]
+Para verificar el cambio de variable se usa $[(1+x)/2](1+z)=1-q$ y se multiplica $P_E(z)$ por $(1+z)^{-(h-\ell)}$. Esta última expresión es un polinomio en $z/(1+z)$. Positividad física da $0\le N(t)\le D(t)$ en $0\le t\le2$, por continuidad en los extremos.
+
+Por el lema de la sección 7, todas esas probabilidades tienen derivada de valor absoluto a lo sumo $Cw\log(ew)$ para $\theta\in[1/3,2/3]$. La distancia entre $\theta(x)$ y $\theta(0)=1/2$ es $3x/[2(2+x)]$. Por la caracterización variacional de la distancia de traza $T(\sigma,\tau)=\|\sigma-\tau\|_1/2$, resulta $T(\sigma_b(x),\sigma_b(0))\le Cxw\log(ew)$. La constante es la misma para todo $b$. El estado con banderas queda a esa distancia o menos del separable $\sum_b p_b(x)|b,b\rangle\langle b,b|\otimes\sigma_b(0)$.
+
+El mismo control vale tras cualquier procesamiento LOCC, incluidas sus banderas. El observable de éxito $\Phi-\I/2$, igual a cero en el fracaso, tiene amplitud espectral uno y esperanza a lo sumo cero sobre el estado separable de comparación. Su esperanza física es $P(F-1/2)$, lo que prueba (6). \fin
+
+\pag{7. Una desigualdad para la sensibilidad del estado}
+\textbf{Lema 2.} Sean $N,D$ polinomios reales de grado a lo sumo $w\ge1$, con $D\ne0$ de coeficientes no negativos y $0\le N\le D$ en $[0,2]$. Entonces en $[1/3,2/3]$ se cumple $|(N/D)'|\le Cw\log(ew)$.
+
+\textit{Demostración.} Fijemos $\theta_*=1+\cos t_*$ en el intervalo. El polinomio complejo
+\[
+ g(\zeta)=\zeta^w N\!\left(1+\tfrac12(\zeta+\zeta^{-1})\right)/D(\theta_*)
+\]
+tiene grado a lo sumo $2w$. Para $\zeta=e^{it}$ y distancia circular $|t-t_*|_{\mathbb T}$, la positividad de los coeficientes da
+\[
+ |g(e^{it})|\le\max\{1,[(1+\cos t)/\theta_*]^w\}
+       \le\exp(3w|t-t_*|_{\mathbb T}).
+\]
+En el disco la subarmonicidad de $\ln|g|$ permite mayorarla por la integral de Poisson de esta cota logarítmica de borde. Si $1/2\le r<1$, $a=1-r$,
+\[
+ \int_{-\pi}^{\pi}|s|\frac{1-r^2}{1-2r\cos s+r^2}\frac{\mathrm ds}{2\pi}
+ \le C a\log(e/a).
+\]
+En efecto, $1-2r\cos s+r^2\ge a^2+2s^2/\pi^2$ y se integra $Ca|s|/(a^2+s^2)$. En el punto $r e^{it}$ se obtiene $\ln|g|\le Cw(|t-t_*|_{\mathbb T}+a\log(e/a))$. Para radios mayores que uno se aplica la misma prueba al polinomio recíproco $\zeta^{2w}\overline{g(1/\bar\zeta)}$, de idéntico módulo en el círculo unitario. El factor adicional en módulo es $|\zeta|^{2w}$.
+
+Tomemos $\epsilon=1/[16w\log(ew)]$. En el círculo euclidiano de radio $\epsilon$ centrado en $e^{it_*}$ la diferencia angular es $O(\epsilon)$, la distancia radial a uno es $O(\epsilon)$ y $w\epsilon\log(e/\epsilon)$ está acotado absolutamente. Por tanto $|g|$ está acotado allí por una constante universal. La desigualdad de Cauchy da $|g'(e^{it_*})|\le Cw\log(ew)$. Derivar $g(e^{it})$ y usar $|\sin t_*|\ge\sqrt5/3$, $N(\theta_*)/D(\theta_*)\le1$, acota $|N'(\theta_*)|/D(\theta_*)$. Finalmente $0\le D'/D\le w/\theta_*$ y la regla del cociente concluye la prueba. \fin
+
+Una comprobación elemental se obtiene aplicando la desigualdad de Bernstein para polinomios reales en $[0,\theta_*(1+1/w)]$. En ese intervalo $|N|\le e D(\theta_*)$ y la cota interior da $|N'(\theta_*)|/D(\theta_*)\le e w^{3/2}/\theta_*$. Esto ya implica una cota $O(x)$ uniforme en el número de pares para cada anchura fija.
+
+\pag{8. La operación local que falta}
+Elegir públicamente $T$ y ejecutar el filtro ordinario de (1) paga la probabilidad de coincidencia. Más generalmente, si se sortea $T$ antes de observar la fuente y se procesan sólo sus pares, disponer de lecturas independientes de los espectadores no permite reproducir (4). Condicionado a $T$, la entropía relativa frente a $\rho_0^{\otimes t}$ es $t[1-h_2((1+x)/2)]$. Las lecturas independientes pueden simularse con azar clásico en los laboratorios a $x$ fijo. La monotonía del entrelazamiento relativo bajo LOCC, incluidas las banderas, da para un éxito isotropizado de fidelidad $F\ge1/2$
+\[
+ P[1-h_2(F)]\le \E|T|[1-h_2((1+x)/2)] .
+\]
+El factor de la izquierda se obtiene aplicando el test $\{\Phi,\I-\Phi\}$ al comparar con cualquier estado separable. A $x=3/m$ y $\E|T|=m$ la cota es $O(1/m)$. El teorema de cribado del expediente cubre además selecciones adaptativas bajo sus hipótesis \cite{flujos}.
+
+Una segunda tentativa es realizar (3) obteniendo primero el conteo. Los teoremas 2 y 3 cubren esa operación aun si deja registros cuánticos de dimensión arbitraria e incluye comunicación en los dos sentidos. En una futura construcción es posible definir directamente la bandera con un instrumento colectivo que conserve coherencia entre distintos conteos. También bastaría otro instrumento con distribución de éxito distinta.
+
+\textbf{Un objetivo cuantitativo.} Sea $\tau_m$ el estado de la bandera y del par de salida de la construcción SEP a $x=3/m$, con un estado producto fijo en el fracaso. Bastaría preparar por LOCC algún $\widetilde\tau_m$ con $T(\widetilde\tau_m,\tau_m)\le0.003$ para todo $m$ suficientemente grande. Se pide la aproximación sólo en la entrada especificada. En efecto, para $m$ grande $P_m\ge0.075$ y $F_m\ge0.90$. El observable $\Phi-0.85\I$ en el éxito y cero en el fracaso tiene amplitud espectral uno. Por tanto en la salida aproximada $\widetilde P(\widetilde F-0.85)\ge0.075(0.90-0.85)-0.003>0$, y $\widetilde P\ge0.072$. Isotropizar y aplicar \emph{hashing} da tasa positiva uniforme por bloque. Esta suficiencia admite estrategias que a $x=0$ tengan déficit en vez de saturación exacta.
+
+\textbf{Reciclar una reserva.} Otra condición suficiente admite entrelazamiento auxiliar con saldo positivo. Si a margen fijo un lote de $k$ bloques se puede procesar por LOCC gastando a lo sumo $ak+o(k)$ ebits y recuperando al menos $gk-o(k)$ limpios con error que tiende a cero, basta un saldo $g-a$ acotado inferiormente por una constante positiva uniforme. La preparación LOCC a margen fijo tiene tasa positiva. Puede financiar la primera reserva con $O_x(k)$ copias. Para cualquier $B$ fijo se procesan $B$ lotes reponiendo la reserva de cada salida. La suma de errores tiende a cero al crecer $k$. Después $B\to\infty$ elimina la inversión inicial por bloque y deja al menos $(g-a)/m^2$ por par crudo. La construcción de (4) daría $g\to P_*H(F_*)>0.0304$ si se pudiera simular su salida conjunta con error evanescente en lotes grandes. Está pendiente obtener tal simulación con gasto estrictamente inferior a esa producción por un margen uniforme.
+
+\pag{Fuentes y antecedentes}
+\textbf{Comprobaciones reproducibles.} El archivo \texttt{verificar-instrumento.py} contrasta (3) por expansión directa en $M,J$ y, separadamente, sobre las palabras de Bell. Verifica en fracciones la respuesta del filtro y las probabilidades en bloques finitos. \texttt{verificar-histograma.py} comprueba las dos expansiones de (5) y la dimensión de los espacios de polinomios. Con \texttt{--hilbert} comprueba también matrices de hasta tres pares del conteo y proyectores del filtro activo hasta $D=16$. \texttt{InstrumentoYConteo.lean} formaliza las identidades de marcas y del efecto activo, y la rigidez de grado dados los dos divisores. Las hipótesis de operadores, los límites uniformes y las conversiones de tasa se demuestran en el texto. La prioridad bibliográfica requiere una revisión independiente.
+\begingroup\small
+\renewcommand{\refname}{}\vspace{-2em}
+\begin{thebibliography}{9}
+\bibitem{rains} E. M. Rains. \emph{Entanglement purification via separable superoperators}. Phys. Rev. A 58 (1998). \href{https://arxiv.org/abs/quant-ph/9707002}{arXiv:quant-ph/9707002}.
+\bibitem{hash} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters. \emph{Mixed-state entanglement and quantum error correction}. Phys. Rev. A 54 (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{arXiv:quant-ph/9604024}.
+\bibitem{locc} E. Chitambar, D. Leung, L. Man\v{c}inska, M. Ozols y A. Winter. \emph{Everything You Always Wanted to Know About LOCC (But Were Afraid to Ask)}. Commun. Math. Phys. 328 (2014). \href{https://arxiv.org/abs/1210.4583}{arXiv:1210.4583}.
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi. \emph{Fundamental limits of repeaterless quantum communications}. Nat. Commun. 8 (2017). \href{https://arxiv.org/abs/1510.08863}{arXiv:1510.08863}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti. \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. Nat. Photon. (2025). \href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\bibitem{barber} M. Barber y S. Pirandola. \emph{PPT-assisted capacities of bosonic Gaussian channels}. Preprint (2026), teorema 3. \href{https://arxiv.org/html/2610.26783v2}{arXiv:2610.26783v2}.
+\bibitem{flujos} M. A. Ponce Martínez. \emph{Flujos de pares de Bell y señal óptica en el umbral}. Cuaderno privado (2026), secciones 2--4 y 12--13. PDF y fuente en el expediente de investigación.
+\end{thebibliography}
+\endgroup
+\end{document}

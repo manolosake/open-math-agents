@@ -1,0 +1,19 @@
+\pag{16. Si las configuraciones se mueven en pocas direcciones}
+El número de palabras puede ser muy grande aunque estén contenidas en un espacio afín de dimensión pequeña. Para el modelo de (8) se puede controlar también esa dimensión cuando el objetivo requiere éxito frecuente.
+
+\textbf{Teorema 9.} En cada resultado refinado $T$ se fija un soporte del operador de Alicia y un subespacio lineal $V_T$ que contiene todas las diferencias de posición entre palabras de ese soporte. Sea $s$ una cota de sus dimensiones. Sea $W$ el vector de desplazamientos físicos de momento antes de medir, e $I_*$ el mayor de $I(W;V_T)$ en la ley real y en la referencia de la sección 14, en nats. El protocolo puede usar operaciones locales arbitrarias en ambos laboratorios tras la lectura modular y no tiene por qué medir paridades. Si $\delta\to0$ y
+\[
+        L=\min\{(s\delta^2)^{-1},\delta^{-1}\}\longrightarrow\infty,
+        \qquad I_*=o(L),                                           \tag{16}
+\]
+el promedio de $[2F_T-1]_+$ tiende a cero. Se incluye $s=0$ interpretando el primer inverso como infinito. En bloques de $O(\delta^{-2})$ usos, cualquier $s=o(n)$ impide el éxito frecuente si el espacio elegido es independiente del desplazamiento de momento en las dos leyes.
+
+\textit{Prueba.} Sea $\kappa_T(B\mid w)$ la densidad conjunta del historial refinado y del test final de Bell con resultado $B$, dado el desplazamiento de momento $w$. Los desplazamientos de posición, los residuos y los restantes datos se integran con la misma regla en ambos modelos. En una historia fijada, proyectemos primero sobre el soporte de Alicia. En (8) antes del promedio en momento, cada coherencia recibe la fase $e^{i w\cdot(w_a-w_b)}$ con las posiciones $w_a,w_b$ de la sección 15. Por ello el núcleo de esta historia depende sólo de la proyección de $w$ en $V_T$. El argumento admite sumas o integrales de historias refinadas. La elección de $V_T$ se toma como parte de la historia o función de ella.
+
+Para un espacio fijo $V$ de dimensión $d$, la razón de las dos densidades de momento proyectado es $\exp(\ell_V)$ con
+\[
+              \ell_V(w)=-d\ln t-\tfrac12(1/t-t)\|\operatorname{proj}_V w\|^2.
+\]
+En cada historia se puede usar exactamente esta razón al comparar las probabilidades de $T,B$, por la dependencia recién probada. En la fuente real la norma cuadrada proyectada tiene ley $t\chi^2_d$, y en la referencia tiene ley $\chi^2_d/t$. En ambas $|\E\ell_V|\le C d\delta^2$. La función generatriz $(1-2u)^{-d/2}$ de la chi cuadrada y Chernoff dan $\PP(|\chi_d^2-d|>v)\le2\exp[-c\min(v^2/d,v)]$: se aplica Markov a los dos signos con $|u|=\min(v/(8d),1/8)$ y se usa $-u-\ln(1-2u)/2\le 2u^2$ en ese intervalo. Así, con $\epsilon\gg s\delta^2$ y $0<\epsilon\le1$, la probabilidad de $|\ell_V|>\epsilon$ para cada $V$ fijo es $\le2e^{-c'\epsilon^2 L}$.
+
+Tomemos $\epsilon\downarrow0$ con $\epsilon^2 L\gg I_*+1$. Como en la sección 6, por divergencia binaria la probabilidad de $|\ell_{V_T}|>\epsilon$ también tiende a cero para el espacio elegido, en ambas leyes. Fuera de ese suceso la razón de densidades proyectadas está entre $e^{-\epsilon}$ y $e^\epsilon$. Integrando el núcleo de cada historia en las dos leyes, la distancia de variación total de $(T,B)$ tiende a cero. En la referencia el exceso firmado es no positivo para cada historia. Aplicar el test con bandera sólo en las historias con exceso real positivo concluye la prueba. \fin

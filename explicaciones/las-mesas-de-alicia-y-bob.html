@@ -1,0 +1,149 @@
+<section id="teleportacion-dos-mesas" lang="es" aria-label="Teleportación entre las mesas de Alicia y Bob">
+  <style>
+    #teleportacion-dos-mesas { display: grid; gap: calc(var(--font-size-base) * 0.65); --mesa-borde: color-mix(in srgb, var(--foreground) 45%, var(--background)); --mesa-cara: color-mix(in srgb, var(--foreground) 5%, var(--background)); }
+    #teleportacion-dos-mesas .mesas-escena { display: block; width: 100%; overflow: visible; }
+    #teleportacion-dos-mesas .mesas-escena text { fill: var(--foreground); }
+    #teleportacion-dos-mesas .mesas-escena .mesas-nota { fill: var(--muted-foreground); }
+    #teleportacion-dos-mesas .mesas-encabezado { display: grid; gap: calc(var(--font-size-base) * 0.25); }
+    #teleportacion-dos-mesas .mesas-encabezado h2 { padding-inline-end: calc(var(--font-size-base) * 4); }
+    #teleportacion-dos-mesas .mesa-lado { font-weight: 500; }
+    #teleportacion-dos-mesas .mesa-eje { stroke: var(--viz-series-1); stroke-width: 2.6; stroke-linecap: round; }
+  </style>
+  <div class="mesas-encabezado" role="status" aria-live="polite" aria-atomic="true">
+    <span data-paso class="text-small text-muted tabular-nums">Paso 1 de 6</span>
+    <h2 data-titulo>Alicia tiene el fotón original</h2>
+  </div>
+  <svg class="mesas-escena" role="img" aria-labelledby="mesas-titulo mesas-descripcion" viewBox="0 0 660 145">
+    <title id="mesas-titulo">Las mesas de Alicia y Bob</title>
+    <desc id="mesas-descripcion">Alicia tiene el fotón original de polarización vertical. La mesa de Bob está vacía.</desc>
+    <g data-dibujo></g>
+  </svg>
+  <div class="viz-row" role="group" aria-label="Pasos del experimento">
+    <button class="btn" type="button" data-atras disabled>Anterior</button>
+    <button class="btn btn-primary" type="button" data-siguiente>Siguiente</button>
+  </div>
+</section>
+<script>
+  (() => {
+    const root = document.getElementById("teleportacion-dos-mesas");
+    const svg = root.querySelector(".mesas-escena");
+    const drawing = root.querySelector("[data-dibujo]");
+    const description = root.querySelector("#mesas-descripcion");
+    const count = root.querySelector("[data-paso]");
+    const heading = root.querySelector("[data-titulo]");
+    const back = root.querySelector("[data-atras]");
+    const next = root.querySelector("[data-siguiente]");
+    const original = { label: "Original", detail: "vertical", direction: "vertical" };
+    const partnerA = { label: "Fotón A", detail: "del par" };
+    const partnerB = { label: "Fotón B", detail: "del par" };
+    const result = { label: "Resultado", detail: "de la medición", message: "11" };
+    const steps = [
+      { title: "Alicia tiene el fotón original", alice: [original], bob: [], summary: "Alicia tiene el fotón original de polarización vertical. La mesa de Bob está vacía." },
+      { title: "La fuente de Alicia prepara dos fotones más", alice: [original, partnerA, partnerB], bob: [], summary: "Alicia tiene tres fotones. A y B forman un par entrelazado. El original es independiente de ese par." },
+      { title: "Alicia envía el fotón B a Bob", alice: [original, partnerA], bob: [partnerB], via: "Fotón B", summary: "Alicia conserva el original y el fotón A. Bob recibe B. Ahora cada persona tiene una mitad del par." },
+      { title: "Alicia mide juntos el original y el fotón A", alice: [result], bob: [{ label: "Fotón B", detail: "horizontal", direction: "horizontal" }], summary: "En el ensayo ilustrado Alicia obtiene 11. Para ese resultado el fotón de Bob está horizontal. Bob todavía desconoce el resultado de Alicia." },
+      { title: "Alicia envía el resultado a Bob", alice: [result], bob: [{ label: "Fotón B", detail: "horizontal", direction: "horizontal" }], via: "Mensaje 11", summary: "Alicia envía el mensaje 11. En este ensayo, visto desde fuera, el fotón B está horizontal y el mensaje indica a Bob que gire su polarización 90 grados." },
+      { title: "Bob gira la polarización de su fotón 90°", alice: [result], bob: [{ label: "Fotón B", detail: "vertical", direction: "vertical" }], summary: "El fotón B queda con polarización vertical, igual que el original al principio." }
+    ];
+    const ns = "http://www.w3.org/2000/svg";
+    let step = 0;
+    function mark(parent, name, attributes, label) {
+      const node = document.createElementNS(ns, name);
+      for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, String(value));
+      if (label !== undefined) node.textContent = label;
+      parent.append(node);
+      return node;
+    }
+    function label(parent, x, y, value, style = "") {
+      return mark(parent, "text", { x, y, "text-anchor": "middle", class: style }, value);
+    }
+    function photon(parent, x, item) {
+      if (item.message) {
+        mark(parent, "rect", { x: x-20, y: 36, width: 40, height: 27, rx: 3, fill: "var(--mesa-cara)", stroke: "var(--mesa-borde)" });
+        label(parent, x, 55, item.message, "tabular-nums");
+      } else {
+        mark(parent, "circle", { cx: x, cy: 50, r: 14, fill: "var(--background)", stroke: "var(--mesa-borde)", "stroke-width": 1.25 });
+        if (item.direction) {
+          const dx = item.direction === "horizontal" ? 8 : 0;
+          const dy = item.direction === "vertical" ? 8 : 0;
+          mark(parent, "line", { x1: x-dx, y1: 50-dy, x2: x+dx, y2: 50+dy, class: "mesa-eje" });
+        } else {
+          mark(parent, "circle", { cx: x, cy: 50, r: 3.5, fill: "var(--mesa-borde)" });
+        }
+      }
+      label(parent, x, 84, item.label);
+      label(parent, x, 102, item.detail, "text-small mesas-nota");
+    }
+    function desk(name, x, y, width, items) {
+      const group = mark(drawing, "g", { transform: "translate(" + x + "," + y + ")" });
+      label(group, width/2, 19, name, "mesa-lado");
+      mark(group, "polygon", { points: "11,113 " + (width-11) + ",113 " + width + ",122 0,122", fill: "var(--mesa-cara)", stroke: "var(--mesa-borde)", "stroke-linejoin": "round" });
+      mark(group, "path", { d: "M0 122v2h" + width + "v-2 M10 124v11 M" + (width-10) + " 124v11", fill: "none", stroke: "var(--mesa-borde)" });
+      items.forEach((item, index) => photon(group, width*(index+0.5)/items.length, item));
+    }
+    function connector(x1, y1, x2, y2, name, down) {
+      const group = mark(drawing, "g", {});
+      mark(group, "line", { x1, y1, x2, y2, stroke: "var(--foreground)", "stroke-width": 1.25 });
+      const end = down
+        ? "M" + (x2-4) + " " + (y2-5) + "l4 5 4 -5"
+        : "M" + (x2-5) + " " + (y2-4) + "l5 4 -5 4";
+      mark(group, "path", { d: end, fill: "none", stroke: "var(--foreground)", "stroke-width": 1.25, "stroke-linejoin": "round" });
+      label(group, down ? x1+55 : (x1+x2)/2, down ? (y1+y2)/2+4 : y1-10, name, "text-small");
+    }
+    function draw() {
+      const width = Math.max(1, Math.round(svg.getBoundingClientRect().width || root.clientWidth || 660));
+      const stacked = width < 530;
+      const height = stacked ? 314 : 142;
+      svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+      svg.style.height = height + "px";
+      drawing.replaceChildren();
+      const state = steps[step];
+      const inset = Math.min(16, width*.04);
+      if (stacked) {
+        const deskWidth = Math.min(330, width-2*inset);
+        const left = (width-deskWidth)/2;
+        desk("Mesa de Alicia", left, 0, deskWidth, state.alice);
+        desk("Mesa de Bob", left, 171, deskWidth, state.bob);
+        if (state.via) connector(width/2, 139, width/2, 166, state.via, true);
+      } else {
+        const gap = Math.max(84, width*.14);
+        const deskWidth = (width-2*inset-gap)/2;
+        const right = inset+deskWidth+gap;
+        desk("Mesa de Alicia", inset, 0, deskWidth, state.alice);
+        desk("Mesa de Bob", right, 0, deskWidth, state.bob);
+        if (state.via) connector(inset+deskWidth+6, 61, right-6, 61, state.via, false);
+      }
+    }
+    function show(index, save = false) {
+      step = index;
+      const state = steps[index];
+      heading.textContent = state.title;
+      count.textContent = "Paso " + (index+1) + " de " + steps.length;
+      description.textContent = state.summary;
+      back.disabled = index === 0;
+      next.disabled = index === steps.length-1;
+      draw();
+      if (save) window.openai?.setWidgetState?.({ modelContent: { vista: "alicia-bob-mesas-v1", paso: index+1, escena: state.title } })?.catch(() => {});
+    }
+    function restore(state) {
+      const saved = state?.modelContent;
+      const selected = saved?.vista === "alicia-bob-mesas-v1" ? saved.paso : 1;
+      show(Number.isInteger(selected) && selected >= 1 && selected <= steps.length ? selected-1 : 0);
+    }
+    back.addEventListener("click", () => { if (step > 0) show(step-1, true); });
+    next.addEventListener("click", () => { if (step < steps.length-1) show(step+1, true); });
+    window.addEventListener("openai:set_globals", event => {
+      if (event.detail?.globals && "widgetState" in event.detail.globals) restore(event.detail.globals.widgetState);
+    });
+    let lastWidth = 0;
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(entries => {
+        const width = Math.round(entries[0].contentRect.width);
+        if (width !== lastWidth) { lastWidth = width; draw(); }
+      }).observe(root);
+    } else {
+      window.addEventListener("resize", draw);
+    }
+    restore(window.openai?.widgetState);
+  })();
+</script>

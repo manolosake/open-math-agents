@@ -1,0 +1,26 @@
+Elección del par lógico después de observar los errores
+Cuaderno privado de investigación de Manuel Alejandro Ponce Martínez
+
+Con Python 3.10 o posterior, desde la carpeta que contiene estos archivos:
+
+    python3 verificar-eleccion.py
+    python3 verificar-rango.py
+    python3 verificar-paquetes.py
+
+Los tres programas anteriores usan exclusivamente la biblioteca estándar de Python. El primero enumera el ejemplo de tres entradas y verifica el máximo de fidelidad con fracciones para 258 combinaciones de código y error sobre hasta cuatro entradas. El segundo contrasta el lema de intercambio en 376 átomos, la cota de derivada Bernoulli en 5 646 átomos, el óptimo del filtro y la proyección compleja directa de los pares de Weyl para d=3,5,7,11. El tercero acota las constantes con intervalos racionales, la identidad de Machin para pi y series con cota del resto, y coteja nueve integraciones independientes. Las integraciones flotantes sirven de contraste. La desigualdad estricta de la tasa SEP usa los intervalos.
+
+Con NumPy se verifica además la comparación de las matrices de la sección 15 y la cota de los filtros de dos palabras:
+
+    python3 verificar-soporte-optico.py
+
+En el entorno Lean 4.20.0 y Mathlib de umbral-fotonico-lean:
+
+    lake env lean /ruta/a/EleccionDelPar.lean
+
+El archivo comprueba siete identidades o desigualdades escalares. Las pruebas de las cotas de probabilidad, decisiones adaptativas y realizabilidad óptica están en el texto. La desigualdad cuadrática general bajo LOCC ordinaria continúa abierta en el expediente.
+
+Para renderizar el PDF con TeX Live o Tectonic, manténganse juntos los cinco archivos .tex:
+
+    tectonic eleccion-del-par.tex
+
+El ZIP contiene también los dos cuadernos locales usados para cotejar la mejora de la constante de preparación, el índice de investigación y el manifiesto SHA256SUMS. La normalización del canal es [Q,P]=i con ruido gaussiano de varianza 1−δ en ambas cuadraturas y varianza de vacío 1/2.

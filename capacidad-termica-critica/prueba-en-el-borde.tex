@@ -1,0 +1,130 @@
+\pagina{6. Qué ve una proyección sobre dos posiciones}
+En cada lado elijamos dos posiciones, a distancias físicas $d_A,d_B>0$. Condicionada a la proyección, la diagonal es uniforme. Se trasladan los centros y se corrigen fases locales. Antes del ruido, el par es $e^{-i\theta Z\otimes Z}|+,+\rangle$, con $\theta=d_Ad_B/4$. Cada lado sufre desfasado de coherencia $c_i=e^{-t d_i^2/2}$. En la base de Hadamard la preparación pura es $\cos\theta|00\rangle-i\sin\theta|11\rangle$ y el ruido aplica una inversión independiente de probabilidad $B_i=(1-c_i)/2$. Escribamos $A_i=1-B_i$.
+
+\textbf{Teorema 2.} El estado de cualquiera de estos rectángulos es entrelazado exactamente cuando
+\[
+       \sin^2(d_A d_B/2)>
+           \sinh(t d_A^2/2)\sinh(t d_B^2/2).                    \tag{3}
+\]
+Para $M\ge3$ impar, existe algún rectángulo entrelazado si y sólo si
+\[
+          t<t_{\rm rect}(M)=\frac{\operatorname{arsinh}(\sin(\pi/M))}{\pi/M}
+             =1-\frac{\pi^2}{3M^2}+O(M^{-4}).                  \tag{4}
+\]
+
+\textit{Demostración.} La salida tiene dos bloques de paridad. El módulo de la coherencia par es $|\sin(2\theta)|(c_A+c_B)/4$; el de la impar es $|\sin(2\theta)|\,|c_A-c_B|/4$. El producto de las diagonales impares vale $A_AB_B B_AA_B+(A_AB_B-B_AA_B)^2\sin^2(2\theta)/4$. Al transponer parcialmente, el determinante del bloque impar resulta negativo precisamente bajo (3). El otro bloque sigue positivo: la antigua coherencia impar es menor en módulo que la par y el bloque par original era positivo. En dos qubits, la positividad de la transpuesta parcial equivale a separabilidad \cite{hhh}.
+
+Para $A=d_A^2/2$ y $B=d_B^2/2$, Cauchy--Schwarz aplicado a la serie de $\sinh$ da $\sinh(tA)\sinh(tB)\ge\sinh^2(t\sqrt{AB})$. Sea $y=\sqrt{AB}\ge\pi/M$. En $[0,\pi]$ la función $\operatorname{arsinh}(\sin y)$ es cóncava y se anula en cero; su cociente por $y$ decrece. Para $y\ge\pi$ el cociente con $|\sin y|$ es a lo sumo $\operatorname{arsinh}(1)/\pi$, menor que el correspondiente a $\pi/3$. La distancia mínima en los dos lados alcanza la cota. Taylor da (4). \fin
+
+Si $M=\Theta(\log(1/\delta))$, todos los rectángulos de una sola copia son separables para $\delta$ suficientemente pequeño. También lo es el resultado de cualquier rama de una sola copia cuyos dos Kraus locales estén soportados en sendas parejas de posiciones: las restantes operaciones locales se aplican al rectángulo ya proyectado. El enunciado permite escoger las parejas según los mensajes. Los filtros de la página siguiente usan filas coherentes en un conjunto amplio de posiciones.
+
+\pagina{7. Un filtro coherente que sí extrae un par}
+Después del instrumento de la página 3, de la interpolación y de las unitarias gaussianas de la página 5, cada laboratorio proyecta sobre los dos primeros niveles de fotones. La operación completa, si se fija el resultado público, es un filtro de dos filas sobre la cuadrícula. Las filas se calculan por solapamiento del interpolador con las dos funciones de Hermite, multiplicando antes por el filtro diagonal y las fases conocidas.
+
+Pongamos $N=\sqrt{9/4-\delta}-1/2$, $T=(N+1)^2-1$, $H=[N(N+1)-1]/T$ y $J=1/T$. En los niveles $00,01,10,11$ la proyección de la gaussiana ideal tiene diagonales $T^{-1}(1,H,H,H^2+J^2)$ y única coherencia $J/T$ entre $00$ y $11$. Por ejemplo, se obtienen como coeficientes del núcleo de Bargmann
+\[
+ T^{-1}\exp\{H(\bar z z'+\bar w w')+J(\bar z\bar w+z'w')\}.
+\]
+Este núcleo se obtiene polarizando la densidad de Husimi gaussiana, de bloque complejo con diagonal $N+1$ y correlación uno. Si $P$ es la probabilidad de proyección en ambos sitios y $W=P(2F-1)$ su exceso de Bell ponderado, resulta
+\[
+ P=\frac{1+2H+H^2+J^2}{T},\qquad
+ W=\frac{2(J-H)}T=\frac{2\delta}{T^2},
+ \qquad 2F-1=\frac6{17}\delta+O(\delta^2).
+\]
+Se usó $N(N+1)=2-\delta$. En particular $P\to17/27$. Las dos cantidades no normalizadas $W,P$ de la matriz finita aceptada difieren de estas en $O(e^{-cM})$, por la norma de traza de la página 4. En una secuencia con $e^{-cM}=o(\delta)$, contando también la primera selección de centros, el éxito total tiende a $17/108$ y el exceso ponderado total es $\delta/18+o(\delta)$. Se obtiene así un par entrelazado aun en una cuadrícula en la que cada rectángulo de dos posiciones es separable.
+
+En la gaussiana ideal del borde las cuatro masas, tras desfasar en Bell, son $(1/2,\,5/34,\,3/17,\,3/17)$, con los tres errores ordenados según la fase y las dos inversiones. Las masas surgen del mismo bloque, incluidas sus probabilidades de proyección. El filtro produce un exceso lineal por par aceptado, con las tres masas de error separadas de cero. Al aplicar la destilación ordinaria ya demostrada en el proyecto se conserva el exponente $s_{\rm f}=15300551/4194304$. El cálculo no establece una tasa proporcional al cuadrado de ese exceso.
+
+\pagina{8. Hasta qué tamaño la matriz entera es PPT}
+A $t=1$, la transpuesta parcial de \eqref{matriz}, multiplicada por $M^2$, es la matriz de Gram de los estados coherentes normalizados de un modo de amplitudes $\alpha_{ak}=h(a-ik)$. En efecto,
+\[
+ \langle\alpha|\beta\rangle
+ =e^{-|\alpha-\beta|^2/2+i\,{\rm Im}(\bar\alpha\beta)}
+\]
+reproduce el módulo y la fase cruzada de $J_{M,1}[a,l;b,k]$. Los $M^2$ vectores son linealmente independientes. La estimación siguiente da un intervalo PPT para toda la matriz.
+
+\textbf{Proposición.} Para una constante absoluta $C$ suficientemente grande, $J_{M,1-\delta}$ es PPT y tiene destilación LOCC cero si
+\[
+                  0\le\delta\le \exp[-C M^2\ln(M+1)] .           \tag{5}
+\]
+En particular una secuencia con $M^2\ln(M+1)=o(\ln(1/\delta))$ pierde todo el entrelazamiento destilable de esta familia.
+
+\textit{Demostración.} Sean $n=M^2$ y $P_i(z)=\prod_{j\ne i}(z-\alpha_j)/(\alpha_i-\alpha_j)$. La separación entre puntos es al menos $h$ y sus módulos son $O(\sqrt M)$. La suma de módulos de coeficientes de $P_i$ es a lo sumo $[(1+C_1\sqrt M)/h]^{n-1}$ para $M\ge3$. Si $P_i=\sum_k p_k z^k$, el vector de Fock de coordenadas $e^{|\alpha_i|^2/2}\overline{p_k}\sqrt{k!}$ satisface $\langle v_i|\alpha_j\rangle=\delta_{ij}$. Entonces $\sum_i\|v_i\|^2\le \exp[C_2 M^2\ln(M+1)]$. Para cualquier combinación $\sum_i b_i|\alpha_i\rangle$, el cuadrado de su norma es al menos $\sum_i|b_i|^2/\sum_i\|v_i\|^2$, por las identidades duales y Cauchy--Schwarz. Al variar $t$ entre $1/2$ y uno, cada elemento de la Gram escalada tiene derivada en módulo a lo sumo $\sup_{w\ge0}we^{-w/2}=2/e$. Su variación en norma de operador es a lo sumo $n\delta$. Reducir el intervalo como en (5) conserva la positividad. Las operaciones locales mantienen la propiedad PPT, que impide la destilación de Bell. \fin
+
+La estimación (5) sólo da una condición suficiente de positividad parcial. En la otra dirección la página 7 entrega un par cuando $\delta$ domina $C'e^{-c'M}$.
+
+\pagina{9. Un número arbitrario de copias y de mensajes}
+Sea una rama refinada cuyo operador local en Alicia sólo usa palabras de un conjunto $S\subset I_M^n$ y el de Bob sólo palabras de $T\subset I_M^n$, en las bases de \eqref{matriz}. Esto significa $A=A P_S$, $B=B P_T$. No se limita el rango de los mapas dentro del soporte, el número de rondas ni la selección de $S,T$ por mensajes. Congruencias y fases de permutación se pueden absorber en los mapas posteriores.
+
+\textbf{Teorema 3.} Pongamos $K=|S||T|$ y $K_i=|\{a_i:a\in S\}||\{k_i:k\in T\}|$. La salida de la rama es PPT si
+\begin{equation}
+ \delta\le \frac{1}{k^2(k-1)!(1+1/h)^{2(k-1)}}                 \tag{6}
+\end{equation}
+para $k=K$, o bien si se cumple (6) para $k=K_i$ en cada posición $i$. Cuando $M=\Theta(j)$ y $\delta=2^{-j}$, toda rama que entregue un par entrelazado requiere que algún $K_i$ sea al menos $c j/\ln(j+1)$, con $c>0$ independiente de $n$.
+
+\textit{Demostración.} La transpuesta parcial de la proyección en $S\times T$, salvo un escalar positivo, es en el borde la Gram de los coherentes de $n$ modos en los $K$ puntos $\alpha_{a,k}=h(a-ik)$. La separación mínima es $h$. Para interpolar en el punto $\alpha_i$, desplazamos el origen a ese punto y escribimos $\beta_j=\alpha_j-\alpha_i$. El polinomio holomorfo
+\[
+                  \prod_{j\ne i}\left(1-\frac{\langle\beta_j,z\rangle}
+                                                 {\|\beta_j\|^2}\right)
+\]
+vale uno en cero y cero en los demás puntos desplazados. El producto de $r$ funcionales lineales cuyas normas son $u_1,\ldots,u_r$ tiene representante de Fock de norma a lo sumo $\sqrt{r!}\prod_a u_a$: el vector es la simetrización del producto tensorial multiplicada por $\sqrt{r!}$. Al desarrollar el polinomio y usar $1/\|\beta_j\|\le1/h$, se obtiene un vector dual de norma a lo sumo $\sqrt{(K-1)!}(1+1/h)^{K-1}$. El desplazamiento al centro original es unitario y las fases en los ceros no afectan a la interpolación. La Gram tiene autovalor mínimo al menos el inverso de la suma de normas cuadradas de los duales. Cambiar a $t=1-\delta\ge1/2$ varía cada elemento en módulo a lo sumo $(2/e)\delta$. La variación en norma de operador es menor que $K\delta$, lo que prueba (6). Para $K=1$ el enunciado es directo.
+
+Para la segunda versión se amplía cada código al producto cartesiano de sus alfabetos por sitio. El estado proyectado en esos espacios es un producto de estados PPT por la primera prueba con $n=1$. Las proyecciones posteriores a $S,T$ y los filtros locales preservan PPT. Tomando logaritmos en (6), el coste es $O(k[\ln(k+1)+\ln(M+1)])$. Para $k\le c j/\ln(j+1)$ y $c$ pequeño queda por debajo de $j\ln 2$. \fin
+
+\pagina{10. Controles de dos posiciones y ejemplo finito}
+Para $|S|=|T|=2$ la fórmula (4) es exacta incluso si ambas parejas son palabras de longitud arbitraria. Si $u,v$ son sus vectores de diferencias físicas, en (3) se sustituyen $d_A^2,d_B^2,d_Ad_B$ por $\|u\|^2,\|v\|^2,u\cdot v$, respectivamente. Se obtiene al cambiar los orígenes en la fase $\exp[-i x\cdot y]$. Si $y=\|u\|\|v\|/2\le\pi/2$ se usa $|\sin(u\cdot v/2)|\le\sin y$; para $y\ge\pi/2$ se usa $|\sin(u\cdot v/2)|\le1$ y $\operatorname{arsinh}(1)/(\pi/2)<t_{\rm rect}(3)$. La prueba de la página 6 termina el argumento. La igualdad en la cota se alcanza concentrando las dos diferencias mínimas en el mismo sitio. Así quedan incluidas las parejas de palabras que difieren en muchas posiciones y se eligen adaptativamente en ambos laboratorios.
+
+\textbf{Una prueba numérica en el mismo estado.} Tomemos $M=31$ y $\delta=2^{-10}=0.0009765625$. La fórmula exacta (4) exige $\delta>0.00340594\ldots$ para que algún rectángulo entregue un par entrelazado. Mantener las dos filas coherentes de la página 7 sí lo da. Para la rama con centros $r=s=0$, el verificador obtiene, condicionado a esos centros,
+\[
+ P=0.6297743422,\qquad P(2F-1)=0.0002172024,\qquad
+ F=0.5001724446 .
+\]
+Estos decimales proceden de integrar las dos funciones de Hermite contra los modos del interpolador y contraer las dos matrices de desfasado. Esa rama particular tiene además el peso de sus centros. La estimación asintótica de la página 7 sí suma todo el intervalo de centros y sus probabilidades.
+
+\textbf{Certificado finito de entrelazamiento.} En la misma matriz, un segundo filtro conserva los índices enteros de $-4$ a $4$ en cada lado. Asignemos a $|a|=0,1,2,3,4$ los pesos $f_a=10000$, $8165$, $4445$, $1614$ y $390$, respectivamente. Cada laboratorio usa las filas ortonormales proporcionales a $(f_a)_a$ y $(a f_a)_a$ y pone cero en los otros índices. Bob aplica fase $i$ a la segunda salida. Proyectar en los dos espacios y anunciar ambos éxitos es LOCC. Sumando las entradas de \eqref{matriz}, el verificador racional da
+\[
+        0.03250<P<0.03251,\qquad
+        0.000011210<W<0.000011211,\qquad 0.50017<F<0.50018 .
+\]
+Aquí $P$ cuenta los intentos en que falla alguno de los dos filtros locales al calcular la fracción de éxitos. Para comprobar el signo se agrupan las $9^4$ entradas por $u=(a-b)^2+(k-l)^2$ y $v=ak-bl$. En el numerador de $W$ cada producto $f_af_bf_kf_l e^{-\pi t u/M}$ multiplica $-2bl\sin(2\pi v/M)-(ab+kl)\cos(2\pi v/M)$. El denominador es $M^2(\sum f_a^2)(\sum a^2 f_a^2)$. El certificado acota $\pi$ por la identidad de Machin, usa Taylor hasta grado 96 y propaga el error absoluto con fracciones. Con nueve posiciones fijas la construcción no persiste hasta $\delta=0$, como se ve en el teorema 3.
+
+\pagina{11. Conservar el coeficiente crítico completo}
+Se puede evitar una pérdida constante al comparar coeficientes. Para $0<\delta<1$ sea $M(\delta)$ impar y supóngase que $M(\delta)/\ln(1/\delta)\to\infty$. Entonces
+\begin{align*}
+ \liminf_{\delta\downarrow0}\frac{\D(J_{M(\delta),1-\delta})}{\delta^2}
+    &=\liminf_{\delta\downarrow0}\frac{Q(\delta)}{\delta^2},\\
+ \limsup_{\delta\downarrow0}\frac{\D(J_{M(\delta),1-\delta})}{\delta^2}
+    &=\limsup_{\delta\downarrow0}\frac{Q(\delta)}{\delta^2}.             \tag{7}
+\end{align*}
+En particular $M(\delta)$ puede ser el menor impar mayor que $\ln^2(1/\delta)+1$. Las igualdades permiten que el coeficiente carezca de límite. También se tiene, en cada ruido fijo $0<t<1$,
+\[
+                       \lim_{M\to\infty,\ M\ {\rm impar}}\D(J_{M,t})
+                            =\Q(\Z_t).                                  \tag{8}
+\]
+
+\textit{Demostración.} En el filtro de centros usemos $g_b(x)=(2\pi b)^{-1/4}e^{-x^2/(4b)}$, $b>0$ fijo, y aceptemos los centros a distancia al menos $\eta M$ del extremo, con $0<\eta<1/2$ fijo. La probabilidad tiende a $(1-2\eta)^2$. Los argumentos de interpolación y de las colas se mantienen: en posición y momento hay gaussianas de anchos finitos que dependen de $b$ y en la ventana queda una distancia física proporcional a $\eta\sqrt M$. La salida tiene varianzas locales $b$ y $b+t+1/(4b)$, y correlaciones cruzadas $-b$. Tras las unitarias locales la población térmica es a lo sumo $b$ y la varianza local es $V_b=\sqrt{b^2+bt+1/4}$. La cola de Fock por sitio es a lo sumo $[b/(1+b)]^M$, así que la cota de continuidad de la página 5 sigue dando $C_{b,\eta}e^{-c_{b,\eta}M}$ con constantes positivas fijas. A $t=1-\delta$, el margen simulado es
+\[
+ 2b+1-2V_b=\frac{2b\delta}{b+1/2+V_b}
+       \ge \lambda_b\delta,\qquad \lambda_b=\frac{b}{b+1/2}.
+\]
+Para cada $b,\eta$ fijos el error exponencial dividido por $\delta^2$ tiende a cero bajo la hipótesis sobre $M(\delta)$. Usando $\delta'=\lambda_b\delta$ se obtiene, para el límite inferior y para el superior, una cota inferior por $(1-2\eta)^2\lambda_b^2$ veces el correspondiente coeficiente óptico. Se hace $\eta\downarrow0$ y $b\to\infty$ después de tomar el límite en $\delta$. La segunda mitad de \eqref{sandwich} da la otra desigualdad.
+
+Para (8) se toma primero $M\to\infty$ con $b,\eta$ fijos. La varianza simulada $2(V_b-b)$ tiende a $t$ al hacer $b\to\infty$. La distancia de norma diamante de los dos canales se acota por la distancia $\ell^1$ de sus densidades de desplazamiento, que tiende a cero. Así cada protocolo óptico finito se simula con error arbitrariamente pequeño y la repetición con \emph{hashing} recupera su tasa. Se hace además $\eta\downarrow0$ para recuperar todo el rendimiento. \fin
+
+\pagina{12. Cálculo reproducible y fuentes}
+El programa \texttt{verificar-dos-bases.py} reconstruye nueve matrices por cuadratura independiente, comprueba 189 plegados de índice y contrasta 1\,500 rectángulos por transposición parcial. Evalúa 720 polinomios cardinales y compara el filtro de Hermite con sus elementos gaussianos. El archivo \texttt{DosBasesGaussianas.lean} verifica siete identidades escalares. La preparación óptica, el coste de los éxitos, las estimaciones uniformes y los límites de capacidad están demostrados en el texto.
+
+El problema que decide la tasa ya puede plantearse sobre copias de \eqref{matriz} con $M_j$ prescrito. Es suficiente obtener un par de fidelidad uniformemente mayor que $1/2$ con probabilidad uniforme en $O(4^j)$ copias a $\delta=2^{-j}$. También podría haber un rendimiento cuadrático mediante bloques más largos que entreguen muchos pares. El filtro de la página 7 entrega pares más débiles. Queda por exhibir el instrumento colectivo con la tasa requerida, o derivar una cota general que descarte esa tasa.
+
+\begingroup\small\renewcommand{\refname}{Fuentes primarias}
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi. \emph{Fundamental limits of repeaterless quantum communications}, Nature Communications (2017). \href{https://arxiv.org/abs/1510.08863}{arXiv:1510.08863}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti. \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}, Nature Photonics (2025). \href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\bibitem{bdsw} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters. \emph{Mixed state entanglement and quantum error correction}, Physical Review A (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{arXiv:quant-ph/9604024}.
+\bibitem{sim} S. Tserkis, J. Dias y T. C. Ralph. \emph{Simulation of Gaussian channels via teleportation and error correction of Gaussian states}, Physical Review A (2018). \href{https://arxiv.org/abs/1803.03516}{arXiv:1803.03516}.
+\bibitem{ss} L. Schmitt y D. Sutter. \emph{Distillable entanglement is continuous}, teorema 1.2, prepublicación (2026). \href{https://arxiv.org/html/2610.35722v1}{arXiv:2610.35722v1}.
+\bibitem{hhh} M. Horodecki, P. Horodecki y R. Horodecki. \emph{Separability of mixed states: necessary and sufficient conditions}, Physics Letters A (1996). \href{https://arxiv.org/abs/quant-ph/9605038}{arXiv:quant-ph/9605038}.
+\bibitem{ppt} M. Barber y S. Pirandola. \emph{PPT-assisted capacities of bosonic Gaussian channels}, prepublicación (2026). \href{https://arxiv.org/abs/2610.26783}{arXiv:2610.26783}.
+\end{thebibliography}\endgroup
+Las cotas ópticas de comparación son la cota superior de PLOB \cite{plob} y la positividad puntual de Mele, Lami y Giovannetti \cite{mele}. La capacidad con asistencia PPT fue obtenida en la prepublicación \cite{ppt}. El grado de novedad bibliográfica de los resultados de esta nota privada queda por contrastar.
+

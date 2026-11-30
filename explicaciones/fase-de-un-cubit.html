@@ -1,0 +1,102 @@
+<section id="fase-cubit-bases" lang="es" aria-labelledby="fase-cubit-titulo">
+  <style>
+    #fase-cubit-bases { display: grid; gap: calc(var(--font-size-base) * 0.75); }
+    #fase-cubit-bases .fase-layout { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--font-size-base) * 1.4); }
+    #fase-cubit-bases .fase-plano { flex: 0 1 calc(var(--font-size-base) * 15); width: 100%; max-width: 100%; }
+    #fase-cubit-bases .fase-plano text { fill: var(--foreground); }
+    #fase-cubit-bases .fase-guia { stroke: var(--border); fill: none; }
+    #fase-cubit-bases .fase-vector { stroke: var(--viz-series-1); stroke-width: 2.5; }
+    #fase-cubit-bases .fase-punto { fill: var(--viz-series-1); }
+    #fase-cubit-bases .fase-medidas { flex: 1 1 calc(var(--font-size-base) * 16); min-width: 0; display: grid; gap: var(--font-size-base); }
+    #fase-cubit-bases .fase-medida { display: grid; gap: calc(var(--font-size-base) * 0.35); }
+    #fase-cubit-bases .fase-extremos { display: flex; justify-content: space-between; gap: var(--font-size-base); }
+  </style>
+  <h2 id="fase-cubit-titulo">La fase de un cúbit</h2>
+  <div class="viz-controls">
+    <label class="form-label" for="fase-cubit-angulo">
+      <span>Fase relativa φ &nbsp; <output id="fase-cubit-grados" class="tabular-nums" for="fase-cubit-angulo">0°</output></span>
+      <input id="fase-cubit-angulo" class="form-range" type="range" min="0" max="360" step="1" value="0" aria-valuetext="0 grados">
+    </label>
+  </div>
+  <div class="fase-layout">
+    <svg class="fase-plano" viewBox="0 0 208 167" role="img" aria-labelledby="fase-cubit-diagrama fase-cubit-desc">
+      <title id="fase-cubit-diagrama">Fase en el ecuador de la esfera de Bloch</title>
+      <desc id="fase-cubit-desc">El radio apunta a 0 grados, hacia el estado más.</desc>
+      <g class="fase-guia">
+        <circle cx="104" cy="83" r="57"></circle>
+        <line x1="44" y1="83" x2="164" y2="83"></line>
+        <line x1="104" y1="23" x2="104" y2="143"></line>
+      </g>
+      <g class="text-small" text-anchor="middle">
+        <text x="104" y="17">90°</text><text x="104" y="160">270°</text>
+        <text x="181" y="88">|+⟩</text><text x="27" y="88">|−⟩</text>
+      </g>
+      <line class="fase-vector" x1="104" y1="83" x2="161" y2="83"></line>
+      <circle class="fase-punto" cx="161" cy="83" r="4"></circle>
+    </svg>
+    <div class="fase-medidas">
+      <div class="fase-medida">
+        <h3>Medición en la base Z</h3>
+        <div class="progress" role="progressbar" aria-label="Probabilidad de obtener 0 en la base Z" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <div class="progress-bar" style="width:50%"></div>
+        </div>
+        <div class="fase-extremos text-small tabular-nums"><span>0 · 50 %</span><span>1 · 50 %</span></div>
+      </div>
+      <div class="fase-medida">
+        <h3>Medición en la base X</h3>
+        <div id="fase-cubit-barra" class="progress" role="progressbar" aria-label="Probabilidad de obtener más en la base X" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <div class="progress-bar" style="width:100%"></div>
+        </div>
+        <div class="fase-extremos text-small tabular-nums" aria-live="polite" aria-atomic="true"><span id="fase-cubit-mas">+ · 100 %</span><span id="fase-cubit-menos">− · 0 %</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  (() => {
+    const root = document.getElementById("fase-cubit-bases");
+    const slider = root.querySelector("#fase-cubit-angulo");
+    const degrees = root.querySelector("#fase-cubit-grados");
+    const description = root.querySelector("#fase-cubit-desc");
+    const vector = root.querySelector(".fase-vector");
+    const point = root.querySelector(".fase-punto");
+    const track = root.querySelector("#fase-cubit-barra");
+    const fill = track.querySelector(".progress-bar");
+    const plus = root.querySelector("#fase-cubit-mas");
+    const minus = root.querySelector("#fase-cubit-menos");
+    const percent = new Intl.NumberFormat("es", { maximumFractionDigits: 1 });
+    function draw() {
+      const angle = Number(slider.value);
+      const radians = angle * Math.PI / 180;
+      const x = 104 + 57 * Math.cos(radians);
+      const y = 83 - 57 * Math.sin(radians);
+      const probability = 50 * (1 + Math.cos(radians));
+      vector.setAttribute("x2", x);
+      vector.setAttribute("y2", y);
+      point.setAttribute("cx", x);
+      point.setAttribute("cy", y);
+      slider.setAttribute("aria-valuetext", angle + " grados");
+      degrees.textContent = angle + "°";
+      description.textContent = "El radio apunta a " + angle + " grados en el ecuador.";
+      track.setAttribute("aria-valuenow", probability.toFixed(1));
+      fill.style.width = probability + "%";
+      plus.textContent = "+ · " + percent.format(probability) + " %";
+      minus.textContent = "− · " + percent.format(100 - probability) + " %";
+    }
+    function restore(state) {
+      const saved = state?.modelContent;
+      if (saved?.vista === "fase-cubit-v1" && Number.isInteger(saved.grados) && saved.grados >= 0 && saved.grados <= 360) {
+        slider.value = saved.grados;
+      }
+      draw();
+    }
+    slider.addEventListener("input", draw);
+    slider.addEventListener("change", () => {
+      window.openai?.setWidgetState?.({ modelContent: { vista: "fase-cubit-v1", grados: Number(slider.value) } })?.catch(() => {});
+    });
+    window.addEventListener("openai:set_globals", event => {
+      if (event.detail?.globals && "widgetState" in event.detail.globals) restore(event.detail.globals.widgetState);
+    });
+    restore(window.openai?.widgetState);
+  })();
+</script>

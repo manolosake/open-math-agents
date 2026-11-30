@@ -1,0 +1,224 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=.90in,right=.90in,top=.80in,bottom=.80in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\definecolor{ink}{HTML}{164B64}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Paridades colectivas y códigos de ocupación cerca del umbral óptico},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\itshape Paridades colectivas y códigos de ocupación}
+\rhead{\small Información cuántica}\cfoot{\small\thepage}
+\setlength{\headheight}{15pt}\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.4pt plus 1pt minus 1pt}\setlength{\emergencystretch}{1.7em}
+\newcommand{\secx}[1]{\section*{\color{ink}#1}}
+\newcommand{\pagex}[1]{\clearpage\secx{#1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ED}{E_{\mathrm D}}\newcommand{\ER}{E_{\mathrm R}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\Zed}{\mathcal Z}\newcommand{\one}{\mathbb I}
+\newcommand{\ph}{\Phi}\newcommand{\dd}{\mathrm d}\newcommand{\fin}{\hfill$\square$}
+\begin{document}
+\thispagestyle{plain}
+{\small\color{ink} INFORMACIÓN CUÁNTICA \enspace / \enspace NOTA DE INVESTIGACIÓN}\\[6pt]
+{\LARGE\bfseries Paridades colectivas y códigos de ocupación\\ cerca del umbral óptico}\\[6pt]
+{\large Cuaderno de investigación de Manuel Alejandro Ponce Martínez}\\[2pt]
+{\small Investigador independiente \hfill 29 de noviembre de 2026}
+
+\secx{1. Qué decide la conjetura}
+Cada uso de $\Zed_{1-\delta}$ aplica un desplazamiento óptico complejo de densidad $(\pi(1-\delta))^{-1}\exp[-|z|^2/(1-\delta)]$. En el umbral $\delta=0$ rompe el entrelazamiento. Sea $Q(\delta)=Q_2(\Zed_{1-\delta})$ la tasa asintótica de pares de Bell por uso, con memorias, energía de entrada sin cota, operaciones locales y mensajes clásicos ilimitados en ambas direcciones. La pregunta es si existen $c,\delta_0>0$ tales que
+\[
+                        Q(\delta)\ge c\,\delta^2\qquad(0<\delta<\delta_0).
+\]
+El límite de muchos usos se toma a $\delta$ fijo. La cota superior publicada es $U(\delta)=[-\delta-\ln(1-\delta)]/\ln 2$ \cite{plob}. Se conoce positividad a todo margen fijo \cite{mele}. El protocolo previo del proyecto alcanza $c'\delta^{19/5}$. Barber y Pirandola alcanzan el techo con asistencia PPT \cite{bp}. El exponente inferior con LOCC sigue pendiente.
+
+\textbf{Resultados.} Medir localmente la paridad de un grupo largo de pares ópticos conserva casi todas las copias de una fuente simétrica recuperables por LOCC, con un error explícito para \emph{cada} uno de los cuatro resultados. Se calcula además el espectro transpuesto dentro de cada resultado. La recuperación puede aplicarse a grupos disjuntos.
+
+En la fuente fotónica de sectores típicos, probamos una restricción sobre un paso posterior. Si Alicia mide qué clase contiene su palabra de ocupación y conserva a lo sumo $K$ palabras por clase, en bloques de $d=\Theta(\delta^{-2})$ usos toda destilación ulterior tiene tasa $o(\delta^2)$ cuando $K=o(d/(\ln d)^2)$. La partición de Alicia se elige antes de usar los datos de Bob. El argumento permite todos los resultados del canal y la destilación conjunta de las clases.
+
+Para cualquier protocolo LOCC con a lo sumo $d$ usos, obtenemos una condición necesaria en función de la probabilidad de entrega y la fidelidad \emph{condicionada} del par. A $\delta=0.05$, una probabilidad mínima de $1/2$ y fidelidad mínima de $0.90$ exigen al menos 216 usos. Las secciones 7 y 8 ensayan la lectura de diferencias de ocupación y calculan el rendimiento después de pagar los pares auxiliares que consume.
+
+\pagex{2. Paridad en cada laboratorio}
+Tomemos la fuente simétrica $\omega_s$ de la nota de reducción finita con $M=1$, $0<s\le1/8$. En unidades de varianza del vacío $1/2$, su matriz de covarianza es
+\[
+ (1-s)\begin{pmatrix}3I/2&Z\\ Z&3I/2\end{pmatrix},
+ \qquad Z=\operatorname{diag}(1,-1).
+\]
+Esta fuente simula el canal de margen $s$ mediante teleportación de ganancia uno. Se prepara con un uso de un canal de margen a lo sumo $3s$, seguido de pérdida local. Por tanto $Q(s)\le\ED(\omega_s)\le Q(3s)$ en el intervalo considerado. Por ejemplo, para trabajar con un canal de margen $\delta$ puede usarse $s=\delta/3$. Se especifica el parámetro cada vez que se cuenta un recurso.
+
+En $d$ copias, Alicia y Bob miden la paridad local total y conservan los modos. Para signos $\alpha,\beta$, sea $\Pi_{\alpha\beta}$ el proyector conjunto. La transposición en Bob, $\Gamma$, conmuta con la compresión por este proyector real y local. Póngase
+\[
+ a=\frac{5(1-s)-1}{5(1-s)+1},\qquad b=\frac{s}{2-s},\qquad c_0=(1-a)(1+b).
+\]
+En la base de modos suma y diferencia $c_\pm=(a_A\pm a_B)/\sqrt2$, los autovalores de $(\omega_s^{\otimes d})^\Gamma$ son $c_0^d a^{|u|}(-b)^{|v|}$ para ocupaciones $u,v\in\mathbb N^d$. En efecto, la transposición invierte el momento de Bob y el divisor de haz diagonaliza la covarianza resultante. Para una varianza isotrópica $v_0$ el operador gaussiano tiene pesos $(1-z)z^n$ con $z=(2v_0-1)/(2v_0+1)$. La serie converge también para $-1<z<0$ \cite{vidal}.
+
+\textbf{Espectro sin normalizar.} En una órbita $u\ne v$ el cambio de signo de Bob intercambia los dos modos colectivos. El de Alicia añade el factor $(-1)^{|u|+|v|}$. La rama admite un vector propio por órbita cuando $\alpha\beta=(-1)^{|u|+|v|}$, con autovalor
+\[
+ \frac{c_0^d}{2}\big[a^{|u|}(-b)^{|v|}+a^{|v|}(-b)^{|u|}\big].
+\]
+El vector es la combinación de los dos órdenes con signo $\beta$. Si $u=v$, sólo se conserva el vector en la rama $(+,+)$ con peso $c_0^d(-ab)^{|u|}$. Esta forma diagonal se usa para calcular. El divisor de haz entre laboratorios no se necesita en el protocolo.
+
+Sea $L_d=\sum_{\alpha,\beta}\|(\Pi_{\alpha\beta}\omega_s^{\otimes d}\Pi_{\alpha\beta})^\Gamma\|_1$. La norma previa es $(1-s)^{-d}$. En cada órbita con signos opuestos se restan las menores magnitudes de los dos términos, una vez por cada orden. Acotar el mínimo por la media geométrica y sumar series de ocupaciones da
+\[
+ 0\le 1-\frac{L_d}{(1-s)^{-d}}
+ \le\left[\frac{(1-a)(1-b)}{(1-\sqrt{ab})^2}\right]^d .
+\]
+La base es menor que uno por $a>b$. La norma transpuesta acota desde arriba el entrelazamiento destilable. Para recuperar sistemas cuánticos se necesita el procedimiento físico de la página siguiente.
+
+\pagex{3. Recuperación en una rama individual}
+Escribamos $P_A,P_B$ para las inversiones de signo de una copia. Los cuatro operadores $G=\{\one,P_A,P_B,P_AP_B\}$ generan el proyector del bloque $\Pi_{\alpha\beta}=\frac14\sum_{g\in G}\chi_{\alpha\beta}(g)g^{\otimes d}$. Las esperanzas de $P_A,P_B$ son $r_1=1/[3(1-s)]$ y la de $P_AP_B$ es $r_2=1/[5(1-s)^2]$. Se siguen de la paridad térmica y del valor de la gaussiana de Wigner en el origen para la paridad conjunta. Ambas están por debajo de $r=2/5$. La probabilidad de la rama vale
+\[
+ p_{\alpha\beta}=\tfrac14[1+(\alpha+\beta)r_1^d+\alpha\beta r_2^d].
+\]
+Para $d\ge2$ todas tienen probabilidad al menos $(1-3r^d)/4$.
+
+\textbf{Teorema de recuperación.} Para enteros $t,k\ge1$ con $t+k<d$, en cada rama normalizada existe un protocolo LOCC cuya salida dista en distancia de traza $\tfrac12\|\cdot\|_1$ a lo sumo
+\[
+       6(2/5)^t+\tfrac12(\sqrt5/3)^k
+       \quad\text{de}\quad\omega_s^{\otimes(d-t-k)}.                \tag{1}
+\]
+Los enteros y las constantes se pueden elegir independientemente de $s$.
+
+\textit{Prueba.} Al descartar $t$ copias, cada término $g\ne h$ de $\Pi\omega_s^{\otimes d}\Pi$ recibe el factor $(\tr \omega_s h^\dagger g)^t$, de módulo a lo sumo $r^t$. Cada producto restante tiene norma de traza uno. Los cuatro términos diagonales dan un cuarto de la mezcla uniforme de dos orientaciones, pues $P_AP_B$ deja invariante la fuente. Normalizar cuesta a lo sumo $3r^t/(1-3r^d)<6r^t$ en distancia de traza. Se usaron los doce términos no diagonales y $|p_{\alpha\beta}-1/4|\le3r^d/4$.
+
+En la mezcla, ambos laboratorios miden $q$ por homodino en otras $k$ copias y comparten los números. La orientación se estima con el signo de $\sum_i q_{A,i}q_{B,i}$. En la orientación positiva, $(q_A+q_B)/\sqrt2$ y $(q_A-q_B)/\sqrt2$ son normales independientes con varianzas en razón $5:1$. En la negativa se intercambian. El error exacto es $\Pr[5X<Y]$ con $X,Y$ independientes de ley $\chi^2_k$. Equivalentemente vale $I_{1/6}(k/2,k/2)$, una cola beta. La afinidad de las densidades normales de una muestra es $\sqrt5/3$. Integrar el mínimo de las dos densidades con probabilidades previas iguales da error a lo sumo $(\sqrt5/3)^k/2$. Alicia corrige la orientación en los modos restantes. La contracción de la distancia de traza prueba (1). \fin
+
+En un bloque $d=\Theta(s^{-2})$, sacrificar $O(\ln(1/s))$ copias permite un error $O(s^L)$ para cualquier $L>0$ fijado. La cota es para el estado \emph{conjunto} de los modos recuperados. Para varios grupos, se aplica a cada uno y se suman los errores por telescopado. Las ramas de esta página son las paridades de la fuente simétrica sin condicionar además a los dos números exactos de fotones.
+
+\pagex{3.1. Un par destilable y su rendimiento}
+En cada una de las cuatro ramas de paridad hay ya un testigo negativo de rango de Schmidt dos para la transpuesta parcial, en cualquier longitud $d\ge1$ y $0<s\le1/8$. Tómense todas las ocupaciones auxiliares $u_j=v_j=0$ para $j>1$. En el primer modo, las dos ocupaciones colectivas y los signos aparecen en la tabla.
+\begin{center}\begin{tabular}{ccc}\toprule
+Paridades $(\alpha,\beta)$ & $(u_1,v_1)$ & Ocupaciones físicas con amplitud no nula $(n_A,n_B)$\\\midrule
+$(+,+)$ & $(1,1)$ & $(2,0),(0,2)$\\
+$(-,-)$ & $(3,1)$ & $(3,1),(1,3)$\\
+$(+,-)$ & $(2,1)$ & $(2,1),(0,3)$\\
+$(-,+)$ & $(2,1)$ & $(3,0),(1,2)$\\\bottomrule\end{tabular}\end{center}
+La última columna se obtiene expandiendo $(a_A^\dagger+a_B^\dagger)^{u_1}(a_A^\dagger-a_B^\dagger)^{v_1}$ y proyectando las paridades indicadas. El autovalor es negativo por la sección 2 y $a>b>0$. Proyectar en cada laboratorio sobre los dos vectores de ocupación que intervienen deja un estado de dos qubits con transpuesta parcial negativa y probabilidad positiva. Todo estado de este tipo es destilable \cite{hhh}. La selección de vacío en los demás modos puede ser muy infrecuente.
+
+\textbf{Una cota que sí cuenta los pares por bloque.} Para $s$ suficientemente pequeño y $d\ge C\ln(1/s)$, existe una constante $c>0$, uniforme en las cuatro ramas, tal que
+\[
+   \ED\!\left(\Pi_{\alpha\beta}\omega_s^{\otimes d}\Pi_{\alpha\beta}/p_{\alpha\beta}\right)
+       \ge c\,d\,s^{19/5}.                                           \tag{1a}
+\]
+En (1) se eligen $t,k=O(\ln(1/s))$ para que el error sea a lo sumo $s/100$ y, aumentando $C$, queden al menos $d/2$ copias. Cada una se proyecta localmente en $\ket0,\ket1$. Con $H=(a-b)/2$, $J=(a+b)/2$, la diagonal sin normalizar de una copia ideal es $c_0(1,H,H,H^2+J^2)$ y la coherencia entre $00$ y $11$ es $c_0 J$, por el núcleo de Fock de la fuente. La probabilidad de conservar el par tiende a $17/27$. El exceso \emph{sin normalizar} respecto a Bell es $2c_0(J-H)=2c_0 b\sim s/3$. Con la perturbación de (1), el exceso cambia a lo sumo en $2s/100$ por la norma del testigo. Tanto la probabilidad como el exceso condicionado dividido por $s$ tienen por tanto cotas inferiores positivas uniformes.
+
+Se isotropiza cada par conservado. En repeticiones independientes de la misma rama de $d$ modos, el protocolo anterior del proyecto garantiza una tasa de al menos $c's^{19/5}$ en cada posición. Para $d$ fijo, los protocolos de destilación marginal se ejecutan en paralelo y la cota de unión de sus errores garantiza la fidelidad conjunta incluso con correlaciones entre posiciones. Se obtiene (1a). Preparar la rama requiere incluir $p_{\alpha\beta}$ al contar usos ópticos. La sección 3 acota esa probabilidad uniformemente.
+
+\pagex{4. Cuántos modos llevan la superposición}
+Volvemos al protocolo por sectores. Alicia prepara $d$ pares comprimidos y envía un modo de cada par. Dado su total $m$, la entrada enviada está máximamente entrelazada con su memoria sobre todas las palabras de ocupación $w=(n_1,\ldots,n_d)$ de suma $m$. Alicia las divide en clases disjuntas de hasta $K$ palabras y mide sólo la clase. La elección puede depender de $m$, del ruido y del azar local compartido. Se permite cualquier destilación de las clases y de los modos de Bob después de este paso. Las medidas de paridad de grupos antes de la partición son un caso si ésta refina los resultados. La prueba requiere que la elección de la partición sea independiente de la información recibida de las salidas de Bob.
+
+\textbf{Pérdida de coherencia entre dos palabras.} El canal se factoriza en pérdida pura de transmisividad $\lambda=1/(2-\delta)$ y amplificación ideal posterior \cite{ivan}. En la pérdida, el número extraído de una entrada $\ket n$ tiene ley $P_n=\mathrm{Bin}(n,1-\lambda)$. Las normas de traza satisfacen
+\[
+ \|\Zed_{1-\delta}(\ket n\langle m|)\|_1
+ \le \sum_j\sqrt{P_n(j)P_m(j)}=:A(n,m).
+\]
+La expansión con el número perdido $j$ deja términos proporcionales a $\ket{n-j}\langle m-j|$. Se usa la desigualdad triangular y la contracción de la norma de traza por el amplificador, válida para cualquier operador de clase traza por dualidad con su adjunto unital completamente positivo.
+
+Si $n\ne m$, $0<\delta\le1/8$ y $r_\ell=1-\lambda$, entonces
+\[
+ 1-A(n,m)\ \ge\
+ \frac{r_\ell(n-m)^2}{4(1-r_\ell)(n+m)+2r_\ell(n-m)^2}
+ \ \ge\ \frac1{5(n+m+1)}.                                           \tag{2}
+\]
+Para la primera desigualdad, al calcular la diferencia de las medias binomiales, réstese del índice su media aritmética entre las dos leyes. Escríbase $P_n-P_m=(\sqrt{P_n}-\sqrt{P_m})(\sqrt{P_n}+\sqrt{P_m})$ y aplíquese Cauchy--Schwarz. El segundo factor al cuadrado se acota por dos veces la suma de las dos varianzas centradas en ese punto. Para la segunda se usa $4\lambda/(1-\lambda)\le32/7<5$. En $d$ usos independientes las normas se multiplican. Si cada ocupación es a lo sumo $L$, dos palabras que difieren en $h$ posiciones conservan norma de coherencia a lo sumo $\exp[-h/(5(2L+1))]$.
+
+\textbf{El otro límite.} Si todas las palabras de una subclase son idénticas fuera de $h$ posiciones, los $d-h$ modos comunes se pueden preparar en el laboratorio de Bob con la salida correcta. Para los $h$ restantes se compara la ley real de los desplazamientos con la del umbral. La salida de referencia es separable y la divergencia clásica entre ambas leyes vale $hU(\delta)$ en bits. Por procesamiento de datos, la entropía relativa de entrelazamiento $\ER$ de la salida es a lo sumo $hU(\delta)$ incluso con una memoria de referencia en Alicia. La misma prueba siempre da $dU(\delta)$ para una clase completa.
+
+\pagex{5. Techo para una partición en clases pequeñas}
+Fijemos $B>0$, $d\ge2$, $m\le Bd$. Sean
+\[
+ L=\left\lceil\frac{\ln(Kd^2)}{\ln(1+1/(2B))}\right\rceil,\qquad
+ H=\left\lceil5(2L+1)\ln(Kd/\delta^4)\right\rceil,\qquad
+ t_0=\frac{\delta^4}{2d}.
+\]
+Sea $R_K$ la tasa por uso de repeticiones independientes del paso de la página anterior, contando todas las clases y con procesamiento LOCC conjunto posterior. Con $h_2$ la entropía binaria,
+\begin{align}
+ R_K\ \le\ &U(\delta)\left[\frac1d+\min\!\left(1,\frac{(K-1)H}{d}\right)\right]\notag\\
+ &+\frac{t_0\log_2 K+(1+t_0)h_2(t_0/(1+t_0))}{d}.                  \tag{3}
+\end{align}
+
+\textit{Prueba.} Para una palabra uniforme de total $m$, la probabilidad de $n_i\ge L$ es $\prod_{j=0}^{L-1}(m-j)/(m+d-1-j)$ si $m\ge L$, y cero de otro modo. Por tanto, es a lo sumo $[2B/(2B+1)]^L$. Por unión sobre los modos y equiprobabilidad de las palabras, todas las clases que contienen al menos una palabra con ocupación $\ge L$ juntas pesan a lo sumo $Kd[2B/(2B+1)]^L\le 1/d$. En ellas basta el techo $dU$.
+
+En una clase restante, unamos palabras que difieren en a lo sumo $H$ posiciones. Dentro de cada componente, un árbol generador muestra que todas las diferencias se limitan a la unión de $(K-1)H$ posiciones como máximo. Al borrar las coherencias entre componentes se obtiene una mezcla $\rho'$ con $\ER(\rho')\le\min(d,(K-1)H)U$. En la salida real $\rho$, dos palabras de componentes diferentes difieren en más de $H$ posiciones. Por (2), el módulo en norma de traza de cada operador óptico cruzado es a lo sumo $\delta^4/(Kd)$. Si las palabras tienen amplitudes normalizadas de módulos $\sqrt{p_i}$, la suma de los factores $\sqrt{p_i p_j}$ para $i\ne j$ es a lo sumo $K-1$. Así $t=\tfrac12\|\rho-\rho'\|_1\le t_0$.
+
+Para completar la estimación, $\ER$ sobre un sistema de dimensión local mínima a lo sumo $K$ varía a lo sumo $t\log_2 K+(1+t)h_2(t/(1+t))$. En efecto, las partes positiva y negativa normalizadas de $\rho-\rho'$ dan $(\rho+t\tau_-)/(1+t)=(\rho'+t\tau_+)/(1+t)$. Se aplica convexidad de $\ER$ a la segunda mezcla y la desigualdad de casi afinidad en la primera. Esta última se obtiene evaluando la divergencia de cada componente contra el mismo separable y usando que la entropía de mezcla excede el promedio a lo sumo en $h_2$. Además $0\le\ER\le\log_2 K$ por convexidad y descomposición pura. El argumento vale con Bob de dimensión infinita por aproximación, o por la identidad de mezcla de divergencias con una etiqueta binaria. Ponderar cada bandera con un comparador separable de las mismas probabilidades, y tomar productos entre bloques, prueba (3) incluso si después se procesan juntas todas las banderas. \fin
+
+Si $d=\Theta(\delta^{-2})$ y $K=o(d/(\ln d)^2)$, (3) es $o(\delta^2)$. Para $K=2$ da $O_B(\delta^4\ln^2(1/\delta))$. En la fuente de media uno, $m$ es suma de $d$ geométricas y $\Pr[m>Bd]$ es exponencialmente pequeña para $B>1$ por el generador de momentos. Esas ramas tienen techo $dU$ y se pueden incluir. El resultado concierne al número de \emph{palabras de Fock} coherentes en una base de ocupación. Una dimensión lógica pequeña puede codificarse en muchas de esas palabras.
+
+\pagex{6. Un mínimo de usos para un par anunciado}
+Sea $G_d$ la distribución acumulada gamma de forma $d$ y escala uno. Defínase $J_d(u)=G_d((1-\delta)G_d^{-1}(u))$, con valores de borde por continuidad. Considérese cualquier protocolo, adaptativo o no, de a lo sumo $d$ usos que anuncia una entrega con probabilidad $p$ y devuelve en esa bandera un sistema de dimensión local $D$ y fidelidad $f$ con $\Phi_D$. Aquí fidelidad significa el solapamiento con el proyector de Bell. Para $p>0$ se cumple
+\[
+           (D-1)J_d(pf)+J_d(1-p(1-f))\ \le\ 1 .                    \tag{4}
+\]
+
+\textit{Prueba.} Compárese con el mismo protocolo, incluidas sus decisiones, sobre el canal del umbral. Si termina pronto se sortean desplazamientos auxiliares hasta completar $d$. Fijados todos los desplazamientos, la ley de las banderas y de una prueba matemática final del proyector de Bell es idéntica para ambos experimentos. Llámense $A$ la entrega con prueba positiva y $C$ la entrega con prueba negativa. La ley del umbral satisface $(D-1)P_0(A)\le P_0(C)$ por separabilidad en la rama.
+
+Entre todos los sucesos, incluso aleatorizados, de probabilidad dada bajo el canal real, la menor probabilidad al umbral corresponde a energías totales pequeñas. El cociente de densidades reales respecto de las del umbral es $(1-\delta)^{-d}\exp[-\delta E/(1-\delta)]$, decreciente con la energía total $E$. La ley de $E/(1-\delta)$ es $G_d$ en el canal real y la de $E$ es $G_d$ en el umbral. El lema de Neyman--Pearson da $P_0(T)\ge J_d(P_\delta(T))$. Úsese con $T=A$ y $T=C^c$, cuyas probabilidades son $pf$ y $1-p(1-f)$. Esto prueba (4). La comparación por tests tiene antecedentes en las cotas de bloque de Wilde, Tomamichel y Berta \cite{wtb}. \fin
+
+Para un qubit, $D=2$. Si $p,f$ son fijos, $f>1/2$ y $0<p\le1$, $f<1$, el teorema central del límite y la convergencia de cuantiles dan
+\[
+ \liminf_{\delta\downarrow0} d\delta^2\
+ \ge\frac14\left[\Phi_{\rm N}^{-1}(pf)-\Phi_{\rm N}^{-1}(p(1-f))\right]^2 . \tag{5}
+\]
+En efecto, en una subsucesión con $\sqrt d\,\delta\to z<\infty$ se tiene $J_d(u)\to\Phi_{\rm N}(\Phi_{\rm N}^{-1}(u)-z)$. Los tamaños acotados se excluyen directamente en (4) al enviar $\delta$ a cero. La simetría de la normal da (5). Una entrega más frecuente puede ralearse al azar y una fidelidad superior puede reducirse localmente al objetivo. Por eso valen también las cotas con requisitos mínimos.
+\begin{center}\small
+\begin{tabular}{ccrrrr}\toprule
+$p$ & $f$ & mínimo para $0.10$ & para $0.05$ & para $0.02$ & cota (5)\\\midrule
+$1/2$ & $0.90$ & 51 & 216 & 1\,405 & 0.5769863\\
+$1$   & $0.90$ & 144 & 614 & 3\,998 & 1.6423744\\\bottomrule
+\end{tabular}\end{center}
+Son los primeros enteros compatibles con (4). Para un cuantil fijo $u$, $J_d(u)$ decrece en sentido débil con $d$ porque el test óptimo siempre puede ignorar una muestra adicional. Una construcción que los alcance requiere un código físico. La prueba sólo utiliza que el canal del umbral es separable y que los desplazamientos reales tienen la ley indicada.
+
+\pagex{7. Ensayo con una reserva de pares de Bell}
+Una estrategia LOCC puede tomar prestados pares para leer información conjunta. A $\delta>0$ fijo, supóngase que un código de $n$ usos consume $\ell_n=O_\delta(n)$ pares perfectos, devuelve $k_n\ge\ell_n$ pares con error conjunto $\epsilon_n\to0$ en distancia de traza y tiene ganancia neta $\liminf_n(k_n-\ell_n)/n=r_\delta>0$. Entonces el canal sin reserva inicial alcanza $r_\delta$. Se generan primero $\ell_n$ pares con error tendente a cero usando $O_\delta(n)$ usos, por la tasa positiva publicada \cite{mele}. Se ejecuta el código $T_n\to\infty$ veces, con $T_n\epsilon_n\to0$, y se reciclan $\ell_n$ pares de cada salida. La contracción de distancia de traza limita el error total por el inicial más $T_n\epsilon_n$. El arranque cuesta una fracción que tiende a cero de $nT_n$. Aquí $n$ se hace crecer antes de reducir $\delta$.
+
+\textbf{Lectura completa de las diferencias.} En una pareja de registros fotónicos con corte local finito, sea $\rho$ una fuente diagonal \emph{por sectores} de la diferencia $Z_0=B-A$, donde $A,B$ son las ocupaciones medidas en Fock. La fuente $\omega_s$ cumple la regla $a-b=c-d$ para sus entradas $\rho_{ab,cd}$. Puede usarse un primo $q$ mayor que el recorrido total de la diferencia y codificar los registros en $\mathbb F_q$ sin confundir diferencias distintas. Si se conoce $z$, la base del sector es $\ket a\ket{a+z}$. Por cambio local de etiquetas es un estado máximamente correlacionado.
+
+Un protocolo de \emph{breeding} \cite{hash} lee $Z_0^n$ sin distinguir las palabras dentro de cada diferencia. Por cada fila $h$ de un hash lineal se consume un par $\Phi_q$. Se suma localmente $hA^n$ o $hB^n$ al registro respectivo del par y ambos miden ese registro. Su diferencia revela $hZ_0^n$ y el primer resultado es uniforme. Las amplitudes dentro de cada síndrome se preservan. Un hash aleatorio de $m$ filas tiene probabilidad de colisión $q^{-m}$ para dos palabras distintas. Aplicando unión sobre la lista típica, bastan $m\log_2 q/n\to H(Z_0)$ bits de entrelazamiento, con margen positivo que luego tiende a cero. Se puede leer toda la palabra si la entropía es máxima.
+
+En cada tipo de sector la destilación por hashing alcanza la diferencia entre la entropía de la diagonal y la entropía del estado. La misma cantidad acota la tasa por comparación con la diagonal separable \cite{rains,hash2}. La probabilidad de decodificación equivocada tiende a cero. Incluso con destilación conjunta, los comparadores separables por etiqueta dan el mismo techo. Para este procedimiento de lectura completa con ese gasto, el saldo por copia es
+\[
+ S(\Delta_{\rm Fock}\rho)-S(\rho)-H(Z_0)
+     = H(A\mid Z_0)-S(\rho)\ \le\ S(\rho_A)-S(\rho),
+\]
+pues la marginal de Alicia es diagonal. Para $\omega_0$, la última diferencia es $g(1)-2g((\sqrt5-1)/2)=-1.104744\ldots$ bits, con $g(x)=(x+1)\log_2(x+1)-x\log_2x$. Persiste una brecha para $s$ pequeño. Los cortes físicos crecientes recuperan las entropías de la fuente, por las colas térmicas geométricas y la continuidad de entropía a energía acotada. Esta cuenta deja abiertas lecturas parciales y otros costes de extracción. Para probar la conjetura por esta vía se necesita una ganancia \emph{neta} de al menos $c\delta^2$.
+
+\pagex{8. Qué dan las lecturas parciales con hashing directo}
+Un protocolo más flexible lee sólo una función $Y$ de las diferencias en $n$ copias. Puede escoger el hash siguiente usando los resultados de los anteriores. Estudiemos la garantía obtenida si se anuncia $Y$, se paga al menos $H(Y)$ en pares auxiliares por bloque y se acredita en cada rama la mejor información coherente directa en las dos direcciones, con la opción de descartarla. Este gasto comprende los hashes coherentes fijos de la sección 7 y el coste entrópico de comprimir sus etiquetas. No se requiere que todo método de lectura pague ese precio.
+
+\textbf{Proposición.} Sea $\rho$ una fuente i.i.d. de estado fiel con $i_X=S(\rho_X)-S(\rho)<0$ para $X=A,B$. Supónganse finitos los cuartos momentos centrados de $K_X=\log_2\rho-\log_2(\rho_X)\otimes\one_{\bar X}$, con el operador marginal colocado sobre su respectivo sistema. La fuente óptica de esta nota es fiel. Para cualquier lectura por proyectores ortogonales que conmuten con $\rho^{\otimes n}$, sean $p_y,\rho_y$ su ley y sus estados condicionales de Lüders. Entonces
+\begin{align*}
+ \sum_y p_y\max\{0,S(\rho_{A^n,y})-S(\rho_y),S(\rho_{B^n,y})-S(\rho_y)\}-H(Y)\\
+ {}\le \sum_{X=A,B}\frac{n\mu_{4,X}+3n(n-1)V_X^2}{(n|i_X|)^3},
+\end{align*}
+donde $V_X,\mu_{4,X}$ son la varianza y el cuarto momento centrado de $K_X$ bajo $\rho$. El techo del saldo acreditado por copia es $O(n^{-2})$.
+
+\textit{Prueba.} Póngase $K_X^{(n)}=\sum_{j=1}^n K_{X,j}$. La conmutación de los proyectores da $S(\rho_y)=-\tr\rho_y\log_2\rho^{\otimes n}+\log_2 p_y$. Por positividad de la divergencia de la marginal de la rama a $\rho_X^{\otimes n}$,
+\[
+ S(\rho_{X^n,y})-S(\rho_y)\le \tr\rho_y K_X^{(n)}-\log_2 p_y .
+\]
+Tras maximizar, el término $-\log_2 p_y$ se paga con $H(Y)$. Para $v=\tr\rho_y K_X^{(n)}$, se acota $v_+=\max(v,0)$ por $|v-ni_X|^4/(n|i_X|)^3$. Jensen para la medida espectral, y $\sum p_y\rho_y=\rho^{\otimes n}$, reducen la suma restante al cuarto momento de $K_X^{(n)}-ni_X$. Los sumandos en posiciones distintas son independientes en su medida espectral producto. El desarrollo del cuarto momento da el numerador anunciado. \fin
+
+En $\omega_s$, las dos medias $i_X$ se mantienen por debajo de una constante negativa para $s$ pequeño por la sección 7. Los logaritmos de la fuente y de sus marginales son polinomios cuadráticos en las cuadraturas con coeficientes uniformemente acotados cerca de cero. Se obtiene esto al diagonalizar la covarianza con una compresión fija. Las medias térmicas permanecen alejadas del vacío. Los momentos gaussianos hasta orden ocho están uniformemente acotados. Los proyectores de cualquier función exacta de las diferencias conmutan con la fuente. Así, a $n=\Theta(s^{-2})$, el saldo por copia acreditado por esta regla es a lo sumo $O(s^4)$. Es una limitación de esa fórmula de rendimiento. Los estados condicionados se pueden someter a códigos LOCC más generales.
+
+\pagex{9. Alcance, reproducción y fuentes}
+La recuperación de (1) muestra que medir una paridad macroscópica deja disponibles copias de la fuente. El código para aprovecharlas aún se necesita. La cota (3) identifica una pérdida al registrar un índice que deja pocas configuraciones cuánticas. Su hipótesis permite que los modos se roten pasivamente de forma fija antes de seleccionar una base simétrica, por covariancia de la fuente y del canal. Un código arbitrario puede usar superposiciones extensas o usar primero los mensajes de Bob.
+
+Un ensayo que aún queda abierto es conservar las memorias cuánticas tras un primer hash parcial y usar la respuesta de Bob para elegir un filtro local que cambie el estado antes de calcular su tasa. Las secciones 7 y 8 ya evalúan la lectura completa y el cálculo directo de información coherente tras lecturas parciales. Para la nueva operación hacen falta el coste de sus mediciones y un rendimiento después de los filtros. La alternativa sigue siendo una cota superior para toda LOCC que fuerce $\liminf_{\delta\downarrow0}Q(\delta)/\delta^2=0$.
+
+El verificador adjunto construye 495 bloques mediante elementos de Fock del núcleo gaussiano antes de la transposición y compara sus autovalores con las órbitas de la sección 2. Contrasta (2) sobre 2\,460 pares de distribuciones binomiales. Calcula la tabla de (4) mediante la identidad gamma--Poisson y verifica la desigualdad a los dos lados de cada entero de corte. También compara entropías y momentos en 32 lecturas parciales sobre fuentes de qubits. Lean comprueba cuatro identidades o desigualdades escalares de las secciones 2, 4, 6 y 8. Las verificaciones numéricas son comprobaciones independientes de las demostraciones escritas. No se atribuye prioridad bibliográfica a las derivaciones específicas ni se presenta una solución general.
+
+\begingroup\small\makeatletter\renewcommand\section[2]{}\makeatother
+\begin{thebibliography}{10}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi. \emph{Fundamental limits of repeaterless quantum communications}. Nature Communications 8, 15043 (2017). \href{https://arxiv.org/abs/1510.08863}{Artículo}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti. \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. Nature Photonics (2025). \href{https://arxiv.org/abs/2303.12867}{Artículo}.
+\bibitem{bp} M. Barber y S. Pirandola. \emph{PPT-assisted capacities of bosonic Gaussian channels} (2026). \href{https://arxiv.org/abs/2610.26783}{Prepublicación}.
+\bibitem{vidal} G. Vidal y R. F. Werner. \emph{A computable measure of entanglement}. Physical Review A 65, 032314 (2002). \href{https://arxiv.org/abs/quant-ph/0102117}{Artículo}.
+\bibitem{ivan} J. S. Ivan, K. K. Sabapathy y R. Simon. \emph{Operator-sum representation for bosonic Gaussian channels}. Physical Review A 84, 042311 (2011). \href{https://arxiv.org/abs/1012.4266}{Artículo}.
+\bibitem{wtb} M. M. Wilde, M. Tomamichel y M. Berta. \emph{Converse bounds for private communication over quantum channels}. IEEE Transactions on Information Theory (2017). \href{https://arxiv.org/abs/1602.08898}{Artículo}.
+\bibitem{hash} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters. \emph{Mixed-state entanglement and quantum error correction}. Physical Review A 54, 3824 (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{Artículo}.
+\bibitem{hhh} M. Horodecki, P. Horodecki y R. Horodecki. \emph{Distillability of inseparable quantum systems}. Physical Review Letters 78, 574 (1997). \href{https://arxiv.org/abs/quant-ph/9607009}{Artículo}.
+\bibitem{rains} E. M. Rains. \emph{A semidefinite program for distillable entanglement}. IEEE Transactions on Information Theory 47 (2001). \href{https://arxiv.org/abs/quant-ph/0008047}{Artículo}.
+\bibitem{hash2} I. Devetak y A. Winter. \emph{Distillation of secret key and entanglement from quantum states}. Proceedings of the Royal Society A (2005). \href{https://arxiv.org/abs/quant-ph/0306078}{Artículo}.
+\end{thebibliography}\endgroup
+\end{document}
+

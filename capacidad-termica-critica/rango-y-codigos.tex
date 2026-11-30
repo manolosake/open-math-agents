@@ -1,0 +1,119 @@
+\pag{4. Cuánto puede cambiar una probabilidad de síndrome}
+Los dos lemas siguientes controlan incluso sucesos de probabilidad muy pequeña. Usamos la oscilación de una función, $\operatorname{osc} f=\sup f-\inf f$.
+
+\textbf{Lema 2 (intercambio de dos muestras).} Sean $U_1,\ldots,U_l$ independientes, de leyes positivas sobre alfabetos finitos, diferenciables en un parámetro $t$. Sean $b_i$ funciones cualesquiera de un símbolo a un mismo espacio vectorial binario, y $Y=\sum_i b_i(U_i)$. Si las diferencias $b_i(z)-b_i(z')$ generan un espacio de dimensión a lo sumo $r$, entonces para cada resultado posible $y$ se cumple
+\[
+ \left|\partial_t\ln\PP_t(Y=y)\right|
+ \le r\,\max_i\operatorname{osc}\big(\partial_t\ln\PP_t(U_i=\cdot)\big). \tag{3}
+\]
+Los alfabetos pueden ser registros completos con correlaciones internas.
+
+\textit{Prueba.} Escribamos $f_i=\partial_t\ln\PP_t(U_i=\cdot)$. Su media es cero. Para una copia independiente $U'$ del vector, la derivada de la izquierda antes de tomar el valor absoluto es
+\[
+           \E\!\left[\sum_i(f_i(U_i)-f_i(U'_i))\,\middle|\,Y=y\right].
+\]
+Condicionemos además en la pareja no ordenada $\{U_i,U'_i\}$ en cada sitio. Antes de fijar $Y$, las orientaciones se asignan por monedas justas independientes. Si los dos símbolos son iguales se puede añadir una moneda ficticia. Fijar $Y=y$ impone un sistema afín binario en esas monedas, con una columna $b_i(U_i)-b_i(U'_i)$ por sitio. Las orientaciones compatibles son uniformes. Cada moneda que puede variar en el núcleo sigue siendo justa y su contribución esperada a la diferencia es cero. Para una moneda fijada, el vector coordenado correspondiente pertenece al espacio fila. Tales vectores son independientes, por lo que hay a lo sumo $r$. La contribución de cada uno en valor absoluto es a lo sumo la oscilación indicada. Promediar prueba (3). \fin
+
+\textbf{Lema 3 (un bit Bernoulli por sitio).} Si $U_i$ son bits independientes con probabilidad $p\in(0,1/2)$ y $Y=BU$, de rango $r$, entonces $|\partial_p\ln\PP_p(Y=y)|\le r/p$. Para verlo, se activa cada columna independientemente con probabilidad $u=2p$, y en las activas se usa un bit justo. Para el conjunto activo $D$, la probabilidad condicional del síndrome es $g(D)=2^{-\rk B_D}\mathbf1_{\{y\in\operatorname{im}B_D\}}$. Si añadir una columna aumenta el rango, $|g(D+i)-g(D)|\le g(D+i)$, y sin aumento de rango la diferencia es cero. La derivada de la media de $g$ respecto de $u$ es la suma de las diferencias de cada sitio promediadas en el resto. Al cargarlas al extremo que contiene el sitio, un conjunto recibe a lo sumo $r$ cargos de tamaño $g(D)/u$ porque quitar cualquiera de esas columnas reduce el rango. Esto da $|\partial_u\E g|\le r\E g/u$. La regla de la cadena concluye.
+
+\pag{5. Un grupo grande de controles en cada eje}
+Fijemos una transcripción CSS que deja un solo par, y una partición de las posiciones físicas en grupos $I_j$ sobre la que el espacio de controles de bit se descompone como suma directa $H=\bigoplus_j H_j$. Cada $H_j$ sólo toca $I_j$. Sean $r_j=\dim H_j$ y $R=\max r_j$ entre los grupos en que la clase de $v$ es distinta de cero. Aquí usamos $p^\circ=1-1/[2(1-q)]$, de manera que $(p^\circ,q)$ da una referencia separable y $p^\circ-p=x/[2(1-q)]$.
+
+\textbf{Teorema 4.} En toda esa historia, con $x\ge0$,
+\[
+                [\,2F-1\,]_+\le (2R+1)\ln(p^\circ/p).             \tag{4}
+\]
+También vale la cota obtenida al intercambiar los errores de bit y de fase, con la descomposición del espacio de controles del otro tipo. Los grupos de cada historia pueden identificarse después de fijar todas sus medidas.
+
+\textit{Prueba.} Dado el síndrome local de un grupo, la probabilidad de cualquiera de los dos valores de la paridad lógica es un cociente entre átomos de aplicaciones de rangos a lo sumo $r_j+1$ y $r_j$. El lema 3 acota su derivada logarítmica en módulo por $(2r_j+1)/p$. Si $A_j$ es el sesgo absoluto de la paridad condicionada, $1-A_j$ es el doble de la menor probabilidad. Resulta $|A_j'|\le(2r_j+1)(1-A_j)/p$ casi en todas partes. El mínimo de las dos probabilidades diferenciables es localmente Lipschitz, lo que permite integrar incluso cuando hay empate.
+
+Por la independencia entre grupos, $A_{s,v}=\prod_j A_j$. Si $0\le A_j\le1$, la suma $\sum_i(1-A_i)\prod_{j\ne i}A_j$ es la probabilidad de exactamente un fallo en ensayos independientes de probabilidades de éxito $A_j$, y no supera uno. Por ello $|\partial_p A_{s,v}|\le(2R+1)/p$. La distribución de fases es idéntica al variar $p$ con $q$ fijo. Según (1), $2F$ cambia a lo sumo lo que cambia $A_{s,v}$, y en $p^\circ$ es a lo sumo uno. Integrar da (4). Para la cota dual se pueden releer las dos familias de controles en orden inverso en esa transcripción fija. \fin
+
+Si $(p,q)$ tiende a un punto interior de la frontera, una fidelidad fija $f>1/2$ exige $R=\Omega_f(1/x)$ incluso cuando basta conseguirla en un único resultado remoto. Lo mismo ocurre con un grupo de fase. Los rangos de los dos grupos grandes corresponden a los controles del registro lógico en \emph{esa} historia. Una paridad larga tiene rango uno.
+
+Para abordar una probabilidad de éxito positiva en la escala $n\asymp x^{-2}$, importa además el tamaño físico de los grupos y la manera en que se escogieron. El siguiente resultado permite algunas comprobaciones adicionales que cruzan las fronteras entre los grupos y considera lo que sucede con todos los resultados.
+
+\pag{6. Realimentación entre grupos en la escala crítica}
+Fijemos $0<p,q<1/2$ en una región compacta del interior, $x=2(1-p)(1-q)-1>0$ y $nx^2\le U^2$ con $U$ fijo. Para cada partición $\pi=(I_j)$ de $[n]$ en grupos de a lo sumo $w$ sitios escribamos $z=n/w$ y
+\[
+  H_{\rm loc}(\pi)=\bigoplus_j(H\cap\F^{I_j}),\qquad
+  r_\pi(H)=\dim H-\dim H_{\rm loc}(\pi).
+\]
+La segunda cantidad cuenta las restricciones de bit adicionales a las que pueden deducirse dentro de cada grupo. Las medidas concretas pueden entrelazar los grupos, incluso si se ha escogido una base inadecuada para exponer esta descomposición.
+
+\textbf{Teorema 5.} Consideremos instrumentos CSS adaptativos que terminan en un par, con ejes físicos fijados y correcciones terminales de Pauli. A partir de cada historia y de azar independiente registrado, se asigna una partición $\Pi$ con bloques de tamaño $\le w$ y $r_\Pi(H)\le r$. Escribamos $D$ para la cadena física completa de errores de bit. Sean $I_*$ el máximo de las dos informaciones mutuas $I(D;\Pi)$ bajo el modelo real y bajo la referencia $(p^\circ,q)$, en nats. Si $z\to\infty$ y
+\[
+                 (r+1)^2\,\frac{\ln(ez)+I_*}{z}\ \longrightarrow\ 0,       \tag{5}
+\]
+entonces $J_n(x)\to0$. Vale para una partición prefijada con $I_*=0$, para una elegida de una lista de $M$ opciones con $I_*\le\ln M$, y para una asignación que sea función sólo de la cadena de fase y de azar independiente, también con $I_*=0$. Se obtiene otra prueba necesaria por el eje intercambiado. La asignación puede hacerse al analizar el código.
+
+\textit{Prueba.} En $I_j$, sea $L_j(D_j)$ el logaritmo de la razón real a referencia de las probabilidades de los bits físicos. Las medias de $L_j$ en los dos modelos son $O_U(|I_j|/n)$ por la divergencia de Bernoulli. Cada sumando tiene recorrido $|\ln[p(1-p^\circ)/(p^\circ(1-p))]|=O_U(1/\sqrt n)$. Para una partición fija y $\epsilon z$ suficientemente grande, Hoeffding da
+\[
+  \PP\{\exists j:\ |L_j|>\epsilon\}\le 2z\,e^{-c_U\epsilon^2 z}
+             =:\beta
+\]
+si $c_U\epsilon^2 z\ge1$, en las dos leyes. Para sumar los tamaños distintos, $e^{-a/t}/t$ es creciente en $t\le a$. Por tanto $\sum_j e^{-c_U\epsilon^2 n/|I_j|}\le z e^{-c_U\epsilon^2 z}$. Para la ley conjunta de $(D,\Pi)$, compararla con el producto de sus marginales y aplicar la divergencia binaria al mismo suceso acota su probabilidad por $(I_*+\ln 2)/\ln(1/\beta)$ cuando $\beta<1$. Este argumento admite cualquier dependencia entre los mensajes de cada laboratorio.
+
+Escojamos $\epsilon$ con $(r+1)\epsilon=o(1)$ y $\epsilon^2 z/(\ln(ez)+I_*)\to\infty$. Existe por (5), tomando una media geométrica entre las dos escalas. En consecuencia el suceso bueno $G=\{|L_j|\le\epsilon\text{ en cada grupo de }\Pi\}$ tiene probabilidad $1-o(1)$ en ambas leyes.
+
+\pag{7. Cómo se comparan las salidas condicionadas}
+Fijemos una historia $t$, incluida su partición. Supóngase que $\Pi$ se asigna determinísticamente a la historia o al azar independiente observado por el protocolo. En esta historia, $G_t$ es producto de restricciones locales sobre los bits físicos. Condicionar en los resultados de $H_{\rm loc}(\Pi)$ y en $G_t$ deja los bits de los distintos grupos independientes, con la razón de sus leyes por grupo proporcional a $\exp L_j$. La ley de fase condicionada por la historia sigue idéntica en los dos modelos incluso al añadir $G_t$. Los $r_t\le r$ controles globales restantes sólo imponen sumas binarias de funciones de cada grupo. Los pesos de bit de soporte pleno hacen que $G_t$ sea posible bajo las dos leyes a la vez.
+
+Interpolamos las dos leyes por grupo inclinando la referencia local por $\exp(\lambda L_j)$ y normalizando, con $0\le\lambda\le1$. Las puntuaciones de esta interpolación tienen oscilación a lo sumo $2\epsilon$. Aplicando (3), cada probabilidad de bit lógico condicionada en los controles globales es un cociente de átomos de rangos $\le r_t+1$ y $\le r_t$. Su derivada logarítmica está acotada por $2(2r_t+1)\epsilon$ siempre que sea positiva. Los resultados que tienen probabilidad cero son los mismos en toda la interpolación. Como en la sección 5, la menor de las dos probabilidades controla el cambio del sesgo absoluto. En particular, la diferencia de los sesgos al pasar de $\lambda=0$ a $\lambda=1$ es a lo sumo $2(2r+1)\epsilon$. La ecuación (1) da la misma cota para la diferencia de los valores de $2F$ en la historia condicionada además en $G_t$.
+
+Para quitar $G_t$, sean $P,P_0$ las leyes del historial en los dos experimentos y $b_t,b_t^0$ las probabilidades de su complemento condicionadas a $t$. Condicionar una distribución en un suceso de probabilidad $1-b_t$ cambia la masa máxima de Bell a lo sumo en $b_t$. También vale la desigualdad trivial si $b_t=1$. En la referencia original cada $2F^0_t\le1$. Bajo la ley real,
+\[
+ \E_P\big[[2F_t-1]_+\big]\le
+     2(2r+1)\epsilon +2\PP(G^c)
+       +2\left(\sum_t\frac{P(t)^2}{P_0(t)}\right)^{1/2}
+                      \PP_0(G^c)^{1/2}.                              \tag{6}
+\]
+Aquí la esperanza se entiende del exceso positivo en cada historia. Se usó Cauchy--Schwarz y $(b_t^0)^2\le b_t^0$. Por procesamiento de datos, el segundo momento de la razón de historiales queda acotado por el de la razón de los errores físicos. Para ellos vale exactamente
+\[
+  \left(1+\frac{(p-p^\circ)^2}{p^\circ(1-p^\circ)}\right)^n
+                 \le e^{C_U}.
+\]
+Los errores de fase y el azar añadido tienen la misma distribución. Así (6) tiende a cero y domina $J_n(x)$. \fin
+
+En particular, con una partición prefijada y sin controles de bit que crucen sus grupos, \emph{cualquier} $w=o(n)$ impide el éxito frecuente. Se admiten controles de fase a lo largo de todo el bloque, dependientes del historial. La condición es necesaria para esta vía de un par. Un código con soportes cortos puede tener un espacio fila que conecta muchas posiciones.
+
+\pag{8. Controles elegidos al azar, a cualquier densidad}
+Tomemos $p=1/3$, $q=(1-3x)/4$ y $0\le x\le1/30$. Sea $H$ uniforme entre los espacios de dimensión $m<n$ fijada. Se miden sus controles de bit y se permite cualquier árbol posterior de controles de fase que acabe en un par. Existen constantes $c,C>0$, independientes de $m,n$, tales que con probabilidad al menos $1-Ce^{-cn}$ sobre $H$ se cumple lo siguiente, uniformemente en $x$ y en esos árboles.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Si $m\le n/2$, toda historia satisface $2F-1\le x+Ce^{-cn}$.
+\item Si $m>n/2$, ya tras la etapa de bit el estado con síndrome y registros lógicos dista a lo sumo $Ce^{-cn}$ en distancia de traza de uno separable. Vale para cualquier LOCC posterior. En particular $J_n(x)\le Ce^{-cn}$ si se entrega un par.
+\end{itemize}
+
+\textit{Primer régimen.} Ponemos $a=1/3$ y $a'=3/8$. El valor esperado de $Z_0(a')-1=\sum_{h\in H\setminus0}(a')^{\wt(h)}$ es a lo sumo $2^{m-n}(1+a')^n\le[(1+a')/\sqrt2]^n$. Por Markov, salvo probabilidad exponencial es $\le e^{-c_1n}$. Entonces la distancia mínima de $H$ es al menos $c_1n/|\ln a'|$ si $H\ne0$. En cada clase elijamos $w$ de peso mínimo y pongamos $l=\wt(w)$. Todos los demás representantes tienen peso al menos la mitad de la distancia mínima. La positividad de Fourier da $Z_v(a')\le Z_0(a')$ para cada clase. Por tanto
+\[
+             r_a(v)\le a^l+(a/a')^{d_{\min}/2} Z_0(a')
+                      \le a^l+Ce^{-cn}.
+\]
+Para $H=0$ basta el primer término. El cociente entre las menores y mayores masas de $y,y+v$ en fase es al menos $b^l$ por el emparejamiento de las palabras que difieren en $w$. Por (1) y el teorema 1,
+\[
+  2F-1\le\frac{a^l-b^l}{1+b^l}+Ce^{-cn}\le x+Ce^{-cn}.
+\]
+Con $l=1$ hay igualdad en la última fracción por la definición de $x$. Con $l\ge2$, $l a^{l-1}(a-b)\le(2/3)(1+b)x\le(8/9)x$.
+
+\textit{Segundo régimen.} Sea $k=n-m$. Por colisiones, $\E\sum_y(Q_q(y)-2^{-k})^2\le(q^2+(1-q)^2)^n$: dos palabras distintas caen en la misma clase con probabilidad $(2^m-1)/(2^n-1)\le2^{-k}$. Cauchy--Schwarz da $\E\TV(Q_q,\text{uniforme})\le\frac12[2^k(q^2+(1-q)^2)^n]^{1/2}$. En $q=9/40$ la base $\sqrt2(q^2+(1-q)^2)$ es menor que uno. Con Markov hay cercanía exponencial con alta probabilidad. Todo $q\in[9/40,1/4]$ se obtiene de $9/40$ por convolución con otro ruido de Bernoulli, que preserva la uniforme del cociente y contrae la distancia. Sustituir la ley de las $k$ fases lógicas por la uniforme elimina toda coherencia de la mitad de Bob en la base correspondiente, incluso con la distribución del error de bit condicionada al síndrome. Resulta una mezcla separable. El test firmado con bandera, de norma a lo sumo uno, acota el exceso positivo medio por el doble de la distancia, sumando sólo las hojas que contribuyen. \fin
+
+\pag{9. Un código que sí produce fidelidad alta}
+La segunda conclusión de la sección anterior permite éxitos infrecuentes. Se pueden realizar explícitamente en el ensamble lineal a la escala más corta $nx\to\lambda>0$. Fijemos $t_*\in(0,1)$ y $k$ el entero más próximo a $n\log_2(1+t_*)$. Usaremos una matriz uniforme $M\in\F^{k\times n}$, $H=\ker M$ y un $v$ con $Mv=e_1$. Las filas de $M$ son independientes con probabilidad $1-O(2^{k-n})$. Los $n-k$ controles de bit miden una base de $H$, no las filas de $M$.
+
+Sean $A=e^\lambda,\ u=1/\sqrt{2A}$, $x=e^{\lambda/n}-1$, y elijamos $a,b$ por
+\[
+       (1+a)^n=2^k A u,\qquad (1+b)^n=2^k u .
+\]
+Ambos tienden a $t_*$ y determinan una fuente física con dicho exceso. Para $j=0,e_1$ escribamos $Z_j(t)=\sum_{Mh=j}t^{\wt(h)}$. Las imágenes de dos palabras binarias distintas no nulas son independientes y uniformes. Por tanto
+\[
+ \E Z_j(t)=\mathbf1_{\{j=0\}}+2^{-k}[(1+t)^n-1],\qquad
+ \operatorname{Var} Z_j(t)\le 2^{-k}[(1+t^2)^n-1].
+\]
+En $a,b$ la última cantidad decrece exponencialmente porque $(1+t_*^2)/(1+t_*)<1$. Hay así una sucesión de códigos para la que $Z_0(a)\to1+Au$, $Z_{e_1}(a)\to Au$, $Z_0(b)\to1+u$ y $Z_{e_1}(b)\to u$. Pueden escogerse con convergencia exponencial a esas constantes. Entonces la pareja señalada de resultados cero tiene
+\[
+   F\longrightarrow \frac{(1+\sqrt{2A})^2}{2(\sqrt A+\sqrt2)^2},
+ \qquad 2^n P\longrightarrow \frac{(1+Au)(1+2u)}{u}.             \tag{7}
+\]
+En efecto, (2) da el límite de fidelidad. Dejando $u$ libre antes de optimizar, $2F\to (1+2Au)(1+u)/[(1+Au)(1+2u)]$, cuyo máximo en este desplazamiento del ensamble se da en el $u$ indicado. Para la probabilidad, el síndrome cero de bit tiene masa $2^{-(n-k)}Z_0(a)$ y la pareja de fase tiene masa $(1-q)^n[Z_0(b)+Z_{e_1}(b)]$ con $(1-q)^n=2^{-k}/u$. Su producto da (7). \fin
+
+La fidelidad límite es superior a $0.9$ para $\lambda>2\ln[(2\sqrt{0.9}-1)/(\sqrt2(1-\sqrt{0.9}))]$. El precio de la rama indicada es proporcional a $2^{-n}$. La sección 8 acota todas las maneras de escoger las fases para la familia fija allí indicada, mientras que (7) exhibe una realización de errores independientes cuyas dos probabilidades pueden variar con $n$. La probabilidad de un buen resultado a escala crítica sigue siendo la cuestión decisiva para la tasa.

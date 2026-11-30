@@ -1,0 +1,103 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.82in,bottom=.82in,left=.90in,right=.90in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,hypertexnames=false,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\input{ot1lmr.fd}
+\DeclareFontShape{OT1}{lmr}{bx}{n}{<-11>rm-lmbx10<11->rm-lmbx12}{}
+\DeclareFontShape{T1}{lmr}{bx}{n}{<-11>ec-lmbx10<11->ec-lmbx12}{}
+\hypersetup{pdftitle={Elección del par lógico después de observar los errores},pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{mar}Capacidad cuántica bidireccional}\rhead{\small Cuaderno de investigación}\cfoot{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\pag}[1]{\clearpage\section*{\color{mar}#1}}
+\newcommand{\F}{\mathbb F_2}\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\TV}{\operatorname{TV}}\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\wt}{\operatorname{wt}}\newcommand{\fin}{\hfill$\square$}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Elección del par lógico después\\[3pt] de observar los errores}\\[8pt]
+Cuaderno de investigación de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[2pt]
+29--30 de noviembre de 2026
+\end{center}
+
+Buscamos demostrar que $Q_2(\mathcal Z_{1-\delta})\ge c\delta^2$ para alguna constante $c>0$ y todo $\delta>0$ pequeño. Cada transmisión óptica sufre un desplazamiento gaussiano independiente. Alicia y Bob parten sin entrelazamiento y pueden operar localmente y enviarse mensajes clásicos en ambos sentidos. La tasa se mide en pares de Bell por transmisión a ruido fijo.
+
+\textbf{Preparación óptica.} Con dos paquetes de posición separados por $3/2$ y una sola transmisión, se obtiene un par crudo con probabilidad que tiende a $0.44614$ y exceso de fidelidad $2F-1\sim0.55144\,\delta$. Las banderas y los fallos están incluidos. Esto multiplica por $3.66$ la constante con que una garantía cuadrática de qubits se transferiría al canal, comparada con nuestra preparación previa de dos usos. El rendimiento LOCC sigue dependiendo de la destilación de esos pares. Con el instrumento SEP del expediente, la nueva preparación sí certifica $Q_{\rm SEP}/\delta^2>0.000459$ en límite inferior (secciones 10 a 12).
+
+\textbf{Una elección que sí ayuda.} En tres pares se comparan primero los bits de los dos primeros. Si coinciden se conserva su qubit lógico. Si discrepan se usa el tercero. Cerca de la frontera, el coeficiente de un criterio que pondera por la frecuencia de cada mensaje pasa de $1$ a $56/45$ frente a la mejor elección fija con esa primera medición. Se gastan tres pares en ambos casos. Damos la regla exacta y el coste en la sección 3.
+
+\textbf{Qué exige aumentar el bloque.} Para cualquier secuencia adaptativa de controles binarios de tipo CSS que termine en un par, un resultado de fidelidad fija requiere un grupo inseparable en soportes disjuntos con al menos orden $1/x$ controles independientes de bit, y otro de fase. Si la primera familia de controles se escoge como un subespacio uniforme y todos los controles restantes son del otro tipo, ninguna densidad de controles da un par de fidelidad fija con probabilidad uniforme en bloques crecientes. La elección de las fases puede depender de todos los mensajes. Las secciones 4 a 8 contienen los dos argumentos.
+
+\textbf{Registro óptico colectivo.} Si Alicia acaba escogiendo sólo dos configuraciones de posición entre muchos usos, cualquier procesamiento cuántico de Bob deja $F\le1/(1+t^2)$ con $t=1-\delta$, incluso en resultados muy raros. Las secciones 14 a 16 prueban cuánto soporte coherente necesita una salida que supere ese límite por una constante.
+
+\textbf{Alcance.} La positividad de la capacidad a ruido fijo y el techo cuadrático se conocen \cite{mele,plob}. El valor exacto con operaciones PPT corresponde a una asistencia más amplia \cite{barber}. La mejor cota inferior LOCC del expediente óptico conserva el exponente $15300551/4194304$. El parámetro del modelo binario es $x=2F-1$. En la sección 1 se obtiene ese modelo mediante operaciones locales desde la fuente óptica.
+
+\pag{1. Una fuente suficiente con dos errores independientes}
+El par ideal es $|\Phi\rangle=(|00\rangle+|11\rangle)/\sqrt{2}$. En cada copia se aplica $X^d Z^e$ al lado de Bob, con $d\sim{\rm Bern}(p)$, $e\sim{\rm Bern}(q)$ independientes. Supondremos $0<p,q<1/2$. El cambio de bit $d=1$ intercambia cero y uno. El de fase $e=1$ invierte el signo de la amplitud de uno. Los cuatro pares de Bell son ortogonales. La mayor masa es $(1-p)(1-q)$, y escribimos
+\[
+ x=2(1-p)(1-q)-1,\qquad
+ a=1-2p,\qquad b=\frac q{1-q},\qquad 1+x=\frac{1+a}{1+b}.
+\]
+Para una mezcla de Bell de qubits, una masa máxima de $1/2$ o menos implica separabilidad. Por ejemplo, el politopo de esas distribuciones tiene como vértices las mezclas iguales de dos pares de Bell. Cada vértice es separable porque es la descoherencia de un par en una base local. Así $a=b$ es exactamente la frontera de esta familia.
+
+El expediente óptico construye un par isotrópico con masas $(1+z)/2,(1-z)/6,(1-z)/6,(1-z)/6$, con $z\sim\delta/2$ y probabilidad que tiende a $8/27$ por dos transmisiones \cite{flujo}. Fijemos un punto interior de la cara de Bell con errores independientes y consideremos una curva continua de dichas fuentes que pase por él y tenga exceso $x$. Se escoge una constante $\eta\in(0,1)$ suficientemente pequeña y se pone $x=\eta z$. Con probabilidad $\eta$ se conserva el par crudo. En el resto se prepara localmente con azar compartido un estado separable. Sus cuatro masas son la diferencia entre el objetivo y $\eta$ veces las masas crudas, dividida entre $1-\eta$. La mayor masa objetivo produce exactamente $1/2$ en esta diferencia normalizada. Las otras tres son no negativas para $z$ pequeño, pues cada una era positiva en el punto elegido. Suman $1/2$, lo que prueba la preparación. Olvidar la moneda da el producto independiente prescrito. La construcción es uniforme también para una familia que converja al mismo punto interior.
+
+Recíprocamente, una rotación bilateral aleatoria que permuta las otras tres etiquetas lleva el estado de errores independientes al isotrópico con el mismo $x$. En consecuencia, los dos problemas de tasa cuadrática de \emph{qubits} se implican mutuamente, con constantes que pueden cambiar. Una solución positiva de cualquiera de ellos implicaría la cota óptica por la frecuencia positiva de la preparación. La equivalencia del canal óptico completo conocida en el expediente usa, en cambio, dimensiones crecientes \cite{ret}.
+
+Para $n$ entradas y ramas $t$ con probabilidad $P_t$ y fidelidad corregida $F_t$, usamos
+\[
+                J_n(x)=\sum_t P_t\,[\,2F_t-1\,]_+^2 .
+\]
+Si $n=O(x^{-2})$ y $J_n(x)$ queda separado de cero para todos los márgenes pequeños, una fracción fija de los intentos da una fidelidad superior a $1/2$ por una constante. Repetir a ruido fijo y aplicar recurrencia y \emph{hashing} \cite{bdsw} da la tasa deseada. El criterio es suficiente y considera los fracasos.
+
+\pag{2. Dos probabilidades determinan la salida}
+Sean $H\subset\F^n$ el espacio fila de las comprobaciones $Z$, $B$ una matriz cuyas filas son una base y $C=H^\perp$. Un vector $h\in H$ mide la paridad $h\cdot d$ al comparar las lecturas locales. Tras observar $s=Bd$, elijamos $v\notin H$. Representa el carácter $c\mapsto(-1)^{c\cdot v}$ sobre $C$. Medimos los controles $X$ con espacio fila $C_0=C\cap v^\perp$. Queda un qubit lógico en cada laboratorio. La diferencia de signos en los controles $X$ sólo identifica en $G=\F^n/H$ la pareja no ordenada $\{y,y+v\}$ que contiene la clase de $e$. Usamos $v$ también para su clase.
+
+La etiqueta lógica de bit viene dada por $v\cdot d$, salvo un signo conocido al elegir representante. La de fase distingue los dos miembros de la pareja. En efecto, los errores de bit compatibles constituyen una clase de $C$ módulo $C_0$, y los errores de fase compatibles una clase de $H+\langle v\rangle$ módulo $H$. Las dos distribuciones condicionales siguen independientes. Esto vale también en una historia de controles CSS intercalados adaptativamente. Fijados la historia, los ejes físicos $X,Z$ de cada sitio y las monedas del protocolo, las observaciones son ecuaciones lineales fijas en $d$ y en $e$. Los signos locales de Alicia son uniformes por su marginal máximamente mixta y las medidas independientes, y sólo ajustan el marco conocido. Las transformaciones CSS que preservan los dos tipos se pueden incorporar a las filas. Estas afirmaciones suponen controles puros de un tipo en los ejes de la fuente de errores independientes.
+
+Definamos
+\[
+ A_{s,v}=\left|\E_p[(-1)^{v\cdot d}\mid Bd=s]\right|,
+ \qquad Q_q(y)=\PP_q(e+H=y)=(1-q)^n\sum_{h\in H}b^{\wt(y+h)}.
+\]
+La corrección con mayor probabilidad es la etiqueta más probable en cada bit. La probabilidad y la fidelidad condicionadas a la transcripción de diferencias satisfacen
+\begin{align}
+ P_{s,\{y,y+v\}}&=\PP_p(Bd=s)\,[Q_q(y)+Q_q(y+v)], \notag\\
+ F_{s,\{y,y+v\}}&=\frac{1+A_{s,v}}{2}\,
+       \frac{\max\{Q_q(y),Q_q(y+v)\}}{Q_q(y)+Q_q(y+v)}. \tag{1}
+\end{align}
+La primera línea vale con las dos familias fijadas en la rama, sin factores por ordenaciones de filas ni por elecciones aleatorias externas. Para un árbol de decisiones determinista basado en las diferencias, el suceso que recorre una hoja es exactamente el de sus restricciones. Las monedas y signos locales auxiliares independientes pueden fijarse o promediarse aparte.
+
+Si todas las mediciones $X$ se fijan al conocer $s$, la fidelidad promedio sobre sus resultados es $(1+A_{s,v})[1+\TV(Q_q,Q_q(\cdot+v))]/4$, donde $\TV$ es media distancia $\ell^1$. Si cada medición $X$ puede depender del signo anterior, para $s$ fijo sus hojas forman una partición de $G$ en pares, obtenida por cortes afines sucesivos. El vector $v$ puede cambiar entre hojas.
+
+\pag{3. Fidelidad máxima y una decisión en tres pares}
+Para $0<t<1$ pongamos
+\[
+ r_t(v)=\frac{\sum_{h\in H}t^{\wt(v+h)}}{\sum_{h\in H}t^{\wt(h)}} .
+\]
+La transformada binaria de $w\mapsto t^{\wt(w)}$ es no negativa, por el producto de los factores $1+t$ y $1-t$. Tras sumar en una clase de $H$ la masa máxima se da en la clase cero, de modo que $0<r_t(v)\le1$. La inversión de Fourier del indicador $\mathbf1_{\{Bd=0\}}$ da $A_{0,v}=r_a(v)$.
+
+\textbf{Teorema 1.} Para $H,v$ fijos, la fidelidad máxima sobre todos los resultados de (1) es
+\[
+                F_{\max}(H,v)=\frac{1+r_a(v)}{2(1+r_b(v))}.       \tag{2}
+\]
+Se alcanza en $s=0$ y en la pareja $\{0,v\}$. Para probarlo, mantengamos $p$ y pongamos $q^\vee=a/(1+a)$. La fuente es separable y toda rama satisface $F\le1/2$. En $\{0,v\}$ el segundo factor de (1) es $1/(1+r_a(v))$. En consecuencia $A_{s,v}\le r_a(v)$ para todo $s$. Ahora mantengamos $q$ y pongamos $p^\vee=(1-b)/2$. En $s=0$ el primer factor es $(1+r_b(v))/2$, por lo que en cualquier pareja el segundo factor es a lo sumo $1/(1+r_b(v))$. La independencia permite aplicar ambas cotas al $(p,q)$ solicitado. Las dos son igualdades simultáneas en los resultados indicados. \fin
+
+\textbf{Ejemplo.} Tomemos $p=1/3,\ q=(1-3x)/4$ y midamos $d_1+d_2$. Los posibles $v$ módulo $H=\langle(1,1,0)\rangle$ son $e_1,e_3,e_1+e_3$. La tabla contiene el coeficiente de $x^2$ en la contribución a $J_3(x)$ cuando $x\downarrow0$, después de sumar los resultados de fase compatibles.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Resultado de bit & $e_1$ & $e_3$ & $e_1+e_3$\\\midrule
+Coincidencia, probabilidad $5/9$ & $4/5$ & $5/9$ & $9/20$\\
+Discrepancia, probabilidad $4/9$ & $0$ & $4/9$ & $0$\\\bottomrule
+\end{tabular}
+\end{center}
+Para $e_1$ y coincidencia la probabilidad de bit correcto es $4/5$. El sesgo de fase es $(1-2q)^2$, así que $2F-1=(6x+9x^2)/5$. Para $e_3$ el exceso es siempre $x$. La última columna resulta sustituyendo las cuatro clases de fase en (1), que el verificador enumera con fracciones exactas. La mejor columna fija tiene coeficiente $1$. Elegir $e_1$ al coincidir y $e_3$ al discrepar lo sube a $56/45$. En $x=1/100$ sus valores son respectivamente $1/10000$ y $570881/4500000000$. Por par de entrada el coeficiente adaptativo vale $56/135$. La mejora pequeña verifica el efecto del mensaje y su coste.
+
+\input{rango-y-codigos}
+\input{eleccion-optica}
+\end{document}

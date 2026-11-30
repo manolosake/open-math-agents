@@ -1,0 +1,273 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.86in,bottom=0.88in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\definecolor{inkblue}{HTML}{164B64}
+\usepackage[colorlinks=true,linkcolor=inkblue,urlcolor=inkblue,citecolor=inkblue]{hyperref}
+\hypersetup{pdftitle={Destilación cerca del umbral de ruido térmico},pdflang={es}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\itshape Destilación cerca del umbral de ruido térmico}
+\rhead{\small Nota de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\LOCC}{\mathrm{LOCC}}
+\newcommand{\hash}{h_{\mathrm{dest}}}
+\newcommand{\optp}{p_{\mathrm{opt}}}
+\newcommand{\thm}[1]{\textbf{#1.} }
+\newcommand{\sectiontop}[1]{\section*{\color{inkblue}#1}}
+\begin{document}
+\thispagestyle{plain}
+{\small\color{inkblue} INFORMACIÓN CUÁNTICA \enspace / \enspace NOTA DE INVESTIGACIÓN}\\[4pt]
+{\LARGE\bfseries Destilación cerca del umbral de ruido térmico}\\[4pt]
+{\large Una cota cúbica para recurrencias de paridad y una tasa alcanzable}\\[4pt]
+{\small 28 de noviembre de 2026}
+
+\sectiontop{1. La pregunta y el recurso que se cuenta}
+Alicia envía luz a Bob a través de un canal bosónico de pérdida térmica con transmisividad $\eta=1/2$. El entorno tiene $n=1-\delta$ fotones en promedio. En $\delta=0$ el canal destruye todo entrelazamiento entre la señal y una referencia. Llamamos $Q_2(\delta)$ al número asintótico de pares de Bell casi perfectos por uso que se pueden distribuir con operaciones locales y mensajes clásicos en ambas direcciones (LOCC), sin cota de energía de entrada. Cada par permite teleportar un qubit. Para cada $\delta>0$ fijo se toma primero el límite de muchos usos. Interesa después $\delta\downarrow0$.
+
+\thm{Pregunta} ¿Existen $c,\delta_0>0$ tales que $Q_2(\delta)\ge c\delta^2$ para todo $0<\delta<\delta_0$? La positividad ya está demostrada \cite{mele}. La cota superior PLOB para estos parámetros es $2-\delta-g(1-\delta)$, con $g(t)=(t+1)\log_2(t+1)-t\log_2t$. Como $g(1)=2$, $g'(1)=1$ y $g''(1)=-1/(2\ln 2)$, la cota empieza en $\delta^2/(4\ln 2)$. La igualdad con la capacidad bajo asistencia PPT, que permite una clase más amplia de operaciones, se estudia en \cite{plob,ppt}. La tasa LOCC general sigue abierta \cite{barber,ppt}.
+
+\thm{Resultados de esta nota} Construimos un protocolo LOCC cuya tasa es
+$\Theta(\delta^\alpha)$, con $\alpha=3.8263778226\ldots$ (secciones~4 y 5). Para la familia de recurrencias que sólo conserva los pares de paridades iguales demostramos un techo uniforme $O(\delta^3)$ con \emph{hashing} ordinario (secciones~2 y 3). El techo persiste con cualquier código unilateral conjunto si, dado el historial, los pares finales son independientes (sección~8). La conjetura sobre $Q_2$ queda abierta.
+
+Por ejemplo, si se reduce $\delta$ a la mitad, una ley exactamente proporcional a $\delta^2$ deja la cuarta parte de la tasa y una proporcional a $\delta^3$ deja la octava parte. El coste de desechar muchos pares se vuelve decisivo cerca del umbral.
+
+\textbf{Preparación óptica.} Alicia entrelaza un qubit con un fotón repartido entre dos modos ortogonales, en el estado $(|0\rangle|10\rangle+|1\rangle|01\rangle)/\sqrt2$. Cada modo atraviesa un uso independiente del canal. Bob proyecta sobre el subespacio de un fotón total, conservando la superposición de los dos modos. La descomposición del canal en pérdida pura $\lambda=\eta/G$ y amplificación cuántica de ganancia $G=1+s$, con $s=(1-\delta)/2$, da dos contribuciones. Si el fotón sobrevive y el amplificador no añade ninguno, la probabilidad es $\lambda G^{-3}$ y el par está en el estado de Bell. Si se pierde y se añade un fotón, la probabilidad es $(1-\lambda)2sG^{-3}$ y el par queda en $I_4/4$. Se obtienen así la probabilidad de éxito y la fidelidad condicional
+\[
+ \optp=\frac{\eta+2s(G-\eta)}{G^4},\qquad
+ F=\frac{\eta+s(G-\eta)/2}{\eta+2s(G-\eta)},\qquad
+ x_{\rm opt}:=2F-1=\frac{\delta(3-\delta)}{2(3-3\delta+\delta^2)} .
+\]
+El par es isotrópico y los tres errores tienen igual probabilidad. Hay $\optp/2\to4/27$ pares aceptados por uso y $x_{\rm opt}\sim\delta/2$. La proyección en sectores de fotones y las distribuciones condicionales tienen antecedentes en \cite{mele,ppt}.
+
+\newpage
+\sectiontop{2. Qué puede conservar una comparación de paridad}
+Dos pares son independientes dado el historial clásico. Sus distribuciones en la base de Bell son $p_1=(a,b,c,d)$ y $p_2=(A,B,C,D)$. Las letras representan probabilidades. En cada entrada se lleva la etiqueta de probabilidad mayor, de al menos $1/2$, a la etiqueta objetivo $0$. Se pueden permutar los tres errores de cada entrada independientemente. Alicia y Bob aplican una CNOT bilateral y miden el segundo par. Las etiquetas de Bell pueden escribirse como dos bits de error (cambio de bit y cambio de fase). Los bits de cambio de bit coinciden en la rama aceptada y las fases se suman módulo dos. Las probabilidades \emph{sin normalizar} del primer par son entonces
+\begin{equation}
+(aA+bB,\quad aB+bA,\quad cC+dD,\quad cD+dC). \label{eq:success}
+\end{equation}
+Estas son las operaciones de recurrencia de la literatura \cite{bbpssw,deutsch,greedy}. Introducimos para cada entrada, usando letras minúsculas genéricas,
+\[
+ x=2a-1,\quad u=2b,\quad v=2c,\quad w=2d,\quad m=\min(u,v,w),\quad B_i=1-u_i .
+\]
+Así $x+u+v+w=1$ y todas las coordenadas son no negativas. Definimos
+\[
+ \Psi(p)=\frac{x^3}{x+m}\quad (x>0),\qquad \Psi(p)=0\quad (x=0).
+\]
+\thm{Lema de una ronda} Si $p'$ es el estado aceptado y $P_{\rm ig}$ su probabilidad, entonces $P_{\rm ig}\Psi(p')\le\Psi(p_1)+\Psi(p_2)$.
+
+\textit{Demostración.} Escribamos
+\begin{align*}
+ K&=1+(x_1+u_1)(x_2+u_2), & S&=B_2x_1+B_1x_2,\\
+ M&=\min\big\{(1+x_1)u_2+(1+x_2)u_1,\ 
+                  v_1v_2+w_1w_2,\ v_1w_2+w_1v_2\big\}.
+\end{align*}
+La tabla \eqref{eq:success} da $P_{\rm ig}=K/2$, $x'=S/K\ge0$, $m'=M/K$. El paso central es
+\begin{equation}
+ B_2^3(m_1+x_1)+B_1^3(m_2+x_2)\le M+S. \label{eq:budget}
+\end{equation}
+En efecto, $m_i\le B_i-B_i^3=u_i(1-u_i)(2-u_i)$. Si $u_i\le1/3$, usamos $m_i\le u_i$ y $(1-u_i)(2-u_i)\ge10/9$. Si $u_i\ge1/3$, usamos $m_i\le(1-u_i)/2$ y $u_i(2-u_i)\ge5/9$. Para el primer candidato a $M$ basta que sea al menos $m_1+m_2$. Para cada candidato cruzado $T$, la no negatividad de los productos de $(v_i-m_i),(w_i-m_i)$ da
+\[
+ T\ge m_1(B_2-x_2)+m_2(B_1-x_1)-2m_1m_2 .
+\]
+La suma $(B_2-B_2^3)(m_1+x_1)+(B_1-B_1^3)(m_2+x_2)$ cubre $2m_1m_2+m_1x_2+m_2x_1$. Esto demuestra \eqref{eq:budget} para los tres candidatos.
+
+Para $h,j\ge0$ y $U,V>0$, Hölder da $(h+j)^3\le(h^3/U+j^3/V)(\sqrt U+\sqrt V)^2$. El último factor es a lo sumo $2(U+V)$. Tomemos $h=B_2x_1$, $j=B_1x_2$, $U=B_2^3(m_1+x_1)$, $V=B_1^3(m_2+x_2)$. Por \eqref{eq:budget},
+\[
+ S^3\le 2\big(\Psi(p_1)+\Psi(p_2)\big)(M+S).
+\]
+Dividiendo por $2K(M+S)$ se obtiene el lema, ya que $K\ge1$. Los casos de denominador cero se siguen por continuidad en el símplex, pues $0\le\Psi\le x^2$. \hfill$\square$
+
+\newpage
+\sectiontop{3. Un techo cúbico para esta familia de protocolos}
+\thm{Teorema 1} Partimos de los pares ópticos de la sección~1. En cada ronda se puede elegir el emparejamiento según el historial clásico, aplicar la operación de la sección~2 y conservar el primer par si las paridades coinciden. Se permiten permutaciones de errores, preparación local de estados en la cara $a=1/2$, y mezclas de clases con objetivos alineados. Cada comparación recibe dos entradas independientes una vez fijada su clase e historial. La salida se contabiliza mediante el rendimiento usual de \emph{hashing} unilateral en lotes independientes e idénticamente distribuidos de cada clase,
+$\hash(p)=[1-H(p)]_+$, con $H$ la entropía de Shannon en bits. Para cualquier elección y número de rondas, su tasa $R$ por uso satisface
+\begin{equation}
+ R\le\frac{\optp}{2}\, C_H\frac{3x_{\rm opt}^3}{1+2x_{\rm opt}}
+ =O(\delta^3),\qquad C_H=\frac{1+2/\ln2}{\ln2}. \label{eq:cubic}
+\end{equation}
+La fórmula de rendimiento terminal es la del protocolo de \cite{hashing}. La sección~8 amplía el enunciado a códigos unilaterales colectivos.
+
+\textit{Demostración.} Para $a=(1+x)/2$, sea $h_2(a)$ la entropía binaria. Concavidad del logaritmo, con la distribución $(a,1-a)$, da
+\[
+ 1-h_2(a)\le \log_2\big(2(a^2+(1-a)^2)\big)=\log_2(1+x^2)\le x^2/\ln2 .
+\]
+Si $a<1$, escribimos $H(p)=h_2(a)+(1-a)H(r)$, con $r=(b,c,d)/(1-a)$. Su componente mínima es a lo sumo $1/3$, por lo que $(1-a)H(r)\ge m/2$. En el caso de rendimiento positivo, se sigue $m\le 2x^2/\ln2$, y por $x\le1$ resulta $\hash(p)\le x^2/\ln2\le C_H\Psi(p)$. La desigualdad incluye $a=1$ por continuidad.
+
+El lema de una ronda limita la suma esperada de $\Psi$ de todos los pares sobrevivientes por la suma inicial. Preparar un par con $a=1/2$ cuesta cero potencial. La convexidad permite olvidar una etiqueta clásica sin aumentar el potencial. En efecto, $f(t,z)=t^3/z$ es convexa para $t\ge0,z>0$ (la Hessiana es semidefinida positiva), $m$ es cóncava y $f$ decrece en $z$. Así $\Psi=x^3/(x+m)$ es convexa con objetivo alineado. Al condicionar en las decisiones adaptativas, se suman estas cotas. Para terminaciones sin límite de profundidad se trunca el proceso y se aplica el lema de Fatou. En el par isotrópico inicial $m=(1-x_{\rm opt})/3$. Multiplicar por $\optp/2$ da \eqref{eq:cubic}. \hfill$\square$
+
+\textbf{Al conservar la otra rama cambia la desigualdad.} Con entradas
+\[
+ p_1=(8,1,2,1)/12,\qquad p_2=(51,0,49,0)/100,
+\]
+las salidas sin normalizar de paridades iguales y distintas son, respectivamente,
+$(408,51,98,49)/1200$ y $(392,49,102,51)/1200$. Al normalizar cada rama y elegir su etiqueta mayor, se obtiene exactamente
+\[
+ P_{\rm ig}\Psi(p_{\rm ig})+P_{\rm dif}\Psi(p_{\rm dif})
+ -\Psi(p_1)-\Psi(p_2)=\frac{18509467}{64793520000}>0.
+\]
+Así, extender el método de prueba a ambas ramas exige otro argumento. El ejemplo usa dos entradas desiguales específicas. Sigue por determinarse si la fuente óptica permite explotar ambas ramas a tasa cuadrática. Protocolos que procesan información adicional del síndrome ya existen \cite{voll,greedy}.
+
+\newpage
+\sectiontop{4. Construcción de una tasa alcanzable}
+\thm{Teorema 2} Sea $r$ la única raíz de $r^4+4r=1$ en $(0,1/3)$. Con
+\[
+ \alpha=\frac{\ln\big(4/(1+r^2)\big)}{\ln\sqrt2}=3.8263778226\ldots
+\]
+existe un protocolo de la familia anterior de tasa $R_*(\delta)=\Theta(\delta^\alpha)$. En particular, $Q_2(\delta)\ge c\delta^\alpha$ con una constante $c>0$ independiente de $\delta$ suficientemente pequeño.
+
+\textit{Demostración.} A cada paso se toman entradas idénticas, se usa $u$ como el error agrupado con el objetivo y se reordenan las tres salidas según
+\begin{equation}
+ (x',u',v',w')=\frac{(2(1-u)x,\;2vw,\;v^2+w^2,\;2(1+x)u)}{L},
+ \qquad L=1+(x+u)^2 . \label{eq:map}
+\end{equation}
+El rendimiento por par de entrada es $y=L/4$ porque se consumen dos pares por comparación. La recurrencia \eqref{eq:map} es exactamente el mapa de Macchiavello en coordenadas escaladas. Su convergencia hacia un par puro para $F>1/2$ se conoce desde 1998 \cite{deutsch,macchiavello,greedy}. La preparación inicial que sigue permite calcular el coste asintótico por uso.
+
+En la cara $x=0$ hay un punto fijo con coordenadas de error $z_*=(r,v_*,w_*)$, donde $v_*=(1-r)^2/2$ y $w_*=(1-r^2)/2$. En efecto, $1+r^2=\sqrt2(1-r)$, $2r/(1+r^2)=w_*$ y $2v_*w_*/(1+r^2)=r$. La última coordenada se verifica por normalización. El factor transversal de amplificación $g_*=2(1-r)/(1+r^2)$ es $\sqrt2$, mientras que $y_*=(1+r^2)/4$. En coordenadas tangentes $(u,w)$ con $v=1-x-u-w$, la derivada de \eqref{eq:map} restringida a $x=0$ es
+\[
+ J=\begin{pmatrix}-1&-\sqrt2\,r\\
+ 2(1-r^2)/(1+r^2)^2&0\end{pmatrix}.
+\]
+Su determinante es $2-\sqrt2$ y su traza es $-1$. Los autovalores son complejos conjugados de módulo $\sqrt{2-\sqrt2}<1$.
+
+\textbf{Inicio físicamente realizable.} Con probabilidad $1/2$ se sustituye el par óptico por un par separable con $a=1/2$ y coordenadas de error $2z_*-(1/3,1/3,1/3)$. Son positivas y suman uno, pues $1/6<r<1/3$ y $v_*,w_*>1/6$. Cada punto de esta cara es mezcla de estados que asignan probabilidad $1/2$ al objetivo y $1/2$ a un solo error. Cada uno se prepara compartiendo un bit aleatorio y estados producto en la base apropiada. Se olvida la elección. El nuevo par tiene $x_0=x_{\rm opt}/2$ y sus coordenadas de error son $z_*-(x_0/3)(1,1,1)$.
+
+\textbf{Tiempo de salida.} Escribamos $z=(u,w)$ y $\bar z=(r,w_*)$. Como el radio espectral de $J$ es menor que uno, existe una norma equivalente en la que $\|J\|<1$ (usar las partes real e imaginaria de un autovector complejo como base). Por suavidad, en un entorno del punto fijo hay $\kappa<1$, $A<\infty$ y $1<g_-\le g_+$ tales que
+\[
+ \|z'-\bar z\|\le\kappa\|z-\bar z\|+Ax,\qquad g_-\le x'/x\le g_+ .
+\]
+Elija $C$ que domine la constante inicial y $A/(g_--\kappa)$. Por inducción, $\|z_i-\bar z\|\le Cx_i$ hasta cruzar un umbral fijo $t>0$, elegido tan pequeño que el cono con $0\le x\le g_+t$ esté en el entorno. El primer cruce $k$ es finito y cumple $t\le x_k\le g_+t$. Por crecimiento geométrico, $\sum_{i<k}x_i$ está acotada uniformemente en $\delta$.
+
+\newpage
+\sectiontop{5. Del tiempo de salida a la tasa del canal}
+Los logaritmos de $g=2(1-u)/L$ y $y=L/4$ son suaves en el entorno. Por la estimación anterior, cada uno difiere de su valor en el punto fijo en $O(x_i)$ durante el recorrido. Sumando y usando $t\le x_k\le g_+t$ obtenemos
+\[
+ \ln(x_k/x_0)=k\ln\sqrt2+O(1),\qquad
+ \ln\!\left(\prod_{i<k}y_i\right)=k\ln y_*+O(1).
+\]
+Por tanto $k=\ln(1/x_0)/\ln\sqrt2+O(1)$ y $\prod_{i<k}y_i=\Theta(x_0^\alpha)$. La constante en cada $O(1)$ es independiente del ruido al aproximarse al umbral.
+
+Al terminar, se aleatorizan los tres errores conservando la fidelidad y se mezcla con el estado isotrópico de fidelidad $1/2$, con peso $1-t/x_k$ para este último. El resultado siempre tiene $F=(1+t)/2$. Desde este valor fijo las rondas isotrópicas de Bennett y colaboradores llegan en un número finito y fijo a $F\ge0.9$, donde $1-H(p)>0$ \cite{bbpssw,hashing}. En efecto, si $b=(1-F)/3$, el mapa es $F\mapsto(F^2+b^2)/((F+b)^2+4b^2)$ y su incremento es positivo para $1/2<F<1$, con único límite posible $1$. El rendimiento de este último tramo es una constante positiva independiente de $\delta$. Para cada $\delta>0$ fijo, las fracciones de éxito de cada ronda convergen a sus probabilidades al crecer el lote. Finalmente $x_0\sim\delta/4$ y la preparación óptica da $\optp/2\to4/27$. Esto prueba el teorema~2. \hfill$\square$
+
+\textbf{Comparación con una referencia explícita.} Si se aleatorizan los errores después de \emph{cada} ronda, entonces en la frontera $u=1/3$, el factor de amplificación es $6/5$ y se retienen $5/18$ pares por entrada. El argumento unidimensional del tiempo de salida da el exponente $\ln(18/5)/\ln(6/5)=7.0256\ldots$ para esta estrategia. El exponente del teorema~2 mejora esta referencia concreta. Las optimizaciones ópticas, las secuencias adaptativas y otros métodos de destilación de \cite{mele,barber,greedy,voll} plantean comparaciones distintas.
+
+\textbf{Qué queda delimitado.} Para todo $\delta>0$ suficientemente pequeño, las cotas para la capacidad general son
+\[
+  c\delta^\alpha\le Q_2(\delta)\le 2-\delta-g(1-\delta)
+   =\frac{\delta^2}{4\ln2}+O(\delta^3).
+\]
+No requieren que la capacidad tenga un exponente crítico bien definido. Para lograr una ley cuadrática desde el mismo par óptico, el protocolo deberá usar operaciones fuera del teorema~1. Con dos copias \emph{idénticas}, la salida de paridades distintas tiene pesos $(a c+b d,a d+b c,c a+d b,c b+d a)$ y es separable, porque cada peso aparece dos veces. Con entradas distintas se rompe esa simetría, como muestra el ejemplo de la sección~3. Un desafío concreto es producir dos tipos de pares a coste controlado y aprovechar la información sobre las dos ramas.
+
+\textbf{Otras transmisividades.} Para cualquier $\eta\in(0,1)$ fija, parametrícese la distancia relativa al umbral por $n=(1-\delta)\eta/(1-\eta)$. En la sección~1 se tiene ahora $s=\eta(1-\delta)$ y $G=1+s$. Al escribir $z=(1-\delta)(1-\eta\delta)$, la misma preparación da
+\[
+ x_{\rm opt}=\frac{1-z}{1+2z}\sim\frac{1+\eta}{3}\delta,\qquad
+ \optp\longrightarrow \frac{3\eta}{(1+\eta)^4}>0.
+\]
+El exponente alcanzable $\alpha$ y el techo cúbico se conservan para cada $\eta$ fija. La cota PLOB $-\log_2(1-\eta)-n\log_2\eta-g(n)$ empieza en $\eta\delta^2/(2\ln2)$ con esta parametrización \cite{plob}. Las constantes en los rendimientos pueden depender de $\eta$.
+
+\textbf{Antecedentes y prioridad.} La extracción fotónica, las rondas de paridad y el \emph{hashing} tienen precedentes explícitos. Los candidatos a aporte son la cota uniforme, sus extensiones a los filtros y a la destilación unilateral conjunta, y el cálculo del coste asintótico cerca del punto fijo. La búsqueda en las fuentes citadas deja pendiente establecer la prioridad y comparar el exponente con las mejores cotas LOCC publicadas.
+
+\newpage
+\sectiontop{6. Robustez ante filtros de dimensión fija}
+\thm{Proposición} Sea $\rho_\delta$ una familia de estados en un espacio bipartito finito y fijo, con $\rho_0$ separable y definida positiva, y $\|\rho_\delta-\rho_0\|_\infty=O(\delta)$. Se aplica una operación separable que no aumenta la traza y da dos qubits por éxito. Tanto los filtros como el suceso aceptado pueden depender de $\delta$. Tras diagonalizar en Bell por aleatorización bilateral de Pauli y alinear la mayor etiqueta, sea $x=(2\max_j p_j-1)_+$ y $m=2\min_j p_j$. Existe $C$ independiente del filtro y de su probabilidad de éxito tal que $x\le C\delta m$ para todo $\delta$ suficientemente pequeño.
+
+\textit{Demostración.} Si $\mu=\lambda_{\min}(\rho_0)>0$, podemos escribir $\rho_\delta=(1-t)\rho_0+t\sigma_\delta$ con $0<t=O(\delta)<1$ y $\sigma_\delta$ un estado. Basta elegir $t$ de modo que $t\mu\ge\|\rho_\delta-\rho_0\|_\infty$. Además $\rho_\delta\ge\lambda I$ con $\lambda=\mu/2$ para $\delta$ pequeño. En una representación por operadores producto, fijemos un término $A\otimes B$, donde $A,B$ tienen rango a lo sumo dos. Sean $S=AA^\dagger$, $T=BB^\dagger$ y $D=\sqrt{\det S\,\det T}$. Para cualquier vector de Bell $\beta$, la probabilidad no normalizada de $\beta$ en esta salida es al menos
+\[
+ \lambda\langle\beta|S\otimes T|\beta\rangle
+  =\tfrac{\lambda}{2}\Tr(S^{\mathsf T}U^\dagger T U)\ge\lambda D .
+\]
+Aquí $U$ representa a $\beta=(I\otimes U)|\Phi^+\rangle$. La última desigualdad se obtiene aplicando la media aritmético-geométrica a los autovalores de $(S^{\mathsf T})^{1/2}U^\dagger T U(S^{\mathsf T})^{1/2}$.
+
+Para cualquier vector puro normalizado de $\sigma_\delta$, factoricemos $A=\sqrt S\,V$, $B=\sqrt T\,W$ por descomposición polar. Tras las contracciones $V,W$, la matriz $2\times2$ de coeficientes $E$ tiene norma de Frobenius a lo sumo uno, luego $|\det E|\le1/2$. Después de los filtros queda $E'=\sqrt S\,E(\sqrt T)^{\mathsf T}$, con $2|\det E'|\le D$. Para cualquier vector de Bell, dos veces su probabilidad menos la traza de esa salida es a lo sumo $\|E'\|_1^2-\|E'\|_F^2=2|\det E'|$, donde $\|\cdot\|_1$ es la norma de traza. En la parte separable la misma diferencia es no positiva, ya que su solapamiento con Bell es como máximo la mitad de su traza. Por linealidad y suma sobre los operadores producto, si la probabilidad de éxito es $P>0$ obtenemos
+\[
+ P x\le t\sum_j D_j,\qquad Pm\ge 2\lambda\sum_j D_j,\qquad
+ x\le \frac{t}{2\lambda}\,m .
+\]
+Esto incluye las salidas de rango deficiente. \hfill$\square$
+
+\textbf{Aplicación.} Para un número fijo de copias del par óptico normalizado, el estado en $\delta=0$ es separable y de rango completo, y el cambio en norma es $O(\delta)$. Cada salida con $x>0$ satisface $\Psi\le x^2(x/m)=O(\delta^3)$ uniformemente, incluso condicionando en un éxito raro. Una salida cuya etiqueta mayor pesa menos de $1/2$ es separable y puede descartarse o sustituirse por un auxiliar de la cara permitida. La suma ponderada por probabilidades conserva ese orden para una operación con distintas banderas y a lo sumo un par por bloque. Por el teorema~1, anteponer esta preparación de tamaño fijo a las rondas de paridad y al \emph{hashing} ordinario preserva la cota cúbica. La constante puede depender del tamaño del bloque. La sección~7 cuantifica esa dependencia para la fuente óptica.
+
+\newpage
+\sectiontop{7. Tamaño necesario de un bloque de preparación}
+Para la fuente óptica de la sección~1 se puede controlar la dependencia respecto al número de copias $b$. Supongamos que una ronda de preparación consume $b$ pares ópticos independientes y devuelve a lo sumo un par de qubits, con una bandera clásica. Puede usar cualquier operación separable en ese bloque. Después se aplican las rondas y el \emph{hashing} del teorema~1 sobre bloques disjuntos. Si, para algún $\varepsilon\in(0,1)$ fijo,
+\[
+ b(\delta)\le (1-\varepsilon)\,\frac{\ln(1/\delta)}{\ln6}
+\]
+para todo $\delta$ suficientemente pequeño, la tasa por uso de esta estrategia satisface $R=o(\delta^2)$. Un bloque preparatorio suficientemente grande es por tanto una condición necesaria para alcanzar una tasa cuadrática dentro de esta arquitectura. La cota no asegura que un bloque de dicho tamaño sea suficiente.
+
+\textit{Demostración.} Escribamos $h=x_{\rm opt}$, $\omega_h$ para el par óptico y $\tau=\omega_0^{\otimes b}$. Los cocientes de los autovalores de $\omega_h$ respecto a $\omega_0$ son $1+h$ para el objetivo y $1-h$ para los tres errores. Al definir $\ell=(1-h)^b$, $u=(1+h)^b$, resulta
+\[
+ \ell\tau\ \le\ \omega_h^{\otimes b}\ \le\ u\tau,\qquad
+ \lambda_{\min}(\omega_h^{\otimes b})=\ell\,6^{-b}.
+\]
+Para cualquier bandera de filtrado, su probabilidad bajo la entrada real es al menos $\ell$ veces su probabilidad bajo $\tau$. La probabilidad conjunta de la bandera y cualquier etiqueta de Bell es a lo sumo $u$ veces la correspondiente bajo $\tau$. Esta última entrada es separable. Al normalizar, la fidelidad $F_{\rm sal}$ con cualquier estado de Bell satisface $F_{\rm sal}\le u/(2\ell)$. Por tanto $x_{\rm sal}\le u/\ell-1$.
+
+La descomposición $\omega_h^{\otimes b}=\ell\tau+(1-\ell)\sigma$ permite repetir la prueba de la sección~6 con $t=1-\ell$ y $\lambda=\ell\,6^{-b}$. Da $x_{\rm sal}\le [(1-\ell)6^b/(2\ell)]m_{\rm sal}$ uniformemente para todas las banderas. Combinando ambas cotas,
+\[
+ \Psi_{\rm sal}\le (u/\ell-1)^2\,\frac{(1-\ell)6^b}{2\ell}.
+\]
+Si $b=O(\ln(1/\delta))$, entonces $bh\to0$, $u/\ell-1=O(bh)$, $1-\ell=O(bh)$ y $\ell\to1$. Por consiguiente, cada rama aporta $O(b^3 6^b\delta^3)$ por par de salida. Las probabilidades de las banderas suman a lo sumo uno, y se obtiene a lo sumo un bloque por par óptico y $\optp/2$ pares ópticos por uso. Con la hipótesis sobre $b$ el teorema~1 da $R=O(b^3\delta^{2+\varepsilon})=o(\delta^2)$. \hfill$\square$
+
+\textbf{Escala numérica del protocolo realizable.} Para el algoritmo de la sección~4 con umbral de salida $t=0.01$, seguido de las rondas isotrópicas hasta $F\ge0.9$, la comprobación decimal da las siguientes tasas por uso. Las rondas indicadas corresponden al primer cruce de $t$.
+\begin{center}
+\begin{tabular}{r r r}
+$\delta$ & Rondas hasta el cruce & Pares de Bell por uso\\ \hline
+$10^{-5}$  & 24  & $5.54\times10^{-29}$\\
+$10^{-10}$ & 58  & $1.45\times10^{-48}$\\
+$10^{-20}$ & 124 & $1.42\times10^{-86}$
+\end{tabular}
+\end{center}
+Estas cifras ilustran el coste absoluto de una implementación concreta. El exponente del teorema~2 procede del argumento de tiempo de salida.
+
+\newpage
+\sectiontop{8. Un código unilateral conjunto también tiene techo cúbico}
+\thm{Teorema 3} Después de las rondas del teorema~1, supongamos que, dado el historial clásico, el estado final es el producto de los pares de Bell ruidosos sobrevivientes, que pueden tener distribuciones distintas. Alicia y Bob pueden ahora aplicar cualquier código colectivo con mensajes de Alicia a Bob sobre \emph{todos} los pares, incluidas clases diferentes. Su tasa satisface \eqref{eq:cubic} con la constante $C_\to=(1+1/\sqrt3)/\ln2$ en lugar de $C_H$. Por simetría la conclusión también vale fijando la dirección de Bob a Alicia. Los corolarios de las secciones~6 y 7 se aplican con la misma sustitución.
+
+\textit{Demostración.} Sea $\mathcal D=D_{{\rm ss}\to}$ la destilación unilateral asistida por estados con extensión simétrica. Smith, Smolin y Winter prueban que es aditiva, convexa, monótona bajo operaciones unilaterales y nula en estados simétricamente extensibles. En estados degradables coincide con la destilación unilateral ordinaria. En cualquier estado domina la tasa unilateral ordinaria \cite[sección VI]{ss}.
+
+Para cualquier distribución de Bell $p=(a,b,c,d)$ con $a\ge1/2$, se tiene $\mathcal D(p)\le1-h_2(a)$. En efecto, si $a<1$, $p$ es mezcla de los tres estados con peso $a$ en el objetivo y todo el peso $1-a$ en un solo error, con probabilidades de mezcla $(b,c,d)/(1-a)$. Son localmente equivalentes al estado de desfase que mezcla $\Phi^+$ y $\Phi^-$. Para verificar su degradabilidad, se toma la purificación $(|00\rangle|e_+\rangle+|11\rangle|e_-\rangle)/\sqrt2$ con $|e_\pm\rangle=\sqrt a|0\rangle\pm\sqrt{1-a}|1\rangle$. Medir a Bob en la base computacional y preparar $|e_\pm\rangle$ reproduce la marginal de Alicia y el entorno. Para este estado, la entropía relativa respecto de la mezcla separable con pesos $(1/2,1/2)$ es $1-h_2(a)$ y acota la destilación ordinaria \cite{vedral}. Convexidad da la cota deseada y el caso $a=1$ se obtiene directamente.
+
+Si $\mathcal D(p)>0$, el criterio de extensión simétrica de Chen y colaboradores exige $\Tr \rho^2>1/2$. En efecto $\rho_B=I_2/2$ y la condición suficiente y necesaria para la extensión es $\Tr\rho_B^2\ge\Tr\rho^2-4\sqrt{\det\rho}$ \cite{chen}. En las coordenadas de la sección~2 esto implica $x^2>uv+vw+wu\ge3m^2$. Por consiguiente $x>0$ y $m<x/\sqrt3$. La cota de entropía de la sección~3 da, incluyendo el caso $\mathcal D(p)=0$,
+\[
+ \mathcal D(p)\le C_\to\,\Psi(p).
+\]
+Por aditividad en el producto condicional y monotonía en el código unilateral, la salida de cada historial tiene $\mathcal D$ a lo sumo $C_\to\sum_i\Psi(p_i)$. Por convexidad se puede promediar sobre historiales. El lema de la sección~2 limita esa suma por el potencial inicial en esperanza.
+
+Para explicitar el paso a tasa, si la salida $\omega$ aproxima $s$ pares ideales con fidelidad $1-e$, Alicia y Bob pueden isotropizarla unilateralmente preservando esa fidelidad. El \emph{hashing} de bloques de $s$ pares da $\mathcal D(\omega)\ge s-h_2(e)-e\log_2(4^s-1)\ge s(1-2e)-h_2(e)$ \cite{hashing}. Al dividir por los usos y tomar $e\to0$ resulta el enunciado. \hfill$\square$
+
+La aditividad utilizada pertenece a $\mathcal D$. Permite controlar el procesamiento conjunto sin suponer aditividad de la destilación unilateral ordinaria.
+
+\newpage
+\sectiontop{Referencias y reproducibilidad}
+\begingroup\small
+\renewcommand{\refname}{}
+\begin{thebibliography}{10}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi.
+\emph{Fundamental limits of repeaterless quantum communications}. Nature Communications 8, 15043 (2017). \href{https://www.nature.com/articles/ncomms15043}{Artículo}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti.
+\emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. Nature Photonics (2025). \href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\bibitem{barber} M. Barber y S. Pirandola. \emph{Improved lower bound for the two-way-assisted quantum capacity of the bosonic thermal-loss channel} (2026). \href{https://arxiv.org/html/2609.27792v2}{arXiv:2609.27792v2}.
+\bibitem{ppt} M. Barber y S. Pirandola. \emph{PPT-assisted capacities of bosonic Gaussian channels} (2026), secciones II y IV y apéndice K. \href{https://arxiv.org/html/2610.26783v2}{arXiv:2610.26783v2}.
+\bibitem{bbpssw} C. H. Bennett, G. Brassard, S. Popescu, B. Schumacher, J. A. Smolin y W. K. Wootters.
+\emph{Purification of noisy entanglement and faithful teleportation via noisy channels}. Physical Review Letters 76, 722 (1996). \href{https://arxiv.org/abs/quant-ph/9511027}{Prepublicación}.
+\bibitem{hashing} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters.
+\emph{Mixed-state entanglement and quantum error correction}. Physical Review A 54, 3824 (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{Prepublicación}.
+\bibitem{deutsch} D. Deutsch, A. Ekert, R. Jozsa, C. Macchiavello, S. Popescu y A. Sanpera. \emph{Quantum privacy amplification and the security of quantum cryptography over noisy channels}. Physical Review Letters 77, 2818 (1996). \href{https://arxiv.org/abs/quant-ph/9604039}{Prepublicación}.
+\bibitem{macchiavello} C. Macchiavello. \emph{On the analytical convergence of the QPA procedure}. Physics Letters A 246, 385--388 (1998). \href{https://arxiv.org/abs/quant-ph/9807074}{Prepublicación}, ecuaciones (1)--(4).
+\bibitem{greedy} D. Abdelhadi, T. Jochym-O'Connor, V. Siddhu y J. Smolin.
+\emph{Adaptive channel reshaping for improved entanglement distillation}. \href{https://arxiv.org/html/2410.22295v2}{arXiv:2410.22295v2}, sección 3.3, teoremas 1--3.
+\bibitem{voll} K. G. H. Vollbrecht y F. Verstraete. \emph{Interpolation of recurrence and hashing entanglement distillation protocols}. Physical Review A 71, 062325 (2005). \href{https://doi.org/10.1103/PhysRevA.71.062325}{Artículo}.
+\bibitem{ss} G. Smith, J. A. Smolin y A. Winter. \emph{The quantum capacity with symmetric side channels}. IEEE Transactions on Information Theory 54 (2008), sección VI. \href{https://arxiv.org/abs/quant-ph/0607039}{Prepublicación}.
+\bibitem{vedral} V. Vedral y M. B. Plenio. \emph{Entanglement measures and purification procedures}. Physical Review A 57, 1619--1633 (1998). \href{https://arxiv.org/abs/quant-ph/9707035}{Prepublicación}.
+\bibitem{chen} J. Chen, Z. Ji, D. Kribs, N. Lütkenhaus y B. Zeng. \emph{Symmetric extension of two-qubit states}. Physical Review A 90, 032318 (2014). \href{https://arxiv.org/abs/1310.3530}{Prepublicación}.
+\end{thebibliography}
+\endgroup
+
+\textbf{Material de comprobación.} El archivo \texttt{verificar.py} enumera errores de Bell con aritmética racional, comprueba ambas ramas y verifica el contraejemplo. También evalúa la órbita y la tasa con precisión decimal. Con Lean y Mathlib 4.20.0, \texttt{CotaCubica.lean} verifica la desigualdad de una ronda en todo el símplex, incluida la frontera, la implicación algebraica de la pureza de la sección~8 y la amplificación transversal $\sqrt2$. La interpretación física, el paso a una tasa, el argumento dinámico y las cotas para los filtros se demuestran en el texto.
+\end{document}

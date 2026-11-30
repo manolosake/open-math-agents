@@ -1,0 +1,48 @@
+\pag{14. Elegir dos configuraciones en muchos usos ópticos}
+Conservemos ahora el registro entero de (8) en todos los usos, sin medir los dobletes. Alicia tiene $n$ qubits y Bob $n$ registros enteros y sus residuos de posición. La separación $z_i>0$ y el paquete pueden variar por uso. Ambos laboratorios pueden procesar los registros conjuntamente, enviar mensajes y escoger su salida según la historia.
+
+\textbf{Teorema 7.} Consideremos cualquier rama LOCC refinada a un operador producto que entrega un par. Si el operador de Alicia se anula sobre todas salvo dos palabras de su base de posición codificada, su fidelidad, a cualquier probabilidad positiva, satisface
+\[
+                            F\ \le\ \frac{1}{1+t^2}.                  \tag{14}
+\]
+La pareja de palabras puede depender de todos los mensajes de Bob. Él puede efectuar operaciones cuánticas arbitrarias sobre todos sus registros. La cota se preserva al agrupar esas ramas y admite un subconjunto diferente de dos palabras en cada una.
+
+\textit{Prueba.} Fijemos las palabras $a,b\in\{0,1\}^n$ y proyectemos primero a Alicia sobre ellas. Esto no cambia la salida de la rama considerada. Comparemos la entrada real con la producida al mantener en cada transmisión la varianza de posición $t$ y subir la de momento a $1/t$. La segunda fuente es separable, incluso tras la proyección, las operaciones locales y el registro de resultados.
+
+En cada bloque conjunto etiquetado por los residuos y el vector de traslaciones enteras ocultas de (8), ambas matrices proyectadas tienen el mismo factor de peso. Los dos elementos fuera de la diagonal están multiplicados respectivamente por $c=e^{-tL^2/2}$ y $l=e^{-L^2/(2t)}$, con $L^2=\sum_i z_i^2(a_i-b_i)^2$. Los autovectores comunes de las dos matrices $2\times2$ dan, en orden de operadores,
+\[
+                     m\,\sigma\ \preceq\ \rho\ \preceq\ M\,\sigma,
+  \qquad m=\frac{1-c}{1-l},\qquad M=\frac{1+c}{1+l}.
+\]
+La desigualdad vale en la suma de bloques y se conserva al aplicar la rama de medición. En la referencia separable, el peso del test de Bell es a lo sumo el del complemento. En la fuente real la razón entre esos pesos es a lo sumo $M/m$, y por tanto
+\[
+  2F-1\le\frac{M-m}{M+m}=\frac{c-l}{1-cl}
+  =\frac{\sinh[(1-t^2)L^2/(4t)]}{\sinh[(1+t^2)L^2/(4t)]}
+  \le\frac{1-t^2}{1+t^2}.
+\]
+La última desigualdad usa que $\sinh u/u$ crece para $u>0$. Una sola palabra da un estado separable desde la proyección. \fin
+
+Al acercarse al umbral, el exceso máximo en (14) es $\delta+O(\delta^2)$, para cualquier número de usos. De esta manera se descarta la estrategia de elegir dos palabras de posición conjuntamente, aun cuando Bob posponga toda reducción de los registros enteros y las dos palabras se elijan con información de retorno.
+
+\pag{15. Cuántas palabras debe mezclar el emisor}
+\textbf{Lema 8.} Sean $w_1,\ldots,w_K$ puntos cualesquiera de un espacio euclídeo y $G_\theta(i,j)=e^{-\theta\|w_i-w_j\|^2/2}$. Para $0<t<1$ con $t^2\ge1/2$ y $s$ la dimensión del espacio afín de esos puntos, valen
+\[
+      2^{-31K(1-t^2)}G_{1/t}\ \preceq\ G_t\ \preceq\ t^{-s}G_{1/t}.   \tag{15}
+\]
+Las cotas son uniformes incluso si los puntos casi coinciden.
+
+\textit{Prueba.} Se trasladan los puntos y se trabaja en dimensión $s\le K-1$. Una forma cuadrática de $G_\theta$ es $E_\theta=\E|f(Y)|^2$ para $Y\sim{\cal N}(0,\theta I_s)$ y $f(y)=\sum_i d_i e^{i w_i\cdot y}$. La cota superior de (15) es la cota puntual del cociente de densidades. Para el otro lado probaremos $E_{2\theta}\le 2^{15K}E_\theta$.
+
+Para $y$ fijo, escribamos $g_j=f((1/4+j/(4K))y)$. Es suma de $K$ progresiones geométricas de razones $\zeta_i$ de módulo uno. Su función generatriz tiene denominador $\prod_i(1-\zeta_i u)$ y numerador de grado $<K$. El módulo de cada coeficiente del numerador es a lo sumo $2^K\max_{j<K}|g_j|$, por multiplicación del denominador. El coeficiente de grado $j$ de $1/\prod_i(1-\zeta_i u)$ tiene módulo $\le\binom{j+K-1}{K-1}$. Luego
+\[
+ |f(y)|=|g_{3K}|\le K\,2^K\binom{4K}{K}\max_{0\le j<K}|g_j|.
+\]
+Con $y\sim{\cal N}(0,2\theta I_s)$, cada argumento en ese máximo tiene varianza entre $\theta/8$ y $\theta/2$. Su densidad está acotada por $8^{s/2}$ veces la densidad de varianza $\theta$. Mayorando el máximo cuadrático por la suma, usando $\binom{4K}{K}\le 2^{4K}$ y $K^3\le2^{3K}$, se obtiene el factor $2^{15K}$ anunciado.
+
+Pongamos $h=1-t^2\le1/2$. La precisión $1/(1/t)$ es la combinación convexa de $1/t$ y $1/(2t)$ con pesos $1-2h,2h$. Hölder aplicado a las integrales sin normalizar da $E_{1/t}\le (t^2)^{s/2}2^{hs}E_t^{1-2h}E_{2t}^{2h}\le 2^{31Kh}E_t$. Esto prueba (15), también para formas cuadráticas nulas, por continuidad. \fin
+
+\textbf{Corolario óptico.} Si el operador de Alicia tiene soporte en $K$ palabras de la base en cada rama refinada, su exceso satisface
+\[
+ 2F-1\le\tanh\!\left(\frac{s\ln(1/t)+31K(1-t^2)\ln2}{2}\right).
+\]
+En los bloques de (8) proyectados a esas palabras aparece exactamente $G_t$ o $G_{1/t}$, con el mismo peso y $w_a=(z_i a_i)_i$. Se aplica (15) antes de los Kraus finales y se comparan el test de Bell y su complemento como en (14). A fidelidad fija $f>1/2$ hace falta $K=\Omega_f(1/\delta)$ en alguna rama, con independencia de la elección adaptativa y del procesado de Bob. $K$ cuenta configuraciones en el soporte del operador de Alicia, no su rango de salida. Esta necesidad pertenece a la fuente de paquetes después de la medida modular de Bob y deja disponibles operaciones que mezclen coherentemente muchas configuraciones.

@@ -1,0 +1,32 @@
+\pag{16. Usar el síndrome para escoger los pilotos}
+Se puede emplear $s(E)$ desde el primer instante si se controla el espectro de las máscaras en los pilotos elegidos. Permítanse decisiones adaptativas sobre los sitios y los ejes según el síndrome íntegro y las lecturas piloto anteriores. Sólo se interviene en cada piloto mediante la lectura de un Pauli local en cada lado. Se pueden conservar los signos individuales, pues en el modelo desfasado el signo local extra es una moneda imparcial. En un camino con filas piloto $a_i$, definamos
+\[
+ B_g=\sum_{0\ne v\in\F^m}g^{\,|\{i:a_i\cdot v=1\}|},\qquad
+       g=(1+2x)/(2+x).
+\]
+
+\textbf{Proposición 9.} Si $B_g\le\eta$ en todos los caminos del experimento con síndrome sorteado uniforme, el estado conjunto (registros clásicos y pares remanentes) está a distancia de traza a lo sumo $\eta/2$ del siguiente experimento. Se sortea un supuesto síndrome uniforme independiente de los errores y máscaras y se ejecutan con él todas las instrucciones originales. En este último experimento los errores físicos de los sitios supervivientes son independientes de las banderas y tienen la ley cruda condicionada al conjunto escogido. La máscara desconocida aún actúa. Si el estimador de esa máscara se equivoca con probabilidad $\epsilon$ en el experimento sorteado, después de corregir se está a distancia $\epsilon+\eta/2$ de banderas acompañadas de pares crudos. En particular esta imitación admite una realización LOCC sobre los pares crudos al aplicar localmente las máscaras conocidas por el simulador.
+
+\textit{Prueba.} En cada trayectoria $(s,z,u)$ del experimento sorteado, los sitios examinados y los $e_i$ están fijados. Fijemos además todos los errores de los sitios no examinados (incluidos los que se guardan). Los bits complementarios $b_i$ piloto son independientes y tienen sesgos de módulo $\le g$. La transformada de Fourier binaria del verdadero síndrome en un carácter $v\ne0$ tiene por tanto módulo a lo sumo $g^{|\{i:a_i\cdot v=1\}|}$. Por inversión de Fourier, para todo $\sigma$,
+\[
+  \big|2^m\PP(s(E)=\sigma\mid u,z,\text{camino fijado, errores restantes})-1\big|
+       \le B_g .
+\]
+La probabilidad del camino auténtico con síndrome $\sigma=s$ se obtiene imponiendo ese valor en las variables ocultas, con todos los ajustes del camino mantenidos fijos. La del camino simulado lleva el factor $2^{-m}$. Su razón cae entre $1-\eta$ y $1+\eta$. Integrar la diferencia absoluta y dividir por dos prueba la cota de distancia, también después de preparar las salidas cuánticas. \fin
+
+Si los pilotos registrados contienen $L$ bases disjuntas de las $m$ filas lógicas, la desigualdad de Hölder de la sección 13 da $\eta\le(1+g^L)^m-1$, sin importar cuáles eligió el síndrome. Una versión media usa $\E_{\rm sorteo} B_g/2$ en lugar del supremo. El argumento no presupone un coste al adivinar el síndrome completo.
+
+\pag{17. Una obstrucción para un árbol LOCC}
+Hay también un uso de la cota de códigos aleatorios que permite realimentación \emph{antes} de cualquier proyección declarada. Considérese un árbol LOCC finito operando sobre $\rho_x^{\otimes n}$, refinado a mapas de Kraus locales en cada hoja. Dado un catálogo de $J$ códigos con sus clases laterales (o sus síndromes de estabilizador), supongamos que en cada hoja de éxito el Kraus acumulado de un mismo laboratorio tiene soporte de entrada en \emph{un} sector de uno de esos códigos. Se puede asignar una de las opciones que satisfacen la condición a cada hoja. Se incluyen todas las ramas que cuentan como éxito.
+
+\textbf{Proposición 10.} Si todos los estados de Choi restringidos a los códigos del catálogo satisfacen $\er(\Gamma_j)\le b_j$ y se produce un par de fidelidad media $f>1/2$ con probabilidad $p$, entonces
+\[
+                    p[1-h_2(f)]\le\sum_{j=1}^J b_j .            \tag{9}
+\]
+Las clases laterales del mismo código están ya incluidas en su $b_j$.
+
+\textit{Prueba.} Para el código $j$ se mide primero el sector en ese laboratorio y se guarda su etiqueta $s$. La distribución de $s$ es uniforme por la marginal máximamente mezclada. Los estados posteriores son versiones con Paulis locales del mismo Choi codificado y el entrelazamiento relativo con banderas está acotado por $b_j$. A continuación se ejecuta sin cambios el árbol original. Se retienen sólo las hojas asignadas a $j$ y al $s$ previamente obtenido. Esto reproduce exactamente la salida subnormalizada de esas hojas, porque su operador local acumulado $A$ cumple $AP_{j,s}=A$. Las decisiones pueden haber dependido de mensajes de ambos laboratorios. Se guardan las etiquetas para seleccionar las hojas. Sumar las contribuciones de entrelazamiento sobre las hojas retenidas da a lo sumo $b_j$, por monotonía media. Para una rama de fidelidad $F$, el entrelazamiento relativo es al menos $d_2(F\Vert1/2)=1-h_2(F)$ si $F>1/2$, por medir el proyector de Bell frente a un estado separable. Se usa cero por debajo de $1/2$. Esta función a trozos es convexa. Sumamos en $j$ y aplicamos Jensen a los éxitos para obtener (9). \fin
+
+Por ejemplo, si se ofrece un catálogo subexponencial de códigos lineales aleatorios de tasa $R<H_*$, con probabilidad tendiente a uno respecto del diseño todos sus $b_j$ cumplen el techo exponencial de la sección 8. La unión basta incluso sin independencia entre códigos si cada marginal es uniforme. Por (9), en $nx^2=O(1)$ esa clase de árboles da $p\to0$ a fidelidad fija. El mismo razonamiento vale para estabilizadores aleatorios a tasa $R<\frac12\log_2 3$.
+
+La proyección previa puede contener toda la información necesaria para un protocolo desconocido y, a la vez, dejar el síndrome casi inútil si se corrigen primero todas sus máscaras de una manera concreta. Quedan por tratar lecturas del síndrome con espectros concentrados, mediciones colectivas diferentes de pilotos de Pauli y árboles cuyo soporte no tenga el catálogo anterior. Las cotas de esta nota permiten tales operaciones en la definición de la capacidad general.

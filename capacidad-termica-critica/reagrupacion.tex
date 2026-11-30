@@ -1,0 +1,224 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.82in,bottom=.84in,left=.93in,right=.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\definecolor{teal}{HTML}{174B61}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Reagrupación de pares de Bell cerca del umbral gaussiano},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\itshape Reagrupación de pares de Bell}\rhead{\small Manuel Alejandro Ponce Martínez}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}\setlength{\emergencystretch}{2em}
+\newcommand{\sectionx}[1]{\section*{\color{teal}#1}}
+\newcommand{\pagex}[1]{\clearpage\sectionx{#1}}
+\newcommand{\exponente}{92/25}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\id}{\mathbb I}
+\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}\newcommand{\fin}{\hfill$\square$}
+\begin{document}
+\thispagestyle{plain}
+{\small\color{teal} INFORMACIÓN CUÁNTICA \enspace / \enspace NOTA DE INVESTIGACIÓN}\\[7pt]
+{\LARGE\bfseries Reagrupación de pares de Bell\\ cerca del umbral gaussiano}\\[6pt]
+{\large Manuel Alejandro Ponce Martínez}\\[2pt]
+{\small Investigador independiente \hfill 29 de noviembre de 2026}
+
+\textbf{Resumen.} Un protocolo de operaciones locales y comunicación clásica bidireccional (LOCC) alcanza una tasa uniforme de orden $\delta^{\exponente}$ para el canal de ruido gaussiano aditivo a distancia $\delta$ del umbral que rompe el entrelazamiento. Conserva los dos pares lógicos de ciertas ramas, reúne bloques con el mismo historial y decide entonces qué medir. Demostramos además una pérdida estricta de eficiencia cuadrática para una clase de recurrencias que reduce cada bloque acotado a un solo par. En bloques crecientes exhibimos mediciones locales que preservan casi toda la información de Fisher del estado conjunto. La conversión a pares con tasa cuadrática sigue abierta.
+
+\sectionx{1. Qué se ha demostrado para el canal}
+Sea $\mathcal Z_\xi$ el canal que aplica un desplazamiento óptico complejo de densidad $(\pi\xi)^{-1}e^{-|\alpha|^2/\xi}$. Escribimos $Q(\delta)=Q_2(\mathcal Z_{1-\delta})$. Se cuentan pares de Bell arbitrariamente fieles por uso independiente. Se fija primero $\delta>0$, se admite un número arbitrario de transmisiones con energía sin cota y mensajes clásicos en ambos sentidos, y se parte sin entrelazamiento compartido.
+
+\textbf{Teorema 1.} Existen $c,\delta_0>0$ tales que
+\begin{equation}
+ c\,\delta^{\exponente}\ \le\ Q(\delta)\
+ \le\ \frac{-\delta-\ln(1-\delta)}{\ln2}
+ =\frac{\delta^2}{2\ln2}+O(\delta^3),\qquad 0<\delta<\delta_0 .
+ \label{eq:capacidad}
+\end{equation}
+La cota superior es de Pirandola, Laurenza, Ottaviani y Banchi \cite{plob}. La positividad puntual tiene una demostración constructiva \cite{mele}. Con asistencia que preserva completamente la transpuesta parcial positiva (PPT) se alcanza la cota superior \cite{ppt}. La pregunta con LOCC ordinaria es si $\liminf_{\delta\downarrow0}Q(\delta)/\delta^2>0$.
+
+En la preparación óptica de dos modos, Alicia envía la mitad fotónica de $(|0\rangle|10\rangle+|1\rangle|01\rangle)/\sqrt2$. Bob aplica pérdida local $1/2$ y anuncia la presencia de un fotón total sin distinguir el modo. Con $s=(1-\delta)/2$, $G=1+s$, las contribuciones a la probabilidad de la rama son $A=1/(2G^4)$ y $B=2s(G-1/2)/G^4$. La salida es la mezcla de $\Phi=|\Phi^+\rangle\langle\Phi^+|$ e $\id/4$ con pesos proporcionales a $A$ y $B$ \cite{prev}. Por intento de dos usos,
+\[
+ P_{\rm opt}=A+B\longrightarrow 8/27,\qquad
+ x_{\rm opt}=2\Tr(\Phi\rho)-1=\frac{\delta(3-\delta)}{2(3-3\delta+\delta^2)}
+ \sim\delta/2.
+\]
+La normalización física final es $P_{\rm opt}/2$ pares anunciados por uso.
+
+\pagex{2. El protocolo y el coste de reunir dos bloques}
+Un par del tipo $z$ y exceso $x$ tiene probabilidades de Bell $\rho_z(x)=((1+x)/2,(1-x)z_1/2,(1-x)z_2/2,(1-x)z_3/2)$ en el orden $I,X,Z,Y$, con $z_i>0$ y suma uno. Se trabaja con bloques independientes del mismo tipo, exceso e historial. Para una palabra de Pauli $S$, Alicia mide $\bar S$ y Bob mide $S$. Comparar sus signos revela $[e,S]$, donde $e$ es la etiqueta de Bell del bloque y $[\ ,\,]$ es el producto simpléctico binario. Se corrige el signo individual de los subespacios locales con un cambio de base conocido. El bloque pierde un par lógico.
+
+\textbf{Primeras mediciones.} La regla $B$ mide $XX$ sobre dos pares. Si el resultado es cero, devuelve el par cuyos Pauli lógicos son $IX,ZZ$. Las demás reglas miden $XXXX$ sobre cuatro pares. Para el resultado $a=0$ se mide $ZZII$, y para $a=1$ se mide $IXXI$. Denótese por $b$ el segundo resultado. En tres ramas se vuelve directamente a un par mediante la tabla. Una corrección lleva la etiqueta dominante a $\Phi^+$.
+\begin{center}\small
+\begin{tabular}{ccccc}\toprule
+$ab$ & Tercera paridad & $X$ lógico & $Z$ lógico & Bit conservado\\\midrule
+01 & $IIXX$ & $IIIX$ & $IIZZ$ & 0\\
+10 & $IIIX$ & $IIXI$ & $IZZI$ & 0 y 1\\
+11 & $IIXI$ & $IIIX$ & $ZIIZ$ & 0 y 1\\\bottomrule
+\end{tabular}\end{center}
+En la rama $00$ se guardan los dos pares lógicos conjuntamente. Se juntan dos registros independientes del mismo historial y se miden dos paridades adaptativas sobre sus cuatro pares lógicos. Cada hijo puede volver a emparejar su registro de dos pares con una copia de su propia clase, medir su última paridad o descartarlo. Cada hoja aceptada devuelve un par. En el tipo inicial, a exceso cero, la rama $00$ ocurre con probabilidad $0.27425148\ldots$. En lotes grandes se obtienen unos 137 emparejamientos de esa clase por cada mil bloques de entrada.
+
+\textbf{Frecuencias.} De $M$ bloques, una clase de probabilidad $h$ contiene $Mh+o(M)$ en probabilidad, y produce $Mh/2+o(M)$ parejas de bloques. Para un resultado de probabilidad condicional $r$ tras juntarlos, el número de salidas por bloque inicial tiende a $hr/2$. Se aplica esta regla en cada nivel. Los bloques se eligen usando las etiquetas públicas. Cada unión toma realizaciones disjuntas con estado condicionado producto entre registros. Los dos pares \emph{dentro} de cada registro conservan su distribución conjunta.
+
+\textbf{Cómo leer el certificado.} $I,X,Z,Y$ se codifican como $0,1,2,3$, comenzando por la posición de menor peso. Para medir $S$ se elige el primer $T$ con $[S,T]=1$. En el complemento simpléctico de ambos se escogen el primer $X$ no nulo y el primer $Z$ que anticonmute con él. Se restringe al complemento de $X,Z$ y se repite. La etiqueta lógica de cada posición es $[e,Z]+2[e,X]$. Un Clifford bilateral realiza esta base. En el prefijo $00$ el segundo operador se expresa en las coordenadas lógicas del primero. En el JSON, un entero positivo mide la última paridad y cero descarta. Una lista $[S,T_0,L_0,T_1,L_1]$ ordena emparejar dos registros, medir $S$, después $T_b$ según el primer bit, y seguir la entrada de la lista $L_b$ elegida por el segundo bit. Un $T_b$ nulo descarta esa rama.
+
+\pagex{3. Del certificado aritmético a la tasa}
+En una hoja aceptada, $q_j,d_j$ son los pesos no normalizados de sus cuatro etiquetas y sus derivadas en $x=0$. Si $P=\sum_jq_j$, la etiqueta dominante $m$ satisface $2q_m=P$. El exceso de salida es $t(x)=g x+O(x^2)$ con $g=(2d_m-\sum_jd_j)/P$. Los $2q_j/P$, $j\ne m$, forman el vector ordenado $w$ de errores en el borde. Emparejar dos copias de un nodo con pesos $u$ y derivadas $\dot u$ da $u\otimes u$ y $\dot u\otimes u+u\otimes\dot u$. La derivada de la normalización común se cancela en $g$ por $2q_m=P$.
+
+Para el tipo ordenado de destino $z'$, fijamos
+\[
+ \lambda=(1-10^{-6})\min\{1,z'_1/w_1,(z'_1+z'_2)/(w_1+w_2)\}.
+\]
+Se puede obtener exactamente $\rho_{z'}(\lambda t)$ para todo $x>0$ suficientemente pequeño. Con probabilidad $\lambda$ se conserva el par y se permutan sus errores. En el resto se inserta un par separable de exceso cero. En la distribución final de errores el primer término tiene peso $\theta=\lambda(1-t)/(1-\lambda t)$. Existe una permutación aleatoria que permite completar las proporciones $w(x)$ hasta $z'$ si las sumas de las $k$ entradas menores de $z'$ dominan las de $\theta w(x)$, $1\le k\le3$. En efecto, los funcionales que acotan inferiormente $\theta\operatorname{conv}\{\pi w(x)\}+\mathbb R_+^3$ tienen coeficientes no negativos. Ordenarlos descompone el mínimo en una suma no negativa de esas sumas parciales. La elección de $\lambda$ da holgura estricta en $x=0$. Las mezclas de Bell de exceso cero se preparan por correlación clásica en las tres bases de Pauli \cite{prev}.
+
+Sea $c_b(x)$ el número asintótico de salidas de la hoja $b$ por par de entrada, incluidas las divisiones de la sección~2. Sean $v_i>0$ los pesos de los tipos y $j(b)$ el destino. Para $s>0$ se define
+\[
+ R_i(s)=\sum_b c_b(0)\,\frac{v_{j(b)}}{v_i}(\lambda_b g_b)^s .
+\]
+Las 66 filas y sus 1\,533 hojas aceptadas verifican por comparación de potencias enteras
+\[
+ \min_i R_i(\exponente)>1.00036,\qquad
+ \max_i R_i(18/5)<0.972,\qquad \min_b\lambda_b g_b>1.26 .
+\]
+Por continuidad y finitud existe $x_*>0$ común tal que para $0<x<x_*$ la suma de $c_b(x)v_{j(b)}(\lambda_b t_b(x))^s$ supera $v_i x^s$ para $s=\exponente$ y es inferior para $s=18/5$. Cada exceso crece por un factor común mayor que uno. Al cruzar $x_*$ se isotropiza y se diluye hasta $x_*$. Desde esa fidelidad fija hay una tasa uniforme $Y_*>0$ por recurrencia y \emph{hashing} \cite{hash}. A $x$ inicial fijo cada trayectoria tiene profundidad acotada. La ley de los grandes números a esa profundidad y la inducción desde las hojas dan un rendimiento entre $k v_i x^{\exponente}$ y $K v_i x^{18/5}$ con constantes fijas. Se inicia en $z=(0.249,0.282,0.469)$ aplicando $\lambda=1/2$ al par isotrópico. Así $x\sim\delta/4$. Multiplicar por $P_{\rm opt}/2$ demuestra \eqref{eq:capacidad}. El techo de esta inducción se refiere al protocolo descrito. \fin
+\pagex{4. Una obstrucción para los bloques que devuelven un par}
+\textbf{Teorema 2.} Fijemos $n\ge2$ y $a>0$. Entran $n$ copias independientes de $\rho_z(x)$ con $\min_jz_j\ge a$. Un instrumento LOCC arbitrario devuelve una etiqueta pública $b$ y a lo sumo un par de qubits. Puede depender del $x$ conocido. Sean $p_b(x)$ la probabilidad del resultado y $f_b(x)=(2F_b(x)-1)_+$ el exceso de Bell que entrega después de las correcciones, con $f_b=0$ al descartar. Uniformemente en todos esos instrumentos y tipos,
+\begin{equation}
+ \sum_b\frac{p_b(x)}{n}\frac{f_b(x)^2}{x^2}
+ \le 1-\frac{(a/2)^n}{n}\bigl(3^n+(-1)^n-2^n\bigr)+O_n(x).
+ \label{eq:gap}
+\end{equation}
+El término restado es estrictamente positivo. Se admiten todos los mensajes y la adaptación dentro del bloque. El instrumento empieza sin otro recurso entrelazado.
+
+\textit{Demostración.} Se fija el instrumento elegido para $x$ y se analiza ese mismo instrumento en la referencia de exceso cero. La palabra completa de errores es $e$ y su puntuación estadística en el borde es $L(e)=2\#I(e)-n$. En la referencia, $\E_0 L^2=n$. En una salida conservada se considera el resultado matemático $H=\pm1$ de medir $2\Phi-\id$. En una salida descartada se asigna un signo independiente y equiprobable. El protocolo conoce $b$ antes de esta medición. Sea $u_b=(\E_0[HL\mid b])_+$. Al desarrollar el cuadrado, usar $H^2=1$ y condicionar sobre $b$ se obtiene
+\begin{equation}
+ \E_0[(L-Hu_b)^2]=n-\sum_b p_b(0)u_b^2 . \label{eq:mse}
+\end{equation}
+
+Llamemos extrema a una palabra con $|L|=n$. La etiqueta pública define un test que responde «extrema» si $u_b\ge n-1$. Un fallo exige $|L-Hu_b|\ge1$. La probabilidad de fallo está acotada superiormente por \eqref{eq:mse}.
+
+Para acotarla inferiormente, sea $E$ el efecto LOCC de ese test. Promediar $E$ con los Pauli bilaterales lo hace diagonal en las palabras de Bell, conservando sus probabilidades sobre cada palabra. Ambos efectos son PPT y por tanto $0\le E^\Gamma\le\id$, con $\Gamma$ la transposición en Bob. El proyector ideal sobre las palabras extremas es
+\[
+ P_{\rm ext}=\Phi^{\otimes n}+(\id-\Phi)^{\otimes n}.
+\]
+Sobre el producto de $n$ singletes antisimétricos, su transpuesto tiene valor esperado $2^{-n}((-1)^n+3^n)$, pues $\Phi^\Gamma$ es la mitad del operador de intercambio. Cada proyector de palabra de Bell transpuesto tiene en ese vector valor absoluto $2^{-n}$, por la misma identidad conjugada por sus Pauli. Si $E_e$ son los coeficientes diagonales, se sigue que
+\[
+ \sum_{e\ {\rm extremo}}(1-E_e)+\sum_{e\ {\rm restante}} E_e
+ \ \ge\ 3^n+(-1)^n-2^n.
+\]
+Cada palabra ocurre con probabilidad al menos $(a/2)^n$ bajo la referencia. Por consiguiente el residuo de \eqref{eq:mse} es al menos el producto de esos dos factores. La condición PPT se aplica al test clásico definido por $b$. La medición global que define $H$ sólo interviene en la identidad estadística.
+
+\pagex{5. Uniformidad y consecuencia para las recurrencias}
+Para completar \eqref{eq:gap}, la razón de verosimilitudes de la entrada es
+\[
+ W_x(e)=(1+x)^{\#I(e)}(1-x)^{n-\#I(e)}
+       =1+xL(e)+O_n(x^2)
+\]
+con resto uniforme sobre todas las palabras. Cada salida LOCC desde $\rho_z(0)^{\otimes n}$ es separable, de modo que $\E_0[H\mid b]\le0$. También $(1-x)^n\le p_b(x)/p_b(0)\le(1+x)^n$ para las etiquetas de probabilidad positiva. Por tanto
+\[
+ \frac{f_b(x)}{x}
+ =\frac{(\E_0[W_x H\mid b])_+}{x\,\E_0[W_x\mid b]}
+ \le u_b+O_n(x),\qquad 0\le u_b\le n .
+\]
+La referencia tiene soporte pleno. Una etiqueta de probabilidad nula en ella también es nula en la entrada perturbada. Las cotas son uniformes incluso para etiquetas muy raras, porque el resto se acota antes del promedio condicionado. Sumando con $p_b(x)/n$ y aplicando la sección~4 resulta \eqref{eq:gap}. Las sumas se interpretan como integrales para historiales medibles continuos. \fin
+
+\textbf{Corolario.} Considérese una destilación por etapas. En cada paso reúne entre $2$ y $N$ pares independientes de un mismo $(z,x)$, termina la medición de ese bloque y conserva a lo sumo un par en un tipo de la familia anterior. Hasta cruzar un nivel fijo de exceso se conserva $\min_j z_j\ge a>0$ en todos los tipos. Se puede escoger el instrumento según todo el historial, con reajustes y descartes. La tasa de pares que alcanza ese nivel es $O(x^{2+\tau})$ para algún $\tau=\tau(N,a)>0$, con constante que puede depender también del nivel terminal.
+
+\textit{Demostración.} Sea $\epsilon>0$ el mínimo de los términos positivos restados en \eqref{eq:gap} para $2\le n\le N$. Elijamos un nivel $x_c>0$ menor que el terminal de forma que hasta él la eficiencia cuadrática sea como máximo $1-\epsilon/2$ y $f_b(x)/x\le N+1$. Tomemos $\tau>0$ con $(N+1)^\tau(1-\epsilon/2)<1$. Cada etapa entrega en promedio a lo sumo $x^{2+\tau}$ por unidad de entrada en la suma de los excesos elevados a $2+\tau$. Un par que cruza $x_c$ gasta al menos $x_c^{2+\tau}$ de esa cantidad. Sumando hasta cualquier profundidad y pasando al límite se acota el número de primeros cruces por par inicial. Después de un cruce, seguir agrupando y reduciendo bloques puede producir a lo sumo un descendiente por par cruzado. \fin
+
+Este argumento engloba cualquier tamaño máximo fijo y cualquier medición interna de esa clase. El factor explícito depende del tamaño y de la mínima proporción de error. Las memorias de varios pares, el tamaño creciente y los tipos que se acercan a una arista del simplex siguen siendo posibilidades para la pregunta del canal. La construcción de las secciones 2 y 3 mantiene dos pares correlacionados entre reagrupaciones. Su techo particular $O(\delta^{18/5})$ se obtiene de las filas, independientemente del corolario.
+
+\pagex{6. Qué conserva una medición en un bloque creciente}
+Tomemos $n$ pares isotrópicos, $z=(1/3,1/3,1/3)$. Se elige un subespacio binario $\mathcal S$ generado por $m$ palabras de Pauli independientes que conmutan. Se miden sus paridades y se conserva el registro lógico de $n-m$ pares. El síndrome y la etiqueta lógica conjunta identifican la clase $e+\mathcal S$. Como los estados de salida son diagonales en una base fija dentro de cada síndrome, su información cuántica de Fisher se calcula con las probabilidades de las clases.
+
+\textbf{Proposición 3.} Sea $B=1/\sqrt3+1/3$. En $x=0$ la pérdida de información de Fisher de la salida conjunta obedece
+\begin{equation}
+ 0\le n-\mathcal I_{\rm salida}
+ \le\sum_{0\ne s\in\mathcal S}\frac{2 w(s)}{\sqrt{12}} B^{w(s)-1},
+ \label{eq:fisher}
+\end{equation}
+donde $w(s)$ cuenta las posiciones no triviales. Existen familias LOCC con $m=\lfloor n/50\rfloor$ que dejan $\mathcal I_{\rm salida}=n-o(1)$. La información de Fisher de las etiquetas de síndrome por sí solas tiende a cero exponencialmente.
+
+\textit{Demostración.} Con $p_e=\Prb_0(e)$ y $p_C=\sum_{e\in C}p_e$, la pérdida es la varianza condicional media de $L$,
+\[
+ \sum_C\sum_{\{e,f\}\subset C}\frac{p_ep_f}{p_C}(L(e)-L(f))^2 .
+\]
+Como $p_C\ge p_e+p_f\ge2\sqrt{p_ep_f}$, al escribir $f=e+s$ y contar cada par no ordenado una sola vez, queda a lo sumo $\tfrac14\sum_{s\ne0,e}\sqrt{p_ep_{e+s}}(L(e)-L(e+s))^2$. Para $s$ de peso $w$ la masa geométrica es $B^w$. En cada una de sus $w$ posiciones, la diferencia de puntuación vale $\pm2$ con probabilidad $\sqrt{1/12}/B$ para cada signo bajo la ley geométrica normalizada. Su esperanza es cero y las posiciones son independientes. La varianza de la suma da \eqref{eq:fisher}.
+
+Muestréense $m$ palabras binarias uniformes e independientes y conviértanse sus bits uno en $X$. Cada combinación no vacía de filas es uniforme en $\{0,1\}^n$. La cota de unión $2^m 2^{-n(1-h_2(1/4))}=o(1)$ garantiza una elección de rango $m$ y peso mínimo al menos $n/4$, donde $h_2$ es la entropía binaria. Como $2^{1/50}B^{1/4}<1$, \eqref{eq:fisher} da una pérdida exponencialmente pequeña con un factor polinómico.
+
+Para una base de $\mathcal S$ y la palabra $s_u$ asociada a $u\in\mathbb F_2^m$, las probabilidades de síndrome son
+\[
+ p_x(y)=2^{-m}\sum_u(-1)^{u\cdot y}\big((1+2x)/3\big)^{w(s_u)}.
+\]
+En $x=0$ son al menos $2^{-m}(1-2^m3^{-n/4})$. Por Parseval, la información de Fisher del síndrome es como máximo $4n^2 2^m9^{-n/4}/(1-2^m3^{-n/4})$ para $n$ grande. \fin
+\pagex{7. Un bloque explícito cuyos pares lógicos son separables}
+\textbf{Proposición 4.} Se puede imponer que $\mathcal S$ en la sección~6 tenga soporte en todas las posiciones y que, para $0\le x\le1/10$, en todos los síndromes, cualquier extracción de un par por Clifford bilateral lógico seguido de traza del resto tenga fidelidad de Bell máxima a lo sumo $0.43+o(1)$. Por tanto para $n$ grande el par extraído es separable. La elección del Clifford puede depender del síndrome.
+
+\textit{Demostración.} En la construcción binaria aleatoria la probabilidad de una columna nula es a lo sumo $n2^{-m}$. Sumada a la cota de la sección~6, permite fijar matrices de distancia $d\ge n/4$ y soporte completo. Póngase $\alpha=(1+2x)/3\le2/5$. Para una palabra lógica de Pauli $k$ en el centralizador de $\mathcal S$, el valor esperado de su signo dado el síndrome $y$ es
+\[
+ M_k(y)=\frac{\sum_{u}(-1)^{u\cdot y}\alpha^{w(k+s_u)}}
+                  {\sum_{u}(-1)^{u\cdot y}\alpha^{w(s_u)}} .
+\]
+Se deduce multiplicando el carácter de la palabra lógica por la expansión del indicador de síndrome. En cada clase $k+\mathcal S$ hay a lo sumo un representante de peso menor que $d/2$, pues la diferencia de dos tendría peso inferior a $d$. Si $r_k$ es el peso mínimo de la clase y $J=2^m-1$,
+\[
+ |M_k(y)|\ \le\ \frac{\alpha^{r_k}+J\alpha^{d/2}}{1-J\alpha^d}
+\]
+cuando el denominador es positivo. Los tres Pauli no triviales del par elegido anticonmutan dos a dos en el cociente. El producto simpléctico de sus representantes es invariante al sumar elementos de $\mathcal S$. Si dos de esas clases tuvieran peso mínimo uno, sus representantes tendrían que ser dos Pauli distintos en la misma posición. Para conmutar con ambos, todas las palabras de $\mathcal S$ tendrían que actuar allí como la identidad, en contradicción con el soporte completo.
+
+Como máximo una clase puede por tanto aportar $\alpha$ y las otras dos aportan a lo sumo $\alpha^2$, salvo el resto exponencial. Cualquier probabilidad de Bell de la marginal es un cuarto de uno más una suma con signos de los tres $M_k$. La cota uniforme es $(1+\alpha+2\alpha^2)/4+o(1)\le0.43+o(1)$. Una mezcla de Bell de dos qubits es separable si todas sus probabilidades son a lo sumo $1/2$. \fin
+
+\textbf{Ejemplo finito.} Tómense como columnas de una matriz binaria $8\times255$ todos los vectores no nulos de ocho bits. Cada combinación de filas no nula tiene exactamente 128 unos. Midiendo los ocho generadores $X$ quedan 247 pares lógicos. La ecuación~\eqref{eq:fisher} da $\mathcal I_{\rm salida}>254.86$ de las 255 unidades iniciales en $x=0$, usando $B<0.911$ y $1/\sqrt3<0.578$. A la vez, en todo síndrome y para $0\le x\le1/10$, cada marginal de un par bajo la extracción anterior cumple
+\[
+ F_{\max}\le \tfrac14\left(1+
+ \frac{2/5+2(2/5)^2+3\cdot255(2/5)^{64}}{1-255(2/5)^{128}}\right)<0.431.
+\]
+Así, incluso poder elegir qué par lógico conservar después de conocer todos los signos deja pendiente una operación conjunta adicional.
+
+\pagex{8. A distancia positiva y a escala del canal}
+\textbf{Recuperación estadística uniforme.} La propiedad del registro lógico también se puede expresar a distancia positiva del borde. Para $0\le x\le1/10$, en cada clase $C$ se elige la palabra $\widehat e(C)$ que tiene más letras $I$, con desempate fijo. Es una regla de máxima verosimilitud para todos esos $x$. Si la regla se equivoca, algún $e+s$, $s\ne0$, tiene al menos la misma probabilidad que la palabra verdadera $e$. Una cota de unión y la desigualdad $p_e\le\sqrt{p_ep_{e+s}}$ en ese suceso dan
+\[
+ \Prb_x(\widehat e\ne e)\le\sum_{s\ne0}
+ \left(\sqrt{(1-x^2)/3}+(1-x)/3\right)^{w(s)}
+ \le (2^m-1) B^{n/4}.
+\]
+Por acoplamiento, la ley de la palabra recuperada está a esa misma distancia de variación total o menos de la ley de entrada. La clase $C$ se identifica a partir del síndrome \emph{y} la etiqueta lógica de Bell. Esta estimación caracteriza la información conservada en el estado conjunto. Para utilizarla en destilación hace falta una operación realizable en los dos laboratorios.
+
+\textbf{Entropía de las ramas.} Aplicar directamente el protocolo de \emph{hashing} al estado condicionado de la sección~6 tiene saldo negativo para todos los síndromes cerca del umbral. Para $0\le x\le1/10$ se tiene $p_x(y)\ge 2^{-m-1}$ para $n$ grande por la expansión en caracteres. El número $K$ de errores no triviales es binomial con media al menos $0.45n$. Hoeffding da
+\[
+ \Prb_x(K<n/4\mid y)\le 2^{m+1}e^{-0.08n}=o(1)
+\]
+uniformemente en $y,x$. La autoinformación cumple $-\log_2 p_x(e)\ge n(1-\log_2 1.1)+K\log_23$. Cada clase $C=e+\mathcal S$ tiene $2^m$ palabras. Por la regla de la cadena,
+\begin{align*}
+ H(C\mid Y=y)&\ge H(e\mid Y=y)-m\\
+ &\ge n(1-\log_2 1.1)+(1-o(1))\,\tfrac n4\log_23-2m-1 .
+\end{align*}
+Esto supera $n-m$ para $n$ grande. Las marginales de los $n-m$ pares lógicos son máximamente mezcladas, por lo que la información coherente $n-m-H(C\mid Y=y)$ es negativa en cada rama.
+
+\textbf{Pregunta concreta.} A margen $x$ tómense $n$ del orden de $x^{-2}$. Bastaría encontrar una operación LOCC que, desde uno de esos bloques, entregue con probabilidad uniforme positiva un par de fidelidad al menos $1/2+\eta$ para una constante $\eta>0$. Isotropizar y destilar muchos de esos pares daría una tasa positiva fija por éxito, y la preparación de la sección~1 transferiría el exponente cuadrático al canal. La proposición 3 identifica un registro donde persiste la señal. La cota de entropía exige procesar ese registro más allá del cálculo directo de información coherente.
+
+El exponente $19/5$ y el techo $O(\delta^{379/100})$ del protocolo anterior se encuentran en la nota del proyecto \cite{prev}. La construcción actual lo supera en orden asintótico. La destilación adaptativa y la discriminación local mediante cotas PPT tienen antecedentes \cite{hash,hostens,bs,cwy}. Establecer prioridad para estas cotas específicas requiere una comparación bibliográfica adicional.
+
+\pagex{9. Reproducción y referencias}
+El archivo \texttt{certificado-reagrupacion.json} contiene los programas de medición, las proporciones enteras sobre $10\,000$, los pesos positivos $v_i$ y el tipo de destino de cada hoja. En los nombres de las hojas, la letra H indica el prefijo $00$. Cada grupo de dos bits indica los dos síndromes de una reagrupación. El bit final designa la última medición. Los nombres de tres bits sin prefijo son las ramas directas de la sección~2. La letra B indica la única salida conservada de la medición de dos pares.
+
+Desde la carpeta de la nota se ejecutan
+\begin{center}\small
+\begin{tabular}{l}
+\texttt{python3 verificar-reagrupacion.py}\\
+\texttt{python3 contraste-reagrupacion.py}\\
+\texttt{lean -DwarningAsError=true Reagrupacion.lean}
+\end{tabular}\end{center}
+Los dos programas de Python requieren la biblioteca estándar de Python 3.10 o posterior. El primero enumera las masas y sus derivadas con enteros y racionales. Encierra $a^{p/q}$ en un intervalo de anchura $10^{-10}$ por comparación entre potencias enteras. El segundo programa calcula probabilidades normalizadas a ambos lados del borde con otra implementación y contrasta las identidades de las secciones~4 y 6 en tamaños pequeños. El bloque de 255 pares se verifica con pesos enteros y cotas racionales.
+
+En el entorno de Mathlib del proyecto, Lean 4.20.0 comprueba la identidad de residuo para una ley finita, la desigualdad de clasificación, la desigualdad $2^n+2\le3^n$ que da la positividad del margen para $n\ge2$ y el paso algebraico a eficiencia. La implementación física, la aplicación de la condición PPT, las estimaciones uniformes y el paso a la capacidad se demuestran en el texto.
+
+\begingroup\small\makeatletter\renewcommand\section[2]{}\makeatother
+\begin{thebibliography}{10}\setlength{\itemsep}{3pt}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi. \emph{Fundamental limits of repeaterless quantum communications}. Nature Communications 8, 15043 (2017). \href{https://arxiv.org/abs/1510.08863}{Artículo}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti. \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. Nature Photonics 19 (2025). \href{https://arxiv.org/abs/2303.12867}{Artículo}.
+\bibitem{ppt} M. Barber y S. Pirandola. \emph{PPT-assisted capacities of bosonic Gaussian channels} (2026). \href{https://arxiv.org/abs/2610.26783}{Prepublicación}.
+\bibitem{prev} M. A. Ponce Martínez. \emph{Destilación de pares de Bell con ruido gaussiano aditivo cerca del umbral}. Nota de trabajo, 29 de noviembre de 2026. En el mismo expediente, archivo \texttt{protocolo-cuatro.pdf}, secciones 1--5.
+\bibitem{hash} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters. \emph{Mixed-state entanglement and quantum error correction}. Physical Review A 54, 3824 (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{Artículo}.
+\bibitem{hostens} E. Hostens, J. Dehaene y B. De Moor. \emph{Asymptotic adaptive bipartite entanglement distillation protocol}. Physical Review A 73, 062337 (2006). \href{https://arxiv.org/abs/quant-ph/0602205}{Artículo}.
+\bibitem{bs} M. Barber y S. Pirandola. \emph{Heuristic Lookahead Distillation Protocol Search} (2026). \href{https://arxiv.org/abs/2608.13644}{Prepublicación}. D. Abdelhadi, T. Jochym-O'Connor, V. Siddhu y J. Smolin. \emph{Adaptive channel reshaping for improved entanglement distillation}. Physical Review Research 8, 013018 (2026). \href{https://arxiv.org/abs/2410.22295}{Artículo}.
+\bibitem{cwy} H.-C. Cheng, A. Winter y N. Yu. \emph{Discrimination of quantum states under locality constraints in the many-copy setting}. Communications in Mathematical Physics 404, 151--183 (2023). \href{https://arxiv.org/abs/2011.13063}{Artículo}.
+\end{thebibliography}\endgroup
+\end{document}

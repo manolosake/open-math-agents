@@ -1,0 +1,111 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.80in,bottom=.82in,left=.86in,right=.86in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor}
+\DeclareMathSizes{10.95}{10.95}{8}{8}\DeclareMathSizes{10}{10}{8}{8}
+\input{ot1lmr.fd}
+\DeclareFontShape{OT1}{lmr}{bx}{n}{<-11>rm-lmbx10<11->rm-lmbx12}{}
+\DeclareFontShape{T1}{lmr}{bx}{n}{<-11>ec-lmbx10<11->ec-lmbx12}{}
+\setlength{\emergencystretch}{2em}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Dos bases de Fourier para la conjetura de capacidad óptica},pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{mar}Capacidad cuántica bidireccional}\rhead{\small Cuaderno de investigación}\cfoot{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\pagina}[1]{\clearpage\section*{\color{mar}#1}}
+\newcommand{\D}{D_{\leftrightarrow}}\newcommand{\Q}{Q_2}\newcommand{\Z}{\mathcal Z}
+\newcommand{\I}{\mathbb I}\newcommand{\E}{\mathbb E}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}\newcommand{\ZZ}{\mathbb Z}\newcommand{\fin}{\hfill$\square$}
+\newcommand{\F}{\mathcal F}\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Dos bases de Fourier para la conjetura\\[3pt] de capacidad óptica}\\[7pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente \enspace$\cdot$\enspace 30 de noviembre de 2026
+\end{center}
+Sea $Q(\delta)=\Q(\Z_{1-\delta})$. Cada uso añade desplazamientos independientes de posición y momento de varianza $t=1-\delta$, con $[Q,P]=i$. Los laboratorios empiezan sin entrelazamiento, tienen memoria, energía sin restricción y mensajes clásicos en ambos sentidos. Se toma la tasa asintótica a $\delta$ fijo.
+
+\textbf{La familia finita.} Para $M=2m+1$, $a,k\in I_M=\{-m,\ldots,m\}$ y $h=\sqrt{2\pi/M}$, fijemos en cada laboratorio una base de $M$ posiciones. Consideremos la matriz de densidad
+\begin{equation}
+ J_{M,t}[a,k;b,l]=\frac{1}{M^2}
+ \exp\!\left[-\frac{\pi t}{M}\big((a-b)^2+(k-l)^2\big)
+             -\frac{2\pi i}{M}(ak-bl)\right].                 \label{matriz}
+\end{equation}
+Las diferencias del exponente real son enteras ordinarias. Una construcción algebraica toma dos copias de la matriz $G_{ab}=M^{-1}\exp[-\pi t(a-b)^2/M]$ y conjuga $G\otimes G$ por la unitaria diagonal con entradas $e^{-2\pi iak/M}$. La construcción operacional de la página 2 usa una transmisión óptica por copia, en el límite de paquetes de energía finita.
+
+\textbf{Teorema 1.} Existen $p,c,C>0$ independientes de $M$ y de $0<\delta\le1/8$ tales que para todo $M$ impar suficientemente grande
+\begin{equation}
+ p\big[Q(2\delta/3)-C e^{-cM}\big]\ \le\
+        \D(J_{M,1-\delta})\ \le\ Q(\delta).                   \label{sandwich}
+\end{equation}
+Aquí $\D$ es la destilación local bidireccional por copia. Para $\delta_j=2^{-j}$ y el menor entero impar $M_j\ge Kj$, con $K$ fijo suficientemente grande, la conjetura equivale a
+\[
+                 \liminf_{j\to\infty}4^j\D(J_{M_j,1-2^{-j}})>0.
+\]
+También vale con $M_j=2j^2+1$, sin seleccionar $K$. La monotonicidad de $Q$ permite interpolar entre puntos diádicos. La dimensión logarítmica ya se había obtenido mediante corte de fotones. Aquí cada matriz tiene la fórmula \eqref{matriz} y la pérdida uniforme frente a una fuente gaussiana se controla exponencialmente en $M$. Con una dimensión que crece más que el logaritmo se conserva además el coeficiente crítico completo, en los sentidos de límite inferior y superior (página 11).
+
+La pregunta original sigue abierta entre la cota $Q(\delta)\ge c_0\delta^{3.64793563\ldots}$ del protocolo de flujos de este proyecto y el techo publicado $Q(\delta)\le[-\delta-\ln(1-\delta)]/\ln 2$ \cite{plob}. La positividad a cada ruido inferior al umbral fue establecida por Mele, Lami y Giovannetti \cite{mele}.
+
+\pagina{2. Preparar la matriz en un uso del canal}
+Alicia prepara $M^{-1/2}\sum_{a\in I_M}|a\rangle|\varphi(\cdot-ah)\rangle$, con $\varphi$ normalizada, suave y soportada en $[-\eta,\eta]$, $2\eta<h$. Envía el segundo modo. Bob escribe su posición como $s+bh$, con $s\in[-h/2,h/2)$ y $b\in\ZZ$. Mide $s$ y conserva el entero coherentemente. A desplazamientos ópticos $U,V$ de posición y momento, la densidad está dividida en los bloques globales $\{|a,a+j\rangle:a\in I_M\}$. Los productos de amplitudes de índices $j$ distintos se anulan por soporte disjunto. El peso de $j,s$ es $(g_t*|\varphi|^2)(s+jh)\,ds$ con $g_t$ la densidad normal de varianza $t$. Dentro del bloque la fase relativa es $e^{iVh(a-b)}$ entre etiquetas de Alicia $a,b$. El promedio da $e^{-th^2(a-b)^2/2}$. El entero oculto $j$ no se mide.
+
+\textbf{Plegado coherente exacto.} Bob expresa su entero como $k+Mq$, $k\in I_M$, e identifica su espacio con $\mathbb C^M\otimes\ell^2(\ZZ)$. Mide el segundo factor en la representación de Fourier del círculo. El convenio de signo da la fase $e^{iq\theta}$. Bob aplica $e^{ik\theta/M}$ y Alicia aplica $e^{-ia\theta/M}$, después de recibir $\theta$. Como $a+j=k+Mq$, el producto de las tres fases es $e^{ij\theta/M}$, común a todo el bloque. El resultado $\theta$ es uniforme, ya que la traza sólo ve posiciones diagonales. De este modo se conserva toda la coherencia al reducir el desplazamiento módulo $M$, aunque atraviese el extremo de la ventana.
+
+En la base de posición centrada sea $Q_M=\operatorname{diag}(ha)$ y $P_M=\F_M^\dagger Q_M\F_M$, donde $(\F_M)_{ka}=M^{-1/2}e^{-2\pi ika/M}$. Entonces $e^{-ijhP_M}$ traslada por $j$ posiciones cíclicamente. Bob aplica $e^{-isP_M}$ y olvida el resultado $s$. La rotación total de posición es $e^{-i(s+jh)P_M}$. En el límite $\eta\downarrow0$ queda el estado de Choi normalizado del canal
+\[
+ B\ \longmapsto\
+ \E_{U,V}\big[e^{-iUP_M} e^{iVQ_M}B e^{-iVQ_M}e^{iUP_M}\big].
+\]
+El error de norma de traza debido al paquete es a lo sumo
+$\|g_t*|\varphi|^2-g_t\|_1\le\eta\|g'_t\|_1$. Usar la base de momento de Bob da exactamente \eqref{matriz}. Para todo código finito de destilación se aproxima su entrada arbitrariamente bien con un uso físico por copia. Repetir ese código e isotropizar y aplicar \emph{hashing} a sus salidas demuestra la segunda desigualdad de \eqref{sandwich} \cite{bdsw}. En particular $J_{M,1}$ es separable por preparación a través del canal que mide y prepara en el umbral. \fin
+
+\pagina{3. Extraer una gaussiana con probabilidad constante}
+Escribamos $L=Mh$, $g(x)=(2\pi)^{-1/4}e^{-x^2/4}$ y $Z_h=\sum_{j\in\ZZ}g(hj)^2$. En la base de \eqref{matriz}, cada parte hace la medición diagonal con Kraus
+\[
+               A_r|a\rangle=Z_h^{-1/2}g(h(a-r))|a\rangle,
+               \qquad r\in\ZZ .
+\]
+La suma de los efectos es la identidad. Las dos lecturas $r,s$ son independientes, pues la diagonal conjunta vale $M^{-2}$. La probabilidad de $r$ es $M^{-1} Z_h^{-1}\sum_{a\in I_M}g(h(a-r))^2$. Se aceptan $|r|,|s|\le\lfloor M/4\rfloor$. Uniformemente en ese intervalo la suma relativa es $1-O(e^{-cM})$, por la cola gaussiana fuera de distancia física $L/4-O(h)$. El éxito total tiende a $1/4$ y supera, por ejemplo, $1/8$ para todo $M$ suficientemente grande.
+
+Cada laboratorio cambia su origen al índice observado. En las coordenadas $u=a-r$, $v=k-s$, la fase de la arista es $e^{-ih^2(u+r)(v+s)}$. Los términos $us$ y $rv$ se corrigen localmente tras comunicar las lecturas. La fase $rs$ es global. Antes de promediar el desfasado de cada laboratorio, la función continua correspondiente es
+\begin{equation}
+ f_{\alpha,\beta}(x,y)=g(x)g(y)e^{-ixy}e^{i(\alpha x+\beta y)},
+ \qquad \alpha,\beta\ \text{independientes de ley }N(0,t).      \tag{G}\label{onda}
+\end{equation}
+Condicionado al éxito y a $r,s$, el vector discreto es proporcional a las muestras de \eqref{onda} en $(hu,hv)$ sobre $(I_M-r)\times(I_M-s)$. Se pueden reindexar cíclicamente en $I_M^2$. Las muestras que cambian por ese repliegue están en las colas de $g$ y tienen norma total $O(e^{-cM})$, también para el cuadrado de índices centrado. Esto se ve sumando $g(hu)^2g(hv)^2$ fuera de $|hu|,|hv|\le L/4-O(h)$. La normalización de las muestras $h f_{\alpha,\beta}(hu,hv)$ difiere de uno en $O(e^{-cM})$, por la fórmula de sumación de Poisson para $g^2$ en cada variable. Las constantes son uniformes en ambas lecturas y en las fases.
+
+Al mezclar las funciones continuas de \eqref{onda} se obtiene un estado $\omega_t$ de dos modos. La siguiente página construye un único decodificador local que convierte los vectores discretos en los continuos con error medio exponencialmente pequeño. El éxito ya se contó antes de esa decodificación.
+
+\pagina{4. Un decodificador local para las muestras}
+Cada laboratorio aplica una isometría $V_M$ de $\mathbb C^M$ al espacio del modo continuo. Al k-ésimo vector de Fourier le corresponde la función
+\[
+              L^{-1/2}\mathbf1_{[-L/2,L/2)}(x)e^{ihkx},\qquad k\in I_M.
+\]
+Se toman los coeficientes de $\F_M$ del vector de posición y se desarrolla la serie en estos modos. Cada conjunto finito de vectores de salida también se puede aproximar por un conjunto ortonormal de funciones suaves de energía finita.
+
+\textbf{Lema.} Supongamos que $|\alpha|,|\beta|\le L/8$. Aplicar $V_M\otimes V_M$ a las muestras centradas $h f_{\alpha,\beta}(hu,hv)$ produce un vector a distancia $C e^{-cM}$ en norma de $f_{\alpha,\beta}$. Las constantes son independientes de esas fases.
+
+\textit{Demostración.} Con la convención unitaria en dos variables, la transformada de Fourier de \eqref{onda} es una gaussiana compleja. Su módulo está acotado por $C\exp[-c\|(\xi-\alpha,\zeta-\beta)\|^2]$. En efecto, la matriz de la forma del exponente de posición, escrita como $-x^\mathsf T A x/2$, tiene diagonal $1/2$ y entradas cruzadas $i$; la parte real de $A^{-1}$ es $(2/5)\I$. En posición, el módulo tiene centro cero. Al periodizar $f$ en el cuadrado de lado $L$, las réplicas distintas de cero tienen norma conjunta $O(e^{-c'L^2})$ dentro del cuadrado. La norma de $f$ fuera del cuadrado tiene la misma cota. Los coeficientes de Fourier de la función periodizada en la base normalizada son $h\widehat f(hk,hl)$. Omitir los índices fuera de $I_M^2$ cuesta $O(e^{-c'L^2})$ por la cola en frecuencia.
+
+La transformada discreta unitaria de las muestras $h f(hu,hv)$ difiere de los coeficientes $h\widehat f(hk,hl)$ en norma $\ell^2$ en $O(e^{-c'L^2})$. Al extender la suma de muestras a todos los enteros, la cola absoluta está acotada por un polinomio en $M$ por $e^{-c'L^2}$. Por Poisson la suma extendida da $h\sum_{i,j\in\ZZ}\widehat f(hk+iL,hl+jL)$. Las réplicas de frecuencia distintas de $(0,0)$ tienen la misma cota de cola, uniforme en los centros prescritos. Los factores polinómicos se absorben reduciendo $c'$. Como $L^2=2\pi M$, Parseval da el lema. \fin
+
+Para $7/8\le t\le1$, la probabilidad de que alguna fase exceda $L/8$ en módulo es $O(e^{-cM})$. En ese evento la distancia de traza entre estados es a lo sumo dos. Para el complemento se usa el lema y la cota de las ventanas de la página 3. Después de olvidar todas las lecturas aceptadas, la salida dista de $\omega_t$ a lo sumo $C e^{-cM}$ en norma de traza.
+
+\pagina{5. Volver a la tasa por transmisión}
+En \eqref{onda} las varianzas de cada posición son uno. El factor $e^{-ixy}$ resta la posición remota al momento de cada modo. La varianza local de momento resulta $v=1/4+1+t$ y las correlaciones $\langle Q_A P_B\rangle=\langle P_AQ_B\rangle=-1$. Las demás correlaciones entre modos son cero. Una compresión local $(Q,P)\mapsto(v^{1/4}Q,v^{-1/4}P)$ en ambos sitios y una rotación local en Bob dan varianzas locales $V=\sqrt{5/4+t}$ y correlaciones $+1,-1$ en las cuadraturas iguales. La teleportación continua a ganancia uno con esta fuente añade varianza $2(V-1)$ por cuadratura, pues los dos errores de EPR conmutan y son gaussianos \cite{sim}. A $t=1-\delta$ su margen es
+\[
+            3-2\sqrt{9/4-\delta}
+            =\frac{2\delta}{\,3/2+\sqrt{9/4-\delta}\,}\ge 2\delta/3 .
+\]
+La simulación usa una copia por transmisión, con comunicación clásica y operaciones locales. Añadir ruido local permite el margen $2\delta/3$. En consecuencia $\D(\omega_t)\ge Q(2\delta/3)$.
+
+\textbf{Paso uniforme de estado a tasa.} Tras las unitarias locales anteriores las marginales de $\omega_t$ son térmicas de media $V-1/2\le1$. Sea $T_b$ el corte local a $0,\ldots,b-1$ fotones con símbolo de fallo. La distancia de traza a la fuente, embebida en el espacio con bandera, es $O(2^{-b/2})$ por el lema de medición suave y la cola térmica. Al comparar $T_b\omega_t,T_{2b}\omega_t,\ldots$, el teorema 1.2 de Schmitt y Sutter \cite{ss} da
+\[
+ \big|\D(\rho)-\D(\sigma)\big|
+ \le 4\sqrt\epsilon\log_2 d+4h_2(\sqrt\epsilon),\qquad
+ \epsilon=\tfrac12\|\rho-\sigma\|_1<1/16 ,
+\]
+en dimensión local mínima $d$. La suma de las cotas sucesivas es $O((b+1)2^{-b/4})$, porque en el paso $i$ se usa $d\le2^{i+1}b+1$ y $\epsilon\le C2^{-2^ib/2}$. El límite de tasas de los cortes es la tasa de la fuente por aproximación de códigos finitos, repetición y \emph{hashing}. Tomar $b=M$ cuesta $O(e^{-c'M})$. Aplicar el mismo corte a la fuente obtenida en la página 4 y usar de nuevo continuidad en dimensión $M+1$ cuesta también $O(e^{-c'M})$. Así la salida aceptada tiene tasa al menos $Q(2\delta/3)-Ce^{-cM}$ después del corte. La repetición a $\delta,M$ fijos entrega una fracción de éxitos acotada inferiormente por $1/8$; destilarlos prueba \eqref{sandwich}. \fin
+
+\input{prueba-en-el-borde.tex}
+\end{document}

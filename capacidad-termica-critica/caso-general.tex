@@ -1,0 +1,270 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.84in,bottom=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage{xcolor}
+\definecolor{tinta}{HTML}{164B64}
+\usepackage[colorlinks=true,linkcolor=tinta,urlcolor=tinta,citecolor=tinta]{hyperref}
+\hypersetup{pdftitle={El caso general de la conjetura cuadrática},pdflang={es}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\itshape El caso general de la conjetura cuadrática}
+\rhead{\small Capacidad cuántica bidireccional}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}\setlength{\emergencystretch}{1.4em}
+\newcommand{\titu}[1]{\section*{\color{tinta}#1}}
+\newcommand{\uno}{\tfrac12}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Q}{Q_\eta}
+\newcommand{\D}{D_{\leftrightarrow}}
+\newcommand{\fin}{\hfill$\square$}
+\begin{document}
+\thispagestyle{plain}
+{\small\color{tinta} INFORMACIÓN CUÁNTICA \enspace / \enspace NOTA DE INVESTIGACIÓN}\\[4pt]
+{\LARGE\bfseries El caso general de la conjetura cuadrática}\\[4pt]
+{\large Reducción a energía fija y límites de los bloques cortos bajo LOCC}\\[4pt]
+{\small 29 de noviembre de 2026}
+
+\titu{1. Una familia explícita de estados basta}
+Sea $\mathcal L_\eta(\delta)$ el atenuador térmico sin memoria de transmisividad fija $0<\eta<1$ con $n=(1-\delta)\eta/(1-\eta)$ fotones térmicos en el entorno. En $\delta=0$ el canal rompe el entrelazamiento. Escribimos $\Q(\delta)$ para la capacidad en pares de Bell por uso, sin límite de energía de entrada, con operaciones locales y comunicación clásica ilimitada en ambos sentidos (LOCC) y sin entrelazamiento inicial. La pregunta es si $\Q(\delta)\ge c_\eta\delta^2$ para $\delta>0$ suficientemente pequeño. La cota superior PLOB empieza en $\eta\delta^2/(2\ln2)$ y la positividad bajo LOCC se conoce para cada $\delta>0$ en el intervalo físico \cite{plob,mele}. El orden inferior cuadrático sigue sin demostración en esta nota. Barber y Pirandola dan una fórmula exacta para la asistencia PPT, que permite una clase más amplia de operaciones \cite{barber}.
+
+Prepare Alicia un vacío comprimido de dos modos con $N>0$ fotones promedio en cada modo y envíe uno por el canal. Llamemos $\chi_{N,\delta}$ al estado compartido y $\D$ a la tasa de destilación bidireccional de copias independientes de un estado. Para cada $N$ fijo y $s=N/(N+1)$ se cumple
+\begin{equation}
+ \Q(s\delta)\ \le\ \D(\chi_{N,\delta})\ \le\ \Q(\delta).
+ \label{eq:reduccion}
+\end{equation}
+En particular, para $\eta=1/2$ y $N=1$, la conjetura es equivalente a que $\D(\chi_{1,\delta})$ admita una cota inferior $c'\delta^2$. En cuadraturas ordenadas como $(q_A,p_A,q_B,p_B)$, con varianza del vacío $1/2$ y $Z=\operatorname{diag}(1,-1)$, la familia centrada es
+\[
+ V(\chi_{1,\delta})=\begin{pmatrix}
+ \frac32 I_2&Z\\ Z&(\frac32-\frac{\delta}{2})I_2
+ \end{pmatrix}.
+\]
+La constante de la implicación que parte de $\Q(\delta)\ge c\delta^2$ es al menos $c/4$. El protocolo de preparación usa un fotón \emph{en promedio} en el modo enviado.
+
+\textit{Demostración.} La preparación cuesta un solo uso por copia y prueba la desigualdad derecha. Para la izquierda use teleportación de Braunstein y Kimble. Con el recurso puro inicial y ganancia de amplitud $g=1/\sqrt{s}$ se simula exactamente el amplificador ideal de ganancia de potencia $1/s$. En unidades de fotones, el ruido añadido de la teleportación es $N+g^2(N+1)-2g\sqrt{N(N+1)}=g^2-1$. La igualdad de canales gaussianos se sigue de la transformación lineal y la matriz de ruido, por lo que vale sobre cualquier entrada. Si se usa el recurso ya transmitido $\chi_{N,\delta}$ y se escala la corrección de Bob a $\sqrt\eta\,g$, la covariancia por desplazamientos permite conmutar la corrección con el atenuador \cite{liuzzo,tserkis}. Se simula así la composición del amplificador ideal con el canal real. Bob aplica por último una pérdida pura $s$. La ganancia neta es $\eta$ y el ruido añadido en fotones es
+\[
+ s\big[\eta(1/s-1)+\eta(1-\delta)\big]=\eta(1-s\delta).
+\]
+Se obtiene exactamente $\mathcal L_\eta(s\delta)$. Cada uso de cualquier protocolo adaptativo para ese canal puede sustituirse por una copia de $\chi_{N,\delta}$ y operaciones locales. \fin
+
+\newpage
+\titu{2. Una cota de fidelidad para cualquier protocolo}
+En adelante $\eta=1/2$. Considérese cualquier protocolo LOCC con a lo sumo $b$ usos y una salida determinista cuyo objetivo son $j\ge1$ pares de Bell. La fidelidad $F$ designa el solapamiento con el proyector sobre esos $j$ pares. Compárese el canal real con el del umbral empleando el mismo protocolo, incluidas las decisiones diseñadas para el $\delta$ real. Se pueden completar los usos que sobren con entradas de vacío. El entorno del divisor de haz es diagonal en la base de número. Fijados los números ambientales $(k_1,\ldots,k_b)$, el protocolo y la prueba de fidelidad inducen una probabilidad entre cero y uno que es idéntica en las dos hipótesis. Esta reducción por procesamiento de datos vale con memorias, realimentación y entradas de energía arbitraria \cite{takeoka}.
+
+Sea $P$ la ley de los fotones en el entorno real y $P_0$ la del umbral. En ambos casos son $b$ variables geométricas independientes de media $1-\delta$ y $1$, respectivamente. Para $K=\sum_i k_i$, el cociente de verosimilitudes es
+\begin{equation}
+ L=\frac{dP}{dP_0}=a^b t^K,\qquad a=\frac{2}{2-\delta},\qquad
+ t=\frac{2(1-\delta)}{2-\delta} .
+ \label{eq:L}
+\end{equation}
+Al umbral, la salida de cada historial es separable y su fidelidad es como máximo $2^{-j}$. El lema de Neyman y Pearson, o reordenar por valor decreciente de $L$, permite acotar $F$ con una prueba clásica que acepta los $K$ más pequeños. Se escogen $k$ y $\theta\in[0,1]$ tales que $P_0(K<k)+\theta P_0(K=k)=2^{-j}$. Entonces
+\[
+ F\le P(K<k)+\theta P(K=k).
+\]
+Si la prueba física gasta menos del presupuesto $2^{-j}$, usarlo completo sólo ensancha la cota.
+
+\textbf{Un solo par.} Para $j=1$ el umbral exacto es $K\le b-1$. La razón es que con una moneda justa, el éxito número $b$ llega antes del lanzamiento $2b$ con probabilidad $1/2$. Bajo $P$ la probabilidad de éxito de la moneda es $1/(2-\delta)$. Queda la fórmula finita
+\begin{equation}
+ F\le \Pr\!\left\{\operatorname{Bin}\!\left(2b-1,\frac{1}{2-\delta}\right)\ge b\right\}.
+ \label{eq:mayoria}
+\end{equation}
+Por ejemplo, para $\delta=0.1$ los techos de fidelidad de un par determinista son los siguientes.
+\begin{center}
+\begin{tabular}{r r r r r r}
+Usos & 50 & 100 & 200 & 300 & 400\\ \hline
+Techo de $F$ & 0.700336 & 0.771534 & 0.853762 & 0.901399 & 0.931784
+\end{tabular}
+\end{center}
+Para $b=296$ la cota exacta de \eqref{eq:mayoria} es $0.899890667$ redondeada, y para $b=297$ es $0.900270174$. Por tanto con este ruido hacen falta al menos 297 usos para un par determinista al $90\,\%$. Sigue por establecerse qué fidelidad se alcanza con ese presupuesto.
+Cuando $b\to\infty$, $\delta\downarrow0$ y $b\delta^2\to h<\infty$, la aproximación normal de las dos leyes de $K$ da, para $j$ fijo,
+\[
+ \limsup F\le\Phi\!\left(\Phi^{-1}(2^{-j})+\sqrt{h/2}\right).
+\]
+En efecto, la media pasa de $b$ a $b(1-\delta)$ y en ambos casos la desviación típica es asintótica a $\sqrt{2b}$. Los terceros momentos de cada sumando están uniformemente acotados. En particular, para un par determinista con $\liminf F\ge0.90$ se requiere $\liminf b\delta^2\ge2[\Phi^{-1}(0.90)]^2=3.284748830\ldots$. La prueba que observa el entorno fija un techo. Implementar una destilación física a esa escala sigue siendo el problema. Rippchen y colaboradores estudian el exponente de decaimiento del error para canales ópticos fijados \cite{quality}.
+
+\newpage
+\titu{3. Bloques cortos con éxito anunciado}
+\textbf{Teorema.} Fíjese una fidelidad $f>1/2$, $f\le1$, independiente de $\delta$. Un protocolo LOCC puede usar a lo sumo $b\ge1$ veces el canal, anunciar un entero $J\ge0$ y entregar $J$ pares cuando $J>0$. Para cada $j>0$ anunciado con probabilidad positiva exigimos solapamiento al menos $f$ con el estado de $j$ pares ideales \emph{conjuntamente}. Puede haber resultados fallidos y cualquier número de rondas de comunicación. Existen $c_f,C_f,h_f,\delta_f>0$ que son independientes del protocolo y de $b$, tales que, si $0<\delta<\delta_f$ y $b\delta^2\le h_f$,
+\begin{equation}
+ \Pr_P(J>0)\le C_f e^{-c_f u},\qquad
+ \E_P J\le C_f e^{-c_f u},\qquad
+ u=\min\{(b\delta^2)^{-1},\delta^{-1}\}.
+ \label{eq:exp}
+\end{equation}
+En particular $\E_P J/b=o(\delta^2)$ si $b\delta^2\to0$. La unidad es el uso presupuestado de un bloque. Un protocolo que enlaza bloques mediante memoria cuántica puede tener una longitud total mayor.
+
+\textit{Demostración de la cota de éxito.} Condicionados los números ambientales, sean $r$ la probabilidad de éxito anunciado y $v$ la probabilidad conjunta de éxito y de pasar la prueba del objetivo anunciado. Aquí se usa la prueba de Bell como funcional matemático de la salida. Sea $w=v-r/2$. Se tiene $|w|\le r/2$, $\E_0w\le0$ por separabilidad y $\E_P w\ge \gamma p$ con $\gamma=f-1/2$ y $p=\E_P r$. Por \eqref{eq:L},
+\[
+ \gamma p\le \E_P[(1-L^{-1})w].
+\]
+Sea $A=\{|\ln L|>\ln(1+\gamma)\}$. En el complemento, $|1-L^{-1}|\le\gamma$ y la contribución es a lo sumo $\gamma p/2$. En $A$ se acota $|1-L^{-1}|\le1+L^{-1}$ y $|w|\le1/2$. Luego
+\begin{equation}
+ p\le\frac{P(A)+P_0(A)}{\gamma}.
+ \label{eq:event}
+\end{equation}
+
+Bajo ambas leyes, $|\E\ln L|\le C b\delta^2$. Esto se comprueba sustituyendo $\E K=b(1-\delta)$ o $b$ en $b\ln a+K\ln t$. Los términos constantes y lineales en $\delta$ se cancelan. Además, $|\ln t|\le C\delta$. Tomando $h_f$ pequeño, en cada ley $A$ requiere $|K-\E K|\ge c'_f/\delta$. Para una geométrica de media $m\in[1/2,1]$, el logaritmo de la función generadora centrada es
+\[
+ -zm-\ln(1+m-me^z).
+\]
+Vale cero con derivada cero en el origen y tiene segunda derivada uniformemente acotada para $|z|\le\frac14$. La independencia y Markov exponencial, con $|z|$ proporcional a $\min\{y/b,1\}$, dan
+\[
+ \Pr(|K-\E K|\ge y)\le2\exp[-c\min\{y^2/b,y\}].
+\]
+Sustituir $y=c'_f/\delta$ en \eqref{eq:event} prueba la primera desigualdad de \eqref{eq:exp}.
+
+\newpage
+\titu{4. Contar también los éxitos muy raros y grandes}
+Para obtener la cota sobre $\E_P J$ hay que controlar la posibilidad de que un éxito muy raro entregue muchos pares de una vez. Para una salida $j>0$ sean $p_j=P(J=j)$, $q_j=P_0(J=j)$ y $r_j=p_j/q_j$. La ley real y la de referencia tienen el mismo soporte si $\delta<1$. Sea $T$ el resultado favorable de la prueba sobre los $j$ pares. Para $p_j>0$ el cociente conjunto cumple
+\[
+ r_{j,T}=\frac{P(J=j,T)}{P_0(J=j,T)}\ \ge f\,2^j r_j.
+\]
+Si $r_j\ge 2^{-j/2}$, entonces $P_0(j,T)r_{j,T}^2\ge f^2 p_j 2^{j/2}$. Si $r_j<2^{-j/2}$, entonces $p_jr_j^{-2}\ge p_j2^{j/2}$. Un cociente de verosimilitudes a la salida de un canal clásico es la esperanza condicional del cociente de entrada bajo la ley del denominador. Jensen para el cuadrado y la suma sobre las banderas dan
+\[
+ \sum_{j>0}p_j2^{j/2}
+ \le f^{-2}\E_0 L^2+\E_P L^{-2}.
+\]
+La geométrica permite calcular esos momentos exactamente para $0<\delta<2/3$.
+\[
+ \E_0 L^2=(1-\delta^2/2)^{-b},\qquad
+ \E_P L^{-2}=\E_0 L^{-1}=
+       \left(\frac{(2-\delta)(1-\delta)}{2-3\delta}\right)^b .
+\]
+Los dos son $O(1)$ bajo $b\delta^2\le h_f$ y $\delta$ pequeño. Al existir una constante universal $C$ con $j^2\le C2^{j/2}$ para todo entero $j\ge1$, se obtiene $\E_P J^2=O_f(1)$. Cauchy--Schwarz da $\E_P J\le\sqrt{p\,\E_P J^2}$ y se ajustan las constantes de \eqref{eq:exp}. Finalmente, si $h=b\delta^2\le1$, entonces $u\ge h^{-1/2}$ porque $b\ge1$. Por tanto $\E_P J/(b\delta^2)\to0$ cuando $h\to0$. \fin
+
+\textbf{Qué certificaría una tasa cuadrática.} Bastaría construir, uniformemente para $\delta$ pequeño, un procedimiento con $b\le B/\delta^2$ que entregue un par con probabilidad $p\ge p_*>0$ y fidelidad $f_*>1/2$ fijas. Al repetir bloques independientes se pueden isotropizar los pares y mezclar con el estado isotrópico de fidelidad $1/2$ hasta igualar $f_*$. Un número fijo de rondas de recurrencia seguido de \emph{hashing} destila una fracción $y_*>0$ \cite{bennett,hash}. Así $\Q(\delta)\ge (p_* y_*/B)\delta^2$. Un código cuyo tamaño crece más deprisa también podría demostrar la conjetura mediante una salida proporcionalmente mayor.
+
+\textbf{Una prueba de ruido realizable ilustra el paso pendiente.} Si Alicia envía sólo vacío, Bob puede contar fotones y comparar la suma con un umbral. Recibe geométricas de media $(1-\delta)/2$ y de media $1/2$ en el umbral. Cuando $b\delta^2\to h$ sus medias se separan por $\sqrt{h/3}$ desviaciones típicas. La prueba distingue los ruidos en la escala deseada. En este experimento Alicia conserva un sistema trivial, por lo que la salida compartida es separable. Una construcción de destilación debe preservar un sistema coherente de Alicia durante el proceso.
+
+\newpage
+\titu{5. El coste cuando el protocolo puede detenerse antes}
+Sea $T$ el número \emph{efectivo} de usos cuando el protocolo puede detenerse según su historial, con $0\le T\le b$. Conservamos los requisitos sobre $J$ de la sección~3. Existe $C_f$ tal que, si $\delta$ es pequeño y $b\delta^2\le1$,
+\begin{equation}
+ \E_P J\ \le\ C_f\,b\delta^4\,\E_P T. \label{eq:parada}
+\end{equation}
+Así, para bloques con $b=o(\delta^{-2})$, el rendimiento por uso realmente consumido también es $o(\delta^2)$, incluso si se abortan los intentos de poco interés.
+
+\textbf{Una desigualdad para salidas con bandera.} Introducimos la función convexa y simétrica en el sentido $\varphi(y)=y\varphi(1/y)$,
+\[
+ \varphi(y)=(y-1)\ln y-\frac{2(y-1)^2}{y+1},\qquad
+ \varphi''(y)=\frac{(y-1)^2(y^2+6y+1)}{y^2(y+1)^3}\quad(y>0).
+\]
+Vale cero con derivada cero en $1$ y es estrictamente positiva fuera de ese punto. Para dos leyes equivalentes $\mathsf P,\mathsf Q$, escribimos $D_\varphi(\mathsf P\|\mathsf Q)=\E_{\mathsf Q}\varphi(d\mathsf P/d\mathsf Q)$. Esta cantidad decrece bajo procesamiento clásico por Jensen.
+
+Apliquémosla a la salida formada por la bandera y el resultado de la prueba de Bell. Sea $y_j=\sqrt{f2^j}>1$. Con la notación de la sección~4, si $r_j\le1/y_j$, Jensen dentro de la bandera $j$ acota su contribución por debajo por $q_j\varphi(r_j)=p_j\varphi(1/r_j)\ge p_j\varphi(y_j)$. Si $r_j>1/y_j$, entonces $r_{j,T_{\rm Bell}}\ge y_j$ y tan sólo el resultado favorable contribuye al menos $f p_j\varphi(y_j)/y_j$. Aquí $T_{\rm Bell}$ designa la prueba de fidelidad, independiente de la notación para el tiempo de parada. Se ha usado que $\varphi(y)$ y $\varphi(y)/y=\varphi(1/y)$ crecen para $y>1$. Como $\varphi(y)/y\sim\ln y$ cuando $y\to\infty$, se tiene
+\[
+ d_f:=\inf_{j\ge1}\frac{f\,\varphi(y_j)}{j\,y_j}>0,\qquad
+ d_f\,\E_P J\le D_\varphi(P_{\rm sal}\|P_{0,{\rm sal}}).
+\]
+
+En el experimento ampliado se incluyen los fotones ambientales empleados y el historial clásico hasta la parada. Una vez fijados los fotones anteriores, el protocolo tiene las mismas reglas y las mismas probabilidades condicionales de medida en las dos hipótesis. El logaritmo del cociente de las leyes ampliadas es entonces
+\[
+ \Lambda_T=\sum_{i=1}^T(\ln a+k_i\ln t).
+\]
+La distribución de la prueba final de fidelidad también se obtiene por un mismo canal clásico desde el experimento ampliado. Para $y=|\lambda|/2$ y $v=\tanh y$, se calcula
+\[
+ \frac{\varphi(e^\lambda)}{1+e^\lambda}=2v(y-v)\le\lambda^4/24 .
+\]
+En efecto, $v\le y$ y $y-\tanh y=\int_0^y\tanh^2 z\,dz\le y^3/3$. Por procesamiento de datos,
+\begin{equation}
+ 24d_f\,\E_P J \le \E_P|\Lambda_T|^4+\E_0|\Lambda_T|^4 .\label{eq:cuarto}
+\end{equation}
+
+\newpage
+\titu{6. El cuarto momento hasta la parada}
+Bajo cualquiera de las dos leyes, cada incremento $\ln a+k_i\ln t$ tiene media $\mu=O(\delta^2)$. Su parte centrada $Y_i$ tiene momentos absolutos de órdenes $r=2,3,4$ acotados por $C_r\delta^r$, por las colas geométricas y porque $\ln t=O(\delta)$. Al decidir si se emplea el uso $i$ todavía se desconoce $k_i$. Por tanto $I_i=\mathbf 1_{\{T\ge i\}}$ es predecible y los momentos condicionales de $Y_i$ antes del uso son los mismos. Definamos $M_i=\sum_{h\le i} I_hY_h$ y $v_r=\E Y_i^r$. Se obtiene
+\[
+ \E M_i^2=v_2\,\E\!\min\{T,i\}\le C\delta^2\E T .
+\]
+Al expandir la cuarta potencia, centrar y sumar las diferencias sucesivas,
+\[
+ \E M_b^4=
+ \sum_{i=1}^b \E\!\left[I_i\left(6v_2 M_{i-1}^2+4v_3 M_{i-1}+v_4\right)\right]
+ \le C b\delta^4 \E T .
+\]
+Para la última cota se usa $\delta^3 |M_{i-1}|\le(\delta^2M_{i-1}^2+\delta^4)/2$ y $\sum_i\E I_i=\E T$. Como $\Lambda_T=M_b+\mu T$, $T^4\le b^3 T$ y $b\delta^2\le1$, resulta
+\[
+ \E|\Lambda_T|^4\le C b\delta^4\E T
+\]
+bajo ambas leyes, cada una con su propio $\E T$.
+
+Queda expresar las dos esperanzas de coste en términos del canal real. Por centrado de las diferencias, la entropía relativa de las leyes ampliadas hasta la parada es $\E_P\Lambda_T=\mu_P\E_P T\le C\delta^2 \E_P T$. Después de la parada, considérese un bit auxiliar que vale uno con probabilidad $T/b$. Sean $p=\E_P T/b$ y $q=\E_0 T/b$. Procesamiento de datos y la cota elemental de la distancia de Hellinger dan
+\[
+ (\sqrt p-\sqrt q)^2 \le D\big(\operatorname{Ber}(p)\|\operatorname{Ber}(q)\big)
+ \le C b\delta^2 p .
+\]
+La primera desigualdad sigue de $-\ln z\ge2(1-\sqrt z)$, aplicada a las dos masas. Por consiguiente $\E_0 T\le(1+\sqrt{C b\delta^2})^2\E_P T$. Sustituir en \eqref{eq:cuarto} concluye la demostración de \eqref{eq:parada}. \fin
+
+\textbf{Orden de los límites.} La capacidad permite que, para cada $\delta>0$ fijo, se procese un número arbitrariamente grande de usos antes de enviar la salida. La cota \eqref{eq:parada} interviene cuando se pone un límite superior $b$ a la duración de cada intento que entrega un objetivo de fidelidad fija. Sigue siendo posible que un procesamiento conjunto más largo alcance el orden cuadrático. Tampoco se exige aquí que un intento entregue pares casi perfectos por separado si se conservan memorias cuánticas para destilarlos conjuntamente después.
+
+\newpage
+\titu{7. Qué sucede al conservar las dos paridades}
+En la preparación óptica con un fotón en dos modos se obtienen pares diagonales en la base de Bell. Escribamos $p=((1+x)/2,u/2,v/2,w/2)$ y $q=((1+X)/2,U/2,V/2,W/2)$ con coordenadas no negativas que suman uno en cada entrada escalada. Para un par de este tipo, $x=2F-1$ es su concurrencia cuando $F\ge1/2$. Se alinean las etiquetas mayores y se hace una comparación bilateral de paridad sobre dos entradas independientes. Para pesos sin normalizar $z$, su contribución a la concurrencia media es $[2\max z-\sum z]_+$.
+
+\textbf{Identidad de una ronda.} Sean $m=\min(v,w)$ y $M=\min(V,W)$. La suma $C_{\rm sal}$ de las contribuciones de \emph{ambas} ramas satisface
+\begin{align*}
+ 2 C_{\rm sal}=\max\big\{&
+ (1-U)x+(1-u)X,\\
+ &2x-(U+M)(1-u+x),\\
+ &2X-(u+m)(1-U+X)\big\}.
+\end{align*}
+En particular $C_{\rm sal}\le\max\{x,X\}$. Para verificarlo, denotemos las probabilidades ordinarias por $(a,b',c,d)$ y $(A,B,C,D)$. Las salidas de paridades iguales son $(aA+b'B,aB+b'A,cC+dD,cD+dC)$ y las de paridades distintas son $(aC+b'D,aD+b'C,cA+dB,cB+dA)$. En la primera rama domina el primer peso, y dos veces su contribución es $(1-U)x+(1-u)X$. Para la otra rama, $2\max z-\sum z$ es el mayor entre $(a-b')|C-D|-(c+d)(A+B)$ y $(A-B)|c-d|-(a+b')(C+D)$. Usando $|V-W|=1-X-U-2M$ y su análogo para $v,w$, y tomando también el máximo con cero, se obtiene la identidad. Cada término del máximo es a lo sumo $2\max\{x,X\}$.
+
+\textbf{Una rama recuperable en la fuente física.} Sea $p$ el par óptico isotrópico con $u=v=w=(1-x)/3$, donde $x=\delta(3-\delta)/[2(3-3\delta+\delta^2)]\sim\delta/2$. Para la otra entrada se usa con probabilidad $x$ otro par óptico independiente y con probabilidad $1-x$ el estado separable $(1/2,0,1/2,0)$. Esta mezcla de dos estados de Bell se puede preparar con azar compartido y estados producto. Se olvida la bandera de preparación. El coste promedio es $1+x$ pares ópticos por comparación. Cada par óptico requiere dos usos por intento, con probabilidad de aceptación que tiende a $8/27$.
+
+Escribamos $k=x(1+2x)^2/9$. La sustitución en las tablas da $P_{\rm ig}=(1+k)/2$, $P_{\rm dif}=(1-k)/2$ y concurrencias condicionales
+\[
+ x_{\rm ig}=\frac{x+x^2(1+2x)/3}{1+k},\qquad
+ x_{\rm dif}=\frac{x(1-x)(5-2x)}{9(1-k)} .
+\]
+Para $0<x<1$ ambas ramas están entrelazadas. En el umbral $x_{\rm ig}/x\to1$, $x_{\rm dif}/x\to5/9$, y $C_{\rm sal}/x\to7/9$. Por tanto la rama distinta sí puede aportar desde la fuente. La concurrencia es un indicador de entrelazamiento y el ejemplo sigue dejando fidelidades a distancia $O(\delta)$ de $1/2$. Con la destilación conocida de la nota anterior se recupera el mismo exponente alcanzable $3.8263778\ldots$. Para establecer el orden cuadrático falta un código con rendimiento suficiente, o una cota global que lo descarte.
+
+\newpage
+\titu{8. Una condición sobre los errores que sí da orden cuadrático}
+Para pares independientes diagonales en Bell con exceso $x=2F-1>0$ y menor probabilidad de error $u/2$, supongamos que $0\le u\le Cx$ con $C$ fijo. Existe un protocolo LOCC de tasa al menos $c_C x^2$ por par inicial, uniformemente para $x$ pequeño. La condición admite las cuatro probabilidades positivas y también el caso de un error ausente. La cota superior $1-h_2((1+x)/2)=O(x^2)$ para esta fuente se obtiene comparando con el estado separable que conserva las proporciones de los tres errores y tiene fidelidad $1/2$ \cite{bell}. De este modo se fija el orden para esas familias.
+
+\textit{Demostración.} Se elige como compañero del objetivo la etiqueta de error de peso $u/2$ y se mantiene la misma etiqueta en las rondas sucesivas. Se comparan pares idénticos, se conserva la rama de paridades iguales y se reagrupan los supervivientes de un lote grande para la siguiente ronda. Póngase $z=x+u$. Si $a=(1+x)/2$ y $b'=u/2$, los pesos no normalizados del grupo objetivo son $a^2+b'^2$ y $2ab'$. De ello y de los otros dos pesos de la sección~7 se sigue
+\[
+ z'=\frac{2z}{1+z^2},\qquad
+ y=\frac{1+z^2}{4}=\frac{z}{2z'},\qquad
+ d' =d^2,\quad d=\frac{a-b'}{a+b'}=\frac{1+x-u}{1+x+u}.
+\]
+Aquí $y$ es la fracción de pares de entrada que sobrevive. Si $r=(1-z)/(1+z)$, después de $k$ rondas y con $\ell=2^k$ se tiene
+\[
+ z_k=\frac{1-r^\ell}{1+r^\ell},\qquad
+ x_k=\frac{d^\ell-r^\ell}{1+r^\ell},\qquad
+ \prod_{i<k}y_i=\frac{z}{\ell z_k}.
+\]
+
+Elija la primera potencia de dos $\ell\ge1/x$, de modo que $1\le\ell x<2$. Escribiendo $u=sx$, $0\le s\le C$, y $\lambda=\ell x$, la expansión uniforme de los logaritmos da
+\[
+ d^\ell=e^{-2s\lambda}+O_C(x),\qquad
+ r^\ell=e^{-2(1+s)\lambda}+O_C(x).
+\]
+Así se obtiene una cota inferior positiva uniforme para $x_k$, pues la diferencia principal en el numerador es $e^{-2s\lambda}(1-e^{-2\lambda})\ge e^{-4C}(1-e^{-2})$ y el denominador es a lo sumo dos. Además $z/(\ell z_k)\ge x/\ell\ge x^2/2$. Desde ese exceso fijo una isotropización y el tramo final de la sección~4 destilan una fracción positiva adicional, uniforme en $x$. Esto demuestra la afirmación. \fin
+
+\textbf{Aplicación pendiente al canal.} Sería suficiente que el canal entregara, a una frecuencia por uso acotada inferiormente por una constante positiva, copias independientes de una distribución de Bell conocida con $x\ge a\delta$ y $u\le Cx$ para constantes $a,C>0$ y $x$ pequeño. La preparación óptica isotrópica y las dos salidas de la sección~7 tienen $u\to1/3$ y $x\to0$. Por ello esa construcción concreta no satisface la hipótesis. Un trabajo reciente de Barber y Pirandola caracteriza cuándo se alcanza exactamente la cota de Rains bajo asistencia PPT en qubits diagonales en Bell \cite{bell}. El argumento anterior establece una tasa LOCC de orden cuadrático bajo la condición indicada, sin identificar su coeficiente óptimo.
+
+\newpage
+\titu{Referencias y alcance de la verificación}
+\begingroup\small
+\renewcommand{\refname}{}
+\begin{thebibliography}{10}\setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi.
+\emph{Fundamental limits of repeaterless quantum communications}. Nature Communications 8, 15043 (2017). \href{https://www.nature.com/articles/ncomms15043}{Artículo}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti.
+\emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. Nature Photonics (2025). \href{https://arxiv.org/abs/2303.12867}{Prepublicación}.
+\bibitem{barber} M. Barber y S. Pirandola. \emph{PPT-assisted capacities of bosonic Gaussian channels}. Prepublicación (2026), secciones II y IV y apéndice J. \href{https://arxiv.org/html/2610.26783v2}{arXiv:2610.26783v2}.
+\bibitem{liuzzo} P. Liuzzo-Scorpo, A. Mari, V. Giovannetti y G. Adesso. \emph{Optimal continuous variable quantum teleportation with limited resources}. Physical Review Letters 119, 120503 (2017). \href{https://arxiv.org/abs/1705.03017}{Prepublicación}.
+\bibitem{tserkis} S. Tserkis, J. Dias y T. C. Ralph. \emph{Simulation of Gaussian channels via teleportation and error correction of Gaussian states}. Physical Review A 98, 052335 (2018). \href{https://arxiv.org/abs/1803.03516}{Prepublicación}.
+\bibitem{takeoka} M. Takeoka y M. M. Wilde. \emph{Optimal estimation and discrimination of excess noise in thermal and amplifier channels}. \href{https://arxiv.org/abs/1611.09165}{arXiv:1611.09165}.
+\bibitem{bennett} C. H. Bennett, G. Brassard, S. Popescu, B. Schumacher, J. A. Smolin y W. K. Wootters. \emph{Purification of noisy entanglement and faithful teleportation via noisy channels}. Physical Review Letters 76, 722 (1996). \href{https://arxiv.org/abs/quant-ph/9511027}{Prepublicación}.
+\bibitem{hash} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters. \emph{Mixed-state entanglement and quantum error correction}. Physical Review A 54, 3824 (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{Prepublicación}.
+\bibitem{bell} M. Barber y S. Pirandola. \emph{When does a noisy Bell pair attain the Rains bound?} Prepublicación del 24 de noviembre de 2026, ecuación (1) y apéndices B y C. \href{https://arxiv.org/html/2611.33317v1}{arXiv:2611.33317v1}.
+\bibitem{quality} T. Rippchen, L. Lami, G. Adesso y M. Berta. \emph{Fundamental quality bound on optical quantum communication}. \href{https://arxiv.org/abs/2510.07121}{arXiv:2510.07121v2}.
+\end{thebibliography}
+\endgroup
+
+\textbf{Comprobación.} El programa \texttt{verificar-general.py} reproduce la tabla de fidelidades con aritmética racional y el límite normal con la biblioteca estándar de Python. Comprueba por enumeración independiente la identidad de las dos ramas en 7\,056 parejas de estados racionales, las dos ramas físicamente preparadas, los momentos de verosimilitud y el ruido de la simulación. También comprueba el eje fijo de la sección~8 y un experimento clásico con parada. El archivo \texttt{CasoGeneral.lean} formaliza las identidades algebraicas indicadas en sus enunciados. Los argumentos sobre simulación cuántica, optimalidad de la prueba clásica y concentración de probabilidad se demuestran en el texto.
+
+\textbf{Estado del problema.} La equivalencia de la sección~1 conserva los protocolos LOCC generales. Las secciones~2 a 6 establecen condiciones necesarias y un criterio suficiente. Las secciones~7 y 8 explicitan la diferencia entre recuperar una rama y conseguir pares con errores que permiten una tasa cuadrática. La afirmación $\liminf_{\delta\downarrow0}\Q(\delta)/\delta^2>0$ permanece pendiente. Estas deducciones usan resultados publicados sobre simulación y discriminación de canales. Su prioridad bibliográfica no está establecida.
+\end{document}

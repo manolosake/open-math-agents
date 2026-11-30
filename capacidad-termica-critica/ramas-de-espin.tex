@@ -1,0 +1,39 @@
+\pag{10. Las ramas de espín que son separables exactamente}
+Podemos determinar qué parte de la salida del código simétrico necesita un recurso cuántico. Esta descomposición permite comparar el rendimiento por uso con $x^2$, incluso cuando se emplean muchos bloques en paralelo.
+
+\textbf{Teorema.} Para $0\le x\le1/4$, todas las ramas con espín de salida $j$ y $2j\le n/2$ del canal $\mathcal C_{n,x}$ rompen exactamente el entrelazamiento. Su probabilidad es independiente del estado de entrada en $\mathcal S_n$. Para $0<x\le1/288$ el Choi $J_n$ satisface la cota en bits
+\[
+       E_R(J_n)\ \le\ \frac{2}{\ln2}\,n^2 x^2 e^{-n/144}.           \tag{6}
+\]
+La constante se escogió para dar una expresión simple. $E_R$ es la entropía relativa mínima respecto de estados separables; acota superiormente la destilación ordinaria \cite{rains}.
+
+\textit{Estructura del canal.} Para una entrada coherente $|u\rangle^{\otimes n}$ la salida es $R_u^{\otimes n}$, con $R_u=(\I+\alpha\,u\cdot\sigma)/2$, $A=(1+\alpha)/2$ y $q=(1-\alpha)/2$ sus autovalores. En la descomposición de Schur--Weyl de $n$ qubits, escribamos $l=n/2-j$, $L=2j=n-2l$ y $m_l=\binom nl-\binom n{l-1}$ con $\binom n{-1}=0$. La acción de una matriz de dos por dos en esta rama es su potencia simétrica de grado $L$ multiplicada por la potencia $l$ del determinante y por la identidad en la multiplicidad \cite{kw}. Por tanto la probabilidad de la rama es
+\[
+       p_l(x)=m_l\sum_{k=l}^{n-l} A^{n-k}q^k .
+\]
+La parte cuántica en la representación de espín es proporcional a la compresión de $R_u^{\otimes L}$ sobre $\mathcal S_L$. Su normalización es independiente de $u$. Los proyectores coherentes abarcan todos los operadores en $\mathcal S_n$: evaluar una forma cuadrática en $(|0\rangle+z|1\rangle)^{\otimes n}$ produce un polinomio en $z,\bar z$ cuyos coeficientes determinan la matriz. Estas identidades para entradas coherentes fijan el canal completo, incluidas referencias, y demuestran la independencia de $p_l(x)$ respecto de la entrada. No hay coherencias entre ramas en Bob.
+
+\textit{Una simulación al disponer de dos entradas por qubit de salida.} Si $2L\le n$, se forman $L$ grupos de dos entradas y se descartan las restantes. En cada grupo se usa la medida covariante $3|v,v\rangle\langle v,v|\,dv$ en el subespacio simétrico. Para una dirección incidente $u$, el resultado tiene dirección media $u/2$: en el polo norte $y=|\langle v|u\rangle|^2$ tiene densidad $3y^2$ y $\int_0^1(2y-1)3y^2\,dy=1/2$. Se envía el resultado para preparar un qubit con vector de Bloch $2\alpha v$, físico porque $\alpha\le1/2$. En una entrada coherente las $L$ salidas son exactamente $R_u^{\otimes L}$. Se proyectan sobre $\mathcal S_L$. La probabilidad de éxito $\sum_{k=0}^L A^{L-k}q^k$ es constante en toda entrada por la propiedad de los proyectores coherentes. El mapa de éxito rompe el entrelazamiento. Dividirlo por esa constante da un canal que preserva la traza y tiene Choi separable, por lo que admite una realización ordinaria de medir y preparar. Es precisamente la rama normalizada de salida, tras añadir su multiplicidad máximamente mezclada. Esto incluye $L=0$. \fin
+
+\pag{11. Comparar el sector raro con el umbral}
+A $x=0$, el cociente $q/A=1/2$. En las ramas restantes, $2L>n$ equivale a $l<n/4$. Sumando la serie geométrica y acotando $m_l\le\binom nl$, obtenemos
+\[
+ \PP_0(2L>n)\le 2\PP\{\mathrm{Bin}(n,1/3)\le n/4\}
+       \le2e^{-n/72}.
+\]
+Una cota que sólo usara esta probabilidad no sería suficiente si $x$ disminuyera mucho más rápidamente que $1/n$. Para conservar el factor $x^2$ comparamos las distribuciones de los errores de Pauli \emph{condicionadas} a cada rama.
+
+La ley del Pauli identidad por sitio es $(1+x)/2$ y cada uno de los otros tres tiene probabilidad $(1-x)/6$. Sea $P_x(z)$ su ley producto en palabras de longitud $n$, y $a(z)=P_x(z)/P_0(z)$. Cada factor del cociente es $1+x$ o $1-x$. Sean $w_l(z)$ las probabilidades de observar la rama $l$ en el Choi cuando se aplica la palabra fija $z$. Tanto $w_l(z)$ como el estado cuántico condicionado a $z,l$ son independientes de $x$. Sea $\rho_{x,l}$ la rama normalizada. La comparación separable usa las probabilidades físicas $p_l(x)$, el propio estado en las ramas $2L\le n$ y $\rho_{0,l}$ en las restantes. Estas últimas son separables porque a $x=0$ todo el canal mide y prepara.
+
+Por procesamiento de datos, $D(\rho_{x,l}\Vert\rho_{0,l})$ está acotada por la divergencia de las distribuciones de $z$ condicionadas a $l$. Con $\phi(u)=u\ln u-u+1$, la divergencia clásica en nats, ponderada por $p_l(x)$, es
+\[
+     \sum_z P_0(z)w_l(z)\phi(a(z))
+               -p_l(0)\phi(p_l(x)/p_l(0)).
+\]
+El segundo término se resta y es no negativo. Usamos $\phi(a)\le(a-1)^2$. Por la regla del producto y el teorema del valor medio $|a(z)-1|\le nx(1+x)^{n-1}\le nx e^{nx}$ en toda palabra. Al sumar sobre las ramas restantes obtenemos una divergencia cuántica ponderada a lo sumo $n^2x^2 e^{2nx}\PP_0(2L>n)$. Para $x\le1/288$ el exponente combinado es a lo sumo $-n/144$. Convertir a bits demuestra (6). \fin
+
+\textbf{Consecuencia para la conjetura.} Con bloques completamente simétricos de longitudes prefijadas $n_i$, la teleportación covariante permite simular incluso usos con entradas adaptativas mediante los recursos independientes $J_{n_i}$. Por subaditividad de la cota separable del producto y monotonicidad LOCC, el presupuesto de entropía relativa es a lo sumo
+\[
+ \frac{2x^2}{\ln2}\sum_i n_i^2e^{-n_i/144}.
+\]
+La entropía relativa que exige un objetivo de $b$ pares de error $\epsilon$ es al menos $(1-\epsilon)b-h_2(\epsilon)$, por el test de Bell contra estados separables. Dividiendo por el número total $\sum_i n_i$ de transmisiones, los bloques con longitud mínima tendiente a infinito dan $o(x^2)$ por uso, sin restricción en el número de bloques ni en la realimentación posterior. Basta que la media ponderada de $n_i e^{-n_i/144}$ tienda a cero. El sector de peso central que preserva las copias originales contiene grados de libertad de permutación que el subespacio completamente simétrico elimina. Este teorema identifica una diferencia operacional entre los dos tipos de códigos.

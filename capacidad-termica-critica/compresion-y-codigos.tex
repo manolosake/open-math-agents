@@ -1,0 +1,128 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.79in,bottom=.80in,left=.89in,right=.89in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,hypertexnames=false,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\input{ot1lmr.fd}
+\DeclareFontShape{OT1}{lmr}{bx}{n}{<-11>rm-lmbx10<11->rm-lmbx12}{}
+\DeclareFontShape{T1}{lmr}{bx}{n}{<-11>ec-lmbx10<11->ec-lmbx12}{}
+\hypersetup{pdftitle={Compresión gaussiana y códigos de entrada cerca del umbral de entrelazamiento},pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{mar}Capacidad cuántica bidireccional}\rhead{\small Cuaderno de investigación}\cfoot{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4.2pt}
+\newcommand{\pag}[1]{\clearpage\section*{\color{mar}#1}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\I}{\mathbb I}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F_2}\newcommand{\id}{\mathrm{id}}
+\newcommand{\dist}{D_{\leftrightarrow}}\newcommand{\er}{E_{\rm R}}
+\newcommand{\fin}{\hfill$\square$}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Compresión gaussiana y códigos de entrada\\[3pt] cerca del umbral de entrelazamiento}\\[8pt]
+Cuaderno de investigación de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[2pt]
+29 de noviembre de 2026
+\end{center}
+\textbf{Pregunta.} El canal óptico $\mathcal Z_t$ desplaza cada señal por una amplitud gaussiana de media cero y varianza $t$ en unidades de fotones. En $t=1$ el canal rompe el entrelazamiento. Para $t=1-\delta$ buscamos una tasa de al menos $c\delta^2$ pares de Bell por uso físico, con una sola constante $c>0$ para todo $\delta$ pequeño. Los laboratorios disponen de operaciones locales y comunicación clásica bidireccional (LOCC), y parten sin entrelazamiento compartido.
+
+\textbf{Óptica.} La capacidad sin restricción de energía admite una representación mediante códigos ópticos con cualquier familia prescrita de controles de Weyl de densidad nula (sección 19). Para una cota operativa en un bloque finito, supóngase que se emplean $n$ transmisiones junto con mediciones gaussianas, ancillas gaussianas locales y mensajes adaptativos. En la frontera donde empiezan las operaciones no gaussianas quedan $m_A,m_B$ modos en los dos laboratorios. Incluso condicionando en cada resultado gaussiano, podemos comparar el estado real con uno separable usando sólo $r=\min(n,m_A,m_B)$ muestras gaussianas complejas. A $\delta=0.05$, para entregar un par al $90\,\%$ en la mitad de los intentos, un tope fijo del número de modos al salir de esta etapa debe ser al menos 216 en cada lado.
+
+\textbf{Qubits.} Consideramos el estado de Bell ruidoso $\rho_x$ de fidelidad $(1+x)/2$ y una primera operación que selecciona un código sobre $n$ posiciones. Si, en alguna base producto, la distribución de configuraciones de entrada tiene entropía $H$ bits, toda la destilación ulterior permite a lo sumo $750x^2 H$ pares por bloque en tasa asintótica. Una medición que conserva un subespacio de dimensión grande puede asimismo borrar la señal. Para un código lineal binario uniforme de tasa $R<\tfrac13+\tfrac23 h_2(1/4)$ lo habitual es una pérdida exponencial del coeficiente cuadrático. Para $R>h_2(1/3)$ hay una recuperación física de una fracción positiva de las posiciones. Además, tras cualesquiera $m=o(n/\log n)$ comprobaciones conmutantes de Pauli se recuperan $n-o(n)$ pares crudos con error conjunto que tiende a cero. Las secciones 12 a 16 dan la construcción y el destino de los síndromes.
+
+\textbf{Situación.} A ruido fijo, la positividad se conoce bajo LOCC \cite{mele}. La cota superior LOCC es cuadrática \cite{plob} y la capacidad óptica con asistencia PPT admite una expresión exacta \cite{barber}. Las pruebas siguientes delimitan estrategias para la tasa LOCC. En esta nota el exponente inferior óptico más próximo a dos sigue siendo el del cuaderno de flujos, $15300551/4194304$.
+
+\pag{1. El ruido condicionado por todos los mensajes}
+Usamos cuadraturas con vacío $I/2$ y matriz simpléctica $\Omega=\bigoplus_j\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$. Entonces los desplazamientos reales de cada uso tienen covarianza $tI_2$. Escribimos $\rho(V,\mu)$ para un estado gaussiano de covarianza real $V$ y media real $\mu$. El entrelazamiento relativo $\er(\rho)$ es el ínfimo de $D(\rho\Vert\sigma)$ sobre estados separables. Usamos logaritmos en base dos para entropías y $\ln$ para el logaritmo natural.
+
+\textbf{Teorema 1.} Sea una primera etapa gaussiana con un máximo de $n$ usos del canal y un número finito de modos en cada realización. Puede emplear mediciones gaussianas con resultados continuos, realimentación entre usos, descarte local y ajustes gaussianos que dependan de todos los resultados anteriores. Para casi toda historia refinada $y$ con $m_A,m_B$ modos finales, existe un mismo mapa de preparación de estados a partir de un vector clásico que envía
+\[
+ \mathcal N(0,tI_{2r})\longmapsto\rho_y,\qquad
+ \mathcal N(0,I_{2r})\longmapsto\tau_y,\qquad
+ r=\min(n,m_A,m_B),
+\]
+donde $\rho_y$ es la salida real y $\tau_y$ es separable. El mapa es un instrumento matemático de comparación. La preparación base que desplaza puede tener entrelazamiento.
+
+\textit{Prueba, primera parte.} Fijemos todos los resultados $y$ con su resolución gaussiana completa, incluyendo las monedas clásicas utilizadas por ambos laboratorios. Suponemos gaussianos los estados locales iniciales y las ancillas de medición y de memoria durante esta primera etapa. Para cada uso introducimos una transmisión ideal seguida del desplazamiento oculto $z_j\in\R^2$. Fijados $y$ y $z=(z_j)_{j=1}^n$, las covarianzas condicionales posteriores dependen únicamente de los ajustes gaussianos en esa historia. Las medias son afines en $z$. En efecto, un canal gaussiano actúa de forma afín sobre las medias. Para una medición gaussiana, la actualización añade una ganancia lineal por la diferencia entre el resultado observado y su media predicha. Su covarianza condicional se obtiene por complemento de Schur y es independiente del valor de la media. Sirve la misma inducción si los ajustes se escogieron a partir de mensajes anteriores, pues esos mensajes están fijados.
+
+La densidad condicional de cada resultado, dados los anteriores y $z$, es una normal de media afín en $z$ y covarianza determinada por el pasado fijado. Su producto, como función de $z$, es proporcional a $\exp(-z^TM_yz/2+b_y^Tz)$ con $M_y\ge0$. Si el protocolo termina pronto, completamos las entradas con desplazamientos independientes que se ignoran. Con ruido físico $s>0$, la covarianza posterior del vector oculto es
+\[
+ P_s=(s^{-1}I+M_y)^{-1}.
+\]
+Se pueden suprimir componentes deterministas redundantes de los resultados. Una homodina de un estado gaussiano físico de energía finita tiene varianza positiva en cada cuadratura independiente medida. Se admite energía arbitrariamente grande en cada protocolo.
+
+\pag{2. Una reparación separable de rango pequeño}
+Dados $z,y$, el estado remanente tiene una covarianza física $W$ y media $Lz+b$. Al promediar sobre el posterior su covarianza es $W+R_s$, con $R_s=LP_sL^T$. Las medias a diferentes ruidos se pueden igualar mediante desplazamientos locales. Diagonalizando $M_y$ se obtiene
+\[
+       tR_1\preceq R_t\preceq R_1,\qquad K=R_1-R_t\succeq0.
+\]
+En $s=1$ cada transmisión admite una realización mediante medición y preparación, de modo que el estado condicional de covarianza $V+K=W+R_1$ es separable para $V=W+R_t$. Las dos leyes de los desplazamientos son equivalentes y aplican la misma regla condicional para $y$ dado $z$. Por tanto se puede escoger el mismo conjunto de historias de medida plena en las dos leyes.
+
+\textbf{Lema 1.} Si $V$ es una covarianza física bipartita y $V+K$ es una covarianza separable con $K\succeq0$, existe $0\preceq K'\preceq K$ de rango real a lo sumo $2\min(m_A,m_B)$ tal que $V+K'$ es separable.
+
+\textit{Prueba.} Supongamos $m_B\le m_A$. Por el criterio gaussiano de separabilidad \cite{ww}, hay covarianzas locales $\gamma_A,\gamma_B$ con $V+K\succeq\gamma_A\oplus\gamma_B$. En la forma de Williamson de $\gamma_B$ podemos reducir todos los autovalores simplécticos a $1/2$ y tomar $\gamma_B$ pura. Escribamos $H=i\Omega_A/2\oplus\gamma_B$. Como $V\succeq i\Omega/2$,
+\[
+ H-V\preceq 0\oplus(\gamma_B-i\Omega_B/2).
+\]
+El miembro derecho es positivo de rango complejo $m_B$, por congruencia simpléctica con $(I-i\Omega_B)/2$ en el último bloque. Por el principio variacional, $H-V$ tiene a lo sumo $m_B$ autovalores positivos.
+
+Si $K$ es definida positiva, $C=K^{-1/2}(H-V)K^{-1/2}\preceq I$ y tiene la misma inercia. Sea $P$ la proyección ortogonal real sobre el espacio generado por las partes reales e imaginarias de los autovectores de su subespacio positivo. Su complexificación contiene ese subespacio. Así $P\succeq{\bf1}_{(0,\infty)}(C)\succeq C$. Tomamos $K'=K^{1/2}PK^{1/2}$. Cumple el límite de rango, $K'\preceq K$ y $V+K'\succeq H$. Para $K$ singular aplicamos la construcción a $K+\epsilon I$ y tomamos una subsucesión convergente cuando $\epsilon\downarrow0$. Las desigualdades y el límite superior del rango son cerrados.
+
+Sea $U=V+K'$ y $B=U_B-\gamma_B$. De $U\succeq H$ se deduce $B\succeq0$, $\ker B\subseteq\ker U_{AB}$ y $A=U_A-U_{AB}B^+U_{AB}^T\succeq i\Omega_A/2$. La matriz $A$ es real y $U\succeq A\oplus\gamma_B$ por el mismo complemento de Schur. El criterio de separabilidad concluye la prueba. \fin
+
+\pag{3. Qué puede conseguir una operación posterior}
+\textit{Conclusión del teorema 1.} El lema da una matriz $K'$ de rango a lo sumo $2r$, pues $K'\preceq K$ y $\operatorname{rank}K\le 2n$. Factoricemos $K'=(1-t)DD^T$ con $2r$ columnas, incluyendo columnas nulas si hacen falta. Se cumple
+\[
+ K'\preceq K\preceq(t^{-1}-1)R_t,\qquad W'=W+R_t-tDD^T\succeq W .
+\]
+La base $W'$ es física. Desplazar un estado de covarianza $W'$ por $Dv$ da, al mezclar $v$ con las dos gaussianas del teorema, las covarianzas $V$ y $V+K'$. Usamos la media física real para las dos preparaciones. Si $r=0$ el propio estado es separable. En problemas con banderas continuas se pueden escoger los testigos de forma medible. En cada dimensión los conjuntos de testigos locales admisibles, con covarianzas acotadas por $V+K$, son compactos y tienen grafo boreliano. Lo mismo vale para las matrices $K'$ del lema imponiendo separabilidad y el límite de rango. Selección medible en secciones compactas y una factorización espectral medible producen el núcleo requerido. \fin
+
+De la contracción de la entropía relativa y de la fórmula para dos normales resulta, en cada historia,
+\[
+ \er(\rho_y)\le r\,U(\delta),\qquad
+ U(\delta)=\frac{-\delta-\ln(1-\delta)}{\ln2}.
+\]
+Para las banderas conjuntas se puede usar como referencia la propia distribución física de $y$ y, en cada valor, el comparador separable. El coste es a lo sumo $U(\delta)\E r_y$. Sobre $n$ transmisiones, retener $o(n)$ modos en promedio en el lado menor antes de cualquier tratamiento no gaussiano da $o(\delta^2)$ pares por uso en tasa. En particular, se cuenta el coste de elegir una rama poco probable. Esta cuenta requiere que todos los registros cuánticos que se procesarán después estén incluidos al contar los modos del corte.
+
+\textbf{Un par anunciado.} Si $r_y\le r$ en todas las historias utilizadas, podemos completar cada vector con muestras que se ignoran. La historia se sortea con su ley física, independiente del vector de comparación. Llámense $p$ la probabilidad de anunciar una entrega y $f$ su fidelidad con $\Phi_d$, entendida como solapamiento con el proyector de Bell. Para $r>0$, si $G_r$ es la distribución acumulada gamma de forma $r$ y escala uno, la condición necesaria es
+\[
+ (d-1)J_r(pf)+J_r(1-p(1-f))\le 1,\qquad
+ J_r(a)=G_r\big(tG_r^{-1}(a)\big).                    \tag{1}
+\]
+Para demostrarlo, sean $A,B$ las entregas en que una prueba matemática de Bell acepta o rechaza. En el comparador separable $(d-1)P_0(A)\le P_0(B)$. El cociente de densidades de los dos vectores decrece con el radio. A probabilidad física $a$, la bola centrada minimiza la probabilidad de referencia, igual a $J_r(a)$. Aplicamos esto a $A$ y a $B^c$. Es el argumento de la sección 6 del cuaderno \emph{Paridades y códigos}, ahora con el número de modos conservados en el laboratorio menor. Se permite cualquier LOCC posterior sin transmisiones cuánticas adicionales.
+
+\pag{4. El precio de conservar pocos modos}
+Para $d=2$, la condición (1) implica los siguientes mínimos enteros del tope $r$.
+\begin{center}
+\begin{tabular}{ccrrr}
+\toprule Probabilidad $p$ & Fidelidad $f$ & $\delta=0.10$ & $\delta=0.05$ & $\delta=0.02$\\\midrule
+$1/2$ & $0.90$ & 51 & 216 & 1\,405\\
+$1$ & $0.90$ &144&614&3\,998\\\bottomrule
+\end{tabular}
+\end{center}
+Se han evaluado los dos enteros adyacentes a cada corte. El test óptimo puede ignorar muestras, por lo que (1) se debilita al aumentar $r$. Si $p,f$ son fijos, $0<p\le1$ y $1/2<f<1$, la convergencia de cuantiles gamma a los de la normal $\Phi_{\rm N}$ da
+\[
+ \liminf_{\delta\downarrow0}r\delta^2\ \ge\
+ \tfrac14\big[\Phi_{\rm N}^{-1}(pf)-\Phi_{\rm N}^{-1}(p(1-f))\big]^2 .
+\]
+Para $p=1/2$ y $f=0.90$ el coeficiente es $0.5769863\ldots$.
+
+\textbf{Número fijo de modos.} Fijemos $r\ge1$, $d\ge2$ y $1/d<f<1$. Sea $p_{\rm est}$ el máximo $p\in[0,1]$ compatible con (1). Entonces
+\[
+ \lim_{\delta\downarrow0}\delta\ln p_{\rm est}
+       =-\ln\!\left(\frac{(d-1)f}{1-f}\right).                    \tag{2}
+\]
+En efecto, para cualquier $L>0$ tomemos $p=\exp(-L/\delta)$. Si $a=G_r^{-1}(pf)$, entonces $a\to0$ y $G_r(ta)/G_r(a)=t^r(1+O(a))\to1$. Sea $v=G_r^{-1}(1-p(1-f))$. De $1-G_r(v)=e^{-v}\sum_{j=0}^{r-1}v^j/j!$ se deduce $\delta v\to L$ y
+\[
+ \frac{1-G_r(tv)}{1-G_r(v)}=e^{\delta v}t^{r-1}(1+o(1))\longrightarrow e^L.
+\]
+Al dividir (1), en su forma de dos colas, por $p$, la frontera resulta $e^L=(d-1)f/(1-f)$. Los valores compatibles forman un intervalo desde cero, pues $J_r$ es convexa, $J_r(0)=0$ y $J_r(1)=1$. Dos elecciones de $L$ a ambos lados de la frontera prueban (2). La fórmula caracteriza el experimento estadístico que domina a la salida física.
+
+\textbf{Lecturas destructivas intercaladas.} Hay una extensión si las únicas intervenciones no gaussianas previas son mediciones destructivas sobre modos que no vuelven a intervenir, y sus resultados eligen entre $M$ historias discretas de ajustes no gaussianos. Fíjese la secuencia de esas etiquetas, manteniendo adaptativas todas las decisiones gaussianas que dependan de otros resultados. Se guardan los modos que iban a medirse y se leen al final, aceptando sólo si las etiquetas predichas coincidieron. Las operaciones sobre registros distintos con los ajustes fijados conmutan. Si esta simulación retiene a lo sumo $r$ modos en el lado menor en cada una de las $M$ opciones y la fidelidad global es $f$, para cualquier $1/d<f'<f$ se cumple
+\[
+ p\le M\,p_{\rm est}(r,\delta,d,f')\,\frac{1-f'}{f-f'} .
+\]
+En efecto, al menos la fracción $(f-f')/(1-f')$ de los éxitos proviene de opciones con fidelidad $\ge f'$. Para $r$ fijo y éxito uniformemente positivo, (2) implica $\liminf\delta\ln M\ge\ln[(d-1)f/(1-f)]$. El conteo incluye los modos diferidos. La extensión sólo contempla intervenciones que dejan un resultado clásico.
+\input{codigos-de-entrada}
+\end{document}

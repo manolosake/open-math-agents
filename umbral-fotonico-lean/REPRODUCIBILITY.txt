@@ -1,0 +1,123 @@
+Sharp norms for photon-sector correlation thresholds
+Supplementary material and reproduction guide
+Manuel Alejandro Ponce Martínez
+
+1. Reproduce the reported results
+
+Run these commands from the directory containing Umbral.lean. In the arXiv
+source archive this is the anc directory. In the standalone supplement it is
+the top-level directory. Python 3.8 or later suffices for the arithmetic and
+figure-data checks. Only the Python standard library is used.
+
+    python3 manuscrito/verificacion_exacta.py
+
+With Git and Elan/Lake installed on macOS or Linux, run the complete checks.
+
+    sh verificar.sh --articulo
+
+The first Lean run downloads the toolchain and the pinned Mathlib dependencies.
+lean-toolchain specifies Lean 4.20.0 and lake-manifest.json pins the package
+revisions. The final line of a successful full run is
+"Verificación del suplemento completada." Run Python with assertions enabled
+(the default). Any failed check terminates the program with a nonzero status.
+
+Expected results
+
+    Direct grid: 3,780 parameter quadruples and 40,320 spectral components.
+    The sufficient condition holds in 166 of the tested interior cases.
+    Occupation basis: 20 threshold projectors in five photon sectors.
+    Mode recursion: 310 complete operator columns agree entry by entry.
+    Spin branching: 2,628 scalar recursions across three mode counts.
+    Figure 1: all five eigenvalues agree with the rational data in figure1.csv.
+    Auxiliary symmetric formula: 7,136 comparisons with the defining spectrum.
+    Second threshold beyond q = 64: 273 physical components in four sectors.
+    Central-label expansion: 770 comparisons, 198 meet the two inequalities.
+    Newton certificate: 178,880 polynomials and 8,831,680 nonnegative integers.
+    Extrapolation check: all 178,880 comparisons agree at e = 2m + 1.
+
+2. Scope of the formal arguments
+
+In Umbral.lean, paper_h1 checks the first-threshold spectral maximum and
+reference probability from the factorial formulas of Barber and Pirandola.
+operator_threshold_one deduces the norm under explicit self-adjointness and
+spectrum hypotheses. In Extensiones.lean, mode_coefficient covers the nested
+binomial coefficients, mode_norm_step the norm estimate for a convex step,
+mode_induction the propagation in the two indices, and penultimate_bound the
+normalized penultimate inequality. second_row_bound proves that the factorized
+auxiliary h = 2 eigenvalue has magnitude at most one for every admissible
+integer a, e, d. The derivation of that expression from the spectrum, the
+operator transfer, the spin branching, the central-label test, and the
+sufficient condition for large mode count are analytic arguments in the
+article. The Newton calculation is an exact Python certificate.
+
+3. Sector and matrix checks
+
+The grid uses s in {2, 3, 4, 7, 13, 32}, 1 <= m <= 14,
+m <= k <= m + 5 and 1 <= h <= m. For all thresholds, including h = 0,
+the matrix check covers (s,m,k) = (2,3,3), (2,4,4), (2,3,5),
+(3,2,3), (3,3,3). It constructs C_+ C_- from the creation and annihilation
+actions. Polynomial interpolation in that matrix gives the projectors.
+After the partial transpose the code checks the exact eigenspace dimensions
+and compares the reference probability with the aligned diagonal entry.
+The recursion check uses (s,m,k) = (3,1,4), (3,3,3), (3,4,3), (4,4,5),
+(7,3,5), all positive admissible thresholds, and every occupation column.
+
+The auxiliary check compares the symmetric factorial expression with the
+defining spectral polynomials for 1 <= m <= 16, k in {m, m+1, m+5, 3m+2},
+and all h and ell including zero. At h = 2 it also checks the factorization.
+The four larger physical triples are (s,m,k) = (2,65,65), (2,71,103),
+(3,67,68), and (11,66,210). The spin-branch check uses s in {2,3,7},
+2 <= m <= 10, k in {m,m+4} and every admissible positive h and label ell.
+The squared weight of the old label ell-1 is
+ell*(k+1-ell)/(m*(m+k+1-2*ell)). For m >= 2 this follows by applying the
+two-label compression to the one-slot exchange, whose eigenvalue is
+1-ell*(m+k+1-ell)/(m*k). The other weight is its complement.
+The central-label expansion is checked at s = 2 for 1 <= m <= 10,
+k in {m,m+4}, and every positive admissible h and ell.
+
+4. Newton certificate and its cross-check
+
+Fix s = 2 and m <= k. Write e = k - m and D = 2m + e + 1 - h.
+Multiplying the signed spectral comparisons by (D)_m, the falling factorial,
+gives Q_+(e) and Q_-(e) of degree at most m. newton_certificate computes
+their forward differences at zero from samples at e = 0,...,m. It checks
+both signs for every 1 <= h,ell <= m and every m = 1,...,64. Nonnegativity
+of these coefficients in the basis binom(e,r) proves the comparisons for
+all nonnegative integer e. The mode reduction gives all s >= 2.
+
+A separate calculation in extrapolation_spectra uses a three-term recurrence
+to obtain the spectral coefficients without the polynomial convolution used
+during interpolation. Set n = m + k, theta = m*k - ell*(n+1-ell), and write
+G(x) = (1-x)^ell H(x) with H_i = binom(m-ell,i) binom(k-ell,i).
+The ratio (i+1)^2 H_(i+1) = (m-ell-i)(k-ell-i) H_i gives
+
+    x(1-x)H'' + [1+(n-2ell-1)x]H' - (m-ell)(k-ell)H = 0.
+
+Substituting H = G/(1-x)^ell gives
+
+    x(1-x)^2 G'' + (1-x)[1+(n-1)x]G' + (mk*x-theta)G = 0.
+
+If g_j is the coefficient of x^j in G, comparison of powers yields
+g_(-1) = 0, g_0 = 1 and
+
+    (j+1)^2 g_(j+1) = [theta-j(n-2j)] g_j
+                       - (m-j+1)(k-j+1) g_(j-1).
+
+For each m the checker chooses e = 2m + 1, so k = 3m + 1. It computes Q_+
+and Q_- directly with this recurrence and exact division, and checks agreement
+with the Newton expansions from the original samples. This extra comparison
+checks the implementation. The proof for all partner photon counts uses
+the degree bound and the coefficient signs.
+
+5. Figure 1
+
+manuscrito/figure1.csv stores the eigenvalues for s = 2, m = k = 4, h = 2
+as reduced fractions. figure1-source.tex reads that file directly with
+PGFPlots. To regenerate the graphic, run the following in manuscrito.
+
+    tectonic figure1-source.tex
+
+Rename the resulting figure1-source.pdf to figure1.pdf to replace the
+graphic in the article. To typeset the manuscript from its source package,
+run pdflatex thresholds.tex twice, or run tectonic thresholds.tex once.
+For the article, figure1.pdf belongs in the same directory as thresholds.tex.

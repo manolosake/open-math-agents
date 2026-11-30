@@ -1,0 +1,389 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.80in,bottom=.84in,left=.93in,right=.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\definecolor{mar}{HTML}{174B61}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Amplificación finita del entrelazamiento en el bloque crítico},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\itshape Amplificación finita del entrelazamiento}\rhead{\small Manuel Alejandro Ponce Martínez}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}\setlength{\emergencystretch}{2em}
+\newcommand{\tit}[1]{\section*{\color{mar}#1}}
+\newcommand{\pag}[1]{\clearpage\tit{#1}}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F_2}\newcommand{\Id}{\mathbb I}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\fin}{\hfill$\square$}
+\newcommand{\prob}{\Pr}
+\newcommand{\Q}{Q_2(\mathcal Z_{1-\delta})}\newcommand{\s}{s_*}\newcommand{\nuu}{\nu_*}
+\renewcommand{\refname}{Bibliografía}
+\begin{document}
+\thispagestyle{plain}
+{\small\color{mar} INFORMACIÓN CUÁNTICA \enspace / \enspace NOTA DE INVESTIGACIÓN}\\[7pt]
+{\LARGE\bfseries Amplificación finita del entrelazamiento\\ en el bloque crítico}\\[6pt]
+{\large Manuel Alejandro Ponce Martínez}\\[2pt]
+{\small Investigador independiente \hfill 29 de noviembre de 2026}
+
+\textbf{Resumen.} En $O(\delta^{-2})$ usos del canal óptico de ruido aditivo, un protocolo local anuncia un par de fidelidad $0.9$ con probabilidad al menos $\exp[-C\delta^{-\nuu}]$, donde $\nuu\simeq0.626801137$. Se concentra primero un lote de pares de calidad intermedia. Una estimación exponencial controla su tamaño incluso al reagrupar registros de la misma historia. Una proyección colectiva completa el protocolo. Demostramos también el orden exacto de $-\ln p$ para esta familia de dos etapas. Una recurrencia optimiza las decisiones sucesivas de Pauli sobre el registro lógico. Obtenemos un umbral para mediciones de Pauli aleatorias y una condición sobre memoria y realimentación aplicable a toda LOCC. La cota inferior de capacidad alcanza el exponente espectral $\s\simeq3.67953656$ de la recurrencia.
+
+\tit{1. Probabilidad con un presupuesto físico fijo}
+Escribimos $Q(\delta)=\Q$. Cada uso independiente añade $1-\delta$ fotones sobre vacío como desplazamiento gaussiano circular. $\delta=0$ es el umbral que rompe el entrelazamiento. Se admiten energía y comunicación clásica bidireccional sin cota, memorias y operaciones locales (LOCC), sin entrelazamiento inicial. A ruido fijo se toman muchos usos para definir la tasa.
+
+Sea $p_{\rm opt}(b,\delta)$ la mejor probabilidad de anunciar un par con solapamiento condicional al menos $0.9$ con $\Phi_2$, dados como máximo $b$ usos. Existen constantes positivas $B,C,c$ tales que, para $\delta$ pequeño y $b\ge B/\delta$ entero,
+\begin{align}
+ p_{\rm opt}(b,\delta)&\ge
+ \exp\!\left[-C\max\{1,(b\delta^{\s})^{-1/(\s-1)}\}\right], \label{interp}\\
+ c\,\delta^{\s}&\le Q(\delta)\le[-\delta-\ln(1-\delta)]/\ln2 . \label{cap}
+\end{align}
+En particular, a $b=\lfloor a\delta^{-2}\rfloor$ con $a>0$ fijo, la potencia de $1/\delta$ en la exponencial de \eqref{interp} es $\nuu=(\s-2)/(\s-1)$. La cota superior de \eqref{cap} es de PLOB \cite{plob}. Mele, Lami y Giovannetti demostraron positividad bajo el umbral \cite{mele}. La igualdad conocida con asistencia PPT usa otra clase de operaciones \cite{ppt}.
+
+El caso $b=\Theta(1/\delta)$ con constante suficientemente grande ya tenía logaritmo óptimo de orden $-1/\delta$ \cite{dec}. La cuestión pendiente es si $\liminf Q(\delta)/\delta^2>0$. Bastaría obtener probabilidad y ventaja de fidelidad fijas con $O(\delta^{-2})$ usos. Para la estrategia de dos etapas que se precisa en la sección~6, ahora se conoce por qué la probabilidad todavía tiende a cero.
+
+\pag{2. La matriz de la recurrencia y su exponente}
+Un par isotrópico $\rho_x$ tiene probabilidad $(1+x)/2$ en la etiqueta de Bell $I$ y $(1-x)/6$ en cada una de $X,Z,Y$. El protocolo óptico de dos modos entrega ese par con probabilidad tendente a $8/27$ por intento de dos usos y exceso
+\[
+ x=\frac{\delta(3-\delta)}{2(3-3\delta+\delta^2)}\sim\delta/2 .
+\]
+Alicia envía la parte fotónica de $(|0\rangle|10\rangle+|1\rangle|01\rangle)/\sqrt2$. Bob aplica pérdida local de transmisividad $1/2$ y acepta un fotón total sin medir el modo \cite{rea}. Por concentración binomial, con probabilidad $1-e^{-c b}$ hay al menos $n=\lfloor b/16\rfloor$ éxitos. El registro de cada éxito tiene la ley anunciada incluso al seleccionar los primeros $n$.
+
+El expediente de reagrupación \cite{rea} especifica 66 tipos de pares. Un tipo $i$ a exceso $z$ tiene masas $((1+z)/2,(1-z)\mathbf w_i/2)$ con tres proporciones de error $\mathbf w_i$. Su movimiento comienza con dos o cuatro entradas idénticas. Mide paridades de Pauli en ambos lados y compara los signos. Algunas ramas conservan dos pares lógicos conjuntamente. En ellas se emparejan dos registros independientes de la misma clase y se eligen nuevas paridades según sus signos. La profundidad de un movimiento es acotada. Una hoja aceptada $\ell$ produce un par de tipo $j(\ell)$ y exceso $u_\ell(z)$. Los cambios de tipo se realizan localmente mezclando permutaciones de errores e insertando un par separable conocido. La fuente isotrópica inicial produce el tipo de entrada a exceso $x/2$.
+
+Sea $c_{i\ell}(z)$ el número medio ideal de salidas de esa hoja por entrada cuando se dispone de tantos registros de cada historia como se necesiten. En un nodo que consume $k$ registros del mismo tipo, un hijo de probabilidad $p$ contribuye con factor $p/k$, incluido el emparejamiento de registros. Una rama produce a lo sumo un nuevo registro. El coeficiente es el producto de estos factores a lo largo del movimiento. Los $1\,533$ tríos de datos
+\[
+  j(\ell),\qquad c_{i\ell}(0)>0,\qquad g_{i\ell}=u_\ell'(0)>1.26
+\]
+se reconstruyen a partir de las medidas físicas del archivo distribuido. Para $z$ pequeño, $u_\ell(z)=g_{i\ell}z+O(z^2)$ y $c_{i\ell}(z)=c_{i\ell}(0)+O(z)$. La finitud de los tipos y la positividad de las probabilidades de las ramas hacen uniformes estos desarrollos.
+
+Defínase $M(t)_{ij}=\sum_{\ell:j(\ell)=j}c_{i\ell}(0) g_{i\ell}^{\,t}$. El grafo es fuertemente conexo. La raíz espectral de Perron es continua y estrictamente creciente, dado que cada $g_{i\ell}>1$. Existe un único $\s$ con $\rho(M(\s))=1$. Con un vector positivo de pesos enteros, potencias diádicas acotadas por raíces cuadradas enteras y la comparación de Collatz--Wielandt se certifica
+\[
+ \frac{987718074}{2^{28}}<\s<\frac{987718078}{2^{28}},\qquad
+     0.62680113<\nuu<0.62680115 .
+\]
+El certificado anterior trabajaba con las potencias $18/5$ y $92/25$. En lo que sigue se usa un vector positivo $v$ con $M(\s)v=v$. Los laboratorios no necesitan conocer sus coordenadas para ejecutar las mediciones.
+
+\pag{3. Producir un lote de calidad intermedia}
+\textbf{Teorema de amplificación.} Hay constantes $c_0,C_0,y_0>0$ tales que, para $0<x\le y\le y_0$, enteros $n,M\ge1$ y
+\begin{equation}
+ n(x/y)^{\s}\ge C_0(M+1), \label{bloque}
+\end{equation}
+un procedimiento LOCC produce $M$ copias independientes de $\rho_y$ con probabilidad al menos $1-\exp[-c_0 n(x/y)^{\s}]$ a partir de $n$ copias de $\rho_x$. Se contabilizan los restos de cada lote en ese único bloque.
+
+\textbf{Operación.} Con $A$ un entero grande fijo, redondéese cualquier exceso de salida $u$ a
+\[
+ q_y(u)=\frac{Ay}{\lceil Ay/u\rceil},\qquad
+ \frac{u}{1+u/(Ay)}\le q_y(u)\le u.
+\]
+En cada tipo, mezclar con el mismo tipo en $z=0$ realiza exactamente la disminución. Se parte del tipo inicial con $z=q_y(x/2)$. En un tipo y nivel dado se atraviesan los nodos del movimiento en orden topológico, siempre consumiendo el número requerido de registros con idéntica historia interna. Los que quedan sin compañero se descartan. Al volver a un tipo de un par se olvida la historia interna después de normalizar el tipo y el exceso. En el primer cruce de $y$ se almacena el par. Hay números $1<g<G<\infty$ tales que $gz\le q_y(u_\ell(z))\le Gz$ siempre que $z<y\le y_0$. Basta tomar $A$ grande y $y_0$ pequeño por la cota inferior de todas las derivadas. Por tanto pueden procesarse los niveles en orden creciente.
+
+Los errores de distintos registros activos siguen siendo independientes condicionados al historial público. Cada medición combina únicamente sus registros de entrada, que se retiran. Las correcciones y las diluciones dejan el tipo especificado al olvidar el azar interno utilizado para prepararlo. Este azar se genera independientemente por salida y no interviene en decisiones posteriores. La selección final de $M$ registros depende sólo del historial público. Isotropizarlos y diluirlos hasta el mismo $y$ da el producto $\rho_y^{\otimes M}$ a éxito condicionado.
+
+\textbf{Valor de los registros que esperan un compañero.} Para la cota inferior emplearemos el signo $-$ en el exponente probabilístico. El valor de un par normalizado en $(i,z)$ es
+\[
+ a_i^-(z)=v_i(z/y)^{\s} e^{L z/y}.
+\]
+Para la cota superior de la sección 6 se usará $a_i^+(z)=v_i(z/y)^{\s}e^{-Lz/y}$. Se fija $L>0$ más abajo. A una hoja recién devuelta se asigna el valor del par que entrega y al descarte se le asigna cero. Para un nodo interno $h$ de aridad $k_h$ y probabilidades condicionales $p_j$, calcúlese hacia atrás
+\begin{equation}
+ a_h^\pm=\frac{\ln\big(\sum_j p_j\exp(\pm\theta a_j^\pm)\big)}
+                   {\pm\theta k_h},\qquad \theta>0 . \label{nodo}
+\end{equation}
+Estas cantidades son no negativas. Si se consumen $k_h$ registros de ese nodo, \eqref{nodo} conserva exactamente la esperanza condicional de la exponencial del valor total. Se aplica también a un nodo de aridad uno. La operación de la raíz consume directamente pares normalizados, cuyo valor ya se ha fijado. Allí necesitamos una desigualdad.
+
+\pag{4. La concentración en el exponente espectral exacto}
+Escribamos $t=z/y\le1$. Uniformemente para todos los nodos internos, $0\le a_h^\pm\le K t^{\s}$: las hojas satisfacen esta cota por $u_\ell(z)\le Gz$, y \eqref{nodo} preserva el máximo. Para $0\le V\le Kt^{\s}$ y $0<\theta\le1$, el valor $\ln\E e^{\pm\theta V}/(\pm\theta)$ difiere de $\E V$ a lo sumo en $K^2\theta t^{2\s}/8$. En efecto, la segunda derivada del logaritmo de la función generadora es una varianza bajo la distribución inclinada, acotada por un cuarto del cuadrado del recorrido. En una sucesión finita de nodos, la operación logarítmica es 1-Lipschitz en la norma del máximo antes de dividir por la aridad. En consecuencia, en la raíz su valor por registro difiere de
+\[
+ \sum_\ell c_{i\ell}(z)\,a_{j(\ell)}^\pm(q_\ell)
+\]
+a lo sumo en $K_1\theta t^{2\s}$; $q_\ell$ es el exceso a la salida. Esta expresión usa todos los factores $1/k_h$ del movimiento.
+
+Antes del redondeo, por $M(\s)v=v$, el cociente $\sum_\ell c_{i\ell}(z)v_{j(\ell)}[u_\ell(z)/z]^{\s}/v_i$ está entre $e^{-K_2 z}$ y $e^{K_2 z}$. Para el signo $-$ el redondeo puede reducir cada potencia por un factor mínimo $e^{-\s Gt/A}$. El peso exponencial aumenta al menos por $e^{L(g-1)t}$. Así la expresión lineal de la raíz dividida por $a_i^-(z)$ es al menos
+\[
+ \exp[(L(g-1)-K_2 y_0-\s G/A)t].
+\]
+Para el signo $+$, basta imponer $gz\le q_\ell\le u_\ell(z)$, incluso si el redondeo se hace con un corte posterior mayor que $y$. La razón lineal es a lo sumo $\exp[-(L(g-1)-K_2y_0)t]$. Fijamos $L$ para que ambas holguras en los exponentes sean de módulo al menos $t$. Al pasar de la razón al valor absoluto, la mejora sobre $a_i^-(z)$ o la disminución respecto a $a_i^+(z)$ es al menos $c_1 t^{\s+1}$. Como $\s>1$, $t^{2\s}\le t^{\s+1}$. Se puede fijar $\theta>0$ pequeño para absorber en ambas direcciones la diferencia $K_1\theta t^{2\s}$. Por \eqref{nodo}, la exponencial del valor total tiene esperanza condicional no creciente, tanto con $-\theta$ para la construcción como con $+\theta$ para la cota superior.
+
+Al usar el signo negativo se sigue contabilizando todo resto descartado como valor congelado. Por tipo, nodo interno y nivel sobran menos de cuatro registros. Hay un número fijo de tipos y nodos. Los niveles por debajo del corte tienen la forma $Ay/k$, $k>A$, y
+\[
+ \sum_{k>A} (A/k)^{\s}<\infty .
+\]
+Por tanto el valor total congelado no excede una constante $K_3$ independiente de $x,y,n$. Los pares que cruzan tienen valor a lo sumo $K_4$. El valor inicial es al menos $c_2 n(x/y)^{\s}$. El procedimiento termina en tiempo finito: cada movimiento tiene profundidad acotada y el exceso entre movimientos aumenta al menos por $g$. Iterar la desigualdad condicional y aplicar Markov a $e^{-\theta V_{\rm final}}$ da
+\[
+ \prob(N_y<M)\le
+ \exp\{\theta(K_3+K_4 M-c_2 n(x/y)^{\s})\},
+\]
+donde $N_y$ cuenta los pares que cruzan. Ajustar las constantes da \eqref{bloque}. \fin
+
+\pag{5. El filtro colectivo y el presupuesto óptico}
+Sobre un lote de $t$ pares isotrópicos idénticos de exceso $y$, las partes comparten un Clifford uniforme de $t$ qubits y lo aplican conjugado en Alicia. Al promediarlo queda el estado isotrópico de dimensión $D=2^t$ con peso $f=[(1+y)/2]^t$ en $\Phi_D$. El peso individual restante es $s=(1-f)/(D^2-1)$. Cada parte mide en qué espacio de dimensión dos de una partición ortogonal común cae su registro. Si los índices coinciden se obtiene un par, tras identificar los niveles. La ley condicional a esta bandera agregada satisface \cite{dec}
+\[
+ P=f+(2D-1)s,\qquad PF=f+(D/2-1)s,\qquad
+ P(2F-1)=(Df-1)/(D-1).
+\]
+Para $t=\lceil\ln16/\ln(1+y)\rceil$, $Df\to16$, $DP\to18$ y $F\to11/12$ cuando $y\downarrow0$. Se puede fijar $y_0$ suficientemente pequeño para tener $F>0.905$ en todo el tramo. Además $P\ge c e^{-C/y}$ y $t\le C_t/y$. Éste es el único intento de filtro colectivo que hace falta para la cota inferior. Los métodos de recurrencia y destilación de Bell se remontan a \cite{bdsw}; búsquedas de protocolos adaptativos aparecen en \cite{busca}.
+
+Dado un presupuesto de $n$ pares ópticos aceptados, elíjase
+\[
+ y=\min\{y_0,\lambda(n x^{\s})^{1/(\s-1)}\}
+\]
+con $\lambda>0$ fija suficientemente pequeña. Entonces $n(x/y)^{\s}\ge C_0(t+1)$ y, para $n\ge C'/x$, $y\ge x$. La amplificación produce los $t$ pares con probabilidad al menos una constante positiva uniforme, que puede hacerse mayor que $1/2$. Combinando con la preparación óptica de la sección 2 y el filtro final se prueba \eqref{interp}. Con $b$ de orden $\delta^{-\s}$ se admiten $y$ y $t$ constantes y se entrega con probabilidad positiva fija un par al $90\,\%$. Repetir bloques independientes y aplicar \emph{hashing} da una fracción positiva fija por éxito, lo que prueba la cota inferior de \eqref{cap}. Se toma primero el límite de muchos bloques al ruido elegido.
+
+\textbf{Tres presupuestos.} Para $b$ de orden $\delta^{-1}$ con prefactor grande, \eqref{interp} recupera un éxito al menos exponencial en $-1/\delta$. Para $b$ de orden $\delta^{-2}$ lo mejora a $e^{-C\delta^{-\nuu}}$. Para $b$ de orden $\delta^{-\s}/[\ln(1/\delta)]^{\s-1}$ da ya una probabilidad que sólo decrece como una potencia de $\delta$ o más despacio. Son garantías constructivas. El segundo presupuesto es el que demostraría la conjetura si el éxito estuviera separado de cero.
+
+\textbf{Qué ocurre al cruzar un nivel intermedio.} Para el signo $+$ de la sección 4, se detiene el cómputo de un registro cuando su exceso pasa de $y$. En esos cruces su valor es al menos $v_{\min}e^{-L G}=:d_0>0$. Cada componente aún activa tiene valor no negativo y descartar restos puede sólo disminuir la exponencial positiva. Se obtiene
+\begin{equation}
+ \prob(N_y\ge m)\le \exp[\theta C_1 n(x/y)^{\s}-\theta d_0 m].
+ \label{cola}
+\end{equation}
+Aquí no es necesario contar los restos ni usar la malla inferior de la sección 3. Basta que los movimientos elegidos sean los del catálogo y que cada exceso de salida, tras la conversión prescrita, permanezca entre $gz$ y $u_\ell(z)$. La cota comprende elecciones adaptativas de descarte y reordenación de los lotes compatibles.
+
+\pag{6. El límite de la estrategia de dos etapas}
+En $n=\Theta(x^{-2})$ pares iniciales consideremos la siguiente familia. Se escoge un umbral $h$ entre el exceso inicial del catálogo e $y_0$. Sólo llegan al decodificador los pares que han alcanzado por primera vez $h$ aplicando los movimientos certificados. Se puede permitir el redondeo de la sección 3 con dicho $h$ o conservar el exceso exacto. El decodificador final de la familia emplea el Clifford aleatorio y la proyección sobre bloques coincidentes de la sección 5, tras isotropizar los pares seleccionados. Puede elegir lotes según la historia y ensayar varios filtros con entradas disjuntas. Cada lote se compromete antes de sortear su Clifford independiente y se consume en ese intento. El número de registros iniciales acota el de intentos. Dentro de esta familia la mejor probabilidad $p_{\rm fam}$ de fidelidad media de éxito al menos $0.9$ cumple
+\begin{equation}
+             -\ln p_{\rm fam}(n,x)=\Theta(x^{-\nuu}). \label{exacto}
+\end{equation}
+Es una afirmación sobre los movimientos y el cierre especificados. La construcción de la sección 5 demuestra uno de los dos lados.
+
+Para el otro, póngase $y=K(n x^{\s})^{1/(\s-1)}$ con $K$ suficientemente grande. Entonces $y=\Theta(x^{\nuu})\to0$. Elíjase un $\eta>0$ pequeño y aplíquese \eqref{cola} con $m=\lceil\eta/y\rceil$. Como $n(x/y)^{\s}=1/(K^{\s-1}y)$, resulta $\prob(N_y\ge m)\le e^{-c/y}$.
+
+Si $h\ge y$, cada par del segundo tramo proviene de los que cruzaron $y$. Incluso un decodificador LOCC arbitrario en ese tramo tiene la siguiente limitación. Cada par de exceso $z\le Gy$ que cruza está entre $(1-z)\sigma$ y $(1+z)\sigma$ en orden de operadores, donde $\sigma$ es el separable del mismo tipo en el borde $z=0$. Si entraron menos de $\lceil\eta/y\rceil$ registros, la razón entre la probabilidad conjunta de éxito y de aprobar el test de Bell y la de éxito y de fallarlo es a lo sumo
+\[
+ [(1+Gy)/(1-Gy)]^{\lceil\eta/y\rceil}.
+\]
+En efecto, la referencia separable tiene cociente a lo sumo uno y los factores de comparación se conservan por operaciones completamente positivas. Se puede truncar al pedir el registro número $m$. Si las fases se intercalan, las banderas de los registros aún no cruzados se simulan con su ley real condicionada a la historia y sólo los pares cruzados se sustituyen en la comparación. Los registros de las dos fases se conectan exclusivamente por esos pares y por mensajes clásicos. El mismo cálculo se obtiene multiplicando los factores paso a paso. Para $\eta$ pequeño y $y$ suficientemente pequeño este cociente da fidelidad a lo sumo $0.8$ en toda rama truncada de éxito.
+
+Si $h<y$, cada entrada del filtro tiene exceso a lo sumo $Gy$. Todo filtro aplicado a menos de $\eta/y$ pares está sujeto a la misma cota de fidelidad. Para más entradas, incluso si sus excesos difieren, su peso en $\Phi_D$ antes del Clifford es $f=\prod_i(1+z_i)/2^t$, $t$ el tamaño del lote. La probabilidad de bloques coincidentes promediando el Clifford es a lo sumo $[(1+Gy)/2]^t+2^{2-t}\le C e^{-c/y}$. Esto acota también la aceptación que descarte una parte de las coincidencias. Sumando como máximo $n$ intentos, los sucesos capaces de aportar mayor fidelidad pesan a lo sumo $C n e^{-c/y}$ en ambos casos. Si el resto tiene fidelidad media a lo sumo $0.8$, un éxito medio al $90\,\%$ tiene probabilidad a lo sumo el doble de ese peso. Dado que $\ln n=o(1/y)$, se obtiene \eqref{exacto}. \fin
+
+\pag{6.1. Qué pierde la simetrización de un lote largo}
+El orden exacto de \eqref{exacto} persiste si el decodificador de cada lote olvida la semilla de su Clifford bilateral uniforme y, después, ejecuta \emph{cualquier} LOCC en el lote isotropizado. Puede comunicar todos los resultados y elegir los lotes sucesivos según ellos. Los intentos usan grupos disjuntos de pares del catálogo y cada uno se cierra entregando el par final o pasando sólo información clásica al siguiente. Este enunciado permite reemplazar por completo la medición sobre subespacios de dimensión dos.
+
+En efecto, si el umbral del catálogo satisface $h\ge y$, la prueba por el número de cruces de la sección 6 admite ya cualquier operación conjunta posterior. Si $h<y$, las entradas de cada lote tienen excesos $z_i\le Gy$. En el lote de tamaño $t$, después de olvidar el Clifford el estado tiene peso $f=2^{-t}\prod_i(1+z_i)$ en $\Phi_D$, con $D=2^t$. En los $D^2-1$ vectores restantes es uniforme. El estado isotrópico de fidelidad $1/D$ es separable: se obtiene promediando por el mismo grupo el producto $|0,0\rangle$. La distancia de traza entre los dos estados es exactamente la diferencia de sus pesos en $\Phi_D$. Por tanto
+\[
+       \tfrac12\|\rho_{\rm lote}-\sigma_{\rm sep}\|_1
+       = f-1/D \ \le\ [(1+Gy)/2]^t .
+\]
+Para $t\ge\eta/y$ esta expresión es a lo sumo $e^{-c/y}$, uniformemente al bajar $y$. Ningún procesamiento posterior de ese lote puede elevar la distancia de traza con su referencia. En particular, un éxito de probabilidad $p$ y fidelidad media $F$ tiene $p(F-1/2)\le e^{-c/y}$ cuando $F>1/2$, por el estadístico con bandera y test de Bell que vale $1/2$ o $-1/2$ en el éxito.
+
+Reemplácense todos los lotes largos por esta referencia al entrar a sus decodificadores. La distancia entre los experimentos con la bandera final es a lo sumo $n e^{-c/y}$ por contracción y una suma telescópica, pues hay a lo sumo $n$ intentos y la estimación es uniforme en la historia. En la referencia los lotes largos sólo permiten resultados separables y los cortos tienen fidelidad a lo sumo $0.8$ en toda rama por la comparación de operadores de la sección 6. El estadístico con bandera que vale $1-0.8$ al pasar el test y $-0.8$ al fallarlo tiene recorrido uno. Su esperanza real a fidelidad $0.9$ es $0.1p$ y en la referencia es a lo sumo cero. Esto completa el segundo lado de \eqref{exacto} para el cierre ampliado. \fin
+
+La condición sobre la semilla es física. Cuando se conserva la descripción del Clifford, invertirlo localmente recupera el registro anterior a la simetrización. En la construcción explícita la medición final puede realizarse olvidando la semilla. También queda disponible para una estrategia más general mantener coherencias y registros de varios lotes y operar conjuntamente sobre ellos. El teorema cuantifica la pérdida que ya se ha producido al enviar un lote largo al decodificador en forma isotrópica de alta dimensión.
+
+\pag{7. Medir paridades aleatorias en todo el bloque}
+Probemos una intervención sobre el mismo registro conectado antes de concentrar. En $n$ pares isotrópicos elíjase un subespacio de estabilizador $S\subset\F^{2n}$ totalmente isotrópico de dimensión $m$ mediante un Clifford uniforme. Ambos laboratorios miden los generadores, conservan sus $n-m$ qubits lógicos y comparan signos. Para una palabra inicial de Pauli $e$, el síndrome y la etiqueta de Bell de todo el registro lógico juntos identifican precisamente la clase $e+S$. El signo individual de Alicia es uniforme e independiente. Esto sigue al llevar los generadores a $Z_1,\ldots,Z_m$ por un Clifford común: se leen los bits de error correspondientes, se pierden sus fases y se conservan las demás etiquetas. Podemos estudiar la \emph{distancia de traza conjunta} del estado con banderas a la referencia de síndrome uniforme y registro lógico totalmente mezclado; ésta es separable. La distancia es exactamente la variación total $\Delta_S$ entre la distribución de las clases y la uniforme en $K=2^{2n-m}$ clases.
+
+Para dos palabras distintas, la probabilidad de colisión es $(2^m-1)/(4^n-1)\le1/K$ por transitividad del grupo simpléctico sobre los vectores no nulos. Con $I(e)=-\log_2 p_x^{\otimes n}(e)$, para todo $a>0$ se obtiene
+\begin{equation}
+ \prob(I\le\log_2 K-a)-2^{-a}\ \le\ \Delta_S,\qquad
+ \E_S\Delta_S\ \le\ \prob(I<\log_2 K+a)+2^{-a/2}/2 . \label{hash}
+\end{equation}
+Para el primer lado, la imagen del conjunto indicado ocupa a lo sumo $K2^{-a}$ clases. Para el segundo sepárese la masa pesada de la ligera $p_L(e)\le2^{-a}/K$. La contribución pesada es a lo sumo su masa. En la ligera, desarrollar el cuadrado y aplicar la cota de colisión da
+$\E_S\sum_z(q_L(z)-\sum p_L/K)^2\le\sum_e p_L(e)^2$. Cauchy--Schwarz da el resto. Ésta es la aplicación simpléctica de estimaciones de extracción de aleatoriedad \cite{hayashi}.
+
+En el borde $H_0=1+\tfrac12\log_2 3$ es la entropía de una etiqueta. Sea $r_*=2-H_0=0.20751875\ldots$. A $x=u/\sqrt n$ con $u>0$ fijo, si $m/n\ge r_*+\epsilon$, la probabilidad del lado derecho, con $a$ una pequeña fracción de $n$, decrece exponencialmente por concentración de la suma de variables acotadas. Con probabilidad $1-e^{-c n}$ sobre el código, $\Delta_S\le e^{-c n}$, ajustando $c$. En esos bloques, incluso con LOCC arbitraria tras los síndromes, un éxito de fidelidad $f>1/2$ tiene $p(f-1/2)\le\Delta_S$, por aplicar el test de Bell con la bandera a las dos fuentes. Así una elección densa y aleatoria puede perder el entrelazamiento antes de que se elija el decodificador.
+
+En la ventana $\log_2 K=nH_0+w\sqrt n+o(\sqrt n)$, tomando $a=n^{1/4}$ en \eqref{hash}, $\Delta_S$ converge en probabilidad a $\Phi(u+2w/\log_2 3)$, con $\Phi$ la normal acumulada. El número de etiquetas de identidad en la palabra es binomial de parámetro $(1+x)/2$; la media de $I(e)$ es $nH_0-u(\log_2 3)\sqrt n/2+O(1)$ y su desviación típica es asintótica a $(\log_2 3)\sqrt n/2$. El límite central da los dos lados y la cota inferior determinista junto con la superior en esperanza da la convergencia en probabilidad. Esta distancia incluye la etiqueta lógica cuántica completa. Implementar un test global de dicha etiqueta por LOCC exige un argumento adicional.
+
+\pag{8. Un decodificador concreto después de las medidas}
+Para toda densidad $0<\kappa<1-h_2(1/3)=0.081704\ldots$ de comprobaciones aleatorias, se puede recuperar una fracción positiva del registro inicial con error conjunto exponencialmente pequeño en \emph{cada} síndrome, con probabilidad $1-e^{-cn}$ sobre el código. Aquí $m=\lfloor\kappa n\rfloor$, $0\le x\le0.1$ y $h_2$ es la entropía binaria. El decodificador corrige tanto cambios de bit como cambios de fase en los pares que deja. Extiende la recuperación de comprobaciones de un solo tipo de \cite{dec}.
+
+Escojamos una fracción $t/n<1$ con $m/t<1-h_2(1/3)$ por un margen fijo. En $t$ sitios $T$ se mide $Z$; sea $R$ el resto. En generadores binarios $(a(v),b(v))$, para cada $v\ne0$ la palabra de Pauli es uniforme entre las no nulas (tomamos la base ordenada que da el Clifford). La probabilidad de un valor concreto de $a_T(v)$ es a lo sumo $2^{-t}/(1-4^{-n})$. Por unión sobre $2^m-1$ palabras y la cota binomial, salvo probabilidad $e^{-c n}$, todo $a_T(v)$ no nulo por índice $v\ne0$ tiene peso al menos $t/4$, pues $1-h_2(1/4)>1-h_2(1/3)$. En particular el mapa es inyectivo.
+
+Los errores de la fuente se escriben $(d,\phi)$. Al medir en ambos lados los estabilizadores, el síndrome es la lista de productos simplécticos con la palabra de error original. La proyección bilateral en signos compatibles es una suma de traslaciones por todos los $(a(v),b(v))$ con la misma amplitud en módulo. Reinsertando localmente los registros lógicos en sus espacios físicos y leyendo $Z$ en $T$, los distintos $a_T(v)$ hacen las traslaciones distinguibles en las lecturas para cada palabra original. La ley exacta se obtiene entonces tomando el error original condicionado al síndrome y una traslación $v$ uniforme independiente. La diferencia observada en $T$ es $d_T+a_T(v)$. Se estima $v$ por distancia de Hamming mínima y se corrige el Pauli completo $(a_R(v),b_R(v))$ de la estimación.
+
+Antes de condicionar al síndrome los bits $d_T$ son independientes de parámetro $\beta=(1-x)/3$. Para $\beta=1/3$, el peso supera $(1/3+\zeta)t$ con probabilidad $e^{-c t}$. En el otro evento, promediando el código, la probabilidad de que alguna máscara rival esté a esa distancia o menos de la observación es a lo sumo
+\[
+ \frac{2^{m-t[1-h_2(1/3+\zeta)]}}{1-4^{-n}}.
+\]
+Para $\zeta>0$ suficientemente pequeño la probabilidad media de error decrece exponencialmente. Por Markov lo mismo vale para un código típico, con exponente menor. Su error óptimo no aumenta al disminuir $\beta$, por degradación del canal binario simétrico. La misma regla de distancia mínima es óptima.
+
+Dado $d_T$ y el error en $R$, las fases en $T$ son independientes, justas sobre unos de $d_T$, y en los demás sitios tienen sesgo $(1+2x)/(2+x)\le4/7$. Cada carácter no trivial de los signos tiene entonces módulo a lo sumo $(4/7)^{t/4}$. Por inversión de Fourier, su probabilidad conjunta, dividida por la uniforme, difiere de uno a lo sumo en $\epsilon=(2^m-1)(4/7)^{t/4}=e^{-\Omega(n)}$. Condicionar a cualquier síndrome cambia la ley de $(d_T,e_R,v)$ en variación total a lo sumo $\epsilon/(1-\epsilon)$. Por acoplamiento, sumar éste y el error de estimación acota la distancia de la salida a $\rho_x^{\otimes(n-t)}$. \fin
+
+A escala $n=\Theta(x^{-2})$, ese error es menor que la probabilidad de éxito de la sección 5 por un factor que tiende a cero. Aplicar aquel protocolo a los $n-t$ pares recuperados, usando su margen de fidelidad por encima de $0.9$, conserva la garantía $e^{-C x^{-\nuu}}$ aun con la intervención colectiva y la corrección dependiente de los mensajes.
+
+\pag{8.1. Qué puede recuperar la elección adaptativa de sitios}
+Supóngase $t/n\to a\in(0,1)$, $m/n\to r$, $x=u/\sqrt n$ con $u>0$ fijo. Las posiciones que se leen en $Z$ se fijan antes del Clifford aleatorio (por simetría se pueden prefijar otros ejes de Pauli). Tras ambas mediciones se pueden elegir $\ell_n=o(n)$ sitios físicos cualesquiera según el código y \emph{todos} los resultados e iniciar sobre ellos un decodificador LOCC arbitrario. Se obtienen dos conclusiones para códigos de probabilidad $1-e^{-c n}$.
+
+\textbf{(i)} Si $r>a[1-h_2(1/3)]$, la salida con banderas de ese procedimiento, antes de la decodificación posterior, dista a lo sumo $e^{-c n}$ de una fuente separable. Por debajo del umbral, la sección 8 permite recuperar todos los pares de los sitios sin leer. Así, con $m/n=0.05$, leer la mitad de las posiciones deja todo subconjunto sublineal seleccionado a posteriori prácticamente mezclado, mientras que leer el $70\,\%$ permite recuperar el $30\,\%$ restante con error conjunto exponencialmente pequeño.
+
+\textbf{(ii)} A cualquier densidad $r$, incluida la igualdad, este procedimiento restringido a $\ell_n$ supervivientes tiene
+\begin{equation}
+ p(F-1/2)\le
+ \sqrt{\ell_n d_{\rm B}((1+x)/2\|1/2)/2}+e^{-c n}=o(1)
+ \quad (F>1/2),                                                     \label{sitios}
+\end{equation}
+donde $d_{\rm B}$ es la divergencia binaria en nats. En particular, atravesar la transición del decodificador de la traslación no concentra una ventaja fija en un grupo sublineal con frecuencia positiva.
+
+\textit{Una marginal con su historial completo.} Basta tratar $r\le0.3$, pues para $r>0.3$ la sección 7 ya cubre el registro entero. Para un conjunto fijo $L$ entre los sitios sin leer, sea $U$ el resto de los sitios sin leer. Con probabilidad $1-e^{-cn}$ sobre $S$, la aplicación $v\mapsto(a_T(v),a_U(v),b_U(v))$ es inyectiva: por unión sobre $v\ne0$, el fallo tiene probabilidad a lo sumo $2^{m-t-2|U|}/(1-4^{-n})$. Se puede aplicar simultáneamente a todos los posibles $L$ de tamaño $\ell_n$, pues $\binom n{\ell_n}=2^{o(n)}$. Se pueden rellenar con sitios adicionales las selecciones más pequeñas.
+
+Para un error de entrada fijo, dos términos de la proyección bilateral con traslaciones distintas o dan diferencias distintas en $T$ o producen etiquetas de Bell ortogonales en $U$ y su interferencia desaparece al tomar esa traza. En la marginal de $L$ rige entonces el modelo clásico exacto de una traslación uniforme $v$ incluso si $a_T$ por sí sola no es inyectiva. Es decir, se observa $o_T=d_T+a_T(v)$ y queda la etiqueta $e_L+(a_L(v),b_L(v))$. El síndrome inicial $Y$ se calcula del error original. El signo inicial de Alicia es uniforme independiente; sus propias lecturas en $T$ también son uniformes independientes, como se ve proyectando el factor de Bell de cada sitio medido. Estos dos registros pueden generarse por azar compartido.
+
+\textit{Quitar el condicionamiento innecesario.} Condicionados $d_T,e_L$, quedan las fases de $T$ y los errores completos de $U$. La autoinformación condicional tiene media $H_c=t[H(p_x)-h_2(\beta)]+|U|H(p_x)$ en bits; es suma de variables independientes acotadas bajo la ley conjunta. Su cola inferior a distancia $\epsilon n$ es exponencialmente pequeña. El síndrome $Y$ se obtiene con un hash de esas variables; para una diferencia no nula la probabilidad de anularse es $(2^{2n-m}-1)/(4^n-1)\le2^{-m}$. Aplicar a cada dato lateral la cota de segundo momento de \eqref{hash} después de quitar probabilidades condicionales mayores que $2^{-H_c+\epsilon n}$, y promediar la masa retirada, da
+\[
+ \E_S\,{\rm TV}\big(P_{Y,d_T,e_L},\,{\rm Unif}_m\otimes P_{d_T,e_L}\big)
+ \le e^{-c n}+\tfrac12\,2^{(m-H_c+\epsilon n)/2}.
+\]
+El mínimo asintótico de $H_c/n$ sobre $a$ es $H_0-h_2(1/3)>0.87$. Así el lado derecho es exponencialmente pequeño para $r\le0.3$.
+
+\pag{8.2. El estado que se puede simular después de la lectura}
+En el modelo con $Y$ reemplazado por azar independiente, el error $e_L$ conserva la distribución original y es independiente de $(v,d_T,Y)$. En particular, existe una simulación LOCC de la rama seleccionada que sólo necesita $\ell_n$ pares de entrada: se sortean $v,d_T,Y$ y los otros resultados locales, se elige el conjunto como en la estrategia y se aplican a esos pares las traslaciones de Pauli correspondientes. La misma simulación funciona con cualquier regla de selección. Aunque las garantías se obtuvieron marginal por marginal, en un resultado público dado se usa una sola marginal. La distancia del instrumento seleccionado a la simulación se acota por la suma de las distancias de todos los $L$. Hay $2^{o(n)}$ candidatos. Por Markov, esa suma es $e^{-\Omega(n)}$ para todos salvo una fracción $e^{-\Omega(n)}$ de los códigos. Los resultados clásicos de esta simulación tienen la misma ley para las distintas opciones de $L$ antes de elegirlo.
+
+Al sustituir los $\ell_n$ pares por $\rho_0^{\otimes\ell_n}$, la salida simulada es separable. La divergencia entre las dos entradas es exactamente $\ell_n d_{\rm B}((1+x)/2\|1/2)$ porque el reparto entre los tres errores es idéntico. Pinsker y la contracción de la distancia de traza dan \eqref{sitios}, incluso si se aplica cualquier LOCC posterior sobre la salida elegida. Para $\ell_n=o(n)$ la raíz tiende a cero.
+
+\textit{Por encima del umbral de decodificación.} En el modelo sin el condicionamiento por $Y$, el vector observado con la etiqueta cuántica de $L$ es una suma de dos variables independientes en $k_0=t+2\ell_n$ bits. La primera es el ruido $N=(d_T,e_L)$ de entropía $H_N=t h_2(\beta)+\ell_n H(p_x)$. La segunda es la proyección de una palabra uniforme $s(v)$ del estabilizador, con los bits $X$ de $T$ y ambos bits en $L$. Para dos índices $v\ne v'$, su diferencia proyectada toma cualquier valor prescrito con probabilidad a lo sumo $2^{-k_0}/(1-4^{-n})$ sobre el código. Por ello la convolución suaviza el ruido hasta la distribución uniforme si $m>k_0-H_N+\epsilon n$.
+
+En detalle, retírese la parte de $P_N$ con autoinformación menor que $H_N-\gamma n$, de masa a lo sumo $e^{-c_\gamma n}$. Para la subdistribución restante $\mu$, de masa $b_0$, sea $q$ su promedio trasladado por las $2^m$ palabras. En la expansión de $\sum q^2$ los índices iguales dan $2^{-m}\sum\mu^2$ y los distintos contribuyen a lo sumo $2^{-k_0}b_0^2/(1-4^{-n})$ en esperanza. Así, por Cauchy--Schwarz,
+\[
+ \E_S\,\tfrac12\sum_z|q(z)-2^{-k_0}b_0|
+ \le \tfrac12\sqrt{\,2^{k_0-m-H_N+\gamma n}+(4^n-1)^{-1}\,}.
+\]
+Si $r>a[1-h_2(1/3)]$, se puede elegir $\gamma>0$ fija para obtener caída exponencial. El mismo argumento de suma sobre conjuntos y banderas permite que la selección use todas las lecturas y el código conocido. La referencia uniforme en las etiquetas de Bell de $L$ es el estado totalmente mezclado. Esto prueba (i). \fin
+
+El argumento localiza una pérdida concreta: después de sacrificar sitios y elegir pocos supervivientes, las banderas restantes pueden simularse sin tocar los errores propios de esos supervivientes, salvo un error exponencialmente pequeño. Las mediciones de un segundo código sobre una cantidad proporcional de los sitios restantes quedan fuera de esa reducción.
+
+\pag{8.3. Ejes elegidos después de ver el código y los mensajes}
+Consideremos ahora la salida de \emph{un solo par físico}. Tras medir $m$ generadores de un estabilizador uniforme $S$, se escogen adaptativamente los sitios y ejes de Pauli de un qubit que medir, conjugados entre ambos laboratorios. Se permite usar el propio código, todos los signos y cada lectura anterior, incluso para decidir cuál es el último sitio $j$. Se permiten filtros locales al final. Existen $c,C>0$ absolutos tales que, si $m\le 0.3n$, salvo una probabilidad $Ce^{-cn}$ sobre $S$, \emph{todas} las ramas posibles de cualquier estrategia de esta clase satisfacen, para $0\le x\le 0.02$,
+\begin{equation}
+                 F_{\max}\le\tfrac12+10x+Ce^{-cn}. \label{adapt}
+\end{equation}
+Los resultados no leídos pueden completarse y luego olvidarse. Si $m>0.3n$ y $x=u/\sqrt n$, la sección 7 ya da un peso total de éxito exponencialmente pequeño a fidelidad fija $F>1/2$, incluso para un procesamiento posterior conjunto. La cota rama por rama de \eqref{adapt} incluye resultados de probabilidad arbitrariamente pequeña en su intervalo de $m$.
+
+\textit{Un recuento simultáneo para todos los ejes.} Un Clifford uniforme lleva $k$ índices de código linealmente independientes a $k$ palabras de Pauli uniformes condicionadas a ser independientes y a conmutar globalmente. Para $k$ fijo la densidad de esa ley respecto al producto uniforme sobre $\F^{2n}$ está acotada por $C_k$: al haber elegido $i$ palabras independientes conmutantes, el conjunto ortogonal fuera de su espacio tiene tamaño $2^{2n-i}-2^i$. En palabras independientes uniformes, dos letras locales anticonmutan con probabilidad $6/16$. Por ello, si $\eta>0$ es suficientemente pequeño, la probabilidad de que un par de índices independientes anticonmute en menos de $3\eta n$ sitios es a lo sumo $C_2(5/8)^n2^{o_\eta(1)n}$, donde $o_\eta(1)\to0$ al disminuir $\eta$ (cola binomial). Como $2^{0.6}(5/8)<1$, por unión sobre menos de $2^{2m}$ pares, todos anticonmutan en al menos $3\eta n$ sitios salvo probabilidad exponencialmente pequeña.
+
+Fijados ejes en cada sitio, $W(v)$ cuenta los lugares donde la palabra $v$ anticonmuta con el eje. Sea $N_w$ el número de índices no nulos con $W=w$. La esperanza del número de $k$-tuplas ordenadas independientes de tales índices es a lo sumo $C_k[2^m 2^{-n}\binom n w]^k$. Si $N_w\ge 2^{k+1}$, hay al menos $(N_w/2)^k$ de esas tuplas, pues el espacio previo contiene a lo sumo $2^{k-1}$ índices. Tomando $\epsilon=1/50$ y un entero fijo $k$ con $k\epsilon>\log_2 3$, Markov y una unión sobre los $(n+1)3^n$ recuentos dan, salvo probabilidad $Ce^{-cn}$, simultáneamente
+\[
+           N_w\le 2^{k+1}+2^{1+\epsilon n}\,2^m 2^{-n}\binom n w .
+\]
+No se exige independencia entre los distintos recuentos. Si $m<k$ el primer término basta por cardinalidad.
+
+\textit{Retirar el sitio de salida.} Sea $T$ el complemento de $j$ y $W_T$ el peso restringido a $T$. Se puede completar el eje en $j$ de cualquier modo. Dos palabras distintas no nulas de $W_T\le\eta n$ sólo podrían anticonmutar entre sí en $2\eta n+1$ sitios. Por tanto hay a lo sumo una, que denotamos $h$ si existe. Para $\lambda=(1+2x)/(2+x)\in[1/2,0.52]$,
+\[
+ \sum_{v:W_T(v)>\eta n}\lambda^{W_T(v)}
+ \le 2(n+1)2^{k+1}\lambda^{\eta n}
+       +2^{2+\epsilon n+m}\big[(1+\lambda)/2\big]^n\le Ce^{-cn}.
+\]
+Se usó $W_T\ge W-1$ y $2^{0.32}(0.76)<1$. Las dos propiedades son uniformes en los ejes y en el sitio elegido.
+
+\pag{8.4. Reducción de cada transcripción a una comprobación}
+Fijada una transcripción, todas sus decisiones son constantes. Rotemos los ejes de $T$ a $Z$ con Clifford locales conjugados, que preservan la entrada isotrópica. Sea $s(v)=(a(v),b(v))$ la palabra del estabilizador para el índice $v$. Si el mapa $v\mapsto a_T(v)$ es inyectivo, cada error compatible con las lecturas recibe una única traslación para ese patrón de bits y el estado de $j$ es diagonal en Bell. Para la diferencia de lecturas $o$ y el síndrome $y$, los pesos no normalizados de $(v,e_j)$ son, salvo un factor común,
+\[
+ p_x(e_j)\,P(d_T=o+a_T(v))\,P(Y=y\mid d_T=o+a_T(v),e_j).
+\]
+La etiqueta final es $e_j+s_j(v)$. Los signos de Alicia y sus lecturas contribuyen factores uniformes comunes a los pesos por la proyección bilateral del estado de Bell \cite{dec}.
+
+Por inversión de Fourier, $2^m P(Y=y\mid d_T,e_j)$ es la suma del término constante uno y los caracteres no triviales. El de $v$ se anula si algún bit $d_i=1$ en el soporte de $a_T(v)$. En otro caso es $\pm\lambda^{W_T(v)}$. Los signos incorporan el error en $j$, el síndrome y los bits conocidos en $T$. Por la sección 8.3, al omitir todos los términos de peso mayor que $\eta n$ el error absoluto es $Ce^{-cn}$. Sin palabra excepcional el término restante es uno. Si existe $h$, en el caso inyectivo $W_T(h)\ge1$ y lo que queda es exactamente $2P(Y_h=y_h\mid d_T,e_j)\ge1-\lambda$. Así el error también es relativo y uniforme. Al normalizar, la variación total entre los pesos exactos y los truncados es a lo sumo $C'e^{-cn}$ para \emph{cualquier} transcripción posible.
+
+Sin $h$, la etiqueta truncada es una mezcla de traslaciones de $p_x$ y tiene masa máxima a lo sumo $(1+x)/2$. Con $h$, dividamos los índices en clases $v_0+\{0,h\}$. En una clase, las dos opciones de bits observados son precisamente las que resultan al medir únicamente el generador $s(h)$, con diferencia de lecturas $o+a_T(v_0)$ y de signos $y_h$. En ambas el peso es el de la fórmula anterior con ese solo generador. La traslación adicional de $j$ es el Pauli conocido $s_j(v_0)$. Por la cota determinista de una comprobación en \cite{dec}, cada distribución de la clase normalizada tiene masa máxima a lo sumo $1/2+10x$. La mezcla de las clases hereda esa desigualdad.
+
+Si el mapa tiene núcleo, éste consta de $0,h$ por la unicidad probada. Cuando $s_j(h)$ es no trivial, sus signos locales junto con las lecturas fijan estados propios en $j$ y la rama es separable. Cuando actúa trivialmente en $j$, los signos de $s(h)$ sólo fijan compatibilidad de las lecturas: $b_T(h)\cdot a_T(v)=0$ por conmutación. Las dos amplitudes de cada clase se suman con el mismo signo en una transcripción compatible. Al tomar un complemento del núcleo se recupera la fórmula de pesos inyectiva con $m-1$ signos y todos sus caracteres no triviales de peso alto \cite{dec}. Esto prueba la estimación antes de los filtros.
+
+Finalmente, para un estado diagonal en Bell la concurrencia es $C(\rho)=\max(0,2F_{\max}-1)$ \cite{wootters}. En un filtro producto invertible $A\otimes B$ de probabilidad $q$, la concurrencia de salida es $|\det A\det B|\,C(\rho)/q$. Esto sigue de la fórmula para estados puros y la envolvente convexa, aplicando también el filtro inverso. Para cada componente de Bell $P$, $q_P=\Tr[(A^\dagger A)^T P^\dagger B^\dagger B P]/2\ge|\det A\det B|$ por la desigualdad entre las medias aritmética y geométrica de los dos autovalores de la matriz positiva similar a ese producto. Un filtro singular entrega un estado separable. Puesto que $2F_{\max}-1\le C$ para cualquier salida de dos qubits, ni seleccionar filtros ni mezclar sus ramas aumenta la cota \eqref{adapt}. \fin
+
+\pag{8.5. Un criterio calculable para un código diseñado}
+La reducción por clases da una condición determinista aunque el número total de comprobaciones sea grande. En una transcripción fija, elimínese primero el núcleo diagonal como en la sección 8.4, o declárese separable cuando fija un Pauli en el superviviente. El grupo de índices restante $V$ tiene $a_T$ inyectivo. Para cualquier subespacio $H\subset V$ de dimensión $k$, calcúlese
+\[
+       D_H=\sum_{v\in V\setminus H}\lambda^{W_T(v)},\qquad
+       \epsilon_H=D_H/(1-\lambda)^k .
+\]
+Si $\epsilon_H<1$, incluso después de un filtro local final,
+\begin{equation}
+ F_{\max}\le \tfrac12+(2+8k)x+\frac{\epsilon_H}{1-\epsilon_H}.
+ \label{pesosdet}
+\end{equation}
+Aquí $0\le x\le0.1$, como en el teorema para $k$ comprobaciones de \cite{dec}. Para un código escogido en función del ruido, si a cada rama útil se le puede asignar $H$ con $kx=o(1)$ y $\epsilon_H=o(1)$ uniformemente, la fidelidad de esas ramas tiene límite superior a lo sumo $1/2$.
+
+\textit{Demostración.} La suma de los caracteres de $H$ que permanece en la inversión de Fourier es $2^k P(Y_H=y_H\mid d_T,e_j)$. Por inyectividad, los cambios de bit de una base de $H$ tienen rango $k$ sobre $T$. Elíjanse $k$ columnas pivote independientes. Una vez fijadas las otras fases de $T$, las fases en los pivotes son condicionalmente independientes y cada una de sus dos posibles realizaciones tiene probabilidad al menos $(1-\lambda)/2$. Hay una elección de esas fases que satisface los $k$ signos. Por tanto la suma conservada es al menos $(1-\lambda)^k$, para todos los valores condicionantes. Los caracteres omitidos suman en módulo a lo sumo $D_H$. Cada peso sin normalizar de la ley completa es el correspondiente de la ley truncada multiplicado por un factor en $[1-\epsilon_H,1+\epsilon_H]$. Dividir por la masa total da $\operatorname{TV}(P,P')\le\epsilon_H/(1-\epsilon_H)$ entre las leyes normalizadas.
+
+En una clase $v_0+H$ de traslaciones, el instrumento reducido mide únicamente los $k$ generadores de $H$. Se reemplaza la lectura por $o+a_T(v_0)$ y se corrige $s_j(v_0)$, con el mismo cotejo de pesos de la sección 8.4 para las $2^k$ opciones. La máxima masa de Bell de esa clase es a lo sumo $1/2+(2+8k)x$. Promediar las clases y sumar la distancia de variación total prueba la desigualdad para la salida diagonal en Bell. El argumento de concurrencia la extiende a filtros posteriores. \fin
+
+\textit{Qué promete y qué cuesta una segunda intervención.} En las lecturas prefijadas de la sección 8.1 también puede tomarse $L=R$ si $m/t<H_0-h_2(1/3)$ por un margen fijo y $t/n$ tiene límite positivo. En tal caso $m<t$ por un margen lineal, el mapa $a_T$ es típicamente inyectivo por unión, y en la prueba de extracción condicional basta usar $H_c=t[H(p_x)-h_2(\beta)]$. El registro residual \emph{entero}, con todas sus banderas y en promedio sobre ellas, se puede simular a distancia $e^{-\Omega(n)}$ usando $n-t$ pares originales y azar clásico para las traslaciones. Por debajo de $m/t=1-h_2(1/3)$ por un margen fijo, la corrección de la sección 8 recupera esos pares en sentido inverso. Esta primera lectura deja disponible un registro de tamaño lineal, pero también ha consumido $t$ pares para producirlo. Para superar esa pérdida se puede estudiar una segunda medición colectiva sobre los qubits lógicos antes de leer sitios físicos. Una prueba deberá contabilizar los síndromes de ambas mediciones y el entrelazamiento que aún queda accesible.
+
+\pag{8.6. Dos decisiones colectivas sobre el mismo registro}
+Probamos ahora una intervención que conserva la información cuántica hasta recibir el mensaje. Una vez medido un subespacio de estabilizador, cada lado identifica su propio espacio de signo con $k$ qubits lógicos. Según el historial pueden elegir cualquier Pauli lógico $g\ne0$ sobre esos $k$ qubits, medirlo en ambos lados, comparar resultados y seguir en el espacio de $k-1$ qubits. Las elecciones en historias distintas pueden ser incompatibles entre sí. Al quedar un par se elige la corrección de Bell de mayor fidelidad. Es una subclase LOCC que conserva registros de varios pares durante las decisiones intermedias.
+
+Sea $p_s$ la probabilidad de la transcripción final y $F_s$ la fidelidad del par corregido. Definimos el óptimo de esta clase por
+\[
+     J_n(x)=\max_{\rm estrategias}\sum_s p_s (2F_s-1)_+^2 ,
+     \qquad v_+=\max(v,0).
+\]
+Las ramas descartadas pueden incluirse con contribución cero. El funcional tiene significado operacional. Si $J_n(x)\ge\kappa>0$, el peso conjunto de las ramas con $2F_s-1\ge\sqrt{\kappa/2}$ es al menos $\kappa/2$. Recíprocamente, una probabilidad $p$ y una ventaja $2F-1>0$ al agrupar ramas dan $J_n(x)\ge p(2F-1)^2$ por convexidad. Una cota $J_{2^j}(u/\sqrt{2^j})\ge\kappa$ para $u>0$ fijo y todo $j$ suficientemente grande demostraría la conjetura del canal: para el $x$ óptico se elige el menor bloque diádico con $u/\sqrt{2^j}\le x$, se diluye la entrada, se repiten intentos y se destilan los éxitos a fidelidad fija. El coste es $O(x^{-2})=O(\delta^{-2})$ por bloque. La divergencia respecto a la entrada separable también da $J_n(x)\le 2n d_{\rm B}((1+x)/2\|1/2)$. Para verla, aplíquese a ambas fuentes el mismo instrumento y el test de Bell en la corrección escogida para la fuente real. En la referencia, todos los resultados tienen fidelidad a lo sumo $1/2$. La regla de la cadena y Pinsker binaria dan la desigualdad al sumar sobre los resultados.
+
+\textit{Recurrencia exacta.} En una historia con $k$ pares, representamos los pesos \emph{sin normalizar} de todas las etiquetas de Bell lógicas por una tabla $a(e)$ en $\F^{2k}$. Si $k=1$, su contribución es $(2\max a-\sum a)_+^2/\sum a$, con valor cero a masa nula. Si $k>1$, elegimos $g$, y $h$ con $[h,g]=1$. En una base simpléctica de $U=\langle g,h\rangle^\perp$, las dos tablas hijas son
+\[
+       a_y(v)=a(v+yh)+a(v+yh+g),\qquad v\in U,\quad y=0,1.
+\]
+Para una palabra de error, el signo observado es $[e,g]$ y las dos etiquetas que difieren por $g$ inducen el mismo error lógico. Eso da los pesos anteriores. Se suma el valor óptimo de las dos tablas y se maximiza sobre los $4^k-1$ posibles $g$. La elección de $h$ y la base sólo cambia las etiquetas por una transformación afín simpléctica. La corrección final y el menú de decisiones son invariantes bajo ese cambio. El signo individual de Alicia es azar uniforme independiente. La inducción en $k$ prueba que la recurrencia optimiza exactamente todas las políticas descritas, incluso cuando toda la historia interviene en la siguiente elección.
+
+Para el límite $x\downarrow0$ a $n$ fijo, se propaga por cada tabla la masa y su derivada. Una palabra de peso $w$ tiene masa $3^{n-w}/6^n$ en el borde y derivada $(n-2w)$ veces esa masa. Sólo contribuyen las hojas que alcanzan $F_s(0)=1/2$. En un empate de masa en la hoja se toma la mayor derivada entre los empates. Como para $n$ fijo el menú es finito, la maximización conmuta con este límite.
+
+\pag{8.7. Un ejemplo de mejora por realimentación}
+En cuatro pares se miden primero $X_1X_2X_3X_4$ y $Z_1Z_2$. Quedan dos qubits lógicos por lado. Escribamos $y=b_1+2b_2$ para las diferencias de los dos signos. La magnitud que comparamos es el coeficiente de $x^2$ en $J$ para este prefijo. Permitir que la tercera paridad dependa del mensaje da
+\[
+          \frac{658}{585}\quad \text{frente a}\quad
+          \frac45\ \text{para la mejor paridad fijada de antemano}.
+\]
+El cociente es $329/234\simeq1.406$, una ganancia del $40.6\,\%$ en ese coeficiente para el mismo prefijo y los mismos cuatro pares. En cada rama la elección y la contribución ya ponderada por su probabilidad son
+\begin{center}
+\begin{tabular}{@{}ccc@{}}\toprule
+$y$ & tercera medición & contribución a $J/x^2$ en el límite\\ \midrule
+$0$ & $Z_3Z_4$ & $64/117$\\
+$1$ & $X_3$ & $2/9$\\
+$2,3$ & $X_1X_2$ & $8/45$ en cada una\\ \bottomrule
+\end{tabular}
+\end{center}
+Hay 15 elecciones lógicas no triviales módulo los dos generadores previos. Para comprobar directamente la optimalidad, por cada elección $g$ y síndrome final se agrupan las 256 palabras $e$ en clases módulo los tres generadores. Se suman en ellas las masas y las derivadas de la sección 8.6. Si $P$ es la masa del síndrome, $M$ la máxima masa de clase y $P',M'$ sus derivadas derechas, el aporte es $(2M'-P')_+^2/P$ cuando $2M=P$, y cero en los demás casos. Las 15 sumas de una elección prefijada dan $7/18,49/117,64/117,2/3,4/5$, con multiplicidades $4,4,4,2,1$. Las contribuciones máximas de cada síndrome se recogen en la tabla.
+
+Al permitir también que las primeras mediciones se optimicen por la recurrencia completa, los máximos de $\lim_{x\downarrow0}J_n(x)/x^2$, para $n=1,2,3,4,5,6$, son respectivamente
+\[
+           1,\quad 1,\quad 56/45,\quad 196/135,\quad 137/81,\quad 907/486 .
+\]
+El primer generador sólo depende de su peso por simetría de la fuente. Después se enumeran todas las decisiones. Por ejemplo, para cuatro pares y los cuatro posibles pesos iniciales, los óptimos son $56/45,37/27,196/135,56/39$. A ruido fijo $x=1/4$, la misma optimización sin linealizar da $J_4(1/4)=189/1856$. Para seis pares a $x=1/6$ se obtiene exactamente $J_6=21986680478390117/377895886469642592\simeq0.058182$. Para reproducirlo se usa \texttt{verificar-logicas.py --seis}. El código agrupa prefijos equivalentes bajo Clifford locales y permutaciones. Para cada sitio se ordenan los dos vectores columna de su prefijo ampliado y su suma binaria, y se ordenan esas ternas sobre los sitios. Igualdad de firma implica equivalencia, pues cualquier permutación de las tres combinaciones la realiza un Clifford de un qubit; la lista de comprobaciones permanece ordenada. Las diferencias de signos son invariantes bajo este cambio bilateral, y los marcos lógicos sólo se reetiquetan.
+
+Aquí se ve qué se gana al esperar los signos y cambiar la medición colectiva en consecuencia. En cuatro pares el coeficiente por entrada del prefijo adaptativo es sólo $658/(4\cdot585)$. El problema decisivo para este instrumento es el límite de $J_n(x)$ \emph{al mismo tiempo} que $n$ crece y $x$ disminuye como $1/\sqrt n$. La tabla de derivadas por sí sola no controla ese régimen. Una vía concreta es acotar la recurrencia de las dos tablas hijas uniformemente en la distribución condicionada, contando también los mensajes que envían a ramas de baja fidelidad.
+
+\pag{8.8. Una cota para la recurrencia en todos los tamaños}
+La amplificación de la sección 3 se puede realizar dentro de la clase que define $J_n$, contando también sus preparaciones separables y descartes. Como consecuencia existen $c,x_0>0$ independientes de $n$ y de $x$ tales que
+\begin{equation}
+       J_n(x)\ge c\,\min\{1,\,n^{2/\s}x^2\},
+       \qquad n\ge1,\quad 0<x<x_0 .                         \label{jl}
+\end{equation}
+En particular, a $x=u/\sqrt n$ la cota inferior es $c_u n^{-(1-2/\s)}$ para $n$ grande. Para cerrar la conjetura por este instrumento bastaría reemplazar esa potencia decreciente por una constante positiva, aun sólo en los tamaños diádicos. A tamaño fijo, \eqref{jl} prueba además que los coeficientes tangentes crecen al menos como $c n^{2/\s}$. La cota de divergencia de la sección 8.6 les da el techo $n$.
+
+\textit{Cómo retirar las ancillas de estabilizador.} Un circuito bilateral puede aplicar el mismo Clifford conjugado en Alicia, corregir marcos de Pauli conocidos, añadir pares de estados propios locales de Pauli en ejes conjugados, leer el mismo Pauli en ambos lados y desechar qubits. Las decisiones pueden depender de los mensajes. Afinemos el azar de todas las preparaciones y sustituyamos cada traza por una medición de Pauli de un qubit cuyo resultado se puede ignorar. La función $(2F-1)_+^2$ es convexa y creciente en $F$. Conservar los datos adicionales y optimizar la corrección final sólo puede aumentar su valor medio.
+
+Después de fijar una historia afinada, cada laboratorio lleva una isometría estabilizadora desde los $k$ qubits lógicos efectivos al registro físico que mantiene, hasta marcos de Pauli conocidos; las isometrías son conjugadas entre las partes tras corregir esos marcos. Ésta es la identidad al comenzar. Añadir un estado propio de Pauli o aplicar Clifford preserva la propiedad. Sea $P$ la siguiente medición, en el marco de Bob. Si $P$ conmuta con el estabilizador de la imagen, o actúa como un signo conocido, o su restricción es un Pauli lógico no trivial. En el segundo caso se ejecuta precisamente un paso de la sección 8.6 y quedan $k-1$ qubits efectivos. Si $P$ anticonmuta con un estabilizador $s$, y $V$ es la isometría, $V^\dagger P V=0$. Por ello $\sqrt2(\Id\pm P)V/2$ son isometrías. Sus dos resultados tienen probabilidad $1/2$ independiente de la entrada local o de una referencia. La ley bilateral es la de dos bits justos independientes. El operador $s$ intercambia los resultados y relaciona las dos nuevas isometrías por un Pauli. Sus imágenes son códigos de estabilizador, pues $P$ sustituye al generador anticonmutante, ajustando por éste los demás generadores. Por tanto el resultado de ese paso se simula clásicamente y la información cuántica sigue en los mismos $k$ qubits. Al quitar un qubit ya medido sólo se elimina un factor de estado propio conocido.
+
+Al acabar con un par físico, quedan a lo sumo un qubit lógico efectivo por lado. Con cero, la rama es separable; con uno, sólo se requiere ajustar los marcos de Clifford y Pauli. Al fijar las monedas clásicas la parte que consume qubits efectivos es una política admisible para la recurrencia. El promedio sobre las políticas queda acotado por su máximo.
+
+\textit{Aplicación al catálogo.} Cada comprobación, corrección, permutación de errores o cambio de coordenadas lógicas del catálogo es de esa forma. El estado separable de un tipo en el borde es una mezcla de $(\Phi+\Phi_P)/2$ con $P=X,Y,Z$ y $\Phi_P=(\Id\otimes P)\Phi(\Id\otimes P)^\dagger$. Cada término se prepara compartiendo un resultado propio uniforme en los ejes correspondientes. La isotropización del par final usa sólo Clifford de un qubit. Para $n$ por encima de una constante, se aplica la sección 3 con $M=1$ y $y=\min(y_0,a n^{1/\s}x)$, con $a>0$ fijo pequeño. Así $y\ge x$ y $n(x/y)^{\s}$ es suficientemente grande. Con probabilidad positiva uniforme, la salida tiene exceso $y$ y aporta al promedio al menos $c'y^2$. Con pocos pares se conserva uno original y se miden los demás. Ajustar $c$ da \eqref{jl}. \fin
+
+\pag{9. Un corte de memoria para el canal general}
+Permitamos ahora cualquier protocolo óptico LOCC. En un punto de corte decidido a partir del historial público, Alicia conserva a lo sumo $d$ dimensiones \emph{cuánticas en total}, además de memoria clásica sin cota. Hasta allí Bob ha enviado a lo sumo $b_{\leftarrow}$ bits (incluida la información de parada). Desde el corte vuelve a permitirse memoria ilimitada, cualquier comunicación y un número adaptativo $T$ de usos adicionales. Sean $p$ y $F$ la probabilidad y la fidelidad media de éxito del protocolo completo y fíjese $1/2<f'<F$. Sea $Y(f')>0$ cualquier tasa alcanzable de destilación para el par isotrópico de fidelidad $f'$, que existe por recurrencia y \emph{hashing} \cite{bdsw}. Con $k=\lfloor1/\delta\rfloor$ y $D_\delta=-\delta-\ln(1-\delta)$ se tiene
+\begin{equation}
+ p(F-f')\ \le\
+ \frac{1-f'}{Y(f')}\,\log_2 d\,\min(1,2^{b_{\leftarrow}}/k)
+       +\sqrt{D_\delta\,\E_\delta T/2}. \label{mem}
+\end{equation}
+Por ejemplo, antes de recibir realimentación, si Alicia comprime a $o(1/\delta)$ qubits de memoria y sólo quedan $o(\delta^{-2})$ transmisiones en promedio, el protocolo no puede mantener $p$ y $F-1/2$ positivos uniformemente. $\log_2 d$ cuenta qubits de memoria; el presupuesto $T$ cuenta transmisiones del canal.
+
+\textbf{Antes del corte.} Cada uso admite $k$ receptores virtuales con la misma marginal \cite{ext,dec}. Un amplificador ideal de ganancia $k$ seguido de una división igual entre $k$ salidas da ruido $1-1/k$; se añade el ruido local $1/k-\delta$. Escójase en secreto uno de los receptores uniforme. Todos los que coinciden con sus respuestas anteriores siguen el protocolo. Por no señalización, el elegido tiene la marginal física. Condicionado el historial ampliado, es uniforme en su grupo activo. Generar las respuestas de todos antes de revelar el bit del receptor elegido demuestra esta propiedad por inducción. Si el grupo de tamaño $l$ se separa en tamaños positivos $l_j$, la esperanza condicional del inverso del tamaño elegido es $\sum_j(l_j/l)/l_j\le2/l$. En el corte público $\E(1/l)\le\min(1,2^{b_{\leftarrow}}/k)$ (se pueden rellenar mensajes hasta el máximo).
+
+La monogamia del entrelazamiento \emph{squashed} da $\sum_{i=1}^l E_{\rm sq}(A:B_i)\le E_{\rm sq}(A:B_1\ldots B_l)\le S(A)\le\log_2 d$ en cada estado condicionado. La primera desigualdad sigue de la regla de la cadena de información mutua condicional, y la segunda de la extensión trivial. La convexidad permite olvidar resultados adicionales; los registros clásicos conocidos se promedian. El entrelazamiento \emph{squashed} medio entre Alicia y el elegido en el corte es así a lo sumo $\log_2 d\,\E(1/l)$. Se usan la monotonía fuerte bajo LOCC y la cota de la destilación por esta medida \cite{sq}. El sistema $A$ en el corte es finito; las identidades pueden formularse con información mutua condicional extendida cuando Bob mantiene modos de energía arbitraria \cite{infsq}.
+
+\textbf{Después del corte.} En un experimento de referencia sólo los usos posteriores se sustituyen por el canal de umbral, realizable por medición y preparación. Condicionados todos los desplazamientos y el historial previo, las restantes reglas son idénticas. La divergencia clásica (en nats) de las leyes ampliadas real y de referencia es $D_\delta\E_\delta T$ por la regla de la cadena: pedir el uso siguiente se decide antes de observar su desplazamiento. Se pueden truncar las rondas y pasar al límite. Pinsker acota la variación total por el segundo término de \eqref{mem}. El estadístico de bandera y test de Bell que vale $1-f'$ al aprobar, $-f'$ al fallar en el éxito y cero en el fracaso tiene recorrido uno. En la referencia, si la fidelidad de éxito supera $f'$, la probabilidad de éxito por $Y(f')$ no excede el entrelazamiento medio en el corte, pues restan sólo LOCC. En otro caso el estadístico tiene esperanza no positiva. Comparar sus esperanzas da \eqref{mem}. \fin
+
+\pag{Alcance, reproducción y fuentes}
+En el bloque crítico ya se puede entregar un par al $90\,\%$ con probabilidad $e^{-O(\delta^{-\nuu})}$. El exponente describe con precisión el fallo residual de la familia de dos etapas de la sección~6. Una prueba positiva general podría usar las correlaciones cuánticas entre registros de distinta calidad antes de que se conviertan en pares de Bell independientes. Para una prueba negativa general habría que controlar todas las operaciones LOCC y la tasa asintótica, incluso cuando el código entrega muchos pares a la vez. La recurrencia de la sección 8.6 traduce la estrategia de mediciones lógicas en una cantidad finita $J_n(x)$. La sección 8.8 muestra que $J_n(x)\ge c\min(1,n^{2/\s}x^2)$. En la ventana $x=u/\sqrt n$ faltaría una cota inferior constante.
+
+\texttt{verificar-amplificacion.py} reconstruye las 1\,533 ramas desde el certificado original, comprueba la conexidad fuerte en los 66 vértices y encierra la raíz comparando contra el vector positivo de \texttt{pesos-espectrales.json}. Requiere también \texttt{verificar-reagrupacion.py} y \texttt{certificado-reagrupacion.json}, incluidos en el paquete de fuentes. El cálculo de cotas usa sólo enteros y fracciones. \texttt{contraste-amplificacion.py} coteja exactamente 204 leyes de lotes, los cocientes de 481 estabilizadores y 456 distribuciones de pesos al reducir una rama a una comprobación. Con la opción \texttt{--hilbert} contrasta además 384 marginales con proyectores complejos de tres pares. \texttt{verificar-logicas.py} optimiza los árboles de paridades lógicas en la fuente isotrópica y enumera aparte las 15 alternativas del ejemplo. Los resultados uniformes y los instrumentos LOCC se prueban en el texto. Lean 4.20.0 comprueba cinco lemas finitos en \texttt{AmplificacionFinita.lean}. La prioridad de los resultados parciales está pendiente de revisión bibliográfica independiente.
+
+\begin{thebibliography}{10}\small\raggedright\setlength{\itemsep}{1pt}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi. \emph{Fundamental limits of repeaterless quantum communications}. \href{https://arxiv.org/abs/1510.08863}{arXiv:1510.08863}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti. \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. \href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\bibitem{ppt} M. Barber y S. Pirandola. \emph{PPT-assisted capacities of bosonic Gaussian channels}. \href{https://arxiv.org/abs/2610.26783}{arXiv:2610.26783}.
+\bibitem{bdsw} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters. \emph{Mixed-state entanglement and quantum error correction}. \href{https://arxiv.org/abs/quant-ph/9604024}{arXiv:quant-ph/9604024}.
+\bibitem{busca} D. Abdelhadi, T. Jochym-O'Connor, V. Siddhu y J. Smolin. \emph{Adaptive channel reshaping for improved entanglement distillation}. \href{https://arxiv.org/abs/2410.22295}{arXiv:2410.22295}.
+\bibitem{wootters} W. K. Wootters. \emph{Entanglement of formation of an arbitrary state of two qubits}. \href{https://arxiv.org/abs/quant-ph/9709029}{arXiv:quant-ph/9709029}.
+\bibitem{hayashi} M. Hayashi. \emph{Second order asymptotics in fixed-length source coding and intrinsic randomness}. \href{https://arxiv.org/abs/cs/0503089}{arXiv:cs/0503089}.
+\bibitem{ext} L. Lami, S. Khatri, G. Adesso y M. M. Wilde. \emph{Extendibility of bosonic Gaussian states}. \href{https://arxiv.org/abs/1904.02692}{arXiv:1904.02692}.
+\bibitem{sq} M. Christandl y A. Winter. \emph{``Squashed Entanglement'' -- An Additive Entanglement Measure}. \href{https://arxiv.org/abs/quant-ph/0308088}{arXiv:quant-ph/0308088}.
+\bibitem{infsq} M. E. Shirokov. \emph{Squashed entanglement in infinite dimensions}. \href{https://arxiv.org/abs/1507.08964}{arXiv:1507.08964}.
+\bibitem{rea} M. A. Ponce Martínez. \emph{Reagrupación de pares de Bell cerca del umbral gaussiano}. Expediente privado, 29 de noviembre de 2026.
+\bibitem{dec} M. A. Ponce Martínez. \emph{Destilación anunciada y mediciones colectivas cerca del umbral gaussiano}. Expediente privado, 29 de noviembre de 2026.
+\end{thebibliography}
+\end{document}

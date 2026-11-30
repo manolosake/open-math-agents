@@ -1,0 +1,191 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.82in,bottom=.84in,left=.93in,right=.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor}
+\definecolor{inkblue}{HTML}{164B64}
+\usepackage[colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue]{hyperref}
+\hypersetup{pdftitle={Destilación de pares de Bell con ruido gaussiano aditivo cerca del umbral},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\itshape Destilación con ruido gaussiano aditivo}
+\rhead{\small Manuel Alejandro Ponce Martínez}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.9em}
+\newcommand{\head}[1]{\section*{\color{inkblue}#1}}
+\newcommand{\pagehead}[1]{\clearpage\head{#1}}
+\newcommand{\Q}{Q_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\Ph}{\Phi^+}
+\newcommand{\pstate}{\rho}
+\newcommand{\finprueba}{\hfill$\square$}
+\begin{document}
+\thispagestyle{plain}
+{\small\color{inkblue} INFORMACIÓN CUÁNTICA \enspace / \enspace NOTA DE INVESTIGACIÓN}\\[6pt]
+{\LARGE\bfseries Destilación de pares de Bell con ruido gaussiano aditivo cerca del umbral}\\[5pt]
+{\large Manuel Alejandro Ponce Martínez}\\[2pt]
+{\small Investigador independiente \hfill 29 de noviembre de 2026}
+
+\textbf{Resumen.} Se construye un protocolo de destilación que alterna comprobaciones sobre dos y cuatro pares de qubits. En los bloques de cuatro, la primera paridad determina cuáles se miden después. Once distribuciones de error permiten repetir el procedimiento. Las probabilidades de las 36 ramas conservadas dan una cota inferior uniforme de orden $\delta^{19/5}$ para la capacidad cuántica bidireccional cerca del umbral que rompe el entrelazamiento. Para este protocolo concreto se obtiene además una cota superior de orden $\delta^{379/100}$. El orden cuadrático de la capacidad con operaciones locales y comunicación clásica en ambos sentidos sigue pendiente.
+
+\head{1. Enunciado y preparación del primer par}
+El canal $\Z_\xi$ aplica un desplazamiento óptico complejo $D(\alpha)$ elegido con densidad $(\pi\xi)^{-1}\exp(-|\alpha|^2/\xi)$. La media de los fotones añadidos al vacío es $\xi=1-\delta$. En $\delta=0$ el canal rompe el entrelazamiento. $\Q$ cuenta pares de Bell arbitrariamente fieles por uso en el límite de muchas transmisiones, con comunicación clásica bidireccional ilimitada, sólo operaciones cuánticas locales, sin entrelazamiento inicial y sin restricción de energía. Primero se fija $\delta>0$ y se toma el límite del número de usos.
+
+\textbf{Teorema.} Existen $c>0$ y $\delta_0>0$ tales que
+\begin{equation}
+                    \Q(\Z_{1-\delta})\ge c\,\delta^{19/5}
+                    \qquad (0<\delta<\delta_0).                    \label{eq:main}
+\end{equation}
+La cota superior de Pirandola, Laurenza, Ottaviani y Banchi \cite{plob} da
+$\Q(\Z_{1-\delta})\le[-\delta-\ln(1-\delta)]/\ln 2
+=\delta^2/(2\ln 2)+O(\delta^3)$. La pregunta es si también existe una cota \emph{inferior} $c'\delta^2$ con $c'>0$ independiente de $\delta$.
+
+Alicia prepara $(|0\rangle|10\rangle+|1\rangle|01\rangle)/\sqrt2$ y envía los dos modos por usos independientes. Bob aplica a cada uno pérdida pura de transmisividad $\eta=1/2$ y conserva el sector de un fotón total sin medir qué modo lo contiene. El canal resultante es un atenuador con $s=\eta(1-\delta)$ fotones añadidos sobre vacío. Equivale a pérdida pura de transmisividad $\eta/G$ seguida de amplificación ideal $G=1+s$. El peso del fotón transmitido sin adición es $A=\eta/G^4$. El peso de pérdida y reposición de un fotón es $B=2s(G-\eta)/G^4$. En la primera rama queda $\Ph$ y en la segunda, la mezcla $I_4/4$. Esto da, por intento de dos usos,
+\[
+ P_{\rm opt}=A+B\longrightarrow 8/27,\qquad
+ x_{\rm opt}=2F-1=\frac{\delta(3-\delta)}{2(3-3\delta+\delta^2)}
+ \sim\frac{\delta}{2}.
+\]
+Aquí $F$ es la probabilidad de la etiqueta de Bell $\Ph$. Los tres errores son equiprobables. Por cada uso del canal se obtienen asintóticamente $P_{\rm opt}/2$ pares de este tipo. La proyección óptica y la destilación por recurrencia tienen antecedentes en \cite{mele,barber}.
+
+\pagehead{2. Qué miden Alicia y Bob}
+Identificamos los cuatro estados de Bell con el Pauli $I,X,Z,Y$ aplicado por Bob a su mitad de $\Ph$. Para un vector de proporciones $z=(z_1,z_2,z_3)$ de suma uno, escribimos $\pstate_z(x)$ para la mezcla de Bell de probabilidades
+\[
+     \left(\frac{1+x}{2},\,\frac{1-x}{2}z_1,\,
+     \frac{1-x}{2}z_2,\,\frac{1-x}{2}z_3\right).
+\]
+Una letra en cada posición de la palabra $e$ indica el error de un par distinto. Para comprobar un Pauli $S$, Alicia mide localmente $\bar S$ y Bob mide $S$. Comparan sus signos por el canal clásico. El bit obtenido es $[e,S]$, la paridad de las posiciones en que las letras de $e$ y $S$ son distintas y ambas son diferentes de $I$.
+
+\textbf{Paso sobre dos pares ($B$).} Se comprueba $XX$ y se conserva el síndrome cero. Los Pauli lógicos del par de salida son $X_L=IX$, $Z_L=ZZ$. Para probabilidades de entrada $(a,b,c,d)$ los pesos aceptados son $(a^2+b^2,2ab,c^2+d^2,2cd)$.
+
+\textbf{Paso sobre cuatro pares ($Q$).} La primera comprobación es $XXXX$. Si el primer bit es cero, la segunda es $ZZII$. Si vale uno, la segunda es $IXXI$. Los dos primeros bits determinan el resto del bloque.
+\begin{center}
+\begin{tabular}{c c c c}
+\toprule
+Primeros bits & Tercera comprobación & $X_L$ & $Z_L$\\
+\midrule
+$00$ & $IIZZ$ & $IIXX$ & $ZIIZ$\\
+$01$ & $IIXX$ & $IIIX$ & $IIZZ$\\
+$10$ & $IIIX$ & $IIXI$ & $IZZI$\\
+$11$ & $IIXI$ & $IIIX$ & $ZIIZ$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Se conserva la hoja $H=\{000\}$ y cada hoja de $L=\{010,100,101,110,111\}$. Se descartan $001$ y $011$. Para el paso $B$ se llama $L$ a la única hoja aceptada. Cada bloque entrega a lo sumo un par.
+
+En cada trayectoria las $n-1$ comprobaciones son independientes y conmutan. Los operadores lógicos conmutan con ellas y anticonmutan entre sí. Una decodificación local de Clifford lleva los observables medidos a $Z$ en $n-1$ qubits y los dos lógicos a $X,Z$ en el qubit restante. Esto se obtiene extendiendo las comprobaciones y el par lógico a una base simpléctica. Los signos locales conocidos se corrigen. Por tanto, dado el síndrome, la etiqueta lógica es $[e,Z_L]+2[e,X_L]$ en el orden $I,X,Z,Y$. Las mediciones pueden hacerse sucesivamente, porque el observable siguiente conmuta con los ya medidos en esa trayectoria.
+
+\textbf{Ejemplo.} Para el primer tipo de la tabla de la sección~4, en $x=0$ la probabilidad de $H$ es $0.155609\ldots$ y la probabilidad total de $L$ es $0.599302\ldots$. El resto, $0.245089\ldots$, se descarta. Antes del reajuste de la sección~3, un exceso inicial pequeño $x$ pasa a $1.84002\ldots\,x+O(x^2)$ en $H$ y a $1.41431\ldots\,x+O(x^2)$ en cada hoja de $L$. En la tasa, cada una de estas probabilidades lleva un divisor cuatro por los pares consumidos.
+
+\pagehead{3. Cómo volver exactamente a una de las once familias}
+En una hoja aceptada se hace una corrección de Pauli que lleva la etiqueta más probable a $I$. Se pueden permutar libremente los tres errores con operaciones coordinadas de Clifford que dejan fijo el estado de Bell objetivo. Escribamos $t=2F-1$ para el exceso de la salida y $w$ para las proporciones ordenadas de sus tres errores. Sean $z$ las proporciones ordenadas del tipo al que se quiere volver y $0<\lambda<1$.
+
+\textbf{Lema.} Si en $t=0$ se cumplen las dos desigualdades estrictas
+\begin{equation}
+       \lambda\sum_{i=1}^k w_i(0)<\sum_{i=1}^k z_i
+                 \qquad(k=1,2),                                    \label{eq:slack}
+\end{equation}
+y las proporciones dependen continuamente del parámetro de entrada, se puede preparar exactamente $\pstate_z(\lambda t)$ en esa hoja para todo exceso de entrada positivo suficientemente pequeño con $t\ge0$.
+
+\textit{Demostración.} Con probabilidad $\lambda$ se conserva el par y se aplica una permutación al azar. Con probabilidad $1-\lambda$ se sustituye por una mezcla de Bell con exceso cero y proporciones $r$. Todas las mezclas $\pstate_r(0)$ se preparan localmente. Cada vértice $r=e_i$ es la mezcla por mitades de $\Ph$ con una de sus tres imágenes de Pauli y se prepara correlacionando resultados en la correspondiente base de Pauli. Se mezclan estos tres procedimientos y se olvida la bandera.
+
+Para obtener el tipo deseado hay que elegir $\widetilde w$ en la envolvente convexa de las permutaciones de $w$ de manera que
+\[
+        z=\theta\widetilde w+(1-\theta)r,\qquad
+        \theta=\frac{\lambda(1-t)}{1-\lambda t}.
+\]
+Tal elección existe si, y sólo si, las sumas de las $k$ coordenadas más pequeñas de $z$ superan o igualan las de $\theta w$ para $k=1,2,3$. En efecto, el conjunto $\theta\,\mathrm{conv}\{\pi w\}+\mathbb R^3_+$ es cerrado y convexo. Los únicos funcionales con ínfimo finito en él tienen coeficientes no negativos. Para tales coeficientes $a$ en orden decreciente, el mínimo sobre las permutaciones de $w$ es $a\cdot w^\uparrow$. Para cualquier orden de $a$, el mínimo análogo sobre las permutaciones de $z$ es $a^\downarrow\cdot z^\uparrow$. Al escribir el producto escalar como suma de sumas parciales con coeficientes $a_k^\downarrow-a_{k+1}^\downarrow\ge0$ (y $a_4^\downarrow=0$), la caracterización se sigue del teorema de separación. El residuo no negativo suma $1-\theta$ y, al normalizarlo, da $r$.
+
+El caso $k=3$ vale porque $\theta\le1$. Para $k=1,2$, la continuidad y la holgura estricta en \eqref{eq:slack} garantizan las desigualdades cerca del umbral. El procedimiento es una operación local con azar compartido. \finprueba
+
+\textbf{Inicialización.} El par óptico tiene $w=(1/3,1/3,1/3)$. Para $z=(2490,2820,4690)/10000$ y $\lambda=1/2$, las dos desigualdades son estrictas ya que $1/6<0.2490$ y $1/3<0.5310$. El protocolo comienza por tanto en el tipo $1$, con $x_{\rm in}=x_{\rm opt}/2\sim\delta/4$.
+
+\pagehead{4. El certificado finito}
+Cada fila especifica $10^4z_i$, un peso positivo $v_i$, el paso y los destinos. La pareja $(j,l)$ indica el siguiente tipo $j$ y la fracción $\lambda=l/10^5$ que se aplica en esa hoja. Las hojas $L$ pueden tratarse por separado durante todo el procedimiento.
+\begin{center}
+\begin{tabular}{r rrr r c rr rr}
+\toprule
+& \multicolumn{3}{c}{$10^4z_i$} & & & \multicolumn{2}{c}{$L$} & \multicolumn{2}{c}{$H$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+$i$ & $X$ & $Z$ & $Y$ & $v_i$ & Paso & $j$ & $l$ & $j$ & $l$\\
+\midrule
+1  &2490&2820&4690&100000&$Q$&1&99968&2&99981\\
+2  &2116&2993&4891&112467&$B$&3&99987&\multicolumn{2}{c}{--}\\
+3  &2802&3147&4051& 90363&$Q$&4&99994&5&99997\\
+4  &2364&2440&5196&105140&$B$&6&99979&\multicolumn{2}{c}{--}\\
+5  &2256&3534&4210&103665&$B$&7&99998&\multicolumn{2}{c}{--}\\
+6  &2401&3121&4478& 98283&$B$&9&99998&\multicolumn{2}{c}{--}\\
+7  &2832&2875&4293& 90592&$Q$&4&99998&10&99986\\
+8  &2177&3314&4509&106733&$B$&11&99986&\multicolumn{2}{c}{--}\\
+9  &2643&2817&4540& 93954&$Q$&1&99998&8&99919\\
+10 &2251&3138&4611&103719&$B$&3&99998&\multicolumn{2}{c}{--}\\
+11 &2853&2990&4157& 88950&$Q$&4&99998&5&99514\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Para reproducir el cálculo, en la fila $i$ se enumeran las $4^n$ palabras de longitud $n$, con $n=2$ o $4$. Sean $p_I=1/2$ y $(p_X,p_Z,p_Y)=z_i/2$ en el umbral. En cada hoja $b$ y etiqueta lógica $a$ se suman la masa y su derivada
+\[
+ q_a=\sum_{e\mapsto(b,a)}\prod_s p_{e_s},\qquad
+ d_a=\sum_{e\mapsto(b,a)}(2\# I(e)-n)\prod_s p_{e_s}.
+\]
+La fórmula de la derivada se obtiene diferenciando los factores $1+x$ en las identidades y $1-x$ en los errores. Sea $P_b=\sum_a q_a$ y $m=\arg\max q_a$. En cada hoja conservada el máximo es único, $P_b>0$ y $2q_m=P_b$. El exceso condicional antes del reajuste tiene derivada $g_b=(2d_m-\sum_a d_a)/P_b$. Para \eqref{eq:slack}, $w(0)$ es la lista ordenada de los tres valores $2q_a/P_b$ con $a\ne m$.
+
+Defina el balance de la fila con exponente $\alpha$ por
+\[
+         R_i(\alpha)=\sum_{b\ {\rm conservada}}
+             \frac{P_b\,v_{j(b)}}{n\,v_i}\,(\lambda_b g_b)^\alpha .
+\]
+Los cálculos enteros dan, para las 11 filas y todas sus hojas conservadas,
+\begin{equation}
+    1.002<R_i(19/5)<401/400,\qquad \lambda_b g_b>1.3.              \label{eq:certificate}
+\end{equation}
+La menor holgura de \eqref{eq:slack} supera $5.19\cdot10^{-6}$. Para encerrar $a^{19/5}$ entre $m/M$ y $(m+1)/M$, basta comparar sus quintas potencias con $a^{19}$. El certificado de Lean usa $M=10^6$ y el de Python, $M=10^9$. Las desigualdades de \eqref{eq:certificate} tienen margen con ambos denominadores.
+
+\pagehead{5. Del certificado a una tasa por uso}
+En la hoja $b$ de la fila $i$, sean $P_b(x)$ su probabilidad y $f_b(x)=\lambda_b t_b(x)$ el exceso tras el reajuste. Las masas son polinomios en $x$ y las probabilidades condicionadas son cocientes con denominador positivo en cero. La etiqueta más probable sigue siendo la misma cerca de cero. Así, $P_b(x)\to P_b$, $f_b(0)=0$ y $f_b(x)/x\to\lambda_b g_b$.
+
+Póngase $\beta=19/5$ y $\gamma=379/100$. De \eqref{eq:certificate} y $(401/400)^{100}<1.3$ se deduce $R_i(\gamma)<1$ para cada fila, pues cada potencia disminuye en un factor mayor que $401/400$ al bajar el exponente en $1/100$. Por finitud, continuidad y el lema de reajuste, podemos fijar $x_*>0$ y $\epsilon>0$ comunes de modo que para $0<x<x_*$ todas las ramas se realicen exactamente, $f_b(x)\ge(1+\epsilon)x$, y
+\begin{align}
+ \sum_b \frac{P_b(x)}{n}\,v_{j(b)} f_b(x)^\beta
+       &\ge v_i x^\beta, &
+ \sum_b \frac{P_b(x)}{n}\,v_{j(b)} f_b(x)^{\gamma}
+       &\le v_i x^{\gamma}.                                      \label{eq:two}
+\end{align}
+
+Al llegar a $x\ge x_*$, se permutan al azar los errores y se mezcla con la distribución isotrópica en $x=0$ hasta obtener exactamente $x_*$. Desde la fidelidad fija $F_*=(1+x_*)/2>1/2$, un número finito y fijo de recurrencias isotrópicas lleva a $F\ge0.9$. En efecto, con $b=(1-F)/3$ la transformación $F\mapsto(F^2+b^2)/((F+b)^2+4b^2)$ aumenta estrictamente desde $1/2<F<1$ y converge a uno. Para $F\ge0.9$ el protocolo de \emph{hashing} da una tasa $1-H(p)>0$, donde $H$ es la entropía de Shannon en bits de sus cuatro etiquetas. Se obtiene un rendimiento terminal $Y_*>0$ independiente de $\delta$ \cite{bennett,hash}.
+
+Fijado $x>0$, cualquier rama alcanza el umbral o se descarta en a lo sumo $\max\{0,\lceil\log(x_*/x)/\log(1+\epsilon)\rceil\}$ pasos. Se agrupan copias independientes del mismo historial en bloques de $n$. Por la ley de los grandes números, el número de salidas de cada hoja por copia de entrada converge a $P_b(x)/n$. El árbol tiene profundidad finita para ese $x$, así que los redondeos y fluctuaciones se absorben al tomar el límite del número de entradas. Se pueden destilar por separado todos los historiales.
+
+En una hoja terminal el rendimiento está entre $k v_i x^\beta$ y $K v_i x^{\gamma}$ si se toma $k=Y_*/\max_i v_i$ y $K=1/(x_*^{\gamma}\min_i v_i)$. La segunda cota usa que queda a lo sumo un par por salida. Induciendo desde las hojas con las dos desigualdades de \eqref{eq:two}, el rendimiento del procedimiento comenzado en $(i,x)$ queda entre esos mismos dos límites. Multiplicar por $P_{\rm opt}/2$ y sustituir $x=x_{\rm in}\sim\delta/4$ en el tipo $1$ prueba \eqref{eq:main}. Además, para \emph{este} protocolo el rendimiento es $O(\delta^{379/100})$ y, por tanto, $o(\delta^2)$. La cota superior de este argumento usa que se descartan físicamente las dos hojas indicadas y que se cuentan únicamente los pares terminales. \finprueba
+
+\pagehead{6. Consecuencia para canales térmicos y antecedentes}
+Sea $\mathcal P_h$ la pérdida pura de transmisividad $0<h<1$ y $\mathcal A^0_g$ la amplificación ideal de ganancia $g>1$. Denotemos por $\mathcal L_h(\delta)$ el atenuador térmico que añade $h(1-\delta)$ fotones sobre vacío y por $\mathcal A_g(\delta)$ el amplificador térmico que añade $g-\delta$. Las identidades de simulación local son
+\[
+  \Z_{1-h\delta}=\mathcal L_h(\delta)\circ\mathcal A^0_{1/h},
+  \qquad
+  \Z_{1-\delta/g}=\mathcal P_{1/g}\circ\mathcal A_g(\delta).
+\]
+Se obtienen componiendo las ganancias y los ruidos gaussianos. En cada caso se usa un solo canal no local. Por \eqref{eq:main}, la misma potencia $19/5$ es alcanzable para cada $h$ o $g$ fijo, con una constante que puede depender del parámetro.
+
+La positividad de $\Q$ a cada distancia fija del umbral ya estaba establecida \cite{mele}. Las comprobaciones de paridad, su adaptación al estado y la búsqueda de buenos circuitos también tienen antecedentes \cite{bennett,hash,greedy,barber}. El aporte de esta nota dentro del proyecto es una construcción LOCC con un certificado uniforme de exponente $3.8$, frente al $3.8263778226\ldots$ de nuestra recurrencia anterior. Para comparar con todos los protocolos publicados haría falta establecer sus exponentes críticos en la misma normalización. La prioridad de esta cota queda por determinar.
+
+\textbf{Reproducción.} Desde la carpeta del suplemento se ejecutan
+\begin{center}
+\begin{tabular}{l}
+\texttt{python3 verificar-cuatro.py}\\
+\texttt{lean -DwarningAsError=true ProtocoloCuatro.lean}
+\end{tabular}
+\end{center}
+Python 3.8 o posterior sólo usa la biblioteca estándar. Lean 4.20.0 comprueba en su núcleo las mediciones y operadores lógicos, las desigualdades de las once filas y la comparación de potencias. La realización por operaciones locales y el paso al límite de muchas transmisiones se justifican en las secciones~2, 3 y 5.
+
+\begingroup\small
+\renewcommand{\refname}{Referencias}
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi. \emph{Fundamental limits of repeaterless quantum communications}. Nat. Commun. 8, 15043 (2017). \href{https://doi.org/10.1038/ncomms15043}{DOI}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti. \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. Nat. Photonics 19 (2025). \href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\bibitem{barber} M. Barber y S. Pirandola. \emph{Improved lower bound for the two-way-assisted quantum capacity of the bosonic thermal-loss channel} (2026). \href{https://arxiv.org/abs/2609.27792}{arXiv:2609.27792}.
+\bibitem{bennett} C. H. Bennett y colaboradores. \emph{Purification of noisy entanglement and faithful teleportation via noisy channels}. Phys. Rev. Lett. 76, 722 (1996). \href{https://arxiv.org/abs/quant-ph/9511027}{Prepublicación}.
+\bibitem{hash} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters. \emph{Mixed-state entanglement and quantum error correction}. Phys. Rev. A 54, 3824 (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{Prepublicación}.
+\bibitem{greedy} D. Abdelhadi, T. Jochym-O'Connor, V. Siddhu y J. Smolin. \emph{Adaptive channel reshaping for improved entanglement distillation}. \href{https://arxiv.org/abs/2410.22295}{arXiv:2410.22295}.
+\end{thebibliography}\endgroup
+\end{document}

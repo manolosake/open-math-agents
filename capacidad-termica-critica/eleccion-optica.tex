@@ -1,0 +1,119 @@
+\pag{10. Un uso óptico con dos paquetes de posición}
+Ahora construimos una entrada directamente en el canal óptico, con $[Q,P]=i$ y varianza de vacío $1/2$. Los desplazamientos independientes de posición y momento tienen cada uno varianza $t=1-\delta$. Sea $z>0$ la distancia entre las dos posiciones. Alicia prepara
+\[
+ \frac{|0\rangle_A|\varphi\rangle+|1\rangle_A|\varphi(\cdot-z)\rangle}
+ {\sqrt2},
+\]
+con $\varphi$ suave normalizada de soporte compacto de diámetro menor que $z$. Sus traslaciones son ortogonales y tienen energía finita. Envía el segundo registro. Bob puede medir la posición módulo $z$ y conservar coherentemente el cociente entero. La isometría es $\psi\mapsto(s\mapsto(\psi(s+jz))_{j\in\mathbb Z})$, $-z/2\le s<z/2$. Se mide únicamente $s$.
+
+Sea $g_t$ la densidad normal de varianza $t$, $f_t=g_t*|\varphi|^2$ y $c_z=e^{-tz^2/2}$. Con densidad respecto de $ds$, la salida condicionada es la suma, sobre $j\in\mathbb Z$, de bloques de dos dimensiones. En la base $|0,j\rangle,|1,j+1\rangle$ el bloque es
+\[
+                 \frac{f_t(s+jz)}2
+                    \begin{pmatrix}1&c_z\\ c_z&1\end{pmatrix}.       \tag{8}
+\]
+Para demostrarlo, fijemos el desplazamiento de posición $u$. Las amplitudes en cada componente contienen $\varphi(s+jz-u)$. Dos índices diferentes tienen soportes disjuntos en $u$. La coherencia entre las dos ramas con el mismo argumento adquiere la fase del desplazamiento de momento por la distancia $z$. Promediarla da $c_z$, y promediar en $u$ da $f_t$. La suma de las trazas, integrada en $s$, es uno. Las etiquetas $j$ distinguen subespacios ortogonales del \emph{sistema conjunto}. Bob tiene disponible su registro entero, sin haber conocido ese $j$ oculto.
+
+Hay un comparador separable exacto: mantengamos varianza $t$ en posición y pongamos $1/t$ en momento. Este canal se obtiene conjugando el de umbral, realizable mediante medición y preparación, por compresiones gaussianas inversas. En (8) sólo cambia $c_z$ a $l_z=e^{-z^2/(2t)}$. Los bloques de ambos estados tienen la misma traza y conmutan. Por ello, con $D_{\rm B}$ la divergencia binaria en bits, el coste en entropía relativa de este comparador por uso es exactamente
+\[
+       D_{\rm B}\!\left(\frac{1+c_z}{2}\,\middle\|\,\frac{1+l_z}{2}\right)
+       \le \frac{(c_z-l_z)^2}{(1-l_z^2)\ln2}.                        \tag{9}
+\]
+La cota sigue de la divergencia $\chi^2$. Vale después de medir $s$, incluso con el registro entero conservado y con destilación colectiva posterior. A $t$ cercano a uno, $|c_z-l_z|\le C\delta z^2e^{-c' z^2}$. Así (9) es $o(\delta^2)$ tanto para $z\to0$ como para $z\to\infty$. Para $z\to0$ se usa además $1-l_z^2\asymp z^2$. La comparación funciona con cualquier anchura permitida del paquete.
+
+\pag{11. Elegir el doblete y utilizar todos los mensajes}
+Bob agrupa su registro entero de dos en dos: $(2k,2k+1)$, $k\in\mathbb Z$. El resultado puede escribirse como una posición real
+\[
+ D_z=\bigcup_{k\in\mathbb Z}[(2k-1/2)z,(2k+1/2)z),\qquad y=s+2kz.
+\]
+Conserva el qubit del doblete y comunica $y$ a Alicia. Cada posición pertenece a exactamente una pareja porque $D_z$ y $D_z+z$ particionan la recta salvo extremos. Las masas diagonales en el orden $00,01,10,11$ son $\frac12(f_t(y),f_t(y+z),f_t(y-z),f_t(y))$, y la única coherencia es $c_z f_t(y)/2$ entre $00$ y $11$.
+
+Primero describamos el límite de paquetes estrechos, en que $f_t=g_t$. Sea $k_y=\exp(-|y|z/t)$. Para $y\ge0$, las probabilidades de paso del filtro diagonal de Alicia en $0,1$ son $1,k_y$ y las de Bob son $k_y,1$. Para $y<0$ se intercambian los papeles de los dos niveles. Las amplitudes de los filtros son las raíces cuadradas de estas probabilidades. Como $g_t(y\pm z)=g_t(y)l_z e^{\mp yz/t}$, al pasar ambos filtros las dos diagonales principales son $g_t(y)k_y/2$, las dos cruzadas son $g_t(y)k_y l_z/2$ y la coherencia es $g_t(y)k_y c_z/2$. Todos los $y$ aprobados producen el mismo estado en los marcos conocidos.
+
+\textbf{Teorema 6.} En un uso por intento se obtiene, en el límite físico de paquetes estrechos, un par de qubits con probabilidad y exceso
+\[
+ P_z(t)=(1+l_z)\int_{D_z}g_t(y)e^{-|y|z/t}\,dy,\qquad
+ x_z(t)=\frac{c_z-l_z}{1+l_z}.                                      \tag{10}
+\]
+Sus cuatro masas de Bell son $(1+c_z,1-c_z,l_z,l_z)/[2(1+l_z)]$. Se puede isotropizar sin cambiar $x_z$. En particular, para todo $0<t<1$,
+\[
+              Q_2(\mathcal Z_t)\ \ge\
+                 P_z(t)\,D_{\leftrightarrow}\big(\rho_{x_z(t)}\big),   \tag{11}
+\]
+donde $\rho_x$ es el qubit isotrópico de la sección 1.
+
+\textit{Justificación del límite.} Si los soportes de las funciones normalizadas se contraen al origen, $\|g_t*|\varphi|^2-g_t\|_1\to0$ por continuidad de las traslaciones en $L^1$. La salida completa (8), incluidas las banderas, converge en norma de traza al modelo indicado, como se ve sumando los bloques. Los filtros son contracciones. Para todo bloque finito y $t$ fijo se puede escoger un paquete de energía finita para aproximar su rendimiento arbitrariamente bien. Se reúne un lote de éxitos por repetición independiente. Un bloque de destilación que ya da pares de gran fidelidad se repite y se remata con \emph{hashing} para absorber el error arbitrariamente pequeño de la preparación. Tomar códigos finitos que aproximen la tasa en la derecha de (11) da la desigualdad. Esto respeta el orden de límites de la capacidad. \fin
+
+\pag{12. La constante transferida a la tasa óptica}
+Sea $\Phi_{\rm N}$ la distribución normal estándar y $\overline\Phi_{\rm N}=1-\Phi_{\rm N}$. Con $u=z/\sqrt t$, completar el cuadrado en la integral de (10) da
+\[
+ P_z(t)=2(1+e^{u^2/2})\left[
+ \overline\Phi_{\rm N}(u)-\overline\Phi_{\rm N}(3u/2)
+ +\sum_{k\ge1}\left(\overline\Phi_{\rm N}((2k+1/2)u)
+                    -\overline\Phi_{\rm N}((2k+3/2)u)\right)\right].
+\]
+Al escribir $t=1-\delta$, la pendiente de (10) en la frontera es
+\[
+                x_z(1-\delta)=\kappa_z\delta+O_z(\delta^2),
+                \qquad \kappa_z=\frac{z^2}{1+e^{z^2/2}}.
+\]
+Por (11), para $\gamma>0$ se transfiere la cota
+\[
+ \liminf_{\delta\downarrow0}\frac{Q_2(\mathcal Z_{1-\delta})}{\delta^\gamma}
+ \ \ge\ P_z(1)\kappa_z^\gamma\,
+       \liminf_{x\downarrow0}\frac{D_{\leftrightarrow}(\rho_x)}{x^\gamma}.
+                                                                    \tag{12}
+\]
+A distancia $z=3/2$, $P_z(1)=0.44613964\ldots$, $\kappa_z=0.55144128\ldots$ y $P_z(1)\kappa_z^2=0.13566548\ldots$. La preparación anterior de dos usos daba un factor cuadrático $1/27$. Por tanto la transferencia al canal, para una misma constante de destilación de qubits, mejora por un factor $3.66296\ldots$. Al exponente $15300551/4194304$, la razón de los factores de preparación es $4.30445\ldots$. El exponente alcanzable por LOCC queda como antes.
+
+\textbf{Una cota explícita cuando se permiten instrumentos separables.} La preparación (10) entra también antes de la destilación SEP del cuaderno de conteo \cite{sep}. Para $P_*=\Phi_{\rm N}(-\sqrt2)(7/2+e^3)/24$ y $F_*=[1+(e^3-1)/(7/2+e^3)]/2$, allí se demostró
+\[
+ \liminf_{x\downarrow0}\frac{D_{\rm SEP}(\rho_x)}{x^2}\ge
+ B_*=\frac{P_*}{9}[1-h_2(F_*)-(1-F_*)\log_2 3].
+\]
+Usar (10) delante de ese instrumento da la cota óptica
+\[
+ \liminf_{\delta\downarrow0}\frac{Q_{\rm SEP}(\mathcal Z_{1-\delta})}{\delta^2}
+       \ \ge\  P_{3/2}(1)\kappa_{3/2}^2 B_* \ >\ 0.000459 .
+\]
+El valor del producto es aproximadamente $0.0004597020$. El verificador encierra la desigualdad estricta usando intervalos racionales. La operación adicional utilizada para destilar los bloques en esta última cota es SEP. La preparación y la transferencia (11) sí son LOCC. La positividad del último límite de (12) para $\gamma=2$ continúa pendiente.
+
+\pag{13. La mejor corrección tras seleccionar dos niveles}
+Hay un problema terminal que admite solución exacta también para un registro lógico de muchos niveles. Considérese una matriz sin normalizar con diagonales $u,h,l,u$ y única coherencia $\alpha$ entre $00$ y $11$, en un marco que hace $\alpha\ge0$. Permutando ambos bits podemos ordenar $h\ge l\ge0$. La positividad exige $\alpha\le u$. En una continuación LOCC ordinaria sobre ese doblete calculemos el máximo del exceso \emph{ponderado} $W=\sum_a p_a[2F_a-1]_+$. La respuesta, con la misma normalización inicial, es
+\[
+ {\cal W}(\alpha,h,l)=
+ \begin{cases}
+ 0,&\alpha^2\le hl,\\
+ \alpha^2/h-l,&\sqrt{hl}<\alpha\le h,\\
+ 2\alpha-h-l,&\alpha>h .
+ \end{cases}                                                       \tag{13}
+\]
+Esta es una evaluación del problema de fidelidad óptima de un par de qubits estudiado por Verstraete y Verschelde \cite{vv}.
+
+\textit{Cota y realización.} Corríjase la orientación en cada éxito y prepárese $|00\rangle$ en los demás resultados. Así la suma es el exceso de un mapa que preserva la traza. Para una cota superior permitamos incluso mapas que preservan completamente PPT. Sea $\Lambda$ el mapa, $\Gamma$ la transposición parcial y $P_-$ el singlete. Con $X=(\Gamma\Lambda\Gamma)^\dagger(P_-)$ tenemos $X\ge0$ y $X^\Gamma=I/2-\Lambda^\dagger(\Phi_2)\le I/2$. Puesto que $2\Phi_2-I=-2P_-^\Gamma$, el objetivo es $-2\operatorname{Tr}\rho^\Gamma X$. Descartar los términos diagonales no positivos con peso $u$ y usar $|X_{01,10}|\le\sqrt{X_{01,01}X_{10,10}}$ da
+\[
+ W\le \max_{0\le a,b\le1}\{2\alpha\sqrt{ab}-ha-lb\}.
+\]
+Por homogeneidad, con valor positivo al menos una coordenada vale uno. Cuando $h\ge l$ puede tomarse $b=1$, permutando $a,b$ si hiciera falta. Entonces $\sqrt a=\min(1,\alpha/h)$ para $h>0$, y el máximo con cero da (13). Para cualquier $a,b$, unos filtros diagonales con probabilidades locales $(\sqrt a,\sqrt b)$ y $(\sqrt b,\sqrt a)$ realizan esos dos pesos cruzados y la coherencia $\alpha\sqrt{ab}$. Añadir fallo de exceso cero completa la prueba, incluido $h=0$. \fin
+
+En la fuente óptica discreta de dimensión prima $d>2$ del expediente \cite{ret}, los errores físicos de desplazamiento y fase son independientes. Tras cualquier historia CSS que retenga un qudit pueden calcularse sus dos leyes lógicas independientes $U,V$ sumando las masas en clases afines, igual que en (1), ahora sobre $\mathbb F_d$. Escojamos una traslación de corrección $j_0$ y dos niveles separados por $b\ne0$. Para una sola pareja coincidente, los parámetros de (13) son $u=U(j_0)/d$, $\alpha=u|\sum_k V(k)e^{2\pi i bk/d}|$ y pesos cruzados $U(j_0\pm b)/d$. En efecto, un mismo error de traslación conserva los dos niveles simultáneamente sólo para la traslación corregida a cero; los vecinos dan una coincidencia cada uno. En dimensión impar se pueden usar $(d-1)/2$ parejas disjuntas de igual separación, sumando sus pesos. Una rama y sus correcciones pueden elegirse a la vista de los síndromes. Sigue por estimar el rendimiento de estas elecciones en bloques crecientes.
+
+\input{soporte-optico}
+\input{subespacios-opticos}
+\pag{17. Verificación y referencias}
+Los scripts calculan el ejemplo binario con probabilidades racionales, confrontan los lemas de rango con la enumeración, comprueban la normalización de (8) y el filtro (10), evalúan con control de error la nueva constante y contrastan las desigualdades de Gram para configuraciones binarias. En el archivo Lean se formalizan identidades algebraicas de la optimización y de la comparación de los sesgos. Las pruebas de realizabilidad óptica y de las afirmaciones asintóticas están en el texto.
+
+\textbf{Problema para el próximo bloque.} En (8) Bob todavía puede conservar el registro entero, con un síndrome continuo y coherencia entre vecinos. A $z=3/2$ el presupuesto de información relativo al canal separable es de orden $\delta^2$ y el filtro ya captura una parte en pares crudos. Por (14), elegir en Alicia dos configuraciones del bloque después del mensaje de Bob sigue dando una ventaja que tiende a cero, aunque él conserve todo. Una ruta abierta es un filtro colectivo de rango de salida dos cuyas dos filas mezclen muchas configuraciones en un espacio afín de dimensión comparable al bloque. Habría que obtener ventaja media separada de cero con $O(\delta^{-2})$ transmisiones en cada margen pequeño. Una alternativa es conservar una cantidad de pares proporcional al tamaño de bloques mayores y certificar su rendimiento. El teorema 5 controla una clase de agrupaciones en la reducción binaria de errores independientes.
+
+\begingroup\small
+\renewcommand{\refname}{Fuentes}
+\begin{thebibliography}{10}\setlength{\itemsep}{2pt}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi. \emph{Fundamental limits of repeaterless quantum communications}. Nat. Commun. (2017). \href{https://arxiv.org/abs/1510.08863}{arXiv:1510.08863}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti. \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. Nat. Photon. (2025). \href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\bibitem{barber} M. Barber y S. Pirandola. \emph{PPT-assisted capacities of bosonic Gaussian channels}. Preprint (2026), teorema 3. \href{https://arxiv.org/abs/2610.26783}{arXiv:2610.26783}.
+\bibitem{bdsw} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters. \emph{Mixed-state entanglement and quantum error correction}. Phys. Rev. A (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{arXiv:quant-ph/9604024}.
+\bibitem{vv} F. Verstraete y H. Verschelde. \emph{Optimal teleportation with a mixed state of two qubits}. Phys. Rev. Lett. (2003). \href{https://arxiv.org/abs/quant-ph/0303007}{arXiv:quant-ph/0303007}.
+\bibitem{flujo} \emph{Flujos de pares y señal óptica cerca del umbral}. Cuaderno privado, secciones 2 a 4. Archivo \texttt{flujos-y-senal-optica.pdf}.
+\bibitem{ret} \emph{Dilución y retículas}. Cuaderno privado, teorema 3. Archivo \texttt{dilucion-y-reticulas.pdf}.
+\bibitem{sep} \emph{Instrumento separable y conteo de discrepancias}. Cuaderno privado, secciones 1 a 4. Archivo \texttt{instrumento-separable-y-conteo.pdf}.
+\end{thebibliography}
+\endgroup

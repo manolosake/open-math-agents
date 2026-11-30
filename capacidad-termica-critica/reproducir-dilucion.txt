@@ -1,0 +1,51 @@
+Dilución exacta de pares y códigos de retícula en el canal gaussiano
+Manuel Alejandro Ponce Martínez · Cuaderno privado · 29 de noviembre de 2026
+
+El manuscrito principal contiene las pruebas y una figura de integración
+numérica. La conjetura LOCC cuadrática general sigue abierta en el cuaderno.
+Las secciones 5 y 6 reducen el canal completo a una distribución de errores
+de Weyl en dimensión finita creciente. Los teoremas 4 a 6 y las cotas de
+memoria manejan clases de códigos o de instrumentos especificadas en el texto.
+
+Desde este directorio, con Python 3.9 o posterior
+
+    python3 verificar-dilucion.py
+
+Se verifican con fracciones 1 572 patrones de Bell para 27 productos, 192
+filtros y 23 787 ramas de memoria y sonda de probabilidad positiva. El último
+cálculo agrupa las 16 etiquetas de Pauli originales directamente por síndrome
+y por la clase lógica definida por el generador.
+
+Con NumPy disponible
+
+    python3 contraste-reticulas.py
+
+Se construyen por separado operadores en el espacio de Hilbert y se comparan
+sumas gaussianas directas y duales, convoluciones de aceptación, la identidad
+de Jacobi y los coeficientes cúbicos. Las integrales son contrastes numéricos.
+El óptimo de forma y la ley asintótica se prueban en el texto.
+
+Con NumPy y ReportLab se reconstruye la figura vectorial
+
+    python3 figura-reticulas.py
+
+La figura ya está incluida para compilar directamente la nota con
+
+    tectonic dilucion-y-reticulas.tex
+
+Se puede revisar la figura a mayor escala abriendo lecturas-de-reticula.pdf.
+
+Con Lean 4.20.0 y la versión de Mathlib del proyecto umbral-fotonico-lean,
+desde el directorio que contiene el lakefile
+
+    lake env lean /ruta/al/expediente/DilucionYReticulas.lean
+
+El archivo verifica diez identidades escalares o desigualdades, entre ellas
+la cancelación de los momentos de dilución, el filtro de extensión, el umbral
+de fidelidad y la contracción de la memoria. No formaliza los teoremas de
+canales, de retículas o de implementabilidad LOCC. El manuscrito identifica
+los teoremas externos empleados y las operaciones autorizadas en cada prueba.
+
+antecedentes/ contiene las cinco notas privadas citadas en el manuscrito.
+INDICE-INVESTIGACION.md conserva los enlaces relativos de la base completa.
+SHA256SUMS identifica los bytes de todos los demás archivos del expediente.

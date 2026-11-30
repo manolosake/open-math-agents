@@ -1,0 +1,187 @@
+<section id="cubit-ruido-capacidad" data-viz-composition lang="es" aria-labelledby="cubit-ruido-titulo">
+  <style>
+    #cubit-ruido-capacidad { display: grid; gap: calc(var(--font-size-base) * 0.65); }
+    #cubit-ruido-capacidad .ruido-lectura { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: calc(var(--font-size-base) * 0.5); }
+  </style>
+  <h2 id="cubit-ruido-titulo">Cuánto permite el ruido cerca del umbral</h2>
+  <div class="viz-controls">
+    <label class="form-label" for="cubit-ruido-selector">
+      <span>Varianza añadida ν &nbsp; <output id="cubit-ruido-valor" class="tabular-nums" for="cubit-ruido-selector">0,90</output></span>
+      <input id="cubit-ruido-selector" class="form-range" type="range" min="0.80" max="1.05" step="0.01" value="0.90" aria-valuetext="0,90">
+    </label>
+  </div>
+  <div class="ruido-lectura" aria-live="polite" aria-atomic="true">
+    <span id="cubit-ruido-tipo">Cota superior</span><strong id="cubit-ruido-tasa" class="tabular-nums">0,007734</strong><span>cúbits por uso</span>
+  </div>
+  <div data-viz-container></div>
+  <script type="application/json" data-viz-chart>
+    {
+      "id":"limite-cubits-gaussiano",
+      "title":"Cota superior de la capacidad cuántica bidireccionalmente asistida",
+      "description":"Cota superior en cúbits por uso de un modo. Coincide con la capacidad desde ν = 1.",
+      "showHeader":false,
+      "height":235,
+      "columns":["Ruido","Cota"],
+      "rows":[
+        [0.8,0.033389086709569665],
+        [0.8025,0.03249443207685128],
+        [0.805,0.031613778686759846],
+        [0.8075,0.030747039709674334],
+        [0.81,0.0298941291211969],
+        [0.8125,0.029054961692227186],
+        [0.815,0.028229452979188916],
+        [0.8175,0.02741751931440633],
+        [0.82,0.02661907779662761],
+        [0.8225,0.025834046281692193],
+        [0.825,0.025062343373340346],
+        [0.8275,0.024303888414160826],
+        [0.83,0.02355860147667616],
+        [0.8325,0.022826403354561164],
+        [0.835,0.02210721555399353],
+        [0.8375,0.02140096028513337],
+        [0.84,0.020707560453730286],
+        [0.8425,0.020026939652854472],
+        [0.845,0.019359022154751073],
+        [0.8475,0.018703732902813883],
+        [0.85,0.018060997503678435],
+        [0.8525,0.017430742219430122],
+        [0.855,0.016812893959927137],
+        [0.8575,0.01620738027523506],
+        [0.86,0.015614129348171897],
+        [0.8625,0.015033069986960834],
+        [0.865,0.014464131617990005],
+        [0.8675,0.013907244278676109],
+        [0.87,0.013362338610431153],
+        [0.8725,0.012829345851729616],
+        [0.875,0.012308197831275472],
+        [0.8775,0.01179882696126598],
+        [0.88,0.011301166230751824],
+        [0.8825,0.010815149199091205],
+        [0.885,0.010340709989496471],
+        [0.8875,0.00987778328267192],
+        [0.89,0.009426304310540954],
+        [0.8925,0.008986208850061446],
+        [0.895,0.008557433217127113],
+        [0.8975,0.008139914260554605],
+        [0.9,0.007733589356153648],
+        [0.9025,0.00733839640087978],
+        [0.905,0.006954273807067811],
+        [0.9075,0.006581160496744895],
+        [0.91,0.006218995896021714],
+        [0.9125,0.005867719929560818],
+        [0.915,0.0055272730151203495],
+        [0.9175,0.005197596058172452],
+        [0.92,0.004878630446594744],
+        [0.9225,0.004570318045433983],
+        [0.925,0.0042726011917403],
+        [0.9275,0.003985422689471565],
+        [0.93,0.003708725804465855],
+        [0.9325,0.0034424542594818854],
+        [0.935,0.003186552229305396],
+        [0.9375,0.0029409643359212673],
+        [0.94,0.0027056356437495255],
+        [0.9425,0.002480511654945014],
+        [0.945,0.002265538304759062],
+        [0.9475,0.002060661956962419],
+        [0.95,0.001865829399328684],
+        [0.9525,0.0016809878391768976],
+        [0.955,0.0015060848989726554],
+        [0.9575,0.0013410686119866666],
+        [0.96,0.001185887418009979],
+        [0.9625,0.001040490159124856],
+        [0.965,0.000904826075530562],
+        [0.9675,0.0007788448014230849],
+        [0.97,0.0006624963609281157],
+        [0.9725,0.0005557311640862693],
+        [0.975,0.00045850000288992043],
+        [0.9775,0.0003707540473707388],
+        [0.98,0.0002924448417372123],
+        [0.9825,0.0002235243005613736],
+        [0.985,0.00016394470501397785],
+        [0.9875,0.00011365869914737933],
+        [0.99,0.00007261928622544332],
+        [0.9925,0.00004077982509968355],
+        [0.995,0.00001809402663103986],
+        [0.9975,0.000004515950156504361],
+        [1,0],
+        [1.0025,0],
+        [1.005,0],
+        [1.0075,0],
+        [1.01,0],
+        [1.0125,0],
+        [1.015,0],
+        [1.0175,0],
+        [1.02,0],
+        [1.0225,0],
+        [1.025,0],
+        [1.0275,0],
+        [1.03,0],
+        [1.0325,0],
+        [1.035,0],
+        [1.0375,0],
+        [1.04,0],
+        [1.0425,0],
+        [1.045,0],
+        [1.0475,0],
+        [1.05,0]
+      ],
+      "spec":{
+        "type":"line","x":"Ruido","y":"Cota","xScale":"linear","xDomain":[0.8,1.05],"yDomain":[0,0.035],
+        "xLabel":"Varianza añadida ν","yLabel":"Cúbits por uso","showLegend":false,
+        "valueFormat":{"style":"decimal","maximumFractionDigits":6},
+        "referenceLines":[{"axis":"x","value":1,"label":"Umbral"}],
+        "annotations":[{"kind":"point","id":"nu-elegido","field":"Cota","at":0.9,"label":"Selección"}]
+      }
+    }
+  </script>
+</section>
+<script>
+  (() => {
+    const root = document.getElementById("cubit-ruido-capacidad");
+    const slider = root.querySelector("#cubit-ruido-selector");
+    const value = root.querySelector("#cubit-ruido-valor");
+    const label = root.querySelector("#cubit-ruido-tipo");
+    const rate = root.querySelector("#cubit-ruido-tasa");
+    const config = JSON.parse(root.querySelector("[data-viz-chart]").textContent);
+    const bounds = new Map(config.rows);
+    const varianceFormat = new Intl.NumberFormat("es", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const rateFormat = new Intl.NumberFormat("es", { maximumFractionDigits: 6 });
+    function draw() {
+      const noise = Number(slider.value);
+      value.textContent = varianceFormat.format(noise);
+      slider.setAttribute("aria-valuetext", value.textContent);
+      label.textContent = noise < 1 ? "Cota superior" : "Capacidad exacta";
+      rate.textContent = rateFormat.format(bounds.get(noise));
+      root.dispatchEvent(new CustomEvent("cambio-varianza", { detail: noise }));
+    }
+    function restore(state) {
+      const saved = state?.modelContent;
+      if (saved?.vista === "capacidad-cubit-v1" && bounds.has(saved.varianza) && Math.abs(100 * saved.varianza - Math.round(100 * saved.varianza)) < 1e-9) {
+        slider.value = saved.varianza;
+      }
+      draw();
+    }
+    slider.addEventListener("input", draw);
+    slider.addEventListener("change", () => {
+      window.openai?.setWidgetState?.({ modelContent: { vista: "capacidad-cubit-v1", varianza: Number(slider.value) } })?.catch(() => {});
+    });
+    window.addEventListener("openai:set_globals", event => {
+      if (event.detail?.globals && "widgetState" in event.detail.globals) restore(event.detail.globals.widgetState);
+    });
+    restore(window.openai?.widgetState);
+  })();
+</script>
+<script type="module">
+  import { mountChart } from "https://persistent.oaistatic.com/plugins/visualize/charts/1.2.3/element.js";
+  const root = document.getElementById("cubit-ruido-capacidad");
+  const config = JSON.parse(root.querySelector("[data-viz-chart]").textContent);
+  const slider = root.querySelector("#cubit-ruido-selector");
+  function forNoise(noise) {
+    const annotation = { ...config.spec.annotations[0], at: noise };
+    return { ...config, spec: { ...config.spec, annotations: [annotation] } };
+  }
+  const chart = mountChart(root.querySelector("[data-viz-container]"), forNoise(Number(slider.value)));
+  root.addEventListener("cambio-varianza", event => {
+    chart.config = forNoise(event.detail);
+  });
+</script>

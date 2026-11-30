@@ -1,0 +1,47 @@
+Capacidad a energía fija, códigos de peso y ramas de espín
+Cuaderno de investigación de Manuel Alejandro Ponce Martínez · 29 de noviembre de 2026
+
+energia-fija-y-destilacion.tex contiene la demostración operacional del
+canal bosónico con presupuesto medio de fotones. peso-fijo-y-realimentacion.tex
+incluye codigo-simetrico.tex y ramas-de-espin.tex. Los PDF reproducen estos
+manuscritos. La cota cuadrática inferior para LOCC arbitraria sigue abierta.
+
+Con Python 3.10 o posterior y NumPy, en este directorio:
+
+    python3 verificar-sector-optico.py
+    python3 verificar-peso.py
+    python3 verificar-reparto.py --matrices
+    python3 verificar-clones.py
+    python3 verificar-codigo-simetrico.py
+    python3 verificar-espin.py
+    python3 verificar-espin-matrices.py
+
+El primer control verifica 858 identidades de dimensiones y distribución
+térmica con aritmética exacta. Para 1 a 4 fotones integra la representación
+pasiva de dos modos, la medida de Bell y la corrección con referencia externa.
+El mayor residuo de norma de las cuatro normalizaciones fue 9,2e−14 o menor.
+Los cuatro controles centrales reconstruyen 1698 momentos de Dicke, 99
+experimentos de fase, 88 segundos momentos de sustitución, 658 particiones
+exactas y 15 divergencias matriciales, 12 combinaciones del clonador y 50
+proyecciones de Fourier, 141 identidades binomiales y 20 ejemplos del Choi
+simétrico. Los dos últimos revisan 240 leyes de espín y 30 identidades de
+divergencia; en 33 ramas matriciales, las 15 predichas separables pasan la
+prueba de transposición parcial y otras 11 tienen transpuesta negativa.
+Los resultados en números pequeños son controles, no pruebas de un límite.
+
+Con Lean 4.20.0 y Mathlib del proyecto umbral-fotonico-lean:
+
+    lake env lean /ruta/a/EnergiaYSectores.lean
+
+El archivo formaliza nueve identidades o implicaciones escalares usadas en los
+cuadernos. Los teoremas de simulación, extensibilidad, destilación y límites
+de espín tienen demostraciones escritas en los PDF.
+
+Con Tectonic y fuentes Latin Modern:
+
+    tectonic energia-fija-y-destilacion.tex
+    tectonic peso-fijo-y-realimentacion.tex
+
+El ZIP incluye el índice en la fecha de cierre, ambos PDF, las fuentes,
+este instructivo y el antecedente sobre operaciones separables. SHA256SUMS
+registra los resúmenes de cada archivo restante dentro del ZIP.
