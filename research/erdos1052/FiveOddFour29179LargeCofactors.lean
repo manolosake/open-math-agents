@@ -23,6 +23,52 @@ private theorem occupied_data_without131071 : ∀ s∈occupiedWithout131071,
       ∀ ell∈(s.2+1).primeFactors, ell=2 ∨ ell=5 ∨ ell=s.1 := by decide +kernel
 
 set_option maxRecDepth 16000 in
+private theorem classified_low_shift_factor_is_free_or_occupied :
+    ∀ p∈oddFour29179LowSupportWithout131071 ∪ ({163819} : Finset ℕ),
+      p≠3 → p≠313 → p∈cofactorPrimesWithout131071 ∨ p∈occupiedWithout131071.map Prod.fst :=
+  by decide +kernel
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_29179_available_low_shift_factor {a e r d : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (no313 : ∀ p∈P,¬313∣p+1)
+    (classified : P.filter (fun p => p<255848) =
+      oddFour29179LowSupportWithout131071 ∪ ({163819} : Finset ℕ).filter (fun p => p∈P))
+    (mem : r∈P) (large : 255848≤r) (small : d<255848)
+    (dp : d.Prime) (d2 : d≠2) (d5 : d≠5) (divides : d∣r+1) :
+    d∈oddFour29179AvailableLargeCofactorPrimes (decide (163819∈P)) := by
+  obtain ⟨close, _, unique, _, _, _, _, _⟩ := facts prime (hK5 e) balance
+  have ordinary : d∉({5}:Finset ℕ) := by simpa using d5
+  have dmem := close d dp d2 ordinary r mem divides
+  have known : d∈P.filter (fun p => p<255848) := Finset.mem_filter.mpr ⟨dmem, small⟩
+  rw [classified] at known
+  have known' : d∈oddFour29179LowSupportWithout131071 ∪ ({163819} : Finset ℕ) :=
+    Finset.union_subset_union_right (Finset.filter_subset ..) known
+  have notThree : d≠3 := by
+    rintro rfl
+    exact no2mod3 r mem (by omega)
+  have not313 : d≠313 := by
+    rintro rfl
+    exact no313 r mem divides
+  have occupied {s : ℕ} (sm : s∈P) (sd : d∣s+1) (low : s<255848) : False := by
+    have same := unique d dp d2 ordinary r mem s sm divides sd
+    omega
+  rcases classified_low_shift_factor_is_free_or_occupied d known' notThree not313 with free | slot
+  · refine Finset.mem_erase.mpr ⟨?_, free⟩
+    by_cases has : 163819∈P
+    · simp only [decide_eq_true has, if_true]
+      rintro rfl
+      exact occupied has (by decide) (by decide)
+    · simpa [has] using (show d≠163819 from fun h => has (h ▸ dmem))
+  obtain ⟨⟨other, s⟩, slot, same⟩ := List.mem_map.mp slot
+  dsimp at same
+  subst other
+  obtain ⟨fixed, sd, _⟩ := occupied_data_without131071 (d,s) slot
+  obtain ⟨sm, low⟩ := Finset.mem_filter.mp (classified.symm ▸ Finset.mem_union_left _ fixed)
+  exact (occupied sm sd low).elim
+
+set_option maxRecDepth 16000 in
 set_option maxHeartbeats 3000000 in
 theorem five_odd_four_29179_large_cofactor_prime_divisors {a e r q k : ℕ} {P : Finset ℕ}
     (prime : ∀ p∈P,p.Prime ∧ p≠2)
@@ -73,10 +119,7 @@ theorem five_odd_four_29179_large_cofactor_prime_divisors {a e r q k : ℕ} {P :
     · omega
     · omega
     · exact notQ h.symm
-  have split : ∀ p∈oddFour29179LowSupportWithout131071 ∪ ({163819} : Finset ℕ),
-      p≠3 → p≠313 → p∈cofactorPrimesWithout131071 ∨ p∈occupiedWithout131071.map Prod.fst :=
-    by decide +kernel
-  rcases split d known d3 d313 with free | occupied
+  rcases classified_low_shift_factor_is_free_or_occupied d known d3 d313 with free | occupied
   · have notErased : d ≠ (if decide (163819∈P) then 8191 else 163819) := by
       by_cases has : 163819∈P
       · simp only [if_pos (decide_eq_true has)]
