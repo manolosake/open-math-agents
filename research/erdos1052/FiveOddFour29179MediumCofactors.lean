@@ -1,9 +1,11 @@
 import research.erdos1052.FiveOddFour29179SmallCofactors
+import research.erdos1052.FiveDenseNamedSuppliers
 
 /-! Cofactor cases up to 30986 from the occupied shifts in the 29179 branch. -/
 
 namespace Erdos1052.ForcedCore
 
+open Erdos1052.DenseSmallSupport (dense_no_seed_period dense_square_append_digit)
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1 (facts)
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1 (hK5)
 
@@ -177,5 +179,144 @@ theorem five_odd_four_29179_79999_medium_supplier_cases {a e r : ℕ} {P : Finse
         1<d ∧ d<79999*k-1 ∧ d∣79999*k-1 := by decide +kernel
   simpa using supplier_cases_from_medium_cofactors prime balance no2mod3 no313 required mem
     (by norm_num : Nat.Prime 79999) (by decide) (by decide) divides (by decide) table
+
+private theorem supplier_from_excluded_seeds {a e q first cutoff : ℕ} {P witnesses : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (no313 : ∀ p∈P,¬313∣p+1)
+    (required : oddFour29179RequiredSupport⊆P) (mem : q∈P)
+    (qmin : 997≤q) (res : q%6=1) (cut : cutoff≤30986)
+    (nb : ¬q∣2^a+1) (nf : ¬q∣1+5^e)
+    (table : ∀ k∈oddFour29179MediumCofactors, k<cutoff → (¬q∣k) →
+      k=first ∨ ∃ d∈witnesses, 1<d ∧ d<q*k-1 ∧ d∣q*k-1) :
+    ∃ r∈P, q∣r+1 ∧ (r=q*first-1 ∨ q*cutoff-1≤r) := by
+  obtain ⟨r,hr,_,div⟩ := five_simple_supplier_from_seed_exclusion prime balance mem nb nf
+  refine ⟨r,hr,div,?_⟩
+  have entry : ∀ k∈oddFour29179MediumCofactors, k<cutoff → (¬q∣k) →
+      k∈({first}:Finset ℕ) ∨ ∃ d∈witnesses, 1<d ∧ d<q*k-1 ∧ d∣q*k-1 := by
+    simpa only [Finset.mem_singleton] using table
+  simpa using supplier_cases_from_medium_cofactors prime balance no2mod3 no313 required hr
+    (prime q mem).1 qmin res div cut entry
+
+private theorem binary_power_126949 (pp : Nat.Prime 126949) : (2:ZMod 126949)^63474 = -1 := by
+  let pf : Fact (Nat.Prime 126949) := ⟨pp⟩
+  calc
+    _ = ((@legendreSym 126949 pf 2 : ℤ) : ZMod 126949) :=
+      (@legendreSym.eq_pow 126949 pf (2:ℤ)).symm
+    _ = -1 := by
+      rw [@legendreSym.at_two 126949 pf (by decide), ZMod.χ₈_nat_eq_if_mod_eight]
+      change ((-1:ℤ) : ZMod 126949) = -1
+      norm_num
+
+private theorem binary_power_127849 : (2:ZMod 127849)^31962=-1 := by
+  have step1 : (2:ZMod 127849)^1=2 := by decide +kernel
+  have step3 : (2:ZMod 127849)^3=8 :=
+    dense_square_append_digit (b:=2) (n:=1) (bit:=1) step1 (by decide +kernel)
+  have step7 : (2:ZMod 127849)^7=128 :=
+    dense_square_append_digit (b:=2) (n:=3) (bit:=1) step3 (by decide +kernel)
+  have step15 : (2:ZMod 127849)^15=32768 :=
+    dense_square_append_digit (b:=2) (n:=7) (bit:=1) step7 (by decide +kernel)
+  have step31 : (2:ZMod 127849)^31=3995 :=
+    dense_square_append_digit (b:=2) (n:=15) (bit:=1) step15 (by decide +kernel)
+  have step62 : (2:ZMod 127849)^62=106749 :=
+    dense_square_append_digit (b:=2) (n:=31) (bit:=0) step31 (by decide +kernel)
+  have step124 : (2:ZMod 127849)^124=39782 :=
+    dense_square_append_digit (b:=2) (n:=62) (bit:=0) step62 (by decide +kernel)
+  have step249 : (2:ZMod 127849)^249=57355 :=
+    dense_square_append_digit (b:=2) (n:=124) (bit:=1) step124 (by decide +kernel)
+  have step499 : (2:ZMod 127849)^499=82510 :=
+    dense_square_append_digit (b:=2) (n:=249) (bit:=1) step249 (by decide +kernel)
+  have step998 : (2:ZMod 127849)^998=68699 :=
+    dense_square_append_digit (b:=2) (n:=499) (bit:=0) step499 (by decide +kernel)
+  have step1997 : (2:ZMod 127849)^1997=13532 :=
+    dense_square_append_digit (b:=2) (n:=998) (bit:=1) step998 (by decide +kernel)
+  have step3995 : (2:ZMod 127849)^3995=70512 :=
+    dense_square_append_digit (b:=2) (n:=1997) (bit:=1) step1997 (by decide +kernel)
+  have step7990 : (2:ZMod 127849)^7990=22383 :=
+    dense_square_append_digit (b:=2) (n:=3995) (bit:=0) step3995 (by decide +kernel)
+  have step15981 : (2:ZMod 127849)^15981=44765 :=
+    dense_square_append_digit (b:=2) (n:=7990) (bit:=1) step7990 (by decide +kernel)
+  have step31962 : (2:ZMod 127849)^31962=127848 :=
+    dense_square_append_digit (b:=2) (n:=15981) (bit:=0) step15981 (by decide +kernel)
+  exact step31962.trans (by decide +kernel)
+
+private theorem fifth_period_127849 : (5:ZMod 127849)^5327=1 := by
+  have step1 : (5:ZMod 127849)^1=5 := by decide +kernel
+  have step2 : (5:ZMod 127849)^2=25 :=
+    dense_square_append_digit (b:=5) (n:=1) (bit:=0) step1 (by decide +kernel)
+  have step5 : (5:ZMod 127849)^5=3125 :=
+    dense_square_append_digit (b:=5) (n:=2) (bit:=1) step2 (by decide +kernel)
+  have step10 : (5:ZMod 127849)^10=49101 :=
+    dense_square_append_digit (b:=5) (n:=5) (bit:=0) step5 (by decide +kernel)
+  have step20 : (5:ZMod 127849)^20=59608 :=
+    dense_square_append_digit (b:=5) (n:=10) (bit:=0) step10 (by decide +kernel)
+  have step41 : (5:ZMod 127849)^41=54827 :=
+    dense_square_append_digit (b:=5) (n:=20) (bit:=1) step20 (by decide +kernel)
+  have step83 : (5:ZMod 127849)^83=71205 :=
+    dense_square_append_digit (b:=5) (n:=41) (bit:=1) step41 (by decide +kernel)
+  have step166 : (5:ZMod 127849)^166=44232 :=
+    dense_square_append_digit (b:=5) (n:=83) (bit:=0) step83 (by decide +kernel)
+  have step332 : (5:ZMod 127849)^332=124426 :=
+    dense_square_append_digit (b:=5) (n:=166) (bit:=0) step166 (by decide +kernel)
+  have step665 : (5:ZMod 127849)^665=29803 :=
+    dense_square_append_digit (b:=5) (n:=332) (bit:=1) step332 (by decide +kernel)
+  have step1331 : (5:ZMod 127849)^1331=3332 :=
+    dense_square_append_digit (b:=5) (n:=665) (bit:=1) step665 (by decide +kernel)
+  have step2663 : (5:ZMod 127849)^2663=24654 :=
+    dense_square_append_digit (b:=5) (n:=1331) (bit:=1) step1331 (by decide +kernel)
+  have step5327 : (5:ZMod 127849)^5327=1 :=
+    dense_square_append_digit (b:=5) (n:=2663) (bit:=1) step2663 (by decide +kernel)
+  exact step5327.trans (by decide +kernel)
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_29179_126949_needs_medium_supplier {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (no313 : ∀ p∈P,¬313∣p+1) (odd : Odd a) (four : 4∣e)
+    (required : oddFour29179RequiredSupport⊆P) (mem : 126949∈P) :
+    ∃ r∈P, 126949∣r+1 ∧ (r=40623679 ∨ 64997887≤r) := by
+  have nb := odd_binary_blocked_by_negative_even_power (binary_power_126949 (prime _ mem).1)
+    (by decide) odd (by decide)
+  have nf : ¬126949∣1+5^e := by
+    intro seed
+    exact (by decide : ¬8∣126949-1) (five_power_order_divisor (b:=5) (v:=2)
+      (prime _ mem).1 (by decide) (by simpa only [Nat.add_comm 1 (5^e)] using seed) four)
+  have table : ∀ k∈oddFour29179MediumCofactors, k<512 → (¬126949∣k) →
+      k=320 ∨ ∃ d∈({7,11,17,29,31,137,743,967}:Finset ℕ), 1<d ∧ d<126949*k-1 ∧ d∣126949*k-1 := by decide +kernel
+  exact supplier_from_excluded_seeds prime balance no2mod3 no313 required mem
+    (by decide) (by decide) (by decide) nb nf table
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_29179_127849_needs_medium_supplier {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (no313 : ∀ p∈P,¬313∣p+1) (odd : Odd a)
+    (required : oddFour29179RequiredSupport⊆P) (mem : 127849∈P) :
+    ∃ r∈P, 127849∣r+1 ∧ (r=40911679 ∨ 255697999≤r) := by
+  have nb := odd_binary_blocked_by_negative_even_power binary_power_127849 (by decide) odd (by decide)
+  have period : (5:ZMod 127849)^(1*5327)=1 := by simpa only [one_mul] using fifth_period_127849
+  have nf : ¬127849∣1+5^e := dense_no_seed_period (by decide) period (one_dvd e) (by decide)
+  have table : ∀ k∈oddFour29179MediumCofactors, k<2000 → (¬127849∣k) →
+      k=320 ∨ ∃ d∈({5,7,11,13,23,29,67,127,673,8761}:Finset ℕ), 1<d ∧ d<127849*k-1 ∧ d∣127849*k-1 := by decide +kernel
+  exact supplier_from_excluded_seeds prime balance no2mod3 no313 required mem
+    (by decide) (by decide) (by decide) nb nf table
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_29179_131071_needs_medium_supplier {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (no313 : ∀ p∈P,¬313∣p+1) (four : 4∣e)
+    (required : oddFour29179RequiredSupport⊆P) (mem : 131071∈P) :
+    ∃ r∈P, 131071∣r+1 ∧ (r=4194271 ∨ 67108351≤r) := by
+  have period : (2:ZMod 131071)^17=1 := by decide +kernel
+  have nb := odd_binary_blocked_by_period (a:=a) period (by decide) (by decide)
+  have nf : ¬131071∣1+5^e := by
+    intro seed
+    exact (by decide : ¬8∣131071-1) (five_power_order_divisor (b:=5) (v:=2)
+      (prime _ mem).1 (by decide) (by simpa only [Nat.add_comm 1 (5^e)] using seed) four)
+  have table : ∀ k∈oddFour29179MediumCofactors, k<512 → (¬131071∣k) →
+      k=32 ∨ ∃ d∈({7,11,13,43,71,311,823,2039}:Finset ℕ), 1<d ∧ d<131071*k-1 ∧ d∣131071*k-1 := by decide +kernel
+  exact supplier_from_excluded_seeds prime balance no2mod3 no313 required mem
+    (by decide) (by decide) (by decide) nb nf table
 
 end Erdos1052.ForcedCore
