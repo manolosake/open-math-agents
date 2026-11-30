@@ -48,12 +48,12 @@ private theorem short8191_supplier_floor {a e p q : ℕ} {P : Finset ℕ}
       classified short hp hq divides (List.mem_of_find?_eq_some found)
 
 set_option maxRecDepth 24000 in
-theorem five_odd_four_29179_excludes_with_supplier_profile {a e iMax : ℕ}
+theorem five_odd_four_29179_excludes_with_supplier_profile {a e iMax jCount : ℕ}
     {P candidates fixed special refined : Finset ℕ}
     {rows : List ParentWeight}
     (profile : OddFour29179SupplierProfileOK candidates fixed special rows refined)
     (iMin : (2 : ℕ) ≤ iMax)
-    (rootBound : OddFourHigh1459RootBound P rows 131071 57600000 iMax 13 37 (directedRootTailFactor iMax 13))
+    (rootBound : OddFourHigh1459RootBound P rows 131071 57600000 iMax jCount 37 (directedRootTailFactor iMax jCount))
     (supported : ∀ {p}, p∈P → p≤57600000 → p∈candidates)
     (fixedMem : fixed⊆P)
     (refinedCharge : ∀ {p q}, p∈P → q∈P → q∈refined → 57600000<p → q∣p+1 →
@@ -70,7 +70,7 @@ theorem five_odd_four_29179_excludes_with_supplier_profile {a e iMax : ℕ}
     (absent : 131071∉P)
     (classified : P.filter (fun p => p<255848) =
       oddFour29179LowSupportWithout131071 ∪ ({163819} : Finset ℕ).filter (fun p => p∈P))
-    (short : 163819∈P ∨ 262111∈P) : False := by
+    (short : 163819∈P ∨ 262111∈P) (jMin : 1≤jCount := by decide) : False := by
   obtain ⟨_, _, unique, _, _, _, _, _⟩ := facts prime (hK5 e) balance
   have fourDvd : 4∣e := ⟨e/4, by omega⟩
   have charge63987199 {p : ℕ} (hp : p∈P) (hq : 63987199∈P) (div : 63987199∣p+1) :
@@ -150,7 +150,7 @@ theorem five_odd_four_29179_excludes_with_supplier_profile {a e iMax : ℕ}
         exact refinedCharge hp hq refineQ (by omega) divides
   have aLower := five_odd_four_core_binary_exponent_at_least_37 (by omega : 0<a) prime balance core
   exact five_odd_four_high1459_excludes_with_root_bound_sized (by decide) profile.checked profile.slotCaps
-    iMin (by decide) le_rfl aLower rootBound
+    iMin jMin le_rfl aLower rootBound
     prime balance odd no2mod3 minimum emin four core no313 p997 p1459 source127 source997 source1459
     (by norm_num) (by decide) (by decide) absent
     (fun _ hp d _ => charge hp (fixedMem (profile.distinguishedFixed (by decide))) (by decide) d)

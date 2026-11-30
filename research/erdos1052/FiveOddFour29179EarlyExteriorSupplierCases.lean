@@ -49,16 +49,74 @@ def oddFour29179EarlyExteriorSupplierRows : List (ℕ × ℕ × ℕ × Finset �
   (51998309119, 128, 0, ∅, {7, 19, 23, 47, 3463})
 ]
 
+private def extraExteriorSupplierRows : List (ℕ × ℕ × ℕ × Finset ℕ × Finset ℕ) := [
+  (163819, 5000, 524220799, {327637, 1310551, 3276379, 5242207, 8190949, 13105519, 20968831, 32763799,
+    52422079, 524220799}, {7, 11, 13, 17, 37, 43, 227}),
+  (2620927, 5000, 524185399, {5241853, 20967415, 52418539, 524185399}, {5, 7, 11, 19, 31, 37, 137, 2837, 5407,
+    233861}),
+  (3124999, 512, 624999799, {6249997, 24999991, 624999799}, {7, 11, 13, 17, 29, 47, 7649}),
+  (4999999, 20000, 1599999679, {9999997, 39999991, 1599999679}, {7, 11, 19, 23, 29, 31, 41, 43, 67, 167, 311,
+    433, 1283, 4943, 121061}),
+  (14939647, 80, 746982349, {29879293, 746982349}, {5, 7, 43}),
+  (16383139, 1250, 524260447, {32766277, 524260447}, {7, 13, 17, 59, 67, 293, 1087, 12653, 15349}),
+  (16777183, 10238, 13421746399, {33554365, 13421746399}, {5, 7, 11, 13, 17, 19, 23, 37, 47, 67, 79, 113,
+    1193, 33773, 52571}),
+  (19999999, 200, 639999967, {39999997, 639999967}, {7, 11, 13, 71, 3343}),
+  (20479999, 32, 409599979, {40959997, 409599979}, {7}),
+  (409599979, 50, 0, ∅, {19, 43, 83, 15671}),
+  (524185399, 32, 0, ∅, {23, 179, 1237}),
+  (524220799, 5120, 0, ∅, {7, 11, 13, 17, 23, 71, 109, 113, 179, 419, 617, 2683, 72931, 241973}),
+  (524260447, 20, 0, ∅, {5, 7}),
+  (624999799, 8, 0, ∅, {7}),
+  (639999967, 3200, 0, ∅, {5, 7, 11, 23, 31, 79, 163, 307, 15199, 17029, 18859, 319387}),
+  (746982349, 32, 0, ∅, {7, 5381, 10789}),
+  (1599999679, 20, 0, ∅, {13, 311}),
+  (13421746399, 9998, 0, ∅, {7, 11, 17, 19, 23, 29, 31, 61, 347, 563, 2237, 7949, 134443, 880603, 2412797})
+]
+
+def oddFour29179ExceptionalExteriorSupplierRows : List (ℕ × ℕ × ℕ × Finset ℕ × Finset ℕ) :=
+  oddFour29179EarlyExteriorSupplierRows ++ extraExteriorSupplierRows
+
+private def exteriorRowOK (row : ℕ × ℕ × ℕ × Finset ℕ × Finset ℕ) : Prop :=
+  997≤row.1 ∧ row.1%6=1 ∧ row.2.1≤511696 ∧
+    (∀ p∈row.2.2.2.1, p=row.2.2.1 ∨ p≤57600000) ∧
+    ∀ k∈oddFour29179CofactorsWithShort8191 true, k<row.2.1 → ¬row.1∣k →
+      row.1*k-1∈row.2.2.2.1 ∨
+        ∃ d∈row.2.2.2.2, 1<d ∧ d<row.1*k-1 ∧ d∣row.1*k-1
+
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 12000000 in
 private theorem early_exterior_rows_checked :
-    ∀ row∈oddFour29179EarlyExteriorSupplierRows,
-      997≤row.1 ∧ row.1%6=1 ∧ row.2.1≤511696 ∧
-        (∀ p∈row.2.2.2.1, p=row.2.2.1 ∨ p≤57600000) ∧
-        ∀ k∈oddFour29179CofactorsWithShort8191 true, k<row.2.1 → ¬row.1∣k →
-          row.1*k-1∈row.2.2.2.1 ∨
-            ∃ d∈row.2.2.2.2, 1<d ∧ d<row.1*k-1 ∧ d∣row.1*k-1 := by
+    ∀ row∈oddFour29179EarlyExteriorSupplierRows, exteriorRowOK row := by
+  unfold exteriorRowOK
   decide +kernel
+
+set_option maxRecDepth 24000 in
+set_option maxHeartbeats 12000000 in
+private theorem extra_exterior_rows_checked :
+    ∀ row∈extraExteriorSupplierRows, exteriorRowOK row := by
+  unfold exteriorRowOK
+  decide +kernel
+
+private theorem exterior_supplier_cases_of_row {a e p q cutoff first : ℕ}
+    {P alternatives witnesses : Finset ℕ}
+    (prime : ∀ r∈P,r.Prime ∧ r≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ r∈P,(r+1))=2^(a+1)*5^e*(∏ r∈P,r))
+    (no2mod3 : ∀ r∈P,r%3≠2) (no313 : ∀ r∈P,¬313∣r+1)
+    (classified : P.filter (fun r => r<255848) =
+      oddFour29179LowSupportWithout131071 ∪ ({163819} : Finset ℕ).filter (fun r => r∈P))
+    (p163819 : 163819∈P)
+    (hp : p∈P) (hq : q∈P) (divides : q∣p+1) (large : 57600000<p)
+    (certified : exteriorRowOK (q,cutoff,first,alternatives,witnesses)) :
+    p=first ∨ q*cutoff-1≤p := by
+  unfold exteriorRowOK at certified
+  obtain ⟨qMin, qRes, cut, small, table⟩ := certified
+  have cases := five_odd_four_29179_supplier_cases_with_short_8191 prime balance no2mod3 no313 classified
+    (Or.inl p163819) hp (prime q hq).1 qMin qRes divides cut
+    (fun k allowed below noRepeat => table k (by simpa only [decide_eq_true p163819] using allowed) below noRepeat)
+  rcases cases with known | tail
+  · exact Or.inl ((small p known).resolve_right (not_le_of_gt large))
+  · exact Or.inr tail
 
 theorem five_odd_four_29179_early_exterior_supplier_cases {a e p q cutoff first : ℕ}
     {P alternatives witnesses : Finset ℕ}
@@ -70,14 +128,26 @@ theorem five_odd_four_29179_early_exterior_supplier_cases {a e p q cutoff first 
     (p163819 : 163819∈P)
     (hp : p∈P) (hq : q∈P) (divides : q∣p+1) (large : 57600000<p)
     (selected : (q,cutoff,first,alternatives,witnesses)∈oddFour29179EarlyExteriorSupplierRows) :
+    p=first ∨ q*cutoff-1≤p :=
+  exterior_supplier_cases_of_row prime balance no2mod3 no313 classified p163819 hp hq divides large
+    (early_exterior_rows_checked _ selected)
+
+theorem five_odd_four_29179_exceptional_exterior_supplier_cases {a e p q cutoff first : ℕ}
+    {P alternatives witnesses : Finset ℕ}
+    (prime : ∀ r∈P,r.Prime ∧ r≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ r∈P,(r+1))=2^(a+1)*5^e*(∏ r∈P,r))
+    (no2mod3 : ∀ r∈P,r%3≠2) (no313 : ∀ r∈P,¬313∣r+1)
+    (classified : P.filter (fun r => r<255848) =
+      oddFour29179LowSupportWithout131071 ∪ ({163819} : Finset ℕ).filter (fun r => r∈P))
+    (p163819 : 163819∈P)
+    (hp : p∈P) (hq : q∈P) (divides : q∣p+1) (large : 57600000<p)
+    (selected : (q,cutoff,first,alternatives,witnesses)∈oddFour29179ExceptionalExteriorSupplierRows) :
     p=first ∨ q*cutoff-1≤p := by
-  obtain ⟨qMin, qRes, cut, small, table⟩ :=
-    early_exterior_rows_checked (q,cutoff,first,alternatives,witnesses) selected
-  have cases := five_odd_four_29179_supplier_cases_with_short_8191 prime balance no2mod3 no313 classified
-    (Or.inl p163819) hp (prime q hq).1 qMin qRes divides cut
-    (fun k allowed below noRepeat => table k (by simpa only [decide_eq_true p163819] using allowed) below noRepeat)
-  rcases cases with known | tail
-  · exact Or.inl ((small p known).resolve_right (not_le_of_gt large))
-  · exact Or.inr tail
+  have checked : exteriorRowOK (q,cutoff,first,alternatives,witnesses) := by
+    rcases List.mem_append.mp selected with old | extra
+    · exact early_exterior_rows_checked _ old
+    · exact extra_exterior_rows_checked _ extra
+  exact exterior_supplier_cases_of_row prime balance no2mod3 no313 classified
+    p163819 hp hq divides large checked
 
 end Erdos1052.ForcedCore
