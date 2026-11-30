@@ -992,23 +992,26 @@ private theorem medium_exterior_has_unshared_leaf
     armV armV' u'NotU.symm v'NotV.symm outsideLeft outsideRight leftNotRight
     leftU leftV' rightV rightU')).elim
 
-/-- Assign one unshared leaf to each two-neighbor exterior vertex. The other endpoints are
-unchosen, so their exterior degree bounds the number of times each can serve. -/
-private theorem medium_exterior_capacity_with_equality
+/-- A partition of the leaves met by two-neighbor exterior vertices into unshared leaves
+and the possible centers of their stars. -/
+structure MediumExteriorPartition (root : V) (leaves : Finset V) where
+  centers : Finset V
+  chosen : ↥(mediumExterior G root) → V
+  other : ↥(mediumExterior G root) → V
+  centers_subset : centers ⊆ leaves
+  card_centers_add : centers.card + (mediumExterior G root).card = leaves.card
+  chosen_injective : Function.Injective chosen
+  incidences : ∀ p, chosen p ∈ outerNeighbors G root p.1 ∧ other p ∈ outerNeighbors G root p.1 ∧
+    other p ∈ centers ∧ chosen p ∉ centers
+  fiber_le_exterior_degree : ∀ v, ((mediumExterior G root).attach.filter (fun p => other p = v)).card ≤
+    (G.neighborFinset v ∩ outsideRadiusTwo G root).card
+
+private theorem medium_exterior_partition
     (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
     (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
     (noEight : ¬ cycleGraph 8 ⊑ G) {root : V} (leaves : Finset V)
-    (capacity : ℕ) (degreeCap : ∀ v ∈ leaves, (G.neighborFinset v ∩ outsideRadiusTwo G root).card ≤ capacity)
     (covers : ∀ p ∈ mediumExterior G root, outerNeighbors G root p ⊆ leaves) :
-    (capacity + 1) * (mediumExterior G root).card ≤ capacity * leaves.card ∧
-    ((capacity + 1) * (mediumExterior G root).card = capacity * leaves.card →
-      ∃ (centers : Finset V) (chosen other : ↥(mediumExterior G root) → V),
-        centers ⊆ leaves ∧ centers.card + (mediumExterior G root).card = leaves.card ∧
-        Function.Injective chosen ∧
-        (∀ p, chosen p ∈ outerNeighbors G root p.1 ∧ other p ∈ outerNeighbors G root p.1 ∧
-          other p ∈ centers ∧ chosen p ∉ centers) ∧
-        ∀ v ∈ centers, ((mediumExterior G root).attach.filter (fun p => other p = v)).card = capacity ∧
-          (G.neighborFinset v ∩ outsideRadiusTwo G root).card = capacity) := by
+    Nonempty (MediumExteriorPartition G root leaves) := by
   classical
   let two := mediumExterior G root
   let witness (p : ↥two) := medium_exterior_has_unshared_leaf G noSquare noTriangle noEight p.2
@@ -1044,9 +1047,6 @@ private theorem medium_exterior_capacity_with_equality
     subst q
     exact (endpoints p).2.2.1 eq
   let available := leaves \ assigned
-  have maps : (two.attach : Set ↥two).MapsTo other available := by
-    intro p _
-    exact Finset.mem_sdiff.mpr ⟨covers _ p.2 (endpoints p).2.1, otherUnassigned p⟩
   have fiberUnder (v : V) : (two.attach.filter (fun p => other p = v)).card ≤
       (G.neighborFinset v ∩ outsideRadiusTwo G root).card := by
     apply Finset.card_le_card_of_injOn Subtype.val
@@ -1057,9 +1057,43 @@ private theorem medium_exterior_capacity_with_equality
         (Finset.mem_filter.mp p.2).1⟩
     · intro p _ q _ eq
       exact Subtype.ext eq
+  have balance : available.card + two.card = leaves.card := by
+    rw [← assignedCard]
+    exact Finset.card_sdiff_add_card_eq_card assignedSubset
+  refine ⟨⟨available, chosen, other, Finset.sdiff_subset, balance, chosenInjective, ?_, fiberUnder⟩⟩
+  intro p
+  have chosenAssigned : chosen p ∈ assigned := Finset.mem_image.mpr ⟨p, Finset.mem_attach _ _, rfl⟩
+  exact ⟨(endpoints p).1, (endpoints p).2.1,
+    Finset.mem_sdiff.mpr ⟨covers _ p.2 (endpoints p).2.1, otherUnassigned p⟩,
+    fun h => (Finset.mem_sdiff.mp h).2 chosenAssigned⟩
+
+/-- Assign one unshared leaf to each two-neighbor exterior vertex. The other endpoints are
+unchosen, so their exterior degree bounds the number of times each can serve. -/
+private theorem medium_exterior_capacity_with_equality
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
+    (noEight : ¬ cycleGraph 8 ⊑ G) {root : V} (leaves : Finset V)
+    (capacity : ℕ) (degreeCap : ∀ v ∈ leaves, (G.neighborFinset v ∩ outsideRadiusTwo G root).card ≤ capacity)
+    (covers : ∀ p ∈ mediumExterior G root, outerNeighbors G root p ⊆ leaves) :
+    (capacity + 1) * (mediumExterior G root).card ≤ capacity * leaves.card ∧
+    ((capacity + 1) * (mediumExterior G root).card = capacity * leaves.card →
+      ∃ (centers : Finset V) (chosen other : ↥(mediumExterior G root) → V),
+        centers ⊆ leaves ∧ centers.card + (mediumExterior G root).card = leaves.card ∧
+        Function.Injective chosen ∧
+        (∀ p, chosen p ∈ outerNeighbors G root p.1 ∧ other p ∈ outerNeighbors G root p.1 ∧
+          other p ∈ centers ∧ chosen p ∉ centers) ∧
+        ∀ v ∈ centers, ((mediumExterior G root).attach.filter (fun p => other p = v)).card = capacity ∧
+          (G.neighborFinset v ∩ outsideRadiusTwo G root).card = capacity) := by
+  classical
+  obtain ⟨star⟩ := medium_exterior_partition G noSquare noTriangle noEight leaves covers
+  let two := mediumExterior G root
+  let other := star.other
+  let available := star.centers
+  have maps : (two.attach : Set ↥two).MapsTo other available :=
+    fun p _ => (star.incidences p).2.2.1
   have fiberBound (v : V) (hv : v ∈ available) :
       (two.attach.filter (fun p => other p = v)).card ≤ capacity :=
-    (fiberUnder v).trans (degreeCap v (Finset.mem_sdiff.mp hv).1)
+    (star.fiber_le_exterior_degree v).trans (degreeCap v (star.centers_subset hv))
   have partnerBound : two.card ≤ capacity * available.card := by
     calc
       two.card = two.attach.card := Finset.card_attach.symm
@@ -1067,34 +1101,29 @@ private theorem medium_exterior_capacity_with_equality
         Finset.card_eq_sum_card_fiberwise maps
       _ ≤ ∑ _v ∈ available, capacity := Finset.sum_le_sum fiberBound
       _ = _ := by simp [Nat.mul_comm]
-  have partition : available.card + assigned.card = leaves.card :=
-    Finset.card_sdiff_add_card_eq_card assignedSubset
+  have count : two.card + available.card = leaves.card := (Nat.add_comm two.card available.card).trans star.card_centers_add
   have bound : (capacity + 1) * two.card ≤ capacity * leaves.card := by
     calc
       _ = capacity * two.card + two.card := by rw [Nat.add_mul, one_mul]
       _ ≤ capacity * two.card + capacity * available.card := Nat.add_le_add_left partnerBound _
-      _ = capacity * leaves.card := by rw [← Nat.mul_add, ← assignedCard, Nat.add_comm, partition]
+      _ = capacity * leaves.card := by rw [← Nat.mul_add, count]
   refine ⟨bound, ?_⟩
   intro equal
   change (capacity + 1) * two.card = capacity * leaves.card at equal
-  have count : two.card + available.card = leaves.card := by omega
   rw [Nat.add_mul, one_mul, ← count, Nat.mul_add] at equal
   have twice : two.card = capacity * available.card := Nat.add_left_cancel equal
   have sumExact : (∑ v ∈ available, (two.attach.filter (fun p => other p = v)).card) =
       ∑ _v ∈ available, capacity := by
     rw [← Finset.card_eq_sum_card_fiberwise maps, Finset.card_attach]
     simpa [Nat.mul_comm] using twice
-  refine ⟨available, chosen, other, Finset.sdiff_subset, by simpa only [assignedCard] using partition, chosenInjective, ?_, ?_⟩
-  · intro p
-    have chosenAssigned : chosen p ∈ assigned := Finset.mem_image.mpr ⟨p, Finset.mem_attach _ _, rfl⟩
-    exact ⟨(endpoints p).1, (endpoints p).2.1, maps (Finset.mem_attach _ _),
-      fun h => (Finset.mem_sdiff.mp h).2 chosenAssigned⟩
-  · intro v hv
-    have full : (two.attach.filter (fun p => other p = v)).card = capacity := by
-      by_contra unequal
-      exact (ne_of_lt (Finset.sum_lt_sum fiberBound ⟨v, hv, lt_of_le_of_ne (fiberBound v hv) unequal⟩)) sumExact
-    exact ⟨full, le_antisymm (degreeCap v (Finset.mem_sdiff.mp hv).1)
-      (full ▸ fiberUnder v)⟩
+  refine ⟨available, star.chosen, other, star.centers_subset, star.card_centers_add,
+    star.chosen_injective, star.incidences, ?_⟩
+  intro v hv
+  have full : (two.attach.filter (fun p => other p = v)).card = capacity := by
+    by_contra unequal
+    exact (ne_of_lt (Finset.sum_lt_sum fiberBound ⟨v, hv, lt_of_le_of_ne (fiberBound v hv) unequal⟩)) sumExact
+  exact ⟨full, le_antisymm (degreeCap v (star.centers_subset hv))
+    (full ▸ star.fiber_le_exterior_degree v)⟩
 
 private theorem medium_exterior_capacity
     (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
@@ -2294,6 +2323,40 @@ theorem eight_cycle_for_order_le_forty_three_of_no_five [Nonempty V]
   have large := four_regular_no_five_or_eight_order_at_least_forty_four G regular noSquare noTriangle noFive absent
   omega
 
+/-- The chosen leaves attached to one medium center lie in a single branch. -/
+private theorem medium_star_leaves_in_one_branch
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
+    (noEight : ¬ cycleGraph 8 ⊑ G) {root : V}
+    (chosen other : ↥(mediumExterior G root) → V)
+    (endpoints : ∀ p, chosen p ∈ outerNeighbors G root p.1 ∧ other p ∈ outerNeighbors G root p.1 ∧
+      chosen p ≠ other p) (v : V)
+    (nonempty : ((mediumExterior G root).attach.filter (fun p => other p = v)).Nonempty) :
+    ∃ a ∈ G.neighborFinset root,
+      (((mediumExterior G root).attach.filter (fun p => other p = v)).image chosen) ⊆ branch G root a := by
+  classical
+  let incident := (mediumExterior G root).attach.filter (fun p => other p = v)
+  obtain ⟨p, hp⟩ := nonempty
+  have pOuter := (mem_outerNeighbors_iff G).mp (endpoints p).1
+  obtain ⟨a, ha, pa⟩ := Finset.mem_biUnion.mp pOuter.2
+  have nearA := (G.mem_neighborFinset _ _).mp ha
+  refine ⟨a, ha, ?_⟩
+  intro x hx
+  obtain ⟨q, hq, rfl⟩ := Finset.mem_image.mp hx
+  by_cases same : p = q
+  · exact same ▸ pa
+  obtain ⟨b, hb, qb⟩ := Finset.mem_biUnion.mp ((mem_outerNeighbors_iff G).mp (endpoints q).1).2
+  by_cases equal : a = b
+  · exact equal.symm ▸ qb
+  have pAtV : other p = v := (Finset.mem_filter.mp hp).2
+  have qAtV : other q = v := (Finset.mem_filter.mp hq).2
+  have pOut : p.1 ∈ outsideRadiusTwo G root := (Finset.mem_filter.mp p.2).1
+  have qOut : q.1 ∈ outsideRadiusTwo G root := (Finset.mem_filter.mp q.2).1
+  exact (noEight (eight_cycle_of_exterior_path G noSquare noTriangle pOut qOut (fun e => same (Subtype.ext e))
+    (endpoints p).1 (pAtV ▸ (endpoints p).2.1) (qAtV ▸ (endpoints q).2.1) (endpoints q).1
+    (pAtV ▸ (endpoints p).2.2) (qAtV ▸ (endpoints q).2.2)
+    nearA ((G.mem_neighborFinset _ _).mp hb) equal pa qb)).elim
+
 /-- If one leaf is the other endpoint for three medium vertices, their chosen leaves occupy
 one complete branch. -/
 private theorem full_medium_star_covers_branch
@@ -2308,29 +2371,10 @@ private theorem full_medium_star_covers_branch
     ∃ a ∈ G.neighborFinset root,
       (((mediumExterior G root).attach.filter (fun p => other p = v)).image chosen) = branch G root a := by
   classical
-  let incident := (mediumExterior G root).attach.filter (fun p => other p = v)
-  have fullIncident : incident.card = 3 := full
-  obtain ⟨p, hp⟩ := Finset.card_pos.mp (show 0 < incident.card by omega)
-  have pOuter := (mem_outerNeighbors_iff G).mp (endpoints p).1
-  obtain ⟨a, ha, pa⟩ := Finset.mem_biUnion.mp pOuter.2
-  have nearA := (G.mem_neighborFinset _ _).mp ha
-  refine ⟨a, ha, Finset.eq_of_subset_of_card_le ?_ ?_⟩
-  · intro x hx
-    obtain ⟨q, hq, rfl⟩ := Finset.mem_image.mp hx
-    by_cases same : p = q
-    · exact same ▸ pa
-    obtain ⟨b, hb, qb⟩ := Finset.mem_biUnion.mp ((mem_outerNeighbors_iff G).mp (endpoints q).1).2
-    by_cases equal : a = b
-    · exact equal.symm ▸ qb
-    have pAtV : other p = v := (Finset.mem_filter.mp hp).2
-    have qAtV : other q = v := (Finset.mem_filter.mp hq).2
-    have pOut : p.1 ∈ outsideRadiusTwo G root := (Finset.mem_filter.mp p.2).1
-    have qOut : q.1 ∈ outsideRadiusTwo G root := (Finset.mem_filter.mp q.2).1
-    exact (noEight (eight_cycle_of_exterior_path G noSquare noTriangle pOut qOut (fun e => same (Subtype.ext e))
-      (endpoints p).1 (pAtV ▸ (endpoints p).2.1) (qAtV ▸ (endpoints q).2.1) (endpoints q).1
-      (pAtV ▸ (endpoints p).2.2) (qAtV ▸ (endpoints q).2.2)
-      nearA ((G.mem_neighborFinset _ _).mp hb) equal pa qb)).elim
-  · rw [Finset.card_image_of_injective _ chosenInjective, full, card_branch G regular nearA]
+  obtain ⟨a, ha, subset⟩ := medium_star_leaves_in_one_branch G noSquare noTriangle noEight chosen other endpoints v
+    (Finset.card_pos.mp (by omega))
+  refine ⟨a, ha, Finset.eq_of_subset_of_card_le subset ?_⟩
+  rw [Finset.card_image_of_injective _ chosenInjective, full, card_branch G regular ((G.mem_neighborFinset _ _).mp ha)]
 
 /-- At a sparse root of an order-thirty-eight counterexample, nine exterior vertices each
 have two second-layer neighbors and every other exterior vertex has exactly one. -/
@@ -2722,5 +2766,379 @@ theorem order_thirty_nine_sparse_root_exterior_profiles
       omega
     have upper := outerNeighbors_card_le_four G regular root p
     omega
+
+def MediumExteriorPartition.fiber {root : V} {leaves : Finset V}
+    (star : MediumExteriorPartition G root leaves) (v : V) : Finset ↥(mediumExterior G root) :=
+  (mediumExterior G root).attach.filter (fun q => star.other q = v)
+
+private theorem MediumExteriorPartition.chosen_ne_other {root : V} {leaves : Finset V}
+    (star : MediumExteriorPartition G root leaves) (v : ↥(mediumExterior G root)) : star.chosen v ≠ star.other v :=
+  fun equal => (star.incidences v).2.2.2 (equal.symm ▸ (star.incidences v).2.2.1)
+
+private theorem MediumExteriorPartition.outer_neighbors_eq {root : V} {leaves : Finset V}
+    (star : MediumExteriorPartition G root leaves) (v : ↥(mediumExterior G root)) :
+    outerNeighbors G root v.1 = {star.chosen v, star.other v} := by
+  have cardV : (outerNeighbors G root v.1).card = 2 := (Finset.mem_filter.mp v.2).2
+  have cardPair : ({star.chosen v, star.other v} : Finset V).card = 2 := by simp [star.chosen_ne_other G v]
+  have subset : ({star.chosen v, star.other v} : Finset V) ⊆ outerNeighbors G root v.1 := by
+    intro x hx
+    rcases Finset.mem_insert.mp hx with equal | rest
+    · exact equal.symm ▸ (star.incidences v).1
+    · exact (Finset.mem_singleton.mp rest).symm ▸ (star.incidences v).2.1
+  exact (Finset.eq_of_subset_of_card_le subset (by omega)).symm
+
+private theorem MediumExteriorPartition.repeated_branch_pair_makes_eight
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a) {root : V} {leaves : Finset V}
+    (star : MediumExteriorPartition G root leaves) {p q : ↥(mediumExterior G root)} {a b : V}
+    (ha : G.Adj root a) (hb : G.Adj root b) (different : a ≠ b)
+    (centersDistinct : star.other p ≠ star.other q)
+    (pA : star.chosen p ∈ branch G root a) (pB : star.other p ∈ branch G root b)
+    (qBranches : (star.chosen q ∈ branch G root a ∧ star.other q ∈ branch G root b) ∨
+      (star.other q ∈ branch G root a ∧ star.chosen q ∈ branch G root b)) : cycleGraph 8 ⊑ G := by
+  have positions : p ≠ q := fun eq => centersDistinct (congrArg star.other eq)
+  have exterior (t : ↥(mediumExterior G root)) : t.1 ∈ outsideRadiusTwo G root := (Finset.mem_filter.mp t.2).1
+  have chooseAdj (t : ↥(mediumExterior G root)) : G.Adj t.1 (star.chosen t) :=
+    ((mem_outerNeighbors_iff G).mp (star.incidences t).1).1
+  have centerAdj (t : ↥(mediumExterior G root)) : G.Adj t.1 (star.other t) :=
+    ((mem_outerNeighbors_iff G).mp (star.incidences t).2.1).1
+  have disjoint (s t : ↥(mediumExterior G root)) : star.chosen s ≠ star.other t :=
+    fun eq => (star.incidences s).2.2.2 (eq.symm ▸ (star.incidences t).2.2.1)
+  rcases qBranches with ⟨qA, qB⟩ | ⟨qA, qB⟩
+  · exact eight_cycle_of_parallel_exterior_pairs G noSquare noTriangle ha hb different pA qA qB pB
+      (fun eq => positions (star.chosen_injective eq)) centersDistinct.symm (exterior p) (exterior q)
+      (fun eq => positions (Subtype.ext eq)) (chooseAdj p) (centerAdj p) (centerAdj q) (chooseAdj q)
+  · exact eight_cycle_of_parallel_exterior_pairs G noSquare noTriangle ha hb different pA qA qB pB
+      (disjoint p q) (disjoint q p) (exterior p) (exterior q) (fun eq => positions (Subtype.ext eq))
+      (chooseAdj p) (centerAdj p) (chooseAdj q) (centerAdj q)
+
+/-- The two branch indices of each star. A nonempty star uses two different branches,
+and different nonempty stars use different unordered pairs of branches. -/
+structure MediumStarLayout {root : V} {leaves : Finset V}
+    (star : MediumExteriorPartition G root leaves) where
+  source : ↥star.centers → ↥(G.neighborFinset root)
+  target : ↥star.centers → ↥(G.neighborFinset root)
+  source_mem : ∀ c, c.1 ∈ branch G root (source c).1
+  target_mem : ∀ c, ((star.fiber G c.1).image star.chosen) ⊆ branch G root (target c).1
+  target_ne_source : ∀ c, (star.fiber G c.1).Nonempty → target c ≠ source c
+  no_repeated_pair : ∀ c d, (star.fiber G c.1).Nonempty → (star.fiber G d.1).Nonempty →
+    ((source c = source d ∧ target c = target d) ∨ (source c = target d ∧ target c = source d)) → c = d
+
+private theorem medium_star_layout
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
+    (noEight : ¬ cycleGraph 8 ⊑ G) {root : V} {leaves : Finset V}
+    (star : MediumExteriorPartition G root leaves) (outsideCenters : star.centers ⊆ secondLayer G root) :
+    Nonempty (MediumStarLayout G star) := by
+  classical
+  let near := G.neighborFinset root
+  have sourceExists (c : ↥star.centers) : ∃ a ∈ near, c.1 ∈ branch G root a :=
+    Finset.mem_biUnion.mp (outsideCenters c.2)
+  let source (c : ↥star.centers) : ↥near :=
+    ⟨Classical.choose (sourceExists c), (Classical.choose_spec (sourceExists c)).1⟩
+  have sourceMem (c : ↥star.centers) : c.1 ∈ branch G root (source c).1 :=
+    (Classical.choose_spec (sourceExists c)).2
+  have targetExists (c : ↥star.centers) : ∃ a ∈ near,
+      ((star.fiber G c.1).image star.chosen) ⊆ branch G root a := by
+    by_cases active : (star.fiber G c.1).Nonempty
+    · exact medium_star_leaves_in_one_branch G noSquare noTriangle noEight star.chosen star.other
+        (fun p => ⟨(star.incidences p).1, (star.incidences p).2.1, star.chosen_ne_other G p⟩) c.1 active
+    · exact ⟨source c, (source c).2, by simp [Finset.not_nonempty_iff_eq_empty.mp active]⟩
+  let target (c : ↥star.centers) : ↥near :=
+    ⟨Classical.choose (targetExists c), (Classical.choose_spec (targetExists c)).1⟩
+  have targetMem (c : ↥star.centers) : ((star.fiber G c.1).image star.chosen) ⊆ branch G root (target c).1 :=
+    (Classical.choose_spec (targetExists c)).2
+  have armOf (c : ↥star.centers) {p : ↥(mediumExterior G root)} (hp : p ∈ star.fiber G c.1) :
+      star.other p ∈ branch G root (source c).1 :=
+    ((Finset.mem_filter.mp hp).2).symm ▸ sourceMem c
+  have targetDifferent (c : ↥star.centers) (active : (star.fiber G c.1).Nonempty) : target c ≠ source c := by
+    intro same
+    obtain ⟨p, hp⟩ := active
+    have seen : star.chosen p ∈ branch G root (source c).1 :=
+      congrArg Subtype.val same ▸ targetMem c (Finset.mem_image_of_mem star.chosen hp)
+    have exterior : p.1 ∈ outsideRadiusTwo G root := (Finset.mem_filter.mp p.2).1
+    have nearSource := (G.mem_neighborFinset _ _).mp (source c).2
+    exact star.chosen_ne_other G p (neighbor_in_branch_unique G noSquare
+      (outside_ne_branch_parent G exterior nearSource) seen (armOf c hp)
+      ((mem_outerNeighbors_iff G).mp (star.incidences p).1).1
+      ((mem_outerNeighbors_iff G).mp (star.incidences p).2.1).1)
+  refine ⟨⟨source, target, sourceMem, targetMem, targetDifferent, ?_⟩⟩
+  intro c d cActive dActive pairs
+  by_contra distinct
+  obtain ⟨p, hp⟩ := cActive
+  obtain ⟨q, hq⟩ := dActive
+  have pC : star.other p = c.1 := (Finset.mem_filter.mp hp).2
+  have qD : star.other q = d.1 := (Finset.mem_filter.mp hq).2
+  have centerDistinct : star.other p ≠ star.other q := fun eq => distinct
+    (Subtype.ext (pC.symm.trans (eq.trans qD)))
+  have sourceNear := (G.mem_neighborFinset _ _).mp (source c).2
+  have targetNear := (G.mem_neighborFinset _ _).mp (target c).2
+  have ne : (target c).1 ≠ (source c).1 := fun eq => targetDifferent c ⟨p, hp⟩ (Subtype.ext eq)
+  have pChosen := targetMem c (Finset.mem_image_of_mem star.chosen hp)
+  have qChosen := targetMem d (Finset.mem_image_of_mem star.chosen hq)
+  have qOther := armOf d hq
+  apply noEight (star.repeated_branch_pair_makes_eight G noSquare noTriangle targetNear sourceNear ne centerDistinct
+    pChosen (armOf c hp) ?_)
+  rcases pairs with ⟨sameSources, sameTargets⟩ | ⟨sourceTarget, targetSource⟩
+  · exact Or.inl ⟨congrArg Subtype.val sameTargets.symm ▸ qChosen,
+      congrArg Subtype.val sameSources.symm ▸ qOther⟩
+  · exact Or.inr ⟨congrArg Subtype.val targetSource.symm ▸ qOther,
+      congrArg Subtype.val sourceTarget.symm ▸ qChosen⟩
+
+/-- When a three-neighbor exterior vertex coexists with six medium vertices, the latter
+are arranged in three two-leaf stars centered in the missing branch. -/
+theorem six_medium_vertices_form_three_stars
+    (regular : ∀ v, G.degree v = 4)
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
+    (noEight : ¬ cycleGraph 8 ⊑ G) {root p : V} (pOut : p ∈ outsideRadiusTwo G root)
+    (pRate : (outerNeighbors G root p).card = 3) (mediumCard : (mediumExterior G root).card = 6) :
+    ∃ a ∈ G.neighborFinset root, a ∉ branchesSeenBy G root p ∧
+      ∃ star : MediumExteriorPartition G root (unmarkedOuter G root),
+        star.centers = branch G root a ∧
+        ∀ v ∈ star.centers, (star.fiber G v).card = 2 ∧
+          ∃ b ∈ G.neighborFinset root, b ≠ a ∧
+            ((star.fiber G v).image star.chosen) = branch G root b \ markedOuter G root := by
+  classical
+  let two := mediumExterior G root
+  obtain ⟨a, ha, missing, allMeet⟩ := medium_vertices_all_meet_missing_branch G regular noSquare noTriangle noEight pOut pRate
+  let arm := branch G root a
+  have armCard : arm.card = 3 := card_branch G regular ((G.mem_neighborFinset _ _).mp ha)
+  let seen := branchesSeenBy G root p
+  have seenCard : seen.card = 3 := (card_branches_seen_by_exterior G noSquare pOut).trans pRate
+  have seenExact : seen = (G.neighborFinset root).erase a := by
+    apply Finset.eq_of_subset_of_card_le
+    · intro b hb
+      exact Finset.mem_erase.mpr ⟨fun same => missing (same ▸ hb), (Finset.mem_filter.mp hb).1⟩
+    · rw [Finset.card_erase_of_mem ha, G.card_neighborFinset_eq_degree, regular, seenCard]
+  have pHigh : p ∈ highExterior G root := Finset.mem_filter.mpr ⟨pOut, le_of_eq pRate.symm⟩
+  have oneHigh := high_exterior_card_le_one G regular noSquare noTriangle noEight root
+  have highExact : highExterior G root = {p} :=
+    (Finset.eq_of_subset_of_card_le (Finset.singleton_subset_iff.mpr pHigh) (by simpa using oneHigh)).symm
+  obtain ⟨_, highIncidence, covers, _⟩ := exterior_counts G noSquare noTriangle noEight root
+  have markedCard : (markedOuter G root).card = 3 := by
+    rw [highExact, Finset.sum_singleton, pRate] at highIncidence
+    exact highIncidence.symm
+  have unmarkedCount := card_unmarked_add_marked G regular noSquare root
+  obtain ⟨star⟩ := medium_exterior_partition G noSquare noTriangle noEight (unmarkedOuter G root) covers
+  have centerCard : star.centers.card = 3 := by
+    have balance := star.card_centers_add
+    omega
+  let fiber (v : V) := star.fiber G v
+  have chosenUnmarked (q : ↥two) : star.chosen q ∈ unmarkedOuter G root := covers q.1 q.2 (star.incidences q).1
+  have branchUnmarkedCap (b : V) (hb : b ∈ G.neighborFinset root) (different : b ≠ a) :
+      (branch G root b \ markedOuter G root).card ≤ 2 := by
+    have seenB : b ∈ seen := seenExact.symm ▸ Finset.mem_erase.mpr ⟨different, hb⟩
+    obtain ⟨_, x, xInB, xSeen⟩ := Finset.mem_filter.mp seenB
+    obtain ⟨px, xOuter⟩ := (mem_outerNeighbors_iff G).mp xSeen
+    have xMarked : x ∈ markedOuter G root := Finset.mem_filter.mpr ⟨xOuter, p, pHigh, px.symm⟩
+    have subset : branch G root b \ markedOuter G root ⊆ (branch G root b).erase x := by
+      intro z hz
+      obtain ⟨zInB, notMarked⟩ := Finset.mem_sdiff.mp hz
+      exact Finset.mem_erase.mpr ⟨fun eq => notMarked (eq.symm ▸ xMarked), zInB⟩
+    have fit := Finset.card_le_card subset
+    rwa [Finset.card_erase_of_mem xInB, card_branch G regular ((G.mem_neighborFinset _ _).mp hb)] at fit
+  have fiberShape (v : V) (inA : v ∈ arm) (active : (fiber v).Nonempty) :
+      ∃ b ∈ G.neighborFinset root, b ≠ a ∧ (fiber v).image star.chosen ⊆ branch G root b \ markedOuter G root := by
+    obtain ⟨b, hb, subset⟩ := medium_star_leaves_in_one_branch G noSquare noTriangle noEight
+      star.chosen star.other (fun q => ⟨(star.incidences q).1, (star.incidences q).2.1, star.chosen_ne_other G q⟩) v active
+    have different : b ≠ a := by
+      intro eq
+      obtain ⟨q, hq⟩ := active
+      have hqv : star.other q = v := (Finset.mem_filter.mp hq).2
+      have chosenB : star.chosen q ∈ branch G root b := subset (Finset.mem_image_of_mem star.chosen hq)
+      have chosenA : star.chosen q ∈ arm :=
+        show star.chosen q ∈ branch G root a from eq ▸ chosenB
+      have otherA : star.other q ∈ arm := hqv.symm ▸ inA
+      have qOut : q.1 ∈ outsideRadiusTwo G root := (Finset.mem_filter.mp q.2).1
+      have nearA := (G.mem_neighborFinset _ _).mp ha
+      exact star.chosen_ne_other G q (neighbor_in_branch_unique G noSquare
+        (outside_ne_branch_parent G qOut nearA) chosenA otherA
+        ((mem_outerNeighbors_iff G).mp (star.incidences q).1).1
+        ((mem_outerNeighbors_iff G).mp (star.incidences q).2.1).1)
+    refine ⟨b, hb, different, ?_⟩
+    intro x hx
+    obtain ⟨q, _, equal⟩ := Finset.mem_image.mp hx
+    exact Finset.mem_sdiff.mpr ⟨subset hx, equal ▸ (Finset.mem_sdiff.mp (chosenUnmarked q)).2⟩
+  have fiberCap (v : V) (inA : v ∈ arm) : (fiber v).card ≤ 2 := by
+    by_cases active : (fiber v).Nonempty
+    · obtain ⟨b, hb, different, subset⟩ := fiberShape v inA active
+      have fit := (Finset.card_le_card subset).trans (branchUnmarkedCap b hb different)
+      simpa only [Finset.card_image_of_injective _ star.chosen_injective] using fit
+    · simp [Finset.not_nonempty_iff_eq_empty.mp active]
+  let inside := two.attach.filter (fun q => star.other q ∈ arm)
+  let insideCenters := star.centers ∩ arm
+  have inCenter (q : ↥two) (hq : q ∈ inside) : star.other q ∈ insideCenters := Finset.mem_inter.mpr
+    ⟨(star.incidences q).2.2.1, (Finset.mem_filter.mp hq).2⟩
+  have insideBound : inside.card ≤ 2 * insideCenters.card := by
+    calc
+      _ = ∑ v ∈ insideCenters, (inside.filter (fun q => star.other q = v)).card :=
+        Finset.card_eq_sum_card_fiberwise (fun _ h => inCenter _ h)
+      _ ≤ ∑ _v ∈ insideCenters, 2 := by
+        apply Finset.sum_le_sum
+        intro v hv
+        have sub : inside.filter (fun q => star.other q = v) ⊆ fiber v := by
+          intro q hq
+          exact Finset.mem_filter.mpr ⟨Finset.mem_attach _ _, (Finset.mem_filter.mp hq).2⟩
+        exact (Finset.card_le_card sub).trans (fiberCap v (Finset.mem_inter.mp hv).2)
+      _ = _ := by simp [Nat.mul_comm]
+  have outsideBound : (two.attach \ inside).card ≤ (arm \ star.centers).card := by
+    apply Finset.card_le_card_of_injOn star.chosen
+    · intro q hq
+      have absent : star.other q ∉ arm := fun h => (Finset.mem_sdiff.mp hq).2
+        (Finset.mem_filter.mpr ⟨Finset.mem_attach _ _, h⟩)
+      obtain ⟨_, x, hx, xNeighbor⟩ := Finset.mem_filter.mp (allMeet q.1 q.2)
+      have pair := star.outer_neighbors_eq G q ▸ xNeighbor
+      have equal := (Finset.mem_insert.mp pair).resolve_right (fun h => absent ((Finset.mem_singleton.mp h) ▸ hx))
+      exact Finset.mem_sdiff.mpr ⟨equal ▸ hx, (star.incidences q).2.2.2⟩
+    · intro q _ r _ same
+      exact star.chosen_injective same
+  have partitionMedia : (two.attach \ inside).card + inside.card = 6 := by
+    rw [Finset.card_sdiff_add_card_eq_card (Finset.filter_subset _ _), Finset.card_attach, show two.card = 6 from mediumCard]
+  have partitionArm : (arm \ star.centers).card + insideCenters.card = 3 := by
+    rw [show insideCenters = arm ∩ star.centers from Finset.inter_comm _ _, Finset.card_sdiff_add_card_inter, armCard]
+  have allInside : insideCenters.card = 3 := by
+    have upper : insideCenters.card ≤ star.centers.card := Finset.card_le_card Finset.inter_subset_left
+    omega
+  have insideExact : insideCenters = star.centers := Finset.eq_of_subset_of_card_le
+    Finset.inter_subset_left (by omega)
+  have centersArm : star.centers = arm := Finset.eq_of_subset_of_card_le
+    (fun v hv => (Finset.mem_inter.mp (insideExact.symm ▸ hv)).2) (by omega)
+  have fullFiber (v : V) (hv : v ∈ star.centers) : (fiber v).card = 2 := by
+    have upper (w : V) (hw : w ∈ star.centers) : (fiber w).card ≤ 2 := fiberCap w (centersArm ▸ hw)
+    by_contra unequal
+    have strict := Finset.sum_lt_sum upper ⟨v, hv, lt_of_le_of_ne (upper v hv) unequal⟩
+    have maps : (two.attach : Set ↥two).MapsTo star.other star.centers :=
+      fun q _ => (star.incidences q).2.2.1
+    have sum : (∑ w ∈ star.centers, (fiber w).card) = 6 := by
+      change (∑ w ∈ star.centers, (two.attach.filter (fun q => star.other q = w)).card) = 6
+      rw [← Finset.card_eq_sum_card_fiberwise maps, Finset.card_attach]
+      exact mediumCard
+    rw [sum, Finset.sum_const, nsmul_eq_mul, centerCard] at strict
+    omega
+  refine ⟨a, ha, missing, star, centersArm, ?_⟩
+  intro v hv
+  have full := fullFiber v hv
+  obtain ⟨b, hb, different, subset⟩ := fiberShape v (centersArm ▸ hv) (Finset.card_pos.mp (by omega))
+  refine ⟨full, b, hb, different, Finset.eq_of_subset_of_card_le subset ?_⟩
+  rw [Finset.card_image_of_injective _ star.chosen_injective, full]
+  exact branchUnmarkedCap b hb different
+
+private theorem MediumExteriorPartition.chosen_image_eq_sdiff {root : V} {leaves : Finset V}
+    (star : MediumExteriorPartition G root leaves)
+    (covers : ∀ p ∈ mediumExterior G root, outerNeighbors G root p ⊆ leaves) :
+    (mediumExterior G root).attach.image star.chosen = leaves \ star.centers := by
+  classical
+  apply Finset.eq_of_subset_of_card_le
+  · intro x hx
+    obtain ⟨q, _, rfl⟩ := Finset.mem_image.mp hx
+    exact Finset.mem_sdiff.mpr ⟨covers q.1 q.2 (star.incidences q).1, (star.incidences q).2.2.2⟩
+  · rw [Finset.card_image_of_injective _ star.chosen_injective, Finset.card_attach]
+    have balance := Finset.card_sdiff_add_card_eq_card star.centers_subset
+    have centerCount := star.card_centers_add
+    omega
+
+private theorem MediumStarLayout.branch_occupancy
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    {root : V} {leaves : Finset V} {star : MediumExteriorPartition G root leaves}
+    (layout : MediumStarLayout G star)
+    (covers : ∀ p ∈ mediumExterior G root, outerNeighbors G root p ⊆ leaves)
+    {a : V} (ha : a ∈ G.neighborFinset root) :
+    (star.centers ∩ branch G root a).card +
+      (∑ c ∈ star.centers.attach.filter (fun c => (layout.target c).1 = a), (star.fiber G c.1).card) =
+      (leaves ∩ branch G root a).card := by
+  classical
+  let two := mediumExterior G root
+  let arm := branch G root a
+  let outerInBranch := leaves ∩ arm
+  let chosenInBranch := two.attach.filter (fun q => star.chosen q ∈ arm)
+  let relevant := star.centers.attach.filter (fun c => (layout.target c).1 = a)
+  let center (q : ↥two) : ↥star.centers := ⟨star.other q, (star.incidences q).2.2.1⟩
+  have cover : chosenInBranch.image star.chosen = outerInBranch \ star.centers := by
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨q, hq, rfl⟩ := Finset.mem_image.mp hx
+      exact Finset.mem_sdiff.mpr ⟨Finset.mem_inter.mpr
+        ⟨covers q.1 q.2 (star.incidences q).1, (Finset.mem_filter.mp hq).2⟩, (star.incidences q).2.2.2⟩
+    · intro hx
+      obtain ⟨inBranch, notCenter⟩ := Finset.mem_sdiff.mp hx
+      obtain ⟨inLeaves, inArm⟩ := Finset.mem_inter.mp inBranch
+      have assigned : x ∈ two.attach.image star.chosen :=
+        (star.chosen_image_eq_sdiff G covers).symm ▸ Finset.mem_sdiff.mpr ⟨inLeaves, notCenter⟩
+      obtain ⟨q, hq, equal⟩ := Finset.mem_image.mp assigned
+      exact Finset.mem_image.mpr ⟨q, Finset.mem_filter.mpr ⟨hq, equal.symm ▸ inArm⟩, equal⟩
+  have maps : (↑chosenInBranch : Set ↥two).MapsTo center relevant := by
+    intro q hq
+    have chosenArm : star.chosen q ∈ arm := (Finset.mem_filter.mp hq).2
+    have inFiber : q ∈ star.fiber G (center q).1 := Finset.mem_filter.mpr ⟨Finset.mem_attach _ _, rfl⟩
+    have chosenTarget : star.chosen q ∈ branch G root (layout.target (center q)).1 :=
+      layout.target_mem (center q) (Finset.mem_image_of_mem star.chosen inFiber)
+    have equal : (layout.target (center q)).1 = a := by
+      by_contra different
+      exact Finset.disjoint_left.mp
+        (distinct_branches_disjoint G noSquare root (layout.target (center q)).2 ha different)
+        chosenTarget chosenArm
+    exact Finset.mem_filter.mpr ⟨Finset.mem_attach _ _, equal⟩
+  have fibers (v : ↥star.centers) (hv : v ∈ relevant) :
+      chosenInBranch.filter (fun q => center q = v) = star.fiber G v.1 := by
+    ext q
+    constructor
+    · intro hq
+      exact Finset.mem_filter.mpr ⟨Finset.mem_attach _ _, congrArg Subtype.val (Finset.mem_filter.mp hq).2⟩
+    · intro hq
+      have toV : center q = v := Subtype.ext (Finset.mem_filter.mp hq).2
+      have inTarget : star.chosen q ∈ branch G root (layout.target v).1 :=
+        layout.target_mem v (Finset.mem_image_of_mem star.chosen hq)
+      have targetA : (layout.target v).1 = a := (Finset.mem_filter.mp hv).2
+      have inA : star.chosen q ∈ branch G root a := targetA ▸ inTarget
+      exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_attach _ _, inA⟩, toV⟩
+  have sum : chosenInBranch.card = ∑ v ∈ relevant, (star.fiber G v.1).card := by
+    rw [Finset.card_eq_sum_card_fiberwise maps]
+    exact Finset.sum_congr rfl (fun v hv => congrArg Finset.card (fibers v hv))
+  have shared : outerInBranch ∩ star.centers = star.centers ∩ arm := by
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨left, center⟩ := Finset.mem_inter.mp hx
+      exact Finset.mem_inter.mpr ⟨center, (Finset.mem_inter.mp left).2⟩
+    · intro hx
+      obtain ⟨center, inArm⟩ := Finset.mem_inter.mp hx
+      exact Finset.mem_inter.mpr ⟨Finset.mem_inter.mpr ⟨star.centers_subset center, inArm⟩, center⟩
+  have balance := Finset.card_sdiff_add_card_inter outerInBranch star.centers
+  rw [shared, ← cover, Finset.card_image_of_injective _ star.chosen_injective, sum, Nat.add_comm] at balance
+  exact balance
+
+/-- With no high exterior vertex and eight medium exterior vertices, a radius-two ball has
+four possible medium centers. Their stars have simple unordered branch pairs and each branch
+accounts for exactly three vertices by counting centers and incoming chosen leaves. -/
+theorem eight_medium_vertices_have_four_centers
+    (regular : ∀ v, G.degree v = 4)
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
+    (noEight : ¬ cycleGraph 8 ⊑ G) {root : V}
+    (noHigh : (highExterior G root).card = 0) (mediumCard : (mediumExterior G root).card = 8) :
+    ∃ (star : MediumExteriorPartition G root (secondLayer G root)) (layout : MediumStarLayout G star),
+      star.centers.card = 4 ∧
+        (∀ c ∈ star.centers, (star.fiber G c).card ≤ 3) ∧
+        (∀ a ∈ G.neighborFinset root, (star.centers ∩ branch G root a).card +
+          (∑ c ∈ star.centers.attach.filter (fun c => (layout.target c).1 = a), (star.fiber G c.1).card) = 3) := by
+  classical
+  have unmarked : unmarkedOuter G root = secondLayer G root := by
+    simp [unmarkedOuter, markedOuter, Finset.card_eq_zero.mp noHigh]
+  have covers : ∀ p ∈ mediumExterior G root, outerNeighbors G root p ⊆ secondLayer G root := by
+    simpa only [unmarked] using (exterior_counts G noSquare noTriangle noEight root).2.2.1
+  obtain ⟨star⟩ := medium_exterior_partition G noSquare noTriangle noEight (secondLayer G root) covers
+  obtain ⟨layout⟩ := medium_star_layout G noSquare noTriangle noEight star star.centers_subset
+  have centerCount := star.card_centers_add
+  have leafCount := card_secondLayer G regular noSquare root
+  refine ⟨star, layout, by omega, ?_, ?_⟩
+  · intro c hc
+    exact (star.fiber_le_exterior_degree c).trans
+      (outer_vertex_has_at_most_three_exterior_neighbors G regular (star.centers_subset hc))
+  · intro a ha
+    have subset : branch G root a ⊆ secondLayer G root := fun x hx => Finset.mem_biUnion.mpr ⟨a, ha, hx⟩
+    have occupancy := layout.branch_occupancy G noSquare covers ha
+    rwa [Finset.inter_eq_right.mpr subset, card_branch G regular ((G.mem_neighborFinset _ _).mp ha)] at occupancy
 
 end Erdos64
