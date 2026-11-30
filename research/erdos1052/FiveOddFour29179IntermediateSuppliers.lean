@@ -5,8 +5,6 @@ import Mathlib.Tactic.ReduceModChar
 
 namespace Erdos1052.ForcedCore
 
-open Erdos1052.DenseSmallSupport (dense_no_seed_odd_order)
-
 private def intermediateThreeModEight : Finset ℕ := {389539, 409579, 999979, 1249939}
 
 set_option maxRecDepth 16000 in
@@ -20,9 +18,8 @@ private theorem intermediate_cubic_obstruction {p : ℕ} (mem : p∈intermediate
   simp only [intermediateThreeModEight, Finset.mem_insert, Finset.mem_singleton] at mem
   rcases mem with rfl | rfl | rfl | rfl <;> reduce_mod_char <;> decide
 
-private theorem intermediate_no_binary_seed {a p : ℕ} (prime : p.Prime) (large : 255848≤p)
-    (primeRes : p%6=1) (odd : Odd a) (a3 : ¬3∣a)
-    (cases : p∈intermediateThreeModEight ∨ p%8=5 ∨ p%8=7) : ¬p∣2^a+1 := by
+theorem odd_binary_blocked_by_mod_eight {a p : ℕ} (prime : p.Prime) (large : 2<p)
+    (odd : Odd a) (residue : p%8=5 ∨ p%8=7) : ¬p∣2^a+1 := by
   let primeFact : Fact p.Prime := ⟨prime⟩
   have twoNonzero : (2 : ZMod p)≠0 := by
     intro zero
@@ -35,21 +32,28 @@ private theorem intermediate_no_binary_seed {a p : ℕ} (prime : p.Prime) (large
   have halfSymbol := (@legendreSym.eq_pow p primeFact (2:ℤ)).symm
   rw [Int.cast_two, ←show (p-1)/2=p/2 by omega, @legendreSym.at_two p primeFact (by omega),
     ZMod.χ₈_nat_eq_if_mod_eight] at halfSymbol
-  rcases cases with cubic | res | res
-  · have cube : ((2 : ZMod p)^((p-1)/3))^3=1 := by
-      rw [←pow_mul, show ((p-1)/3)*3=p-1 by omega]
-      exact @ZMod.pow_card_sub_one_eq_one p primeFact (2 : ZMod p) twoNonzero
-    have : Fact (Nat.Prime 3) := ⟨by decide⟩
-    have order : orderOf ((2 : ZMod p)^((p-1)/3))=3 := by
-      simpa using (orderOf_eq_prime_pow (p:=3) (n:=0)
-        (by simpa using intermediate_cubic_obstruction cubic) (by simpa using cube))
-    simpa only [Nat.add_comm] using dense_no_seed_odd_order (a:=a) order (by decide) (by decide) a3
+  rcases residue with res | res
   · have half : (2 : ZMod p)^((p-1)/2)=-1 := by
       simpa [res, show p%2≠0 by omega] using halfSymbol
     exact odd_binary_blocked_by_negative_even_power half ⟨(p-1)/4, by omega⟩ odd signs
   · have half : (2 : ZMod p)^((p-1)/2)=1 := by
       simpa [res, show p%2≠0 by omega] using halfSymbol
     exact odd_binary_blocked_by_period half ⟨(p-1)/4, by omega⟩ (Ne.symm signs)
+
+private theorem intermediate_no_binary_seed {a p : ℕ} (prime : p.Prime) (large : 255848≤p)
+    (primeRes : p%6=1) (odd : Odd a) (a3 : ¬3∣a)
+    (cases : p∈intermediateThreeModEight ∨ p%8=5 ∨ p%8=7) : ¬p∣2^a+1 := by
+  rcases cases with cubic | residue
+  · have twoNonzero : (2 : ZMod p)≠0 := by
+      intro zero
+      have div := (ZMod.natCast_eq_zero_iff 2 p).mp (by exact_mod_cast zero)
+      have lower := Nat.le_of_dvd (by decide : 0<2) div
+      omega
+    have period : (2 : ZMod p)^(3*((p-1)/3))=1 := by
+      rw [show 3*((p-1)/3)=p-1 by omega]
+      exact @ZMod.pow_card_sub_one_eq_one p ⟨prime⟩ (2 : ZMod p) twoNonzero
+    exact no_seed_of_three_in_order (b:=2) a3 period (intermediate_cubic_obstruction cubic)
+  · exact odd_binary_blocked_by_mod_eight prime (by omega) odd residue
 
 set_option maxRecDepth 16000 in
 theorem five_odd_four_29179_intermediate_unseeded {a e p : ℕ} {has : Bool}

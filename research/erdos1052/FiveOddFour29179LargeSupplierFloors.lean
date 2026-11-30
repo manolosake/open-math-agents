@@ -62,6 +62,43 @@ theorem five_odd_four_29179_large_cofactors_with_short_8191 {a e r q k : ℕ} {P
     k∈oddFour29179CofactorsWithShort8191 (decide (163819∈P)) :=
   large_cofactors_with_short_8191 prime balance no2mod3 no313 classified short8191 mem qp qmin shift res small
 
+/-- Below the cofactor cutoff, retain selected shifted numbers and reject the others by divisors. -/
+theorem five_odd_four_29179_supplier_cases_with_short_8191 {a e r q cutoff : ℕ}
+    {P alternatives witnesses : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (no313 : ∀ p∈P,¬313∣p+1)
+    (classified : P.filter (fun p => p<255848) =
+      oddFour29179LowSupportWithout131071 ∪ ({163819} : Finset ℕ).filter (fun p => p∈P))
+    (short8191 : 163819∈P ∨ 262111∈P)
+    (mem : r∈P) (qp : q.Prime) (qmin : 997≤q) (qres : q%6=1) (divides : q∣r+1)
+    (cut : cutoff≤511696)
+    (table : ∀ k∈oddFour29179CofactorsWithShort8191 (decide (163819∈P)), k<cutoff → ¬q∣k →
+      q*k-1∈alternatives ∨ ∃ d∈witnesses, 1<d ∧ d<q*k-1 ∧ d∣q*k-1) :
+    r∈alternatives ∨ q*cutoff-1≤r := by
+  have lower := Nat.le_of_dvd (show 0<r+1 by omega) divides
+  obtain ⟨k, shift⟩ := divides
+  have residue := cofactor_mod_six (prime r mem).1 (by omega) (no2mod3 r mem) qres shift
+  have formula : q*k-1=r := by rw [←shift, Nat.add_sub_cancel]
+  by_cases small : k<cutoff
+  · have allowed := large_cofactors_with_short_8191 prime balance no2mod3 no313
+      classified short8191 mem qp qmin shift residue (small.trans_le cut)
+    have noRepeat : ¬q∣k := by
+      intro repeatFactor
+      obtain ⟨_, _, _, _, _, square, _, _⟩ := facts prime (hK5 e) balance
+      have q5 : q∉({5} : Finset ℕ) := by
+        simp only [Finset.mem_singleton]
+        omega
+      apply square q qp (by omega) q5 r mem
+      rw [shift]
+      exact mul_dvd_mul (dvd_refl q) repeatFactor
+    rcases table k allowed small noRepeat with hit | ⟨d, _, low, high, factor⟩
+    · exact Or.inl (formula ▸ hit)
+    · rw [formula] at high factor
+      have impossible := (Nat.dvd_prime (prime r mem).1).mp factor
+      omega
+  · exact Or.inr (formula ▸ Nat.sub_le_sub_right (Nat.mul_le_mul_left q (by omega : cutoff≤k)) 1)
+
 /-- Each entry gives the divisor being supplied, a cofactor cutoff, and witnesses below it. -/
 def oddFour29179Short8191SupplierFloors : List (ℕ × ℕ × Finset ℕ) :=
   [(2620927, 200, {5, 7, 19, 31, 179, 2837}),
@@ -123,17 +160,9 @@ theorem five_odd_four_29179_supplier_floor_with_short_8191 {a e r q cutoff : ℕ
     (selected : (q,cutoff,witnesses)∈oddFour29179Short8191SupplierFloors) : q*cutoff-1≤r := by
   let has163819 := decide (163819∈P)
   obtain ⟨qMin, qRes, cap, table⟩ := short8191_supplier_floor_table has163819 (q,cutoff,witnesses) selected
-  have lower := Nat.le_of_dvd (show 0<r+1 by omega) divides
-  obtain ⟨k, shift⟩ := divides
-  have residue := cofactor_mod_six (prime r mem).1 (by omega) (no2mod3 r mem) qRes shift
-  have formula : q*k-1=r := by rw [←shift, Nat.add_sub_cancel]
-  by_cases small : k<cutoff
-  · have allowed := large_cofactors_with_short_8191 prime balance no2mod3 no313
-      classified short8191 mem (prime q qmem).1 qMin shift residue (small.trans_le cap)
-    obtain ⟨d, _, low, high, factor⟩ := table k allowed small
-    rw [formula] at high factor
-    have notPrime := (Nat.dvd_prime (prime r mem).1).mp factor
-    omega
-  · exact formula ▸ Nat.sub_le_sub_right (Nat.mul_le_mul_left q (by omega : cutoff≤k)) 1
+  have cases := five_odd_four_29179_supplier_cases_with_short_8191 (alternatives:=(∅ : Finset ℕ))
+    prime balance no2mod3 no313 classified short8191 mem (prime q qmem).1 qMin qRes divides cap
+    (fun k allowed small _ => Or.inr (table k allowed small))
+  exact cases.resolve_left (Finset.notMem_empty r)
 
 end Erdos1052.ForcedCore
