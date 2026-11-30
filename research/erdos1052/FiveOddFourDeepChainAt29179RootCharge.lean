@@ -247,6 +247,73 @@ theorem root_bound_with_4999_cap {P : Finset ℕ} (absent : 524287 ∉ P) :
   simp only [keep, Bool.and_eq_true, decide_eq_true_eq]
   exact ⟨h, fun eq => absent (eq ▸ hp)⟩
 
+private def commonProfileCaps29179 : Finset (ℕ × ℚ) :=
+  {(2557, 526742/526740), (2539, 20312000/20311839), (126949, 40623680/40623678), (163819,
+   65199962/65199960), (19477, 12192602/12192600), (389539, 49860992/49860990), (49957,
+   25577984/25577982), (255847, 92616614/92616612), (623263, 4986104/4986102), (62497,
+   4999760/4999758), (1249939, 182491094/182491092), (9999511, 319984352/319984350), (2497849,
+   304737578/304737576), (262111, 13105550/13105548), (524221, 16775072/16775070), (2620927,
+   20967416/20967414), (5408917, 108178340/108178338)}
+
+private def commonProfileLinks29179 : Finset (ℕ × ℕ) :=
+  {(127849, 2557), (126949, 2539), (2557, 1279), (2539, 127), (9739, 487), (19477, 9739), (24979,
+   1249), (15991, 1999), (31981, 15991), (49957, 24979), (389539, 19477), (623263, 19477), (62497,
+   31249), (1249939, 62497), (29179, 1459), (9999511, 1249939), (2497849, 49957), (524221, 262111)}
+
+set_option maxRecDepth 16000 in
+private theorem excludes_using_reweighted_profile_29179 {a e : ℕ} {P special : Finset ℕ}
+    {rows : List ParentWeight}
+    (checked : directedProfileOK special (oddFourHigh1459Edge 131071) rows = true)
+    (slotCap : ∀ s∈oddFourHigh1459Slots, abundance s.2*profileWeight rows s.2≤profileWeight rows s.1)
+    (caps : ∀ cap ∈ commonProfileCaps29179, cap.2 ≤ profileWeight rows cap.1)
+    (links : ∀ link ∈ commonProfileLinks29179,
+      abundance link.1 * profileWeight rows link.1 ≤ profileWeight rows link.2)
+    (rootBound : OddFourHigh1459RootBound P rows 131071 57600000 26 13 37
+      (directedRootTailFactor 26 13))
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (odd : Odd a) (a3 : ¬3∣a) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
+    (four : e%8=4) (core : oddFourCore⊆P) (no313 : ∀ p∈P,¬313∣p+1)
+    (p997 : 997∈P) (p1459 : 1459∈P)
+    (source127 : ∃ p∈P,127∣p+1 ∧ 2539≤p)
+    (source997 : ∃ p∈P,∃ k : ℕ, p+1=997*k ∧ k%6=2 ∧ 121633≤p)
+    (source1459 : ∃ p∈P,1459∣p+1 ∧ 29179≤p)
+    (source2557 : ∃ p∈P,2557∣p+1 ∧ 127849≤p)
+    (source2539 : ∃ p∈P,2539∣p+1 ∧ 126949≤p)
+    (source8191 : ∃ p∈P,8191∣p+1 ∧ 163819≤p)
+    (source19477 : ∃ p∈P,19477∣p+1 ∧ 389539≤p)
+    (absent : 131071 ∉ P)
+    (supplierCharges : OddFourDeepChainSupplierCharges P rows)
+    (charge31981 : ∀ p∈P, 31981∣p+1 → 255847≤p →
+      abundance p*profileWeight rows p≤profileWeight rows 31981)
+    (chargeExtra : ∀ p∈P, ∀ q∈P, q∈special → q∉oddFourDeepChainAt29179Special → q∣p+1 →
+      abundance p*profileWeight rows p≤profileWeight rows q) : False := by
+  have aLower := five_odd_four_core_binary_exponent_at_least_37 (by omega : 0<a) prime balance core
+  exact five_odd_four_deep_chain_at29179_excludes_with_refined_charges_and_root_bound
+    (by decide : 2≤57600000) checked slotCap
+    (caps (2557, 526742/526740) (by decide +kernel)) (caps (2539, 20312000/20311839) (by decide +kernel))
+    (caps (126949, 40623680/40623678) (by decide +kernel)) (caps (163819, 65199962/65199960) (by decide +kernel))
+    (caps (19477, 12192602/12192600) (by decide +kernel)) (caps (389539, 49860992/49860990) (by decide +kernel))
+    (caps (49957, 25577984/25577982) (by decide +kernel)) (caps (255847, 92616614/92616612) (by decide +kernel))
+    (caps (623263, 4986104/4986102) (by decide +kernel)) (caps (62497, 4999760/4999758) (by decide +kernel))
+    (caps (1249939, 182491094/182491092) (by decide +kernel))
+    (caps (9999511, 319984352/319984350) (by decide +kernel))
+    (caps (2497849, 304737578/304737576) (by decide +kernel)) (caps (262111, 13105550/13105548) (by decide +kernel))
+    (caps (524221, 16775072/16775070) (by decide +kernel)) (caps (2620927, 20967416/20967414) (by decide +kernel))
+    (caps (5408917, 108178340/108178338) (by decide +kernel))
+    (fun _ => links (127849, 2557) (by decide +kernel)) (links (126949, 2539) (by decide +kernel))
+    (links (2557, 1279) (by decide +kernel)) (links (2539, 127) (by decide +kernel)) (links (9739, 487) (by decide +kernel))
+    (links (19477, 9739) (by decide +kernel)) (links (24979, 1249) (by decide +kernel))
+    (links (15991, 1999) (by decide +kernel)) (links (31981, 15991) (by decide +kernel))
+    (links (49957, 24979) (by decide +kernel)) (links (389539, 19477) (by decide +kernel))
+    (links (623263, 19477) (by decide +kernel)) (links (62497, 31249) (by decide +kernel))
+    (links (1249939, 62497) (by decide +kernel)) (links (29179, 1459) (by decide +kernel))
+    (links (9999511, 1249939) (by decide +kernel)) (links (2497849, 49957) (by decide +kernel))
+    (links (524221, 262111) (by decide +kernel))
+    (by decide : 2≤26) (by decide : 1≤13) le_rfl aLower rootBound prime balance odd a3 no2mod3 minimum emin
+    four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191 source19477
+    (by norm_num) (by decide) (by decide) absent supplierCharges charge31981 chargeExtra
+
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 4000000 in
 theorem five_odd_four_29179_has_131071_or_524287 {a e : ℕ} {P : Finset ℕ}
@@ -265,65 +332,8 @@ theorem five_odd_four_29179_has_131071_or_524287 {a e : ℕ} {P : Finset ℕ}
     : 131071 ∈ P ∨ 524287 ∈ P := by
   by_contra absent
   push Not at absent
-  have aLower := five_odd_four_core_binary_exponent_at_least_37
-    (by omega : 0<a) prime balance core
-  have slotCap : ∀ s∈oddFourHigh1459Slots,
-      abundance s.2*profileWeight rowsWith4999Cap s.2≤profileWeight rowsWith4999Cap s.1 := by decide +kernel
-  have cap2557 : (526742/526740:ℚ)≤profileWeight rowsWith4999Cap 2557 := by decide +kernel
-  have cap2539 : (20312000/20311839:ℚ)≤profileWeight rowsWith4999Cap 2539 := by decide +kernel
-  have cap126949 : (40623680/40623678:ℚ)≤profileWeight rowsWith4999Cap 126949 := by decide +kernel
-  have cap163819 : (65199962/65199960:ℚ)≤profileWeight rowsWith4999Cap 163819 := by decide +kernel
-  have cap19477 : (12192602/12192600:ℚ)≤profileWeight rowsWith4999Cap 19477 := by decide +kernel
-  have cap389539 : (49860992/49860990:ℚ)≤profileWeight rowsWith4999Cap 389539 := by decide +kernel
-  have cap49957 : (25577984/25577982:ℚ)≤profileWeight rowsWith4999Cap 49957 := by decide +kernel
-  have cap255847 : (92616614/92616612:ℚ)≤profileWeight rowsWith4999Cap 255847 := by decide +kernel
-  have cap623263 : (4986104/4986102:ℚ)≤profileWeight rowsWith4999Cap 623263 := by decide +kernel
-  have cap62497 : (4999760/4999758:ℚ)≤profileWeight rowsWith4999Cap 62497 := by decide +kernel
-  have cap1249939 : (182491094/182491092:ℚ)≤profileWeight rowsWith4999Cap 1249939 := by decide +kernel
-  have cap9999511 : (319984352/319984350:ℚ)≤profileWeight rowsWith4999Cap 9999511 := by decide +kernel
-  have cap2497849 : (304737578/304737576:ℚ)≤profileWeight rowsWith4999Cap 2497849 := by decide +kernel
   have cap31981 : (1023392/1023390:ℚ)≤profileWeight rowsWith4999Cap 31981 := by decide +kernel
-  have cap262111 : (13105550/13105548:ℚ)≤profileWeight rowsWith4999Cap 262111 := by decide +kernel
-  have cap524221 : (16775072/16775070:ℚ)≤profileWeight rowsWith4999Cap 524221 := by decide +kernel
-  have cap2620927 : (20967416/20967414:ℚ)≤profileWeight rowsWith4999Cap 2620927 := by decide +kernel
-  have cap5408917 : (108178340/108178338:ℚ)≤profileWeight rowsWith4999Cap 5408917 := by decide +kernel
-  have link127849 : abundance 127849*profileWeight rowsWith4999Cap 127849≤profileWeight rowsWith4999Cap 2557 :=
-    by decide +kernel
-  have link126949 : abundance 126949*profileWeight rowsWith4999Cap 126949≤profileWeight rowsWith4999Cap 2539 :=
-    by decide +kernel
-  have link2557 : abundance 2557*profileWeight rowsWith4999Cap 2557≤profileWeight rowsWith4999Cap 1279 :=
-    by decide +kernel
-  have link2539 : abundance 2539*profileWeight rowsWith4999Cap 2539≤profileWeight rowsWith4999Cap 127 :=
-    by decide +kernel
-  have link9739 : abundance 9739*profileWeight rowsWith4999Cap 9739≤profileWeight rowsWith4999Cap 487 :=
-    by decide +kernel
-  have link19477 : abundance 19477*profileWeight rowsWith4999Cap 19477≤profileWeight rowsWith4999Cap 9739 :=
-    by decide +kernel
-  have link24979 : abundance 24979*profileWeight rowsWith4999Cap 24979≤profileWeight rowsWith4999Cap 1249 :=
-    by decide +kernel
-  have link15991 : abundance 15991*profileWeight rowsWith4999Cap 15991≤profileWeight rowsWith4999Cap 1999 :=
-    by decide +kernel
-  have link31981 : abundance 31981*profileWeight rowsWith4999Cap 31981≤profileWeight rowsWith4999Cap 15991 :=
-    by decide +kernel
-  have link49957 : abundance 49957*profileWeight rowsWith4999Cap 49957≤profileWeight rowsWith4999Cap 24979 :=
-    by decide +kernel
-  have link389539 : abundance 389539*profileWeight rowsWith4999Cap 389539≤profileWeight rowsWith4999Cap 19477 :=
-    by decide +kernel
-  have link623263 : abundance 623263*profileWeight rowsWith4999Cap 623263≤profileWeight rowsWith4999Cap 19477 :=
-    by decide +kernel
-  have link62497 : abundance 62497*profileWeight rowsWith4999Cap 62497≤profileWeight rowsWith4999Cap 31249 :=
-    by decide +kernel
-  have link1249939 : abundance 1249939*profileWeight rowsWith4999Cap 1249939≤profileWeight rowsWith4999Cap 62497 :=
-    by decide +kernel
-  have link29179 : abundance 29179*profileWeight rowsWith4999Cap 29179≤profileWeight rowsWith4999Cap 1459 :=
-    by decide +kernel
   have link255847 : abundance 255847*profileWeight rowsWith4999Cap 255847≤profileWeight rowsWith4999Cap 31981 :=
-    by decide +kernel
-  have link9999511 : abundance 9999511*profileWeight rowsWith4999Cap 9999511≤profileWeight rowsWith4999Cap 1249939 :=
-    by decide +kernel
-  have link2497849 : abundance 2497849*profileWeight rowsWith4999Cap 2497849≤profileWeight rowsWith4999Cap 49957 :=
-    by decide +kernel
-  have link524221 : abundance 524221*profileWeight rowsWith4999Cap 524221≤profileWeight rowsWith4999Cap 262111 :=
     by decide +kernel
   have required := five_odd_four_29179_required_support prime balance odd a3 no2mod3 minimum emin
     four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191 source19477
@@ -361,15 +371,10 @@ theorem five_odd_four_29179_has_131071_or_524287 {a e : ℕ} {P : Finset ℕ}
     · exact link255847
     · exact directed_profile_charge_at restricted (by decide) large
         ((show terminalFactor 1023391≤1023392/1023390 by norm_num [terminalFactor]).trans cap31981)
-  exact five_odd_four_deep_chain_at29179_excludes_with_refined_charges_and_root_bound
-    (by decide : 2≤57600000) restricted slotCap cap2557 cap2539 cap126949 cap163819 cap19477 cap389539
-    cap49957 cap255847 cap623263 cap62497 cap1249939 cap9999511 cap2497849 cap262111 cap524221
-    cap2620927 cap5408917 (fun _ => link127849) link126949 link2557 link2539 link9739 link19477
-    link24979 link15991 link31981 link49957 link389539 link623263 link62497 link1249939 link29179
-    link9999511 link2497849 link524221 (by decide : 2≤26) (by decide : 1≤13) le_rfl aLower
-    (root_bound_with_4999_cap absent.2) prime balance odd a3 no2mod3 minimum emin four core no313
-    p997 p1459 source127 source997 source1459 source2557 source2539 source8191 source19477
-    (by norm_num) (by decide) (by decide) absent.1 supplierCharges charge31981
+  exact excludes_using_reweighted_profile_29179 restricted (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (root_bound_with_4999_cap absent.2) prime balance odd a3 no2mod3 minimum
+    emin four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191
+    source19477 absent.1 supplierCharges charge31981
     (fun _ _ _ _ mem outside _ => (outside mem).elim)
 
 set_option maxRecDepth 16000 in
@@ -489,65 +494,8 @@ theorem five_odd_four_29179_has_131071_or_204793 {a e : ℕ} {P : Finset ℕ}
     : 131071 ∈ P ∨ 204793 ∈ P := by
   by_contra absent
   push Not at absent
-  have aLower := five_odd_four_core_binary_exponent_at_least_37
-    (by omega : 0<a) prime balance core
-  have slotCap : ∀ s∈oddFourHigh1459Slots,
-      abundance s.2*profileWeight rowsWith51199Cap s.2≤profileWeight rowsWith51199Cap s.1 := by decide +kernel
-  have cap2557 : (526742/526740:ℚ)≤profileWeight rowsWith51199Cap 2557 := by decide +kernel
-  have cap2539 : (20312000/20311839:ℚ)≤profileWeight rowsWith51199Cap 2539 := by decide +kernel
-  have cap126949 : (40623680/40623678:ℚ)≤profileWeight rowsWith51199Cap 126949 := by decide +kernel
-  have cap163819 : (65199962/65199960:ℚ)≤profileWeight rowsWith51199Cap 163819 := by decide +kernel
-  have cap19477 : (12192602/12192600:ℚ)≤profileWeight rowsWith51199Cap 19477 := by decide +kernel
-  have cap389539 : (49860992/49860990:ℚ)≤profileWeight rowsWith51199Cap 389539 := by decide +kernel
-  have cap49957 : (25577984/25577982:ℚ)≤profileWeight rowsWith51199Cap 49957 := by decide +kernel
-  have cap255847 : (92616614/92616612:ℚ)≤profileWeight rowsWith51199Cap 255847 := by decide +kernel
-  have cap623263 : (4986104/4986102:ℚ)≤profileWeight rowsWith51199Cap 623263 := by decide +kernel
-  have cap62497 : (4999760/4999758:ℚ)≤profileWeight rowsWith51199Cap 62497 := by decide +kernel
-  have cap1249939 : (182491094/182491092:ℚ)≤profileWeight rowsWith51199Cap 1249939 := by decide +kernel
-  have cap9999511 : (319984352/319984350:ℚ)≤profileWeight rowsWith51199Cap 9999511 := by decide +kernel
-  have cap2497849 : (304737578/304737576:ℚ)≤profileWeight rowsWith51199Cap 2497849 := by decide +kernel
   have cap31981 : (1023392/1023390:ℚ)≤profileWeight rowsWith51199Cap 31981 := by decide +kernel
-  have cap262111 : (13105550/13105548:ℚ)≤profileWeight rowsWith51199Cap 262111 := by decide +kernel
-  have cap524221 : (16775072/16775070:ℚ)≤profileWeight rowsWith51199Cap 524221 := by decide +kernel
-  have cap2620927 : (20967416/20967414:ℚ)≤profileWeight rowsWith51199Cap 2620927 := by decide +kernel
-  have cap5408917 : (108178340/108178338:ℚ)≤profileWeight rowsWith51199Cap 5408917 := by decide +kernel
-  have link127849 : abundance 127849*profileWeight rowsWith51199Cap 127849≤profileWeight rowsWith51199Cap 2557 :=
-    by decide +kernel
-  have link126949 : abundance 126949*profileWeight rowsWith51199Cap 126949≤profileWeight rowsWith51199Cap 2539 :=
-    by decide +kernel
-  have link2557 : abundance 2557*profileWeight rowsWith51199Cap 2557≤profileWeight rowsWith51199Cap 1279 :=
-    by decide +kernel
-  have link2539 : abundance 2539*profileWeight rowsWith51199Cap 2539≤profileWeight rowsWith51199Cap 127 :=
-    by decide +kernel
-  have link9739 : abundance 9739*profileWeight rowsWith51199Cap 9739≤profileWeight rowsWith51199Cap 487 :=
-    by decide +kernel
-  have link19477 : abundance 19477*profileWeight rowsWith51199Cap 19477≤profileWeight rowsWith51199Cap 9739 :=
-    by decide +kernel
-  have link24979 : abundance 24979*profileWeight rowsWith51199Cap 24979≤profileWeight rowsWith51199Cap 1249 :=
-    by decide +kernel
-  have link15991 : abundance 15991*profileWeight rowsWith51199Cap 15991≤profileWeight rowsWith51199Cap 1999 :=
-    by decide +kernel
-  have link31981 : abundance 31981*profileWeight rowsWith51199Cap 31981≤profileWeight rowsWith51199Cap 15991 :=
-    by decide +kernel
-  have link49957 : abundance 49957*profileWeight rowsWith51199Cap 49957≤profileWeight rowsWith51199Cap 24979 :=
-    by decide +kernel
-  have link389539 : abundance 389539*profileWeight rowsWith51199Cap 389539≤profileWeight rowsWith51199Cap 19477 :=
-    by decide +kernel
-  have link623263 : abundance 623263*profileWeight rowsWith51199Cap 623263≤profileWeight rowsWith51199Cap 19477 :=
-    by decide +kernel
-  have link62497 : abundance 62497*profileWeight rowsWith51199Cap 62497≤profileWeight rowsWith51199Cap 31249 :=
-    by decide +kernel
-  have link1249939 : abundance 1249939*profileWeight rowsWith51199Cap 1249939≤profileWeight rowsWith51199Cap 62497 :=
-    by decide +kernel
-  have link29179 : abundance 29179*profileWeight rowsWith51199Cap 29179≤profileWeight rowsWith51199Cap 1459 :=
-    by decide +kernel
   have link255847 : abundance 255847*profileWeight rowsWith51199Cap 255847≤profileWeight rowsWith51199Cap 31981 :=
-    by decide +kernel
-  have link9999511 : abundance 9999511*profileWeight rowsWith51199Cap 9999511≤profileWeight rowsWith51199Cap 1249939 :=
-    by decide +kernel
-  have link2497849 : abundance 2497849*profileWeight rowsWith51199Cap 2497849≤profileWeight rowsWith51199Cap 49957 :=
-    by decide +kernel
-  have link524221 : abundance 524221*profileWeight rowsWith51199Cap 524221≤profileWeight rowsWith51199Cap 262111 :=
     by decide +kernel
   have required := five_odd_four_29179_required_support prime balance odd a3 no2mod3 minimum emin
     four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191 source19477
@@ -584,15 +532,10 @@ theorem five_odd_four_29179_has_131071_or_204793 {a e : ℕ} {P : Finset ℕ}
     · exact link255847
     · exact directed_profile_charge_at restricted (by decide) large
         ((show terminalFactor 1023391≤1023392/1023390 by norm_num [terminalFactor]).trans cap31981)
-  exact five_odd_four_deep_chain_at29179_excludes_with_refined_charges_and_root_bound
-    (by decide : 2≤57600000) restricted slotCap cap2557 cap2539 cap126949 cap163819 cap19477 cap389539
-    cap49957 cap255847 cap623263 cap62497 cap1249939 cap9999511 cap2497849 cap262111 cap524221
-    cap2620927 cap5408917 (fun _ => link127849) link126949 link2557 link2539 link9739 link19477
-    link24979 link15991 link31981 link49957 link389539 link623263 link62497 link1249939 link29179
-    link9999511 link2497849 link524221 (by decide : 2≤26) (by decide : 1≤13) le_rfl aLower
-    root_bound_with_51199_cap prime balance odd a3 no2mod3 minimum emin four core no313
-    p997 p1459 source127 source997 source1459 source2557 source2539 source8191 source19477
-    (by norm_num) (by decide) (by decide) absent.1 supplierCharges charge31981
+  exact excludes_using_reweighted_profile_29179 restricted (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) root_bound_with_51199_cap prime balance odd a3 no2mod3 minimum
+    emin four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191
+    source19477 absent.1 supplierCharges charge31981
     chargeExtra
 
 set_option maxRecDepth 16000 in
@@ -617,5 +560,238 @@ theorem five_odd_four_29179_four_more_if_131071_absent {a e : ℕ} {P : Finset �
     four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191
     source19477).resolve_left absent
   exact ⟨three.1, three.2.1, fourth, three.2.2⟩
+
+private theorem profileWeight_cons (entry : ParentWeight) (rows : List ParentWeight) (p : ℕ) :
+    profileWeight (entry :: rows) p =
+      if entry.prime = p then entry.cap else profileWeight rows p := by
+  by_cases equal : entry.prime = p
+  · simp [profileWeight, equal]
+  · have different : (entry.prime == p) = false := by simpa using equal
+    simp only [profileWeight, List.find?_cons, different, if_neg equal]
+
+private theorem profileWeight_cons_le {entry : ParentWeight} {rows : List ParentWeight}
+    (lower : entry.cap ≤ profileWeight rows entry.prime) (p : ℕ) :
+    profileWeight (entry :: rows) p ≤ profileWeight rows p := by
+  rw [profileWeight_cons]
+  split
+  · rename_i equal
+    subst p
+    exact lower
+  · exact le_rfl
+
+private theorem directed_profile_cons_special
+    {special : Finset ℕ} {edge : ℕ → ℕ → Bool} {rows : List ParentWeight} {entry : ParentWeight}
+    (checked : directedProfileOK special edge rows = true) (specialPrime : entry.prime ∈ special)
+    (one : 1 ≤ entry.cap) (lower : entry.cap ≤ profileWeight rows entry.prime) :
+    directedProfileOK special edge (entry :: rows) = true := by
+  apply List.all_eq_true.mpr
+  intro row mem
+  rcases List.mem_cons.mp mem with rfl | original
+  · have ceiling := lower.trans (seededProfile_bounds (directed_profile_ranges checked) _).2
+    exact decide_eq_true ⟨one, ceiling, fun ordinary => (ordinary specialPrime).elim⟩
+  · have old := of_decide_eq_true (List.all_eq_true.mp checked row original)
+    apply decide_eq_true
+    refine ⟨old.1, old.2.1, fun ordinary => ?_⟩
+    exact (windowValue_le_of_weights_le (profileWeight_cons_le lower)
+      (edge row.prime) row.width row.prime).trans (old.2.2 ordinary)
+
+private abbrev special1023391 := insert 1023391 oddFourDeepChainAt29179Special
+private abbrev entry1023391 : ParentWeight := ⟨1023391, 0, 20467820/20467818⟩
+private abbrev cap31981High := abundance 1023391 * entry1023391.cap
+private abbrev cap15991High := abundance 31981 * cap31981High
+private abbrev cap1999High := abundance 15991 * cap15991High
+private abbrev rowsWith1023391 := entry1023391 :: rowsWith4999Cap
+private abbrev rowsWith31981Cap := lowerSpecialCap rowsWith1023391 31981 cap31981High
+private abbrev rowsWith15991Cap := lowerSpecialCap rowsWith31981Cap 15991 cap15991High
+private abbrev rowsWith1999Cap := lowerSpecialCap rowsWith15991Cap 1999 cap1999High
+
+private theorem common_rows_checked_with_special1023391 :
+    directedProfileOK special1023391 (oddFourHigh1459Edge 11) commonRows = true :=
+  directed_profile_of_more_special rowsChecked (fun _ h => Finset.mem_insert_of_mem h)
+
+private theorem rowsWith4999Cap_checked_with_special1023391 :
+    directedProfileOK special1023391 (oddFourHigh1459Edge 11) rowsWith4999Cap = true :=
+  directed_profile_of_more_special rowsWith4999Cap_checked (fun _ h => Finset.mem_insert_of_mem h)
+
+set_option maxRecDepth 16000 in
+private theorem rowsWith1999Cap_checked :
+    directedProfileOK special1023391 (oddFourHigh1459Edge 11) rowsWith1999Cap = true := by
+  have first : directedProfileOK special1023391 (oddFourHigh1459Edge 11) rowsWith1023391 = true :=
+    directed_profile_cons_special rowsWith4999Cap_checked_with_special1023391
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  have second : directedProfileOK special1023391 (oddFourHigh1459Edge 11) rowsWith31981Cap = true :=
+    directed_profile_lower_special_cap first (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  have third : directedProfileOK special1023391 (oddFourHigh1459Edge 11) rowsWith15991Cap = true :=
+    directed_profile_lower_special_cap second (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  exact directed_profile_lower_special_cap third (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+set_option maxRecDepth 16000 in
+private theorem weight_rowsWith1999Cap_le_4999 (p : ℕ) :
+    profileWeight rowsWith1999Cap p ≤ profileWeight rowsWith4999Cap p := calc
+  _ ≤ profileWeight rowsWith15991Cap p := profileWeight_lowerSpecialCap_le (by decide +kernel) p
+  _ ≤ profileWeight rowsWith31981Cap p := profileWeight_lowerSpecialCap_le (by decide +kernel) p
+  _ ≤ profileWeight rowsWith1023391 p := profileWeight_lowerSpecialCap_le (by decide +kernel) p
+  _ ≤ _ := profileWeight_cons_le (by decide +kernel) p
+
+private theorem unchanged_weight_rowsWith1999Cap {q : ℕ}
+    (notChanged : q ∉ ({4999, 1999, 15991, 31981, 1023391} : Finset ℕ)) :
+    profileWeight rowsWith1999Cap q = profileWeight commonRows q := by
+  simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at notChanged
+  obtain ⟨q4999, q1999, q15991, q31981, q1023391⟩ := notChanged
+  rw [show profileWeight rowsWith1999Cap q = profileWeight rowsWith15991Cap q
+      from profileWeight_lowerSpecialCap_ne q1999,
+    show profileWeight rowsWith15991Cap q = profileWeight rowsWith31981Cap q
+      from profileWeight_lowerSpecialCap_ne q15991,
+    show profileWeight rowsWith31981Cap q = profileWeight rowsWith1023391 q
+      from profileWeight_lowerSpecialCap_ne q31981]
+  change profileWeight (entry1023391 :: rowsWith4999Cap) q = profileWeight commonRows q
+  rw [profileWeight_cons, if_neg (show entry1023391.prime ≠ q from Ne.symm q1023391)]
+  exact profileWeight_lowerSpecialCap_ne q4999
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 2000000 in
+private theorem root_bound_with_1999_cap {P : Finset ℕ} :
+    OddFourHigh1459RootBound P rowsWith1999Cap 131071 57600000 26 13 37
+      (directedRootTailFactor 26 13) := by
+  let old4999 := abundance 4999 * (3004399/3004398 : ℚ)
+  let new4999 := abundance 4999 * (63987200/63987198 : ℚ)
+  let old1999 := abundance 1999 * (23156416/23154153 : ℚ)
+  let new1999 := abundance 1999 * cap1999High
+  have old4999Entry : directedRootFilteredFactorAt 57600000 keepWithout131071 commonRows 3 4 =
+      old4999 := by
+    rw [root_entry_weight (p:=4999) (by decide) (by decide) (by decide) (by norm_num)
+      (by decide +kernel)]
+    rfl
+  have new4999Entry : directedRootFilteredFactorAt 57600000 keepWithout131071 rowsWith4999Cap 3 4 =
+      new4999 := by
+    rw [root_entry_weight (p:=4999) (by decide) (by decide) (by decide) (by norm_num)
+      (by decide +kernel)]
+    rfl
+  have old1999Entry : directedRootFilteredFactorAt 57600000 keepWithout131071 rowsWith4999Cap 4 3 =
+      old1999 := by
+    rw [root_entry_weight (p:=1999) (by decide) (by decide) (by decide) (by norm_num)
+      (by decide +kernel)]
+    rfl
+  have new1999Entry : directedRootFilteredFactorAt 57600000 keepWithout131071 rowsWith1999Cap 4 3 =
+      new1999 := by
+    rw [root_entry_weight (p:=1999) (by decide) (by decide) (by decide) (by norm_num)
+      (by decide +kernel)]
+    rfl
+  have first := directed_root_rectangle_le_of_lower_profile keepWithout131071
+    (by decide : 2≤57600000) common_rows_checked_with_special1023391
+    rowsWith4999Cap_checked_with_special1023391 (profileWeight_lowerSpecialCap_le (by decide +kernel))
+    (by decide : 3∈Finset.Icc 1 26) (by decide : 4∈Finset.range 13)
+  have second := directed_root_rectangle_le_of_lower_profile keepWithout131071
+    (by decide : 2≤57600000) rowsWith4999Cap_checked_with_special1023391
+    rowsWith1999Cap_checked weight_rowsWith1999Cap_le_4999
+    (by decide : 4∈Finset.Icc 1 26) (by decide : 3∈Finset.range 13)
+  rw [old4999Entry, new4999Entry] at first
+  rw [old1999Entry, new1999Entry] at second
+  have firstBound := first.trans (mul_le_mul_of_nonneg_right
+    (div_le_div_of_nonneg_right common_rectangle_without_131071 (by norm_num [old4999, abundance]))
+    (by norm_num [new4999, abundance]))
+  have bound := second.trans (mul_le_mul_of_nonneg_right
+    (div_le_div_of_nonneg_right firstBound (by norm_num [old1999, abundance]))
+    (by norm_num [new1999, cap1999High, cap15991High, cap31981High, entry1023391, abundance]))
+  refine root_bound_of_reweighting (ratio:=(new4999 / old4999) * (new1999 / old1999))
+    (unchanged_weight_rowsWith1999Cap (by decide)) ?_ ?_ ?_
+  · calc
+      _ ≤ rootCaps.prod / factor131071 / old4999 * new4999 / old1999 * new1999 := bound
+      _ = _ := by ring
+  · norm_num [old4999, new4999, old1999, new1999, cap1999High, cap15991High, cap31981High,
+      entry1023391, abundance]
+  · norm_num [factor131071, old4999, new4999, old1999, new1999, cap1999High, cap15991High,
+      cap31981High, entry1023391, abundance]
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 4000000 in
+theorem five_odd_four_29179_has_131071_or_255847 {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (odd : Odd a) (a3 : ¬3∣a) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
+    (four : e%8=4) (core : oddFourCore⊆P) (no313 : ∀ p∈P,¬313∣p+1)
+    (p997 : 997∈P) (p1459 : 1459∈P)
+    (source127 : ∃ p∈P,127∣p+1 ∧ 2539≤p)
+    (source997 : ∃ p∈P,∃ k : ℕ, p+1=997*k ∧ k%6=2 ∧ 121633≤p)
+    (source1459 : ∃ p∈P,1459∣p+1 ∧ 29179≤p)
+    (source2557 : ∃ p∈P,2557∣p+1 ∧ 127849≤p)
+    (source2539 : ∃ p∈P,2539∣p+1 ∧ 126949≤p)
+    (source8191 : ∃ p∈P,8191∣p+1 ∧ 163819≤p)
+    (source19477 : ∃ p∈P,19477∣p+1 ∧ 389539≤p)
+    : 131071 ∈ P ∨ 255847 ∈ P := by
+  by_contra absent
+  push Not at absent
+  have required := five_odd_four_29179_required_support prime balance odd a3 no2mod3 minimum emin
+    four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191 source19477
+  have restricted : directedProfileOK special1023391 (oddFourHigh1459Edge 131071)
+      rowsWith1999Cap = true :=
+    directed_profile_of_restricting_edges rowsWith1999Cap_checked (fun _ _ h => high1459_edge_to_11 h)
+  have oldCharges := five_odd_four_refined_supplier_charges rowsChecked
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    prime balance no2mod3 core no313 (required (by decide +kernel))
+    (by
+      intro p hp div
+      have lo := five_odd_four_29179_supplier_floor_after_1459 prime balance no2mod3 core p1459 hp div
+      exact directed_profile_charge_at rowsChecked (by decide) lo (by decide +kernel))
+  have transfer {p q : ℕ} (different : q ∉ ({4999, 1999, 15991, 31981, 1023391} : Finset ℕ))
+      (old : abundance p * profileWeight commonRows p ≤ profileWeight commonRows q) :
+      abundance p * profileWeight rowsWith1999Cap p ≤ profileWeight rowsWith1999Cap q := by
+    rw [unchanged_weight_rowsWith1999Cap different]
+    have lower : profileWeight rowsWith1999Cap p ≤ profileWeight commonRows p :=
+      (weight_rowsWith1999Cap_le_4999 p).trans (profileWeight_lowerSpecialCap_le (by decide +kernel) p)
+    exact (mul_le_mul_of_nonneg_left lower (by unfold abundance; positivity)).trans old
+  have supplierCharges : OddFourDeepChainSupplierCharges P rowsWith1999Cap := by
+    refine ⟨fun p hp div lo => transfer (by decide) (oldCharges.at8191 p hp div lo),
+      ?_,
+      fun p hp div lo => transfer (by decide) (oldCharges.at5119 p hp div lo),
+      fun p hp div => transfer (by decide) (oldCharges.at127849 p hp div),
+      fun p hp div => transfer (by decide) (oldCharges.at29179 p hp div)⟩
+    intro p hp div _
+    have options := five_odd_four_29179_4999_medium_supplier_cases
+      prime balance no2mod3 no313 required hp div
+    have lo : 63987199 ≤ p := by omega
+    exact directed_profile_charge_at restricted (by decide) lo (by decide +kernel)
+  have charge31981 (p : ℕ) (hp : p∈P) (div : 31981∣p+1) (lower : 255847≤p) :
+      abundance p*profileWeight rowsWith1999Cap p≤profileWeight rowsWith1999Cap 31981 := by
+    rcases five_odd_four_31981_refined_supplier_cases prime balance no2mod3 core hp div lower with rfl|large
+    · exact (absent.2 hp).elim
+    · rcases five_odd_four_31981_next_supplier_cases prime balance no2mod3 core hp div large with rfl|tail
+      · decide +kernel
+      · exact directed_profile_charge_at restricted (by decide) tail (by decide +kernel)
+  have chargeExtra (p : ℕ) (hp : p∈P) (q : ℕ) (_ : q∈P) (mem : q∈special1023391)
+      (outside : q∉oddFourDeepChainAt29179Special) (div : q∣p+1) :
+      abundance p * profileWeight rowsWith1999Cap p ≤ profileWeight rowsWith1999Cap q := by
+    rcases (Finset.mem_insert.mp mem).resolve_right outside with rfl
+    have floor := five_odd_four_1023391_supplier_floor prime balance no2mod3 core hp div
+    exact directed_profile_charge_at restricted (by decide) floor (by decide +kernel)
+  exact excludes_using_reweighted_profile_29179 restricted (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) root_bound_with_1999_cap prime balance odd a3 no2mod3 minimum
+    emin four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191
+    source19477 absent.1 supplierCharges charge31981
+    chargeExtra
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_29179_five_more_if_131071_absent {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (odd : Odd a) (a3 : ¬3∣a) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
+    (four : e%8=4) (core : oddFourCore⊆P) (no313 : ∀ p∈P,¬313∣p+1)
+    (p997 : 997∈P) (p1459 : 1459∈P)
+    (source127 : ∃ p∈P,127∣p+1 ∧ 2539≤p)
+    (source997 : ∃ p∈P,∃ k : ℕ, p+1=997*k ∧ k%6=2 ∧ 121633≤p)
+    (source1459 : ∃ p∈P,1459∣p+1 ∧ 29179≤p)
+    (source2557 : ∃ p∈P,2557∣p+1 ∧ 127849≤p)
+    (source2539 : ∃ p∈P,2539∣p+1 ∧ 126949≤p)
+    (source8191 : ∃ p∈P,8191∣p+1 ∧ 163819≤p)
+    (source19477 : ∃ p∈P,19477∣p+1 ∧ 389539≤p)
+    (absent : 131071 ∉ P) : 127849 ∈ P ∧ 199999 ∈ P ∧ 204793 ∈ P ∧ 255847 ∈ P ∧ 524287 ∈ P := by
+  have fourMore := five_odd_four_29179_four_more_if_131071_absent prime balance odd a3 no2mod3 minimum emin
+    four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191
+    source19477 absent
+  have fifth := (five_odd_four_29179_has_131071_or_255847 prime balance odd a3 no2mod3 minimum emin
+    four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191
+    source19477).resolve_left absent
+  exact ⟨fourMore.1, fourMore.2.1, fourMore.2.2.1, fifth, fourMore.2.2.2⟩
 
 end Erdos1052.ForcedCore
