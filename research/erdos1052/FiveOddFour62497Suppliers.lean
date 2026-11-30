@@ -73,4 +73,29 @@ theorem five_odd_four_1249939_supplier_floor {a e r : ℕ} {P : Finset ℕ}
   · exact (((prime r hr).1.ne_zero) (by simpa using zero)).elim
   · exact large
 
+set_option maxRecDepth 16000 in
+theorem five_odd_four_1249939_refined_supplier_cases {a e r : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
+    (hr : r∈P) (div : 1249939∣r+1) (lo : 9999511≤r) : r=9999511 ∨ 182491093≤r := by
+  have table : ∀ j : Fin 146, j.val%6=2 → 8≤j.val → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
+      j.val=8 ∨ ∃ d∈({7,13,29,83,397,2551}:Finset ℕ), 1<d ∧ d<1249939*j.val-1 ∧ d∣1249939*j.val-1 :=
+    by decide +kernel
+  exact five_odd_four_refined_high_supplier_cases prime balance no2mod3 core hr
+    (by omega) (by decide) (by decide) div lo table
+
+theorem five_odd_four_9999511_supplier_floor {a e r : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
+    (hr : r∈P) (div : 9999511∣r+1) : 319984351≤r := by
+  have table : ∀ j : Fin 32, j.val%6=2 → (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
+      j.val=0 ∨ ∃ d∈({7,11,2039}:Finset ℕ), 1<d ∧ d<9999511*j.val-1 ∧ d∣9999511*j.val-1 :=
+    by decide +kernel
+  rcases five_odd_four_cofactor_cases_for_supplier prime balance no2mod3 core hr (by decide) (by decide)
+    div table with zero|large
+  · exact (((prime r hr).1.ne_zero) (by simpa using zero)).elim
+  · exact large
+
 end Erdos1052.ForcedCore
