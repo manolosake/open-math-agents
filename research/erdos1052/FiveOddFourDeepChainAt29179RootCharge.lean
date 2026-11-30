@@ -51,7 +51,7 @@ theorem profileWeight_lowerSpecialCap_le {rows : List ParentWeight} {p : ℕ} {c
       exact lower
   · rw [profileWeight_lowerSpecialCap_ne equal]
 
-private theorem windowValue_le_of_weights_le {w w' : ℕ → ℚ}
+theorem windowValue_le_of_weights_le {w w' : ℕ → ℚ}
     (le : ∀ p, w' p ≤ w p) (edge : ℕ → Bool) (K r : ℕ) :
     windowValue edge K w' r ≤ windowValue edge K w r := by
   unfold windowValue
@@ -139,7 +139,7 @@ theorem rowsWith4999Cap_checked :
   directed_profile_lower_special_cap rowsChecked (by decide +kernel)
     (by norm_num) (by decide +kernel)
 
-private theorem root_entry_weight {rows : List ParentWeight} {i j p : ℕ} {keep : ℕ → Bool}
+theorem root_entry_weight {rows : List ParentWeight} {i j p : ℕ} {keep : ℕ → Bool}
     (formula : 2^i*5^j-1 = p) (odd : Odd (i+j)) (small : p ≤ 57600000)
     (prime : Nat.Prime p) (retained : keep p = true) :
     directedRootFilteredFactorAt 57600000 keep rows i j = abundance p * profileWeight rows p := by
@@ -149,7 +149,7 @@ private theorem root_entry_weight {rows : List ParentWeight} {i j p : ℕ} {keep
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1 (facts)
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1 (hK5)
 
-private theorem directed_profile_of_more_special
+theorem directed_profile_of_more_special
     {special larger : Finset ℕ} {edge : ℕ → ℕ → Bool} {rows : List ParentWeight}
     (checked : directedProfileOK special edge rows = true) (subset : special ⊆ larger) :
     directedProfileOK larger edge rows = true := by
@@ -158,7 +158,7 @@ private theorem directed_profile_of_more_special
   have old := of_decide_eq_true (List.all_eq_true.mp checked row mem)
   exact decide_eq_true ⟨old.1, old.2.1, fun ordinary => old.2.2 (fun h => ordinary (subset h))⟩
 
-private abbrev keepWithout131071 := oddFourHigh1459KeepAt 131071 57600000
+abbrev keepWithout131071 := oddFourHigh1459KeepAt 131071 57600000
 private abbrev factor131071 := abundance 131071 * (16777088/16777083 : ℚ)
 
 set_option maxRecDepth 16000 in
@@ -262,7 +262,7 @@ private def commonProfileLinks29179 : Finset (ℕ × ℕ) :=
    31249), (1249939, 62497), (29179, 1459), (9999511, 1249939), (2497849, 49957), (524221, 262111)}
 
 set_option maxRecDepth 16000 in
-private theorem excludes_using_reweighted_profile_29179 {a e : ℕ} {P special : Finset ℕ}
+theorem excludes_using_reweighted_profile_29179 {a e : ℕ} {P special : Finset ℕ}
     {rows : List ParentWeight}
     (checked : directedProfileOK special (oddFourHigh1459Edge 131071) rows = true)
     (slotCap : ∀ s∈oddFourHigh1459Slots, abundance s.2*profileWeight rows s.2≤profileWeight rows s.1)
@@ -610,7 +610,7 @@ private theorem profileWeight_cons (entry : ParentWeight) (rows : List ParentWei
   · have different : (entry.prime == p) = false := by simpa using equal
     simp only [profileWeight, List.find?_cons, different, if_neg equal]
 
-private theorem profileWeight_cons_le {entry : ParentWeight} {rows : List ParentWeight}
+theorem profileWeight_cons_le {entry : ParentWeight} {rows : List ParentWeight}
     (lower : entry.cap ≤ profileWeight rows entry.prime) (p : ℕ) :
     profileWeight (entry :: rows) p ≤ profileWeight rows p := by
   rw [profileWeight_cons]
@@ -620,7 +620,7 @@ private theorem profileWeight_cons_le {entry : ParentWeight} {rows : List Parent
     exact lower
   · exact le_rfl
 
-private theorem directed_profile_cons_special
+theorem directed_profile_cons_special
     {special : Finset ℕ} {edge : ℕ → ℕ → Bool} {rows : List ParentWeight} {entry : ParentWeight}
     (checked : directedProfileOK special edge rows = true) (specialPrime : entry.prime ∈ special)
     (one : 1 ≤ entry.cap) (lower : entry.cap ≤ profileWeight rows entry.prime) :
@@ -1314,7 +1314,7 @@ private theorem prod_bound_with_selected_factors {α : Type} [DecidableEq α]
     _ = _ := by
       rw [← oldSplit, mul_div_cancel_right₀ _ denominatorPositive.ne']
 
-private abbrev rectangle29179 := Finset.Icc 1 26 ×ˢ Finset.range 13
+abbrev rectangle29179 := Finset.Icc 1 26 ×ˢ Finset.range 13
 
 private theorem root_rectangle_bound_with_selected_factors
     {special : Finset ℕ} {rows : List ParentWeight} {keep : ℕ → Bool}
@@ -1351,7 +1351,7 @@ private theorem root_rectangle_bound_with_selected_factors
     (fun v _ => zero_lt_one.trans_le (oldOne v)) (fun v _ => zero_le_one.trans (newOne v))
     (fun v _ => entryBound v)
 
-private abbrev highRootFilter (excluded : Finset ℕ) (p : ℕ) :=
+abbrev highRootFilter (excluded : Finset ℕ) (p : ℕ) :=
   keepWithout131071 p && decide (p ∉ excluded)
 
 private theorem highRootFilter_restricts (excluded : Finset ℕ) (p : ℕ)
@@ -1367,7 +1367,7 @@ private theorem highRootFilter_retains {P excluded : Finset ℕ} (absent : ∀ p
 
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 2000000 in
-private theorem reweighted_root_bound_with_filter {P special excluded : Finset ℕ}
+theorem reweighted_root_bound_with_filter {P special excluded : Finset ℕ}
     {rows : List ParentWeight} {selected : Finset (ℕ × ℕ)} {oldProduct newProduct : ℚ}
     (absent : ∀ p∈excluded, p∉P)
     (specialContains : oddFourDeepChainAt29179Special ⊆ special)
