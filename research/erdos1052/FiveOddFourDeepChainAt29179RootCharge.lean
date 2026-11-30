@@ -318,7 +318,7 @@ private theorem excludes_using_reweighted_profile_29179 {a e : ℕ} {P special :
 
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 4000000 in
-theorem five_odd_four_29179_has_131071_or_524287 {a e : ℕ} {P : Finset ℕ}
+private theorem excludes_using_4999_profile_29179 {a e : ℕ} {P : Finset ℕ}
     (prime : ∀ p∈P,p.Prime ∧ p≠2)
     (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
     (odd : Odd a) (a3 : ¬3∣a) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
@@ -331,9 +331,9 @@ theorem five_odd_four_29179_has_131071_or_524287 {a e : ℕ} {P : Finset ℕ}
     (source2539 : ∃ p∈P,2539∣p+1 ∧ 126949≤p)
     (source8191 : ∃ p∈P,8191∣p+1 ∧ 163819≤p)
     (source19477 : ∃ p∈P,19477∣p+1 ∧ 389539≤p)
-    : 131071 ∈ P ∨ 524287 ∈ P := by
-  by_contra absent
-  push Not at absent
+    (absent : 131071 ∉ P)
+    (rootBound : OddFourHigh1459RootBound P rowsWith4999Cap 131071 57600000 26 13 37
+      (directedRootTailFactor 26 13)) : False := by
   have cap31981 : (1023392/1023390:ℚ)≤profileWeight rowsWith4999Cap 31981 := by decide +kernel
   have link255847 : abundance 255847*profileWeight rowsWith4999Cap 255847≤profileWeight rowsWith4999Cap 31981 :=
     by decide +kernel
@@ -374,12 +374,34 @@ theorem five_odd_four_29179_has_131071_or_524287 {a e : ℕ} {P : Finset ℕ}
     · exact directed_profile_charge_at restricted (by decide) large
         ((show terminalFactor 1023391≤1023392/1023390 by norm_num [terminalFactor]).trans cap31981)
   exact excludes_using_reweighted_profile_29179 restricted (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (root_bound_with_4999_cap absent.2) prime balance odd a3 no2mod3 minimum
+    (by decide +kernel) (by decide +kernel) rootBound prime balance odd a3 no2mod3 minimum
     emin four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191
-    source19477 absent.1 supplierCharges
+    source19477 absent supplierCharges
     (five_odd_four_deep_chain_default_2539_charge restricted (by decide +kernel) (by decide +kernel)
       prime balance no2mod3 core) charge31981
     (fun _ _ _ _ mem outside _ => (outside mem).elim)
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 4000000 in
+theorem five_odd_four_29179_has_131071_or_524287 {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (odd : Odd a) (a3 : ¬3∣a) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
+    (four : e%8=4) (core : oddFourCore⊆P) (no313 : ∀ p∈P,¬313∣p+1)
+    (p997 : 997∈P) (p1459 : 1459∈P)
+    (source127 : ∃ p∈P,127∣p+1 ∧ 2539≤p)
+    (source997 : ∃ p∈P,∃ k : ℕ, p+1=997*k ∧ k%6=2 ∧ 121633≤p)
+    (source1459 : ∃ p∈P,1459∣p+1 ∧ 29179≤p)
+    (source2557 : ∃ p∈P,2557∣p+1 ∧ 127849≤p)
+    (source2539 : ∃ p∈P,2539∣p+1 ∧ 126949≤p)
+    (source8191 : ∃ p∈P,8191∣p+1 ∧ 163819≤p)
+    (source19477 : ∃ p∈P,19477∣p+1 ∧ 389539≤p)
+    : 131071 ∈ P ∨ 524287 ∈ P := by
+  by_contra absent
+  push Not at absent
+  exact excludes_using_4999_profile_29179 prime balance odd a3 no2mod3 minimum emin four core no313
+    p997 p1459 source127 source997 source1459 source2557 source2539 source8191 source19477
+    absent.1 (root_bound_with_4999_cap absent.2)
 
 set_option maxRecDepth 16000 in
 theorem five_odd_four_29179_three_more_if_131071_absent {a e : ℕ} {P : Finset ℕ}
@@ -407,13 +429,14 @@ theorem five_odd_four_29179_three_more_if_131071_absent {a e : ℕ} {P : Finset 
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 2000000 in
 set_option exponentiation.threshold 512 in
-private theorem root_bound_of_reweighting {P : Finset ℕ} {rows : List ParentWeight} {ratio : ℚ}
+private theorem root_bound_of_reweighting_with_filter {P : Finset ℕ} {rows : List ParentWeight}
+    {ratio : ℚ} {keep : ℕ → Bool} (retains : ∀ p∈P, keepWithout131071 p = true → keep p = true)
     (three : profileWeight rows 3 = profileWeight commonRows 3)
-    (bound : directedRootRectangleSizedAt 26 13 57600000 keepWithout131071 rows ≤
+    (bound : directedRootRectangleSizedAt 26 13 57600000 keep rows ≤
       rootCaps.prod / factor131071 * ratio)
     (nonnegative : 0 ≤ ratio) (margin : (20000221/10000000 : ℚ) / factor131071 * ratio < 2) :
     OddFourHigh1459RootBound P rows 131071 57600000 26 13 37 (directedRootTailFactor 26 13) := by
-  refine ⟨keepWithout131071, fun _ _ h => h, ?_⟩
+  refine ⟨keep, retains, ?_⟩
   rw [three]
   calc
     _ ≤ (1+1/(2:ℚ)^37)*(1+1/(5:ℚ)^284)*((abundance 3*profileWeight commonRows 3)*
@@ -426,6 +449,17 @@ private theorem root_bound_of_reweighting {P : Finset ℕ} {rows : List ParentWe
       mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right fullRootBound_le
         (by norm_num [factor131071, abundance])) nonnegative
     _ < 2 := margin
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 2000000 in
+set_option exponentiation.threshold 512 in
+private theorem root_bound_of_reweighting {P : Finset ℕ} {rows : List ParentWeight} {ratio : ℚ}
+    (three : profileWeight rows 3 = profileWeight commonRows 3)
+    (bound : directedRootRectangleSizedAt 26 13 57600000 keepWithout131071 rows ≤
+      rootCaps.prod / factor131071 * ratio)
+    (nonnegative : 0 ≤ ratio) (margin : (20000221/10000000 : ℚ) / factor131071 * ratio < 2) :
+    OddFourHigh1459RootBound P rows 131071 57600000 26 13 37 (directedRootTailFactor 26 13) :=
+  root_bound_of_reweighting_with_filter (fun _ _ h => h) three bound nonnegative margin
 
 private abbrev special51199 := insert 51199 (insert 102397 oddFourDeepChainAt29179Special)
 private abbrev rowsWith102397Cap := lowerSpecialCap commonRows 102397 (20479400/20479398 : ℚ)
@@ -1256,5 +1290,188 @@ theorem five_odd_four_29179_support_up_to_255847_if_131071_absent {a e : ℕ} {P
   · rintro (known | ⟨rfl, hp⟩)
     · exact ⟨fixed known, fixedSmall p known⟩
     · exact ⟨hp, by decide⟩
+
+private theorem prod_bound_with_selected_factors {α : Type} [DecidableEq α]
+    {coordinates selected : Finset α} {old new : α → ℚ} (subset : selected ⊆ coordinates)
+    (oldPositive : ∀ v∈coordinates, 0 < old v) (newNonnegative : ∀ v∈coordinates, 0 ≤ new v)
+    (pointwise : ∀ v∈coordinates, new v ≤ old v) :
+    (∏ v∈coordinates, new v) ≤ (∏ v∈coordinates, old v) / (∏ v∈selected, old v) *
+      (∏ v∈selected, new v) := by
+  have denominatorPositive : 0 < ∏ v∈selected, old v :=
+    Finset.prod_pos fun v hv => oldPositive v (subset hv)
+  have selectedNonnegative : 0 ≤ ∏ v∈selected, new v :=
+    Finset.prod_nonneg fun v hv => newNonnegative v (subset hv)
+  have oldSplit : (∏ v∈coordinates \ selected, old v) * (∏ v∈selected, old v) =
+      ∏ v∈coordinates, old v := Finset.prod_sdiff subset
+  calc
+    _ = (∏ v∈coordinates \ selected, new v) * (∏ v∈selected, new v) :=
+      (Finset.prod_sdiff subset).symm
+    _ ≤ (∏ v∈coordinates \ selected, old v) * (∏ v∈selected, new v) :=
+      mul_le_mul_of_nonneg_right
+        (Finset.prod_le_prod (fun v hv => newNonnegative v (Finset.mem_sdiff.mp hv).1)
+          (fun v hv => pointwise v (Finset.mem_sdiff.mp hv).1)) selectedNonnegative
+    _ = _ := by
+      rw [← oldSplit, mul_div_cancel_right₀ _ denominatorPositive.ne']
+
+private abbrev rectangle29179 := Finset.Icc 1 26 ×ˢ Finset.range 13
+
+private theorem root_rectangle_bound_with_selected_factors
+    {special : Finset ℕ} {rows : List ParentWeight} {keep : ℕ → Bool}
+    {selected : Finset (ℕ × ℕ)} (subset : selected ⊆ rectangle29179)
+    (specialContains : oddFourDeepChainAt29179Special ⊆ special)
+    (checked : directedProfileOK special (oddFourHigh1459Edge 11) rows = true)
+    (weight : ∀ p, profileWeight rows p ≤ profileWeight rowsWith4999Cap p)
+    (restricts : ∀ p, keep p = true → keepWithout131071 p = true) :
+    directedRootRectangleSizedAt 26 13 57600000 keep rows ≤
+      directedRootRectangleSizedAt 26 13 57600000 keepWithout131071 rowsWith4999Cap /
+        (∏ v∈selected, directedRootFilteredFactorAt 57600000 keepWithout131071 rowsWith4999Cap v.1 v.2) *
+        (∏ v∈selected, directedRootFilteredFactorAt 57600000 keep rows v.1 v.2) := by
+  let old (v : ℕ × ℕ) := directedRootFilteredFactorAt 57600000 keepWithout131071 rowsWith4999Cap v.1 v.2
+  let new (v : ℕ × ℕ) := directedRootFilteredFactorAt 57600000 keep rows v.1 v.2
+  have oldChecked := directed_profile_of_more_special rowsWith4999Cap_checked specialContains
+  have oldOne (v : ℕ × ℕ) : 1 ≤ old v := directed_root_filtered_factor_at_one
+    (by decide : 2≤57600000) (directed_profile_ranges oldChecked) keepWithout131071 _ _
+  have newOne (v : ℕ × ℕ) : 1 ≤ new v := directed_root_filtered_factor_at_one
+    (by decide : 2≤57600000) (directed_profile_ranges checked) keep _ _
+  have entryBound (v : ℕ × ℕ) : new v ≤ old v := by
+    by_cases active : keep (2^v.1*5^v.2-1) = true
+    · simp only [new, old, directedRootFilteredFactorAt, if_pos active, if_pos (restricts _ active)]
+      unfold directedRootFactorAt
+      dsimp only
+      split_ifs <;> try exact le_rfl
+      exact mul_le_mul_of_nonneg_left (weight _) (by unfold abundance; positivity)
+    · simpa only [new, directedRootFilteredFactorAt, if_neg active] using oldOne v
+  have newProduct : directedRootRectangleSizedAt 26 13 57600000 keep rows =
+      ∏ v∈rectangle29179, new v := (Finset.prod_product _ _ new).symm
+  have oldProduct : directedRootRectangleSizedAt 26 13 57600000 keepWithout131071 rowsWith4999Cap =
+      ∏ v∈rectangle29179, old v := (Finset.prod_product _ _ old).symm
+  rw [newProduct, oldProduct]
+  exact prod_bound_with_selected_factors subset
+    (fun v _ => zero_lt_one.trans_le (oldOne v)) (fun v _ => zero_le_one.trans (newOne v))
+    (fun v _ => entryBound v)
+
+private abbrev highRootFilter (excluded : Finset ℕ) (p : ℕ) :=
+  keepWithout131071 p && decide (p ∉ excluded)
+
+private theorem highRootFilter_restricts (excluded : Finset ℕ) (p : ℕ)
+    (h : highRootFilter excluded p = true) : keepWithout131071 p = true := by
+  simp only [highRootFilter, Bool.and_eq_true] at h
+  exact h.1
+
+private theorem highRootFilter_retains {P excluded : Finset ℕ} (absent : ∀ p∈excluded, p∉P)
+    (p : ℕ) (hp : p∈P) (kept : keepWithout131071 p = true) :
+    highRootFilter excluded p = true := by
+  simp only [highRootFilter, Bool.and_eq_true, decide_eq_true_eq]
+  exact ⟨kept, fun h => absent p h hp⟩
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 2000000 in
+private theorem reweighted_root_bound_with_filter {P special excluded : Finset ℕ}
+    {rows : List ParentWeight} {selected : Finset (ℕ × ℕ)} {oldProduct newProduct : ℚ}
+    (absent : ∀ p∈excluded, p∉P)
+    (specialContains : oddFourDeepChainAt29179Special ⊆ special)
+    (checked : directedProfileOK special (oddFourHigh1459Edge 11) rows = true)
+    (weight : ∀ p, profileWeight rows p ≤ profileWeight rowsWith4999Cap p)
+    (three : profileWeight rows 3 = profileWeight commonRows 3)
+    (subset : selected ⊆ rectangle29179)
+    (oldSelected : (∏ v∈selected, directedRootFilteredFactorAt 57600000 keepWithout131071
+      rowsWith4999Cap v.1 v.2) = oldProduct)
+    (newSelected : (∏ v∈selected, directedRootFilteredFactorAt 57600000 (highRootFilter excluded)
+      rows v.1 v.2) = newProduct)
+    (oldPositive : 0 < oldProduct) (newNonnegative : 0 ≤ newProduct)
+    (margin : (20000221/10000000 : ℚ) / factor131071 * (ratio4999 * (newProduct/oldProduct)) < 2) :
+    OddFourHigh1459RootBound P rows 131071 57600000 26 13 37 (directedRootTailFactor 26 13) := by
+  have comparison := root_rectangle_bound_with_selected_factors subset specialContains checked weight
+    (highRootFilter_restricts excluded)
+  rw [oldSelected, newSelected] at comparison
+  refine root_bound_of_reweighting_with_filter (ratio:=ratio4999 * (newProduct/oldProduct))
+    (highRootFilter_retains absent) three ?_
+    (mul_nonneg (by norm_num [ratio4999, factor4999Before, factor4999After, abundance])
+      (div_nonneg newNonnegative oldPositive.le)) margin
+  calc
+    _ ≤ rootCaps.prod / factor131071 * ratio4999 / oldProduct * newProduct :=
+      comparison.trans (mul_le_mul_of_nonneg_right
+        (div_le_div_of_nonneg_right rectangle_with_4999_reweighted oldPositive.le) newNonnegative)
+    _ = _ := by ring
+
+private abbrev factor799999 := abundance 799999 * (29599963/29599962 : ℚ)
+private abbrev factor1249999 := abundance 1249999 * (29999976/29999963 : ℚ)
+private abbrev factor1310719 := abundance 1310719 * (7864314/7864313 : ℚ)
+
+set_option maxRecDepth 16000 in
+private theorem factor799999_in_4999_profile :
+    directedRootFilteredFactorAt 57600000 keepWithout131071 rowsWith4999Cap 8 5 = factor799999 := by
+  rw [root_entry_weight (p:=799999) (by decide) (by decide) (by decide) (by norm_num)
+    (by decide +kernel)]
+  rfl
+
+set_option maxRecDepth 16000 in
+private theorem factor1249999_in_4999_profile :
+    directedRootFilteredFactorAt 57600000 keepWithout131071 rowsWith4999Cap 4 7 = factor1249999 := by
+  rw [root_entry_weight (p:=1249999) (by decide) (by decide) (by decide) (by norm_num)
+    (by decide +kernel)]
+  rfl
+
+set_option maxRecDepth 16000 in
+private theorem factor1310719_in_4999_profile :
+    directedRootFilteredFactorAt 57600000 keepWithout131071 rowsWith4999Cap 18 1 = factor1310719 := by
+  rw [root_entry_weight (p:=1310719) (by decide) (by decide) (by decide) (by norm_num)
+    (by decide +kernel)]
+  rfl
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 2000000 in
+private theorem root_bound_without_three_large_roots {P : Finset ℕ}
+    (no799999 : 799999 ∉ P) (no1249999 : 1249999 ∉ P) (no1310719 : 1310719 ∉ P) :
+    OddFourHigh1459RootBound P rowsWith4999Cap 131071 57600000 26 13 37
+      (directedRootTailFactor 26 13) := by
+  let removed : Finset ℕ := {799999, 1249999, 1310719}
+  let selected : Finset (ℕ × ℕ) := {(8,5), (4,7), (18,1)}
+  have absent : ∀ p∈removed, p∉P := by
+    intro p h
+    simp only [removed, Finset.mem_insert, Finset.mem_singleton] at h
+    rcases h with rfl | rfl | rfl
+    · exact no799999
+    · exact no1249999
+    · exact no1310719
+  have oldSelected : (∏ v∈selected, directedRootFilteredFactorAt 57600000 keepWithout131071
+      rowsWith4999Cap v.1 v.2) = factor799999 * (factor1249999 * factor1310719) := by
+    change (∏ v∈({(8,5), (4,7), (18,1)} : Finset (ℕ × ℕ)),
+      directedRootFilteredFactorAt 57600000 keepWithout131071 rowsWith4999Cap v.1 v.2) = _
+    rw [Finset.prod_insert (by decide : (8,5) ∉ ({(4,7), (18,1)} : Finset (ℕ × ℕ))),
+      Finset.prod_insert (by decide : (4,7) ∉ ({(18,1)} : Finset (ℕ × ℕ))), Finset.prod_singleton,
+      factor799999_in_4999_profile, factor1249999_in_4999_profile, factor1310719_in_4999_profile]
+  have newSelected : (∏ v∈selected, directedRootFilteredFactorAt 57600000 (highRootFilter removed)
+      rowsWith4999Cap v.1 v.2) = 1 := by
+    apply Finset.prod_eq_one
+    intro v hv
+    simp only [selected, Finset.mem_insert, Finset.mem_singleton] at hv
+    rcases hv with rfl | rfl | rfl <;> decide +kernel
+  exact reweighted_root_bound_with_filter absent (fun _ h => h) rowsWith4999Cap_checked
+    (fun _ => le_rfl) (by decide +kernel) (by decide : selected ⊆ rectangle29179)
+    oldSelected newSelected (by norm_num [factor799999, factor1249999, factor1310719, abundance])
+    zero_le_one (by norm_num [factor131071, ratio4999, factor4999Before, factor4999After,
+      factor799999, factor1249999, factor1310719, abundance])
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_29179_one_of_three_large_roots_if_131071_absent {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (odd : Odd a) (a3 : ¬3∣a) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
+    (four : e%8=4) (core : oddFourCore⊆P) (no313 : ∀ p∈P,¬313∣p+1)
+    (p997 : 997∈P) (p1459 : 1459∈P)
+    (source127 : ∃ p∈P,127∣p+1 ∧ 2539≤p)
+    (source997 : ∃ p∈P,∃ k : ℕ, p+1=997*k ∧ k%6=2 ∧ 121633≤p)
+    (source1459 : ∃ p∈P,1459∣p+1 ∧ 29179≤p)
+    (source2557 : ∃ p∈P,2557∣p+1 ∧ 127849≤p)
+    (source2539 : ∃ p∈P,2539∣p+1 ∧ 126949≤p)
+    (source8191 : ∃ p∈P,8191∣p+1 ∧ 163819≤p)
+    (source19477 : ∃ p∈P,19477∣p+1 ∧ 389539≤p)
+    (absent : 131071 ∉ P) : 799999 ∈ P ∨ 1249999 ∈ P ∨ 1310719 ∈ P := by
+  by_contra noRoots
+  push Not at noRoots
+  exact excludes_using_4999_profile_29179 prime balance odd a3 no2mod3 minimum emin four core no313
+    p997 p1459 source127 source997 source1459 source2557 source2539 source8191 source19477 absent
+    (root_bound_without_three_large_roots noRoots.1 noRoots.2.1 noRoots.2.2)
 
 end Erdos1052.ForcedCore
