@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Group.Fin.Basic
+import Mathlib.GroupTheory.Perm.Cycle.Type
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 import Mathlib.Data.Fin.VecNotation
@@ -1489,6 +1491,206 @@ theorem eight_cycle_for_order_le_thirty_two [Nonempty V]
     (small : Fintype.card V ≤ 32) : cycleGraph 8 ⊑ G := by
   by_contra absent
   have large := four_regular_no_eight_order_at_least_thirty_three G regular noSquare noTriangle absent
+  omega
+
+omit [Fintype V] [DecidableEq V] in
+private theorem ordered_edges_even (s : Finset V) : 2 ∣ (edgesBetween G s s).card := by
+  classical
+  let edges := edgesBetween G s s
+  let reverse (e : ↥edges) : ↥edges := ⟨(e.1.2, e.1.1), by
+    obtain ⟨inside, adj⟩ := Finset.mem_filter.mp e.2
+    obtain ⟨first, second⟩ := Finset.mem_product.mp inside
+    exact Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨second, first⟩, adj.symm⟩⟩
+  let swap : Equiv.Perm ↥edges :=
+    ⟨reverse, reverse, fun e => Subtype.ext rfl, fun e => Subtype.ext rfl⟩
+  have period : swap ^ 2 ^ 1 = 1 := by
+    rw [pow_one, pow_two]
+    apply Equiv.ext
+    intro e
+    exact Subtype.ext rfl
+  let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  by_contra notEven
+  rw [← Fintype.card_coe] at notEven
+  obtain ⟨e, fixed⟩ := Equiv.Perm.exists_fixed_point_of_prime notEven period
+  have eq := congrArg (fun p : ↥edges => p.1.1) fixed
+  have adj : G.Adj e.1.1 e.1.2 := (Finset.mem_filter.mp e.2).2
+  exact adj.ne eq.symm
+
+/-- At most thirty-three vertices leave so little space that every second layer reaches its
+ordered inner edge bound if there is no eight-cycle. -/
+private theorem ordered_internal_edges_eq_twelve_of_order_le_thirty_three
+    (regular : ∀ v, G.degree v = 4)
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
+    (noEight : ¬ cycleGraph 8 ⊑ G) (small : Fintype.card V ≤ 33) (root : V) :
+    (edgesBetween G (secondLayer G root) (secondLayer G root)).card = 12 := by
+  obtain ⟨population, highIncidence, covers, totalEdges⟩ := exterior_counts G noSquare noTriangle noEight root
+  have highUpper : (markedOuter G root).card ≤ 4 * (highExterior G root).card := by
+    rw [← highIncidence]
+    calc
+      _ ≤ ∑ _y ∈ highExterior G root, 4 :=
+        Finset.sum_le_sum (fun y _ => outerNeighbors_card_le_four G regular root y)
+      _ = _ := by simp [Nat.mul_comm]
+  have countUnmarked := card_unmarked_add_marked G regular noSquare root
+  have capacity := medium_exterior_capacity G noSquare noTriangle noEight (root := root)
+    (unmarkedOuter G root) 3 (by
+      intro x hx
+      exact outer_vertex_has_at_most_three_exterior_neighbors G regular (Finset.mem_sdiff.mp hx).1) covers
+  have order := outside_card_add_seventeen G regular noSquare noTriangle root
+  have exteriorUpper : (edgesBetween G (secondLayer G root) (outsideRadiusTwo G root)).card ≤ 25 := by omega
+  have degreeCount := outer_degree_count G regular noSquare noTriangle root
+  have innerBound := outer_edges_card_le_twelve G regular noSquare noTriangle noEight root
+  have paired := ordered_edges_even G (secondLayer G root)
+  omega
+
+private def DirectedPentagon (G : SimpleGraph V) :=
+  {labels : Fin 5 ↪ V // ∀ i, G.Adj (labels i) (labels (i + 1))}
+
+omit [Fintype V] [DecidableEq V] in
+private theorem directed_pentagons_divisible_by_five (G : SimpleGraph V)
+    [Fintype (DirectedPentagon G)] : 5 ∣ Fintype.card (DirectedPentagon G) := by
+  classical
+  let rotate (k : Fin 5) (c : DirectedPentagon G) : DirectedPentagon G :=
+    ⟨(Equiv.addRight k).toEmbedding.trans c.1, fun i => by
+      change G.Adj (c.1 (i + k)) (c.1 ((i + 1) + k))
+      rw [show i + 1 + k = i + k + 1 by ac_rfl]
+      exact c.2 (i + k)⟩
+  have combine (j k : Fin 5) (c : DirectedPentagon G) : rotate j (rotate k c) = rotate (j + k) c := by
+    apply Subtype.ext
+    apply Function.Embedding.ext
+    intro i
+    change c.1 (i + j + k) = c.1 (i + (j + k))
+    rw [add_assoc]
+  let f : Function.End (DirectedPentagon G) := rotate 1
+  have order : f ^ 5 = 1 := by
+    funext c
+    change rotate 1 (rotate 1 (rotate 1 (rotate 1 (rotate 1 c)))) = c
+    rw [combine, combine, combine, combine]
+    change rotate 0 c = c
+    apply Subtype.ext
+    apply Function.Embedding.ext
+    intro i
+    change c.1 (i + 0) = c.1 i
+    rw [add_zero]
+  let : IsEmpty (Function.fixedPoints f) := by
+    constructor
+    intro c
+    have fixed : rotate 1 c.1 = c.1 := c.2
+    have atZero := congrArg (fun p : DirectedPentagon G => p.1 (0 : Fin 5)) fixed
+    change c.1.1 1 = c.1.1 0 at atZero
+    exact (by decide : (1 : Fin 5) ≠ 0) (c.1.1.injective atZero)
+  let : Fact (Nat.Prime 5) := ⟨by decide⟩
+  have modulo := Equiv.Perm.card_fixedPoints_modEq (p := 5) (n := 1) (f := f) (by simpa using order)
+  have zero : Fintype.card (Function.fixedPoints f) = 0 := Fintype.card_of_isEmpty
+  exact Nat.modEq_zero_iff_dvd.mp (zero ▸ modulo)
+
+/-- The start and the oriented middle edge determine an oriented pentagon. -/
+private noncomputable def directedPentagonEdgeEquiv
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a) :
+    DirectedPentagon G ≃ Σ root : V, ↥(edgesBetween G (secondLayer G root) (secondLayer G root)) := by
+  classical
+  have inOuter {root a x : V} (ra : G.Adj root a) (ax : G.Adj a x) (away : x ≠ root) :
+      x ∈ secondLayer G root := Finset.mem_biUnion.mpr
+    ⟨a, (G.mem_neighborFinset _ _).mpr ra, Finset.mem_erase.mpr ⟨away, (G.mem_neighborFinset _ _).mpr ax⟩⟩
+  have parentUnique {root a b x : V} (ra : G.Adj root a) (ax : G.Adj a x)
+      (rb : G.Adj root b) (bx : G.Adj b x) (away : x ≠ root) : a = b :=
+    (noSquare root a x b ra ax bx.symm rb.symm).resolve_left away.symm
+  let entry (c : DirectedPentagon G) :
+      Σ root : V, ↥(edgesBetween G (secondLayer G root) (secondLayer G root)) :=
+    ⟨c.1 0, ⟨(c.1 2, c.1 3), by
+      have first : c.1 2 ∈ secondLayer G (c.1 0) :=
+        inOuter (c.2 0) (c.2 1) (fun eq => (by decide : (2 : Fin 5) ≠ 0) (c.1.injective eq))
+      have second : c.1 3 ∈ secondLayer G (c.1 0) :=
+        inOuter (c.2 4).symm (c.2 3).symm (fun eq => (by decide : (3 : Fin 5) ≠ 0) (c.1.injective eq))
+      exact Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨first, second⟩, c.2 2⟩⟩⟩
+  refine Equiv.ofBijective entry ⟨?_, ?_⟩
+  · intro c d equal
+    have sameRoot : c.1 0 = d.1 0 := congrArg Sigma.fst equal
+    have sameFirst : c.1 2 = d.1 2 := congrArg (fun p => p.2.1.1) equal
+    have sameSecond : c.1 3 = d.1 3 := congrArg (fun p => p.2.1.2) equal
+    have rootD₁ : G.Adj (c.1 0) (d.1 1) := sameRoot.symm ▸ d.2 0
+    have atD₁ : G.Adj (d.1 1) (c.1 2) := sameFirst.symm ▸ d.2 1
+    have rootD₄ : G.Adj (c.1 0) (d.1 4) := sameRoot.symm ▸ (d.2 4).symm
+    have atD₄ : G.Adj (d.1 4) (c.1 3) := sameSecond.symm ▸ (d.2 3).symm
+    have parentFirst : c.1 1 = d.1 1 :=
+      parentUnique (c.2 0) (c.2 1) rootD₁ atD₁ (fun eq => (by decide : (2 : Fin 5) ≠ 0) (c.1.injective eq))
+    have parentSecond : c.1 4 = d.1 4 := parentUnique (c.2 4).symm (c.2 3).symm rootD₄ atD₄
+      (fun eq => (by decide : (3 : Fin 5) ≠ 0) (c.1.injective eq))
+    apply Subtype.ext
+    apply Function.Embedding.ext
+    intro i
+    fin_cases i
+    · exact sameRoot
+    · exact parentFirst
+    · exact sameFirst
+    · exact sameSecond
+    · exact parentSecond
+  · intro ⟨root, ⟨⟨u, v⟩, edge⟩⟩
+    obtain ⟨onSecondLayer, uv⟩ := Finset.mem_filter.mp edge
+    obtain ⟨outerU, outerV⟩ := Finset.mem_product.mp onSecondLayer
+    obtain ⟨a, nearA, armU⟩ := Finset.mem_biUnion.mp outerU
+    obtain ⟨b, nearB, armV⟩ := Finset.mem_biUnion.mp outerV
+    have ra := (G.mem_neighborFinset _ _).mp nearA
+    have rb := (G.mem_neighborFinset _ _).mp nearB
+    have au := (G.mem_neighborFinset _ _).mp (Finset.mem_of_mem_erase armU)
+    have bv := (G.mem_neighborFinset _ _).mp (Finset.mem_of_mem_erase armV)
+    have distinctParents : a ≠ b := fun eq => noTriangle a u v au uv (eq.symm ▸ bv.symm)
+    have noRoot (x : V) (hx : x ∈ secondLayer G root) : root ≠ x := fun eq =>
+      center_not_mem_secondLayer G root (eq.symm ▸ hx)
+    have separated {x y : V} (hx : x ∈ G.neighborFinset root) (hy : y ∈ secondLayer G root) : x ≠ y :=
+      fun eq => Finset.disjoint_left.mp (first_and_second_layers_disjoint G noTriangle root) hx (eq.symm ▸ hy)
+    have auNe := separated nearA outerU
+    have avNe := separated nearA outerV
+    have buNe := separated nearB outerU
+    have bvNe := separated nearB outerV
+    have ruNe := noRoot u outerU
+    have rvNe := noRoot v outerV
+    have raNe := ra.ne
+    have rbNe := rb.ne
+    have uvNe := uv.ne
+    let labels : Fin 5 → V := ![root, a, u, v, b]
+    let pentagon : DirectedPentagon G := ⟨⟨labels, by
+      intro i j eq
+      fin_cases i <;> fin_cases j <;> simp [labels] at eq ⊢ <;> grind only⟩, by
+      intro i
+      fin_cases i
+      · exact ra
+      · exact au
+      · exact uv
+      · exact bv.symm
+      · exact rb.symm⟩
+    exact ⟨pentagon, rfl⟩
+
+/-- A four-regular triangle-free and square-free graph without an eight-cycle has at least
+thirty-four vertices. -/
+theorem four_regular_no_eight_order_at_least_thirty_four [Nonempty V]
+    (regular : ∀ v, G.degree v = 4)
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
+    (noEight : ¬ cycleGraph 8 ⊑ G) : 34 ≤ Fintype.card V := by
+  classical
+  by_contra notLarge
+  have small : Fintype.card V ≤ 33 := by omega
+  have lower := four_regular_no_eight_order_at_least_thirty_three G regular noSquare noTriangle noEight
+  let equivalence := directedPentagonEdgeEquiv G noSquare noTriangle
+  let : Fintype (DirectedPentagon G) := Fintype.ofEquiv _ equivalence.symm
+  have pentagons : Fintype.card (DirectedPentagon G) = 12 * Fintype.card V := by
+    rw [Fintype.card_congr equivalence, Fintype.card_sigma]
+    simp only [Fintype.card_coe,
+      ordered_internal_edges_eq_twelve_of_order_le_thirty_three G regular noSquare noTriangle noEight small]
+    simp [Nat.mul_comm]
+  have rotation := directed_pentagons_divisible_by_five G
+  omega
+
+/-- A four-regular graph of order at most thirty-three and girth at least five contains an eight-cycle. -/
+theorem eight_cycle_for_order_le_thirty_three [Nonempty V]
+    (regular : ∀ v, G.degree v = 4)
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
+    (small : Fintype.card V ≤ 33) : cycleGraph 8 ⊑ G := by
+  by_contra absent
+  have large := four_regular_no_eight_order_at_least_thirty_four G regular noSquare noTriangle absent
   omega
 
 end Erdos64
