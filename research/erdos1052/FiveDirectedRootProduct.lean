@@ -299,6 +299,21 @@ theorem five_directed_root_product_bound
     (filteredFactor_one checked keep)
     (fun hq hq2 hr ho he => rootWeight_le_filtered checked hq hq2 hr ho he) checked L prime kept leaf
 
+theorem directed_root_filtered_factor_at_one {cutoff : ℕ} (minimumCutoff : 2≤cutoff)
+    (checked : seededProfileOK seeded allowed rows = true) (filter : ℕ → Bool)
+    (k j : ℕ) : 1 ≤ directedRootFilteredFactorAt cutoff filter rows k j := by
+  unfold directedRootFilteredFactorAt directedRootFactorAt
+  dsimp only
+  split_ifs with retained ho hcut hp
+  · exact rootWeight_one checked hp.pos
+  · rfl
+  · unfold terminalFactor
+    have h : (1 : ℚ) < ↑(2^k*5^j-1 : ℕ) := by exact_mod_cast (by omega : 1<2^k*5^j-1)
+    exact (one_le_div (by linarith)).mpr (by linarith)
+  · rfl
+  · rfl
+  · rfl
+
 theorem five_directed_root_product_bound_at_with_tail (iMax jCount cutoff : ℕ)
     (iMin : 2 ≤ iMax) (jMin : 1 ≤ jCount) (minimumCutoff : 2≤cutoff)
     (tail : ℚ) (caps : directedRootTailFactor iMax jCount≤tail)
@@ -310,18 +325,7 @@ theorem five_directed_root_product_bound_at_with_tail (iMax jCount cutoff : ℕ)
       (abundance 3*profileWeight rows 3)*directedRootRectangleSizedAt iMax jCount cutoff keep rows*tail := by
   apply five_directed_root_product_bound_of_factors iMin jMin tail caps (directedRootFilteredFactorAt cutoff keep rows)
       _ _ checked L prime kept leaf
-  · intro k j
-    unfold directedRootFilteredFactorAt directedRootFactorAt
-    dsimp only
-    split_ifs with retained ho hcut hp
-    · exact rootWeight_one checked hp.pos
-    · rfl
-    · unfold terminalFactor
-      have h : (1 : ℚ) < ↑(2^k*5^j-1 : ℕ) := by exact_mod_cast (by omega : 1<2^k*5^j-1)
-      exact (one_le_div (by linarith)).mpr (by linarith)
-    · rfl
-    · rfl
-    · rfl
+  · exact directed_root_filtered_factor_at_one minimumCutoff checked keep
   · intro q k j hq hq2 retained ho he
     have eq : 2^k*5^j-1=q := by omega
     have allowed := permittedParent_of_prime (c:=1) (D:=∅) hq hq.not_dvd_one (by simp)

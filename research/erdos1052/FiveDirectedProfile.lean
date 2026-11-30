@@ -25,6 +25,30 @@ theorem directed_profile_ranges {special : Finset ℕ} {edge : ℕ → ℕ → B
   intro absent
   exact (absent (List.mem_toFinset.mpr (List.mem_map.mpr ⟨row,mem,rfl⟩))).elim
 
+theorem directed_profile_of_restricting_edges
+    {special : Finset ℕ} {edge restricted : ℕ → ℕ → Bool} {rows : List ParentWeight}
+    (checked : directedProfileOK special edge rows = true)
+    (imp : ∀ r p, restricted r p = true → edge r p = true) :
+    directedProfileOK special restricted rows = true := by
+  apply List.all_eq_true.mpr
+  intro row mem
+  have cert := of_decide_eq_true (List.all_eq_true.mp checked row mem)
+  apply decide_eq_true
+  refine ⟨cert.1,cert.2.1,?_⟩
+  intro ordinary
+  have old := cert.2.2 ordinary
+  unfold windowValue at old ⊢
+  generalize List.range row.width = candidates at old ⊢
+  induction candidates with
+  | nil => exact old
+  | cons k rest ih =>
+    simp only [List.map_cons,maxList,max_le_iff] at old ⊢
+    refine ⟨?_,ih old.2⟩
+    split
+    · rename_i ok
+      simpa only [if_pos (imp _ _ ok)] using old.1
+    · exact cert.1
+
 theorem directed_profile_child {special : Finset ℕ} {edge : ℕ → ℕ → Bool} {rows : List ParentWeight}
     (checked : directedProfileOK special edge rows = true) {p r : ℕ}
     (pp : p.Prime) (p2 : p≠2) (pr : r.Prime) (r2 : r≠2) (div : r∣1+p)
