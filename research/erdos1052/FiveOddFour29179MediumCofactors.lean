@@ -396,4 +396,30 @@ theorem five_odd_four_29179_799999_needs_medium_supplier {a e : ℕ} {P : Finset
   exact supplier_from_excluded_seeds prime balance no2mod3 no313 required mem
     (by decide) (by decide) (by decide) nb nf table
 
+set_option maxRecDepth 16000 in
+theorem five_odd_four_29179_997_medium_supplier_cases {a e r : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (no313 : ∀ p∈P,¬313∣p+1)
+    (required : oddFour29179RequiredSupport ⊆ P) (mem : r∈P) (divides : 997∣r+1) :
+    r=1993 ∨ r=199399 ∨ r=510463 ∨ 1246249≤r := by
+  have table : ∀ k∈oddFour29179MediumCofactors, k<1250 → (¬997∣k) →
+      k∈({2,200,512}:Finset ℕ) ∨ ∃ d∈({5,7,11,43,47,61,79,127}:Finset ℕ),
+        1<d ∧ d<997*k-1 ∧ d∣997*k-1 := by decide +kernel
+  simpa [or_assoc] using supplier_cases_from_medium_cofactors prime balance no2mod3 no313 required mem
+    (by norm_num : Nat.Prime 997) (by decide) (by decide) divides (by decide) table
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_29179_510463_supplier_floor {a e r : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (no313 : ∀ p∈P,¬313∣p+1)
+    (required : oddFour29179RequiredSupport ⊆ P) (mem : r∈P) (divides : 510463∣r+1) :
+    25523149≤r := by
+  have table : ∀ k∈oddFour29179MediumCofactors, k<50 → (¬510463∣k) →
+      k∈(∅ : Finset ℕ) ∨ ∃ d∈({5,13,67}:Finset ℕ),
+        1<d ∧ d<510463*k-1 ∧ d∣510463*k-1 := by decide +kernel
+  simpa using supplier_cases_from_medium_cofactors prime balance no2mod3 no313 required mem
+    (by norm_num : Nat.Prime 510463) (by decide) (by decide) divides (by decide) table
+
 end Erdos1052.ForcedCore
