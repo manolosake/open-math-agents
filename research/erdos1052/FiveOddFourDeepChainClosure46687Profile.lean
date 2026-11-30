@@ -59,7 +59,7 @@ theorem five_odd_four_refined_supplier_extra_charge {a e missing : ℕ} {P speci
     (cap524221 : (16775072/16775070:ℚ)≤profileWeight rows 524221)
     (cap2620927 : (20967416/20967414:ℚ)≤profileWeight rows 2620927)
     (cap5408917 : (108178340/108178338:ℚ)≤profileWeight rows 5408917)
-    (link524221 : abundance 524221*profileWeight rows 524221≤profileWeight rows 262111)
+    (link524221 : 524221∈P → abundance 524221*profileWeight rows 524221≤profileWeight rows 262111)
     (prime : ∀ p∈P,p.Prime ∧ p≠2)
     (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
     (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P) {p q : ℕ} (hp : p∈P)
@@ -68,7 +68,7 @@ theorem five_odd_four_refined_supplier_extra_charge {a e missing : ℕ} {P speci
   simp only [oddFourDeepChainRefinedSupplierPrimes,Finset.mem_insert,Finset.mem_singleton] at added
   rcases added with rfl|rfl|rfl|rfl
   · rcases five_odd_four_262111_supplier_cases prime balance no2mod3 core hp div with rfl|large
-    · exact link524221
+    · exact link524221 hp
     · exact directed_profile_charge_at checked (by decide) large
         ((show terminalFactor 13105549≤13105550/13105548 by norm_num [terminalFactor]).trans cap262111)
   · have lower := five_odd_four_524221_supplier_floor prime balance no2mod3 core hp div
@@ -185,6 +185,6 @@ theorem five_odd_four_deep_chain_46687_excludes {a e missing cut iMax jCount min
     rcases Finset.mem_union.mp special with base|added
     · exact (extra base).elim
     exact five_odd_four_refined_supplier_extra_charge checked cap262111 cap524221 cap2620927 cap5408917
-      link524221 prime balance no2mod3 core hp added div
+      (fun _ => link524221) prime balance no2mod3 core hp added div
 
 end Erdos1052.ForcedCore

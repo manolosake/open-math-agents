@@ -406,7 +406,7 @@ theorem five_odd_four_29179_one_of_two_large_roots_if_131071_absent {a e : ℕ} 
       have admissible := eachFloor _ selected
       exact directed_profile_charge_at restricted admissible.1 lower admissible.2
   exact excludes_using_reweighted_profile_29179 restricted (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (tight_root_bound noRoots.1 noRoots.2) prime balance
+    (by decide +kernel) (by decide +kernel) (fun _ => by decide +kernel) (tight_root_bound noRoots.1 noRoots.2) prime balance
     odd a3 no2mod3 minimum emin four core no313 p997 p1459 source127 source997 source1459 source2557
     source2539 source8191 source19477 absent supplierCharges
     (five_odd_four_deep_chain_default_2539_charge restricted (by decide +kernel) (by decide +kernel)

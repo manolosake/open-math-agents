@@ -52,7 +52,7 @@ theorem five_odd_four_deep_chain_at29179_excludes_with_2539_charge_and_root_boun
     (link29179 : abundance 29179*profileWeight rows 29179≤profileWeight rows 1459)
     (link9999511 : abundance 9999511*profileWeight rows 9999511≤profileWeight rows 1249939)
     (link2497849 : abundance 2497849*profileWeight rows 2497849≤profileWeight rows 49957)
-    (link524221 : abundance 524221*profileWeight rows 524221≤profileWeight rows 262111)
+    (link524221 : 524221∈P → abundance 524221*profileWeight rows 524221≤profileWeight rows 262111)
     (iMin : 2 ≤ iMax) (jMin : 1 ≤ jCount) (tailBound : directedRootTailFactor iMax jCount≤tail)
     (aLower : minA≤a)
     (rootBound : OddFourHigh1459RootBound P rows missing cut iMax jCount minA tail)
@@ -247,7 +247,7 @@ theorem five_odd_four_deep_chain_at29179_excludes_with_refined_charges_and_root_
     cap255847 cap623263 cap62497 cap1249939 cap9999511 cap2497849 cap262111 cap524221 cap2620927
     cap5408917 link127849 link2557 link2539 link9739 link19477 link24979 link15991 link31981
     link49957 link389539 link623263 link62497 link1249939 link29179 link9999511 link2497849
-    link524221 iMin jMin tailBound aLower rootBound prime balance odd a3 no2mod3 minimum emin four
+    (fun _ => link524221) iMin jMin tailBound aLower rootBound prime balance odd a3 no2mod3 minimum emin four
     core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191 source19477
     mp m2 m5 absent supplierCharges charge31981 chargeExtra
 
