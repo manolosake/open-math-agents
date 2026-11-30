@@ -171,4 +171,48 @@ theorem five_odd_four_14939647_needs_large_supplier {a e : ℕ} {P : Finset ℕ}
     present (by decide) (by decide) noBinary noFive table
   exact ⟨r,hr,div,cases.resolve_left (fun zero => (prime r hr).1.ne_zero (by simpa using zero))⟩
 
+
+set_option maxRecDepth 16000 in
+theorem five_odd_four_29179_large_supplier_floor {a e r : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (no2mod3 : ∀ p∈P,p%3≠2) (core : oddFourCore⊆P)
+    (hr : r∈P) (div : 29179∣r+1) (lower : 22117681≤r) : 28945567≤r := by
+  obtain ⟨k,shift⟩ := div
+  have rp := (prime r hr).1
+  have k6 := cofactor_mod_six rp (by omega) (no2mod3 r hr) (by decide) shift
+  have blocked := five_odd_four_997_cofactor_exclusions prime balance no2mod3 core hr (by omega) shift
+  have form : 29179*k-1=r := by omega
+  have lowK : 758≤k := by omega
+  have table : ∀ j : Fin 992, j.val%6=2 → 758≤j.val →
+      (∀ d∈oddFour997BadCofactors, ¬d∣j.val) →
+      j.val=758 ∨ j.val=878 ∨ j.val=926 ∨ ∃ d∈({5,7,11,17,29,41,1933}:Finset ℕ),
+        1<d ∧ d<29179*j.val-1 ∧ d∣29179*j.val-1 := by decide +kernel
+  by_contra! below
+  have small : k<992 := by omega
+  obtain ⟨close,_,unique,_,_,_,_,_⟩ := facts prime (hK5 e) balance
+  rcases table ⟨k,small⟩ k6 lowK blocked with collision|collision|collision|⟨d,_,unit,lt,dd⟩
+  · change k=758 at collision
+    have d379 : 379∣r+1 := by rw [shift,collision]; decide
+    have p379 := close 379 (by norm_num) (by decide) (by decide) r hr d379
+    have impossible := unique 19 (by decide) (by decide) (by decide) 379 p379 37 (core (by decide))
+      (by decide) (by decide)
+    omega
+  · change k=878 at collision
+    have d439 : 439∣r+1 := by rw [shift,collision]; decide
+    have p439 := close 439 (by norm_num) (by decide) (by decide) r hr d439
+    have p11 := close 11 (by decide) (by decide) (by decide) 439 p439 (by decide)
+    exact no2mod3 11 p11 (by decide)
+  · change k=926 at collision
+    have d463 : 463∣r+1 := by rw [shift,collision]; decide
+    have p463 := close 463 (by norm_num) (by decide) (by decide) r hr d463
+    have p29 := close 29 (by decide) (by decide) (by decide) 463 p463 (by decide)
+    exact no2mod3 29 p29 (by decide)
+  · change d<29179*k-1 at lt
+    change d∣29179*k-1 at dd
+    rw [form] at lt dd
+    rcases (Nat.dvd_prime rp).mp dd with one|whole
+    · exact Nat.lt_irrefl 1 (one ▸ unit)
+    · exact Nat.lt_irrefl r (whole ▸ lt)
+
 end Erdos1052.ForcedCore
