@@ -965,13 +965,21 @@ private theorem medium_exterior_has_unshared_leaf
 
 /-- Assign one unshared leaf to each two-neighbor exterior vertex. The other endpoints are
 unchosen, so their exterior degree bounds the number of times each can serve. -/
-private theorem medium_exterior_capacity
+private theorem medium_exterior_capacity_with_equality
     (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
     (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
     (noEight : ¬ cycleGraph 8 ⊑ G) {root : V} (leaves : Finset V)
     (capacity : ℕ) (degreeCap : ∀ v ∈ leaves, (G.neighborFinset v ∩ outsideRadiusTwo G root).card ≤ capacity)
     (covers : ∀ p ∈ mediumExterior G root, outerNeighbors G root p ⊆ leaves) :
-    (capacity + 1) * (mediumExterior G root).card ≤ capacity * leaves.card := by
+    (capacity + 1) * (mediumExterior G root).card ≤ capacity * leaves.card ∧
+    ((capacity + 1) * (mediumExterior G root).card = capacity * leaves.card →
+      ∃ (centers : Finset V) (chosen other : ↥(mediumExterior G root) → V),
+        centers ⊆ leaves ∧ centers.card + (mediumExterior G root).card = leaves.card ∧
+        Function.Injective chosen ∧
+        (∀ p, chosen p ∈ outerNeighbors G root p.1 ∧ other p ∈ outerNeighbors G root p.1 ∧
+          other p ∈ centers ∧ chosen p ∉ centers) ∧
+        ∀ v ∈ centers, ((mediumExterior G root).attach.filter (fun p => other p = v)).card = capacity ∧
+          (G.neighborFinset v ∩ outsideRadiusTwo G root).card = capacity) := by
   classical
   let two := mediumExterior G root
   let witness (p : ↥two) := medium_exterior_has_unshared_leaf G noSquare noTriangle noEight p.2
@@ -1010,19 +1018,19 @@ private theorem medium_exterior_capacity
   have maps : (two.attach : Set ↥two).MapsTo other available := by
     intro p _
     exact Finset.mem_sdiff.mpr ⟨covers _ p.2 (endpoints p).2.1, otherUnassigned p⟩
+  have fiberUnder (v : V) : (two.attach.filter (fun p => other p = v)).card ≤
+      (G.neighborFinset v ∩ outsideRadiusTwo G root).card := by
+    apply Finset.card_le_card_of_injOn Subtype.val
+    · intro p hp
+      have eq := (Finset.mem_filter.mp hp).2
+      have adjacent : G.Adj p.1 v := eq ▸ ((mem_outerNeighbors_iff G).mp (endpoints p).2.1).1
+      exact Finset.mem_inter.mpr ⟨(G.mem_neighborFinset _ _).mpr adjacent.symm,
+        (Finset.mem_filter.mp p.2).1⟩
+    · intro p _ q _ eq
+      exact Subtype.ext eq
   have fiberBound (v : V) (hv : v ∈ available) :
-      (two.attach.filter (fun p => other p = v)).card ≤ capacity := by
-    let fiber := two.attach.filter (fun p => other p = v)
-    have underneath : fiber.card ≤ (G.neighborFinset v ∩ outsideRadiusTwo G root).card := by
-      apply Finset.card_le_card_of_injOn Subtype.val
-      · intro p hp
-        have eq := (Finset.mem_filter.mp hp).2
-        have adjacent : G.Adj p.1 v := eq ▸ ((mem_outerNeighbors_iff G).mp (endpoints p).2.1).1
-        exact Finset.mem_inter.mpr ⟨(G.mem_neighborFinset _ _).mpr adjacent.symm,
-          (Finset.mem_filter.mp p.2).1⟩
-      · intro p _ q _ eq
-        exact Subtype.ext eq
-    exact underneath.trans (degreeCap v (Finset.mem_sdiff.mp hv).1)
+      (two.attach.filter (fun p => other p = v)).card ≤ capacity :=
+    (fiberUnder v).trans (degreeCap v (Finset.mem_sdiff.mp hv).1)
   have partnerBound : two.card ≤ capacity * available.card := by
     calc
       two.card = two.attach.card := Finset.card_attach.symm
@@ -1032,11 +1040,41 @@ private theorem medium_exterior_capacity
       _ = _ := by simp [Nat.mul_comm]
   have partition : available.card + assigned.card = leaves.card :=
     Finset.card_sdiff_add_card_eq_card assignedSubset
-  change (capacity + 1) * two.card ≤ capacity * leaves.card
-  calc
-    _ = capacity * two.card + two.card := by rw [Nat.add_mul, one_mul]
-    _ ≤ capacity * two.card + capacity * available.card := Nat.add_le_add_left partnerBound _
-    _ = capacity * leaves.card := by rw [← Nat.mul_add, ← assignedCard, Nat.add_comm, partition]
+  have bound : (capacity + 1) * two.card ≤ capacity * leaves.card := by
+    calc
+      _ = capacity * two.card + two.card := by rw [Nat.add_mul, one_mul]
+      _ ≤ capacity * two.card + capacity * available.card := Nat.add_le_add_left partnerBound _
+      _ = capacity * leaves.card := by rw [← Nat.mul_add, ← assignedCard, Nat.add_comm, partition]
+  refine ⟨bound, ?_⟩
+  intro equal
+  change (capacity + 1) * two.card = capacity * leaves.card at equal
+  have count : two.card + available.card = leaves.card := by omega
+  rw [Nat.add_mul, one_mul, ← count, Nat.mul_add] at equal
+  have twice : two.card = capacity * available.card := Nat.add_left_cancel equal
+  have sumExact : (∑ v ∈ available, (two.attach.filter (fun p => other p = v)).card) =
+      ∑ _v ∈ available, capacity := by
+    rw [← Finset.card_eq_sum_card_fiberwise maps, Finset.card_attach]
+    simpa [Nat.mul_comm] using twice
+  refine ⟨available, chosen, other, Finset.sdiff_subset, by simpa only [assignedCard] using partition, chosenInjective, ?_, ?_⟩
+  · intro p
+    have chosenAssigned : chosen p ∈ assigned := Finset.mem_image.mpr ⟨p, Finset.mem_attach _ _, rfl⟩
+    exact ⟨(endpoints p).1, (endpoints p).2.1, maps (Finset.mem_attach _ _),
+      fun h => (Finset.mem_sdiff.mp h).2 chosenAssigned⟩
+  · intro v hv
+    have full : (two.attach.filter (fun p => other p = v)).card = capacity := by
+      by_contra unequal
+      exact (ne_of_lt (Finset.sum_lt_sum fiberBound ⟨v, hv, lt_of_le_of_ne (fiberBound v hv) unequal⟩)) sumExact
+    exact ⟨full, le_antisymm (degreeCap v (Finset.mem_sdiff.mp hv).1)
+      (full ▸ fiberUnder v)⟩
+
+private theorem medium_exterior_capacity
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
+    (noEight : ¬ cycleGraph 8 ⊑ G) {root : V} (leaves : Finset V)
+    (capacity : ℕ) (degreeCap : ∀ v ∈ leaves, (G.neighborFinset v ∩ outsideRadiusTwo G root).card ≤ capacity)
+    (covers : ∀ p ∈ mediumExterior G root, outerNeighbors G root p ⊆ leaves) :
+    (capacity + 1) * (mediumExterior G root).card ≤ capacity * leaves.card :=
+  (medium_exterior_capacity_with_equality G noSquare noTriangle noEight leaves capacity degreeCap covers).1
 
 private def highExterior (root : V) : Finset V :=
   (outsideRadiusTwo G root).filter (fun y => 3 ≤ (outerNeighbors G root y).card)
@@ -1165,6 +1203,106 @@ private theorem exterior_counts
   rw [swap_card_edgesBetween G outer outside, card_edgesBetween]
   exact totalEdges
 
+private theorem high_exterior_four_of_saturation
+    (regular : ∀ v, G.degree v = 4) {root : V}
+    (highIncidence : (∑ y ∈ highExterior G root, (outerNeighbors G root y).card) = (markedOuter G root).card)
+    (highExact : (markedOuter G root).card = 4 * (highExterior G root).card)
+    {p : V} (hp : p ∈ highExterior G root) : (outerNeighbors G root p).card = 4 := by
+  have limit (y : V) (_ : y ∈ highExterior G root) := outerNeighbors_card_le_four G regular root y
+  by_contra unequal
+  have below := lt_of_le_of_ne (limit p hp) unequal
+  have strict := Finset.sum_lt_sum limit ⟨p, hp, below⟩
+  rw [highIncidence, Finset.sum_const, nsmul_eq_mul] at strict
+  change (markedOuter G root).card < (highExterior G root).card * 4 at strict
+  omega
+
+/-- If the exterior consists of full high vertices and singleton vertices, with every leaf
+marked, the singleton induced graph is cubic and each leaf uses an edge on a high vertex. -/
+private theorem singleton_exterior_degree_and_capacity
+    (regular : ∀ v, G.degree v = 4)
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    {root : V}
+    (outsidePopulation : (highExterior G root).card + (singleExterior G root).card = (outsideRadiusTwo G root).card)
+    (markedCard : (markedOuter G root).card = 12)
+    (highIncidence : (∑ y ∈ highExterior G root, (outerNeighbors G root y).card) = (markedOuter G root).card)
+    (highExact : (markedOuter G root).card = 4 * (highExterior G root).card) :
+    (∀ s ∈ singleExterior G root, (G.neighborFinset s ∩ singleExterior G root).card = 3) ∧
+      ∀ x ∈ secondLayer G root, (G.neighborFinset x ∩ singleExterior G root).card + 1 ≤
+        (G.neighborFinset x ∩ outsideRadiusTwo G root).card := by
+  classical
+  let outer := secondLayer G root
+  let outside := outsideRadiusTwo G root
+  let high := highExterior G root
+  let one := singleExterior G root
+  let marked := markedOuter G root
+  change high.card + one.card = outside.card at outsidePopulation
+  change marked.card = 12 at markedCard
+  have highOut : high ⊆ outside := Finset.filter_subset _ _
+  have oneOut : one ⊆ outside := Finset.filter_subset _ _
+  have highOneDisjoint : Disjoint high one := by
+    apply Finset.disjoint_left.mpr
+    intro x highX oneX
+    have many : 3 ≤ (outerNeighbors G root x).card := (Finset.mem_filter.mp highX).2
+    have alone : (outerNeighbors G root x).card = 1 := (Finset.mem_filter.mp oneX).2
+    omega
+  have outsideTypes : high ∪ one = outside := by
+    apply Finset.eq_of_subset_of_card_le (Finset.union_subset highOut oneOut)
+    rw [Finset.card_union_of_disjoint highOneDisjoint, outsidePopulation]
+  have allMarked : marked = outer := by
+    apply Finset.eq_of_subset_of_card_le
+    · unfold marked markedOuter
+      exact Finset.filter_subset _ _
+    · rw [markedCard, card_secondLayer G regular noSquare root]
+  have highFull (p : V) (hp : p ∈ high) : (outerNeighbors G root p).card = 4 :=
+    high_exterior_four_of_saturation G regular highIncidence highExact hp
+  have highAdjOuter {p x : V} (hp : p ∈ high) (px : G.Adj p x) : x ∈ outer := by
+    have full : outerNeighbors G root p = G.neighborFinset p := by
+      apply Finset.eq_of_subset_of_card_le Finset.inter_subset_left
+      change (G.neighborFinset p).card ≤ (outerNeighbors G root p).card
+      rw [highFull p hp, G.card_neighborFinset_eq_degree, regular]
+    exact (Finset.mem_inter.mp (full.symm ▸ (G.mem_neighborFinset _ _).mpr px)).2
+  have oneNeighbors (s : V) (hs : s ∈ one) : (G.neighborFinset s ∩ one).card = 3 := by
+    have remaining : G.neighborFinset s ∩ one = G.neighborFinset s \ outer := by
+      ext x
+      constructor
+      · intro hx
+        obtain ⟨atS, oneX⟩ := Finset.mem_inter.mp hx
+        exact Finset.mem_sdiff.mpr ⟨atS, ((mem_outsideRadiusTwo_iff G).mp (oneOut oneX)).2.2⟩
+      · intro hx
+        obtain ⟨atS, notOuter⟩ := Finset.mem_sdiff.mp hx
+        have sx := (G.mem_neighborFinset _ _).mp atS
+        obtain ⟨sAway, sOff, sNotOuter⟩ := (mem_outsideRadiusTwo_iff G).mp (oneOut hs)
+        have xAway : x ≠ root := fun eq => sOff (eq ▸ sx.symm)
+        have xOff : ¬G.Adj root x := by
+          intro rx
+          exact sNotOuter (Finset.mem_biUnion.mpr ⟨x, (G.mem_neighborFinset _ _).mpr rx,
+            Finset.mem_erase.mpr ⟨sAway, (G.mem_neighborFinset _ _).mpr sx.symm⟩⟩)
+        have xOut : x ∈ outside := (mem_outsideRadiusTwo_iff G).mpr ⟨xAway, xOff, notOuter⟩
+        rcases Finset.mem_union.mp (outsideTypes.symm ▸ xOut) with xHigh | xOne
+        · exact (sNotOuter (highAdjOuter xHigh sx.symm)).elim
+        · exact Finset.mem_inter.mpr ⟨atS, xOne⟩
+    have whole := Finset.card_sdiff_add_card_inter (G.neighborFinset s) outer
+    have alone : (outerNeighbors G root s).card = 1 := (Finset.mem_filter.mp hs).2
+    rw [← remaining, G.card_neighborFinset_eq_degree, regular] at whole
+    change (G.neighborFinset s ∩ one).card + (outerNeighbors G root s).card = 4 at whole
+    omega
+  have outerCapacity (x : V) (hx : x ∈ outer) :
+      (G.neighborFinset x ∩ one).card + 1 ≤ (G.neighborFinset x ∩ outside).card := by
+    obtain ⟨_, p, hp, xp⟩ := Finset.mem_filter.mp (allMarked.symm ▸ hx)
+    have present : p ∈ G.neighborFinset x ∩ outside :=
+      Finset.mem_inter.mpr ⟨(G.mem_neighborFinset _ _).mpr xp, highOut hp⟩
+    have subset : G.neighborFinset x ∩ one ⊆ (G.neighborFinset x ∩ outside).erase p := by
+      intro y hy
+      obtain ⟨atX, oneY⟩ := Finset.mem_inter.mp hy
+      have different : y ≠ p := fun eq => Finset.disjoint_left.mp highOneDisjoint hp (eq ▸ oneY)
+      exact Finset.mem_erase.mpr ⟨different, Finset.mem_inter.mpr ⟨atX, oneOut oneY⟩⟩
+    have limited := (Finset.card_le_card subset)
+    rw [Finset.card_erase_of_mem present] at limited
+    have positive := Finset.card_pos.mpr ⟨p, present⟩
+    omega
+  exact ⟨oneNeighbors, outerCapacity⟩
+
+
 /-- At order thirty-two, every exterior vertex with one second-layer neighbor has three
 neighbors of its own kind. Their twelve second-layer neighbors are distinct. -/
 private theorem singleton_exterior_at_order_thirty_two
@@ -1219,73 +1357,16 @@ private theorem singleton_exterior_at_order_thirty_two
       exact leavesCap x (Finset.mem_sdiff.mp hx).1) covers
   have counts : high.card = 3 ∧ one.card = 12 ∧ marked.card = 12 := by omega
   obtain ⟨highCard, oneCard, markedCard⟩ := counts
-  have highOut : high ⊆ outside := Finset.filter_subset _ _
-  have oneOut : one ⊆ outside := Finset.filter_subset _ _
-  have highOneDisjoint : Disjoint high one := by
-    apply Finset.disjoint_left.mpr
-    intro x highX oneX
-    have many : 3 ≤ (outerNeighbors G root x).card := (Finset.mem_filter.mp highX).2
-    have alone : (outerNeighbors G root x).card = 1 := (Finset.mem_filter.mp oneX).2
-    omega
-  have outsideTypes : high ∪ one = outside := by
-    apply Finset.eq_of_subset_of_card_le (Finset.union_subset highOut oneOut)
-    rw [Finset.card_union_of_disjoint highOneDisjoint, highCard, oneCard, outsideCard]
-  have allMarked : marked = outer := by
-    apply Finset.eq_of_subset_of_card_le
-    · unfold marked markedOuter
-      exact Finset.filter_subset _ _
-    · rw [markedCard, card_secondLayer G regular noSquare root]
-  have highFull (p : V) (hp : p ∈ high) : (outerNeighbors G root p).card = 4 := by
-    have limit (y : V) (_ : y ∈ high) := outerNeighbors_card_le_four G regular root y
-    by_contra unequal
-    have below := lt_of_le_of_ne (limit p hp) unequal
-    have strict := Finset.sum_lt_sum limit ⟨p, hp, below⟩
-    rw [highIncidence, Finset.sum_const, nsmul_eq_mul, highCard, markedCard] at strict
-    omega
-  have highAdjOuter {p x : V} (hp : p ∈ high) (px : G.Adj p x) : x ∈ outer := by
-    have full : outerNeighbors G root p = G.neighborFinset p := by
-      apply Finset.eq_of_subset_of_card_le Finset.inter_subset_left
-      change (G.neighborFinset p).card ≤ (outerNeighbors G root p).card
-      rw [highFull p hp, G.card_neighborFinset_eq_degree, regular]
-    exact (Finset.mem_inter.mp (full.symm ▸ (G.mem_neighborFinset _ _).mpr px)).2
-  have oneNeighbors (s : V) (hs : s ∈ one) : (G.neighborFinset s ∩ one).card = 3 := by
-    have remaining : G.neighborFinset s ∩ one = G.neighborFinset s \ outer := by
-      ext x
-      constructor
-      · intro hx
-        obtain ⟨atS, oneX⟩ := Finset.mem_inter.mp hx
-        exact Finset.mem_sdiff.mpr ⟨atS, ((mem_outsideRadiusTwo_iff G).mp (oneOut oneX)).2.2⟩
-      · intro hx
-        obtain ⟨atS, notOuter⟩ := Finset.mem_sdiff.mp hx
-        have sx := (G.mem_neighborFinset _ _).mp atS
-        obtain ⟨sAway, sOff, sNotOuter⟩ := (mem_outsideRadiusTwo_iff G).mp (oneOut hs)
-        have xAway : x ≠ root := fun eq => sOff (eq ▸ sx.symm)
-        have xOff : ¬G.Adj root x := by
-          intro rx
-          exact sNotOuter (Finset.mem_biUnion.mpr ⟨x, (G.mem_neighborFinset _ _).mpr rx,
-            Finset.mem_erase.mpr ⟨sAway, (G.mem_neighborFinset _ _).mpr sx.symm⟩⟩)
-        have xOut : x ∈ outside := (mem_outsideRadiusTwo_iff G).mpr ⟨xAway, xOff, notOuter⟩
-        rcases Finset.mem_union.mp (outsideTypes.symm ▸ xOut) with xHigh | xOne
-        · exact (sNotOuter (highAdjOuter xHigh sx.symm)).elim
-        · exact Finset.mem_inter.mpr ⟨atS, xOne⟩
-    have whole := Finset.card_sdiff_add_card_inter (G.neighborFinset s) outer
-    have alone : (outerNeighbors G root s).card = 1 := (Finset.mem_filter.mp hs).2
-    rw [← remaining, G.card_neighborFinset_eq_degree, regular] at whole
-    change (G.neighborFinset s ∩ one).card + (outerNeighbors G root s).card = 4 at whole
-    omega
-  have outerAtMostOne (x : V) (hx : x ∈ outer) : (G.neighborFinset x ∩ one).card ≤ 1 := by
-    obtain ⟨_, p, hp, xp⟩ := Finset.mem_filter.mp (allMarked.symm ▸ hx)
-    have present : p ∈ G.neighborFinset x ∩ outside :=
-      Finset.mem_inter.mpr ⟨(G.mem_neighborFinset _ _).mpr xp, highOut hp⟩
-    have subset : G.neighborFinset x ∩ one ⊆ (G.neighborFinset x ∩ outside).erase p := by
-      intro y hy
-      obtain ⟨atX, oneY⟩ := Finset.mem_inter.mp hy
-      have different : y ≠ p := fun eq => Finset.disjoint_left.mp highOneDisjoint hp (eq ▸ oneY)
-      exact Finset.mem_erase.mpr ⟨different, Finset.mem_inter.mpr ⟨atX, oneOut oneY⟩⟩
-    have limited := (Finset.card_le_card subset)
-    rw [Finset.card_erase_of_mem present] at limited
-    exact limited.trans (Nat.sub_le_sub_right (leavesCap x hx) 1)
-  exact ⟨oneCard, oneNeighbors, outerAtMostOne⟩
+  have allTypes : high.card + one.card = outside.card := by omega
+  obtain ⟨oneNeighbors, capOf⟩ := singleton_exterior_degree_and_capacity G regular noSquare
+    (root := root) allTypes markedCard highIncidence highExact
+  refine ⟨oneCard, oneNeighbors, ?_⟩
+  intro x hx
+  have regularCap := leavesCap x hx
+  have limited := capOf x hx
+  change (G.neighborFinset x ∩ one).card + 1 ≤ (G.neighborFinset x ∩ outside).card at limited
+  change (G.neighborFinset x ∩ one).card ≤ 1
+  omega
 
 /-- When there is no eight-cycle, two-neighbor exterior vertices pair leaves in stars. The
 unshared endpoints of those stars and the high exterior incidences force at least fifteen
@@ -1339,136 +1420,137 @@ theorem eight_cycle_for_order_le_thirty_one [Nonempty V]
   have large := four_regular_no_eight_order_at_least_thirty_two G regular noSquare noTriangle absent
   omega
 
-/-- Two-step paths among the singleton exterior vertices keep their endpoints in the same
-branch. Each induced neighborhood then fills a branch, so two of those neighborhoods share
-two vertices and force a square. -/
-private theorem no_singleton_exterior_configuration
+/-- Second-layer attachments to the endpoints of a two-edge exterior path make an eight-cycle
+when the attachments belong to different branches. -/
+private theorem eight_cycle_of_three_exterior_vertices
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
+    {root a b x y s t u : V} (ha : G.Adj root a) (hb : G.Adj root b) (different : a ≠ b)
+    (atA : x ∈ branch G root a) (atB : y ∈ branch G root b)
+    (sOut : s ∈ outsideRadiusTwo G root) (tOut : t ∈ outsideRadiusTwo G root)
+    (uOut : u ∈ outsideRadiusTwo G root) (su : s ≠ u)
+    (sx : G.Adj s x) (uy : G.Adj u y) (st : G.Adj s t) (tu : G.Adj t u) : cycleGraph 8 ⊑ G := by
+  have xOuter : x ∈ secondLayer G root := Finset.mem_biUnion.mpr ⟨a, (G.mem_neighborFinset _ _).mpr ha, atA⟩
+  have yOuter : y ∈ secondLayer G root := Finset.mem_biUnion.mpr ⟨b, (G.mem_neighborFinset _ _).mpr hb, atB⟩
+  have outer_off {v : V} (hv : v ∈ secondLayer G root) : v ≠ root ∧ ¬G.Adj root v := by
+    constructor
+    · exact fun eq => center_not_mem_secondLayer G root (eq ▸ hv)
+    · intro adj
+      exact Finset.disjoint_left.mp (first_and_second_layers_disjoint G noTriangle root)
+        ((G.mem_neighborFinset _ _).mpr adj) hv
+  have separate {v : V} (hv : v ∈ outsideRadiusTwo G root) : v ≠ x ∧ v ≠ y := by
+    have notOuter := ((mem_outsideRadiusTwo_iff G).mp hv).2.2
+    exact ⟨fun eq => notOuter (eq.symm ▸ xOuter), fun eq => notOuter (eq.symm ▸ yOuter)⟩
+  have stNe := st.ne
+  have tuNe := tu.ne
+  have sxNe := separate sOut
+  have txNe := separate tOut
+  have uxNe := separate uOut
+  have xyNe := branch_vertex_ne_of_near G noSquare ha hb different atA atB
+  let labels : Fin 5 → V := ![x, s, t, u, y]
+  let path : Fin 5 ↪ V := ⟨labels, by
+    intro i j eq
+    fin_cases i <;> fin_cases j <;> simp [labels] at eq ⊢ <;> grind only⟩
+  have off (i : Fin 5) : path i ≠ root ∧ ¬G.Adj root (path i) := by
+    fin_cases i
+    · exact outer_off xOuter
+    · exact ⟨((mem_outsideRadiusTwo_iff G).mp sOut).1, ((mem_outsideRadiusTwo_iff G).mp sOut).2.1⟩
+    · exact ⟨((mem_outsideRadiusTwo_iff G).mp tOut).1, ((mem_outsideRadiusTwo_iff G).mp tOut).2.1⟩
+    · exact ⟨((mem_outsideRadiusTwo_iff G).mp uOut).1, ((mem_outsideRadiusTwo_iff G).mp uOut).2.1⟩
+    · exact outer_off yOuter
+  have chain (i : Fin 4) : G.Adj (path i.castSucc) (path i.succ) := by
+    fin_cases i
+    · exact sx.symm
+    · exact st
+    · exact tu
+    · exact uy
+  exact eight_cycle_of_path_off_root G ha hb different path (fun i => (off i).1) (fun i => (off i).2) chain
+    ((G.mem_neighborFinset _ _).mp (Finset.mem_of_mem_erase atA))
+    ((G.mem_neighborFinset _ _).mp (Finset.mem_of_mem_erase atB))
+
+/-- A cubic induced graph among the exterior singleton vertices cannot fit even when an outer
+leaf has room for two singleton neighbors. -/
+private theorem no_cubic_singleton_exterior_configuration
     (regular : ∀ v, G.degree v = 4)
     (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
     (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
     (noEight : ¬ cycleGraph 8 ⊑ G) {root : V}
     (nonempty : (singleExterior G root).Nonempty)
-    (inducedDegree : ∀ s ∈ singleExterior G root,
-      (G.neighborFinset s ∩ singleExterior G root).card = 3)
-    (onePerOuter : ∀ x ∈ secondLayer G root,
-      (G.neighborFinset x ∩ singleExterior G root).card ≤ 1) : False := by
+    (cubic : ∀ s ∈ singleExterior G root, (G.neighborFinset s ∩ singleExterior G root).card = 3)
+    (twoPerOuter : ∀ x ∈ secondLayer G root, (G.neighborFinset x ∩ singleExterior G root).card ≤ 2) : False := by
   classical
   let one := singleExterior G root
-  have alone (s : ↥one) : (outerNeighbors G root s.1).card = 1 := (Finset.mem_filter.mp s.2).2
-  let leafOf (s : ↥one) := Classical.choose (Finset.card_eq_one.mp (alone s))
-  have leafSet (s : ↥one) : outerNeighbors G root s.1 = {leafOf s} :=
-    Classical.choose_spec (Finset.card_eq_one.mp (alone s))
-  have leafMem (s : ↥one) : G.Adj s.1 (leafOf s) ∧ leafOf s ∈ secondLayer G root :=
-    (mem_outerNeighbors_iff G).mp ((leafSet s).symm ▸ Finset.mem_singleton_self (leafOf s))
-  have leafInjective : Function.Injective leafOf := by
-    intro s t eq
-    have atLeaf (u : ↥one) : u.1 ∈ G.neighborFinset (leafOf u) ∩ one :=
-      Finset.mem_inter.mpr ⟨(G.mem_neighborFinset _ _).mpr (leafMem u).1.symm, u.2⟩
-    exact Subtype.ext (Finset.card_le_one.mp (onePerOuter _ (leafMem s).2)
-      _ (atLeaf s) _ (eq.symm ▸ atLeaf t))
-  let neighbors (s : ↥one) := one.attach.filter (fun t => G.Adj s.1 t.1)
-  have memNeighbors {s t : ↥one} : t ∈ neighbors s ↔ G.Adj s.1 t.1 := by simp [neighbors]
-  have neighborsCard (s : ↥one) : (neighbors s).card = 3 := by
-    have exactSet : (neighbors s).image Subtype.val = G.neighborFinset s.1 ∩ one := by
-      ext x
-      constructor
-      · intro hx
-        obtain ⟨t, h, rfl⟩ := Finset.mem_image.mp hx
-        exact Finset.mem_inter.mpr ⟨(G.mem_neighborFinset _ _).mpr (memNeighbors.mp h), t.2⟩
-      · intro hx
-        obtain ⟨atS, inOne⟩ := Finset.mem_inter.mp hx
-        exact Finset.mem_image.mpr ⟨⟨x, inOne⟩, memNeighbors.mpr ((G.mem_neighborFinset _ _).mp atS), rfl⟩
-    rw [← Finset.card_image_of_injective (neighbors s) Subtype.val_injective, exactSet]
-    exact inducedDegree s.1 s.2
-  have out (s : ↥one) : s.1 ∈ outsideRadiusTwo G root := (Finset.mem_filter.mp s.2).1
-  have leafAway (s : ↥one) : leafOf s ≠ root := by
-    intro eq
-    exact center_not_mem_secondLayer G root (eq ▸ (leafMem s).2)
-  have leafOff (s : ↥one) : ¬G.Adj root (leafOf s) := by
-    intro adj
-    exact Finset.disjoint_left.mp (first_and_second_layers_disjoint G noTriangle root)
-      ((G.mem_neighborFinset _ _).mpr adj) (leafMem s).2
-  have outsideLeaf (s t : ↥one) : s.1 ≠ leafOf t := fun eq =>
-    ((mem_outsideRadiusTwo_iff G).mp (out s)).2.2 (eq.symm ▸ (leafMem t).2)
-  have sameBranch {s p q : ↥one} (sp : p ∈ neighbors s) (sq : q ∈ neighbors s) (different : p ≠ q)
-      {a b : V} (ha : G.Adj root a) (hb : G.Adj root b)
-      (armP : leafOf p ∈ branch G root a) (armQ : leafOf q ∈ branch G root b) : a = b := by
-    by_contra differentBranches
-    have spAdj := memNeighbors.mp sp
-    have sqAdj := memNeighbors.mp sq
-    have spNe := spAdj.ne
-    have sqNe := sqAdj.ne
-    have pqNe : p.1 ≠ q.1 := fun eq => different (Subtype.ext eq)
-    have leafNe : leafOf p ≠ leafOf q := fun eq => different (leafInjective eq)
-    have sLeaves := And.intro (outsideLeaf s p) (outsideLeaf s q)
-    have pLeaves := And.intro (outsideLeaf p p) (outsideLeaf p q)
-    have qLeaves := And.intro (outsideLeaf q p) (outsideLeaf q q)
-    let labels : Fin 5 → V := ![leafOf p, p.1, s.1, q.1, leafOf q]
-    let path : Fin 5 ↪ V := ⟨labels, by
-      intro i j eq
-      fin_cases i <;> fin_cases j <;> simp [labels] at eq ⊢ <;> grind only⟩
-    have chain (i : Fin 4) : G.Adj (path i.castSucc) (path i.succ) := by
-      fin_cases i
-      · exact (leafMem p).1.symm
-      · exact spAdj.symm
-      · exact sqAdj
-      · exact (leafMem q).1
-    apply noEight
-    apply eight_cycle_of_path_off_root G ha hb differentBranches path ?_ ?_ chain
-      ((G.mem_neighborFinset _ _).mp (Finset.mem_of_mem_erase armP))
-      ((G.mem_neighborFinset _ _).mp (Finset.mem_of_mem_erase armQ))
-    · intro i
-      fin_cases i
-      · exact leafAway p
-      · exact ((mem_outsideRadiusTwo_iff G).mp (out p)).1
-      · exact ((mem_outsideRadiusTwo_iff G).mp (out s)).1
-      · exact ((mem_outsideRadiusTwo_iff G).mp (out q)).1
-      · exact leafAway q
-    · intro i
-      fin_cases i
-      · exact leafOff p
-      · exact ((mem_outsideRadiusTwo_iff G).mp (out p)).2.1
-      · exact ((mem_outsideRadiusTwo_iff G).mp (out s)).2.1
-      · exact ((mem_outsideRadiusTwo_iff G).mp (out q)).2.1
-      · exact leafOff q
-  have imageBranch (s : ↥one) : ∃ a ∈ G.neighborFinset root,
-      (neighbors s).image leafOf = branch G root a := by
-    obtain ⟨p, atS⟩ := Finset.card_pos.mp (show 0 < (neighbors s).card by simp [neighborsCard])
-    obtain ⟨a, ha, armP⟩ := Finset.mem_biUnion.mp (leafMem p).2
-    have rx := (G.mem_neighborFinset _ _).mp ha
-    refine ⟨a, ha, Finset.eq_of_subset_of_card_le ?_ ?_⟩
-    · intro x hx
-      obtain ⟨q, atSq, rfl⟩ := Finset.mem_image.mp hx
-      by_cases equal : p = q
-      · exact equal ▸ armP
-      obtain ⟨b, hb, armQ⟩ := Finset.mem_biUnion.mp (leafMem q).2
-      have ab := sameBranch atS atSq equal rx ((G.mem_neighborFinset _ _).mp hb) armP armQ
-      exact ab.symm ▸ armQ
-    · rw [Finset.card_image_of_injective _ leafInjective, neighborsCard, card_branch G regular rx]
-  obtain ⟨w, hw⟩ := nonempty
-  let s : ↥one := ⟨w, hw⟩
-  obtain ⟨p, q, sp, sq, pq⟩ := Finset.one_lt_card_iff.mp
-    (show 1 < (neighbors s).card by simp [neighborsCard])
-  obtain ⟨a, ha, imageP⟩ := imageBranch p
-  obtain ⟨b, hb, imageQ⟩ := imageBranch q
-  have atP : s ∈ neighbors p := memNeighbors.mpr (memNeighbors.mp sp).symm
-  have atQ : s ∈ neighbors q := memNeighbors.mpr (memNeighbors.mp sq).symm
-  have ab : a = b := by
-    by_contra different
-    have inA : leafOf s ∈ branch G root a := imageP ▸ Finset.mem_image.mpr ⟨s, atP, rfl⟩
-    have inB : leafOf s ∈ branch G root b := imageQ ▸ Finset.mem_image.mpr ⟨s, atQ, rfl⟩
-    exact branch_vertex_ne_of_near G noSquare ((G.mem_neighborFinset _ _).mp ha)
-      ((G.mem_neighborFinset _ _).mp hb) different inA inB rfl
-  subst b
-  obtain ⟨u, up, uNotS⟩ := Finset.exists_mem_notMem_of_card_lt_card
-    (show ({s} : Finset ↥one).card < (neighbors p).card by simp [neighborsCard])
-  have atPu : leafOf u ∈ (neighbors p).image leafOf := Finset.mem_image.mpr ⟨u, up, rfl⟩
-  obtain ⟨v, vq, eq⟩ := Finset.mem_image.mp (imageQ.symm ▸ imageP ▸ atPu)
-  have uq : u ∈ neighbors q := leafInjective eq ▸ vq
-  have square := noSquare s.1 p.1 u.1 q.1 (memNeighbors.mp sp) (memNeighbors.mp up)
-    (memNeighbors.mp uq).symm (memNeighbors.mp sq).symm
-  exact square.elim (fun eq => uNotS (Finset.mem_singleton.mpr (Subtype.ext eq.symm)))
-    (fun eq => pq (Subtype.ext eq))
+  let friends (s : V) := G.neighborFinset s ∩ one
+  have inFriends {s t : V} : t ∈ friends s ↔ G.Adj s t ∧ t ∈ one := by simp [friends, G.mem_neighborFinset]
+  have outside {s : V} (hs : s ∈ one) : s ∈ outsideRadiusTwo G root := (Finset.mem_filter.mp hs).1
+  have attachment {s : V} (hs : s ∈ one) : (outerNeighbors G root s).Nonempty := by
+    have alone : (outerNeighbors G root s).card = 1 := (Finset.mem_filter.mp hs).2
+    exact Finset.card_pos.mp (by omega)
+  obtain ⟨s, hs⟩ := nonempty
+  obtain ⟨leaf, leafAtS⟩ := attachment hs
+  obtain ⟨sToLeaf, outerLeaf⟩ := (mem_outerNeighbors_iff G).mp leafAtS
+  obtain ⟨a, ha, arm⟩ := Finset.mem_biUnion.mp outerLeaf
+  have nearA := (G.mem_neighborFinset _ _).mp ha
+  let next := friends s
+  let successors (t : V) := (friends t).erase s
+  let second := next.biUnion successors
+  have notSecond : s ∉ second := by
+    intro present
+    obtain ⟨p, _, atP⟩ := Finset.mem_biUnion.mp present
+    exact (Finset.mem_erase.mp atP).1 rfl
+  have nextCard : next.card = 3 := cubic s hs
+  have eachTwo (p : V) (hp : p ∈ next) : (successors p).card = 2 := by
+    obtain ⟨sp, pOne⟩ := inFriends.mp hp
+    have atP : s ∈ friends p := inFriends.mpr ⟨sp.symm, hs⟩
+    have cardP : (friends p).card = 3 := cubic p pOne
+    change ((friends p).erase s).card = 2
+    rw [Finset.card_erase_of_mem atP, cardP]
+  have disjoint : (↑next : Set V).PairwiseDisjoint successors := by
+    intro p hp q hq different
+    apply Finset.disjoint_left.mpr
+    intro z hz hz'
+    have sp := (inFriends.mp hp).1
+    have sq := (inFriends.mp hq).1
+    obtain ⟨zs, pz⟩ := Finset.mem_erase.mp hz
+    have qz := (inFriends.mp (Finset.mem_of_mem_erase hz')).1
+    exact (noSquare s p z q sp (inFriends.mp pz).1 qz.symm sq.symm).elim
+      (fun sz => zs sz.symm) different
+  have secondCard : second.card = 6 := by
+    change (next.biUnion successors).card = 6
+    rw [Finset.card_biUnion disjoint]
+    calc
+      _ = ∑ _p ∈ next, 2 := Finset.sum_congr rfl eachTwo
+      _ = _ := by simp [nextCard]
+  let attached := (branch G root a).biUnion friends
+  have attachedCard : attached.card ≤ 6 := by
+    calc
+      _ ≤ ∑ x ∈ branch G root a, (friends x).card := Finset.card_biUnion_le
+      _ ≤ ∑ _x ∈ branch G root a, 2 := by
+        apply Finset.sum_le_sum
+        intro x hx
+        exact twoPerOuter x (Finset.mem_biUnion.mpr ⟨a, ha, hx⟩)
+      _ = _ := by simp [card_branch G regular nearA]
+  have included : insert s second ⊆ attached := by
+    intro u hu
+    rcases Finset.mem_insert.mp hu with equal | inSecond
+    · subst u
+      exact Finset.mem_biUnion.mpr ⟨leaf, arm, inFriends.mpr ⟨sToLeaf.symm, hs⟩⟩
+    obtain ⟨t, ht, inSuccessors⟩ := Finset.mem_biUnion.mp inSecond
+    obtain ⟨st, tOne⟩ := inFriends.mp ht
+    obtain ⟨us, uAtT⟩ := Finset.mem_erase.mp inSuccessors
+    obtain ⟨tu, uOne⟩ := inFriends.mp uAtT
+    obtain ⟨leafU, atU⟩ := attachment uOne
+    obtain ⟨uToLeaf, outerU⟩ := (mem_outerNeighbors_iff G).mp atU
+    obtain ⟨b, hb, otherArm⟩ := Finset.mem_biUnion.mp outerU
+    have equal : a = b := by
+      by_contra different
+      exact noEight (eight_cycle_of_three_exterior_vertices G noSquare noTriangle nearA
+        ((G.mem_neighborFinset _ _).mp hb) different arm otherArm (outside hs) (outside tOne) (outside uOne)
+        us.symm sToLeaf uToLeaf st tu)
+    exact Finset.mem_biUnion.mpr ⟨leafU, equal.symm ▸ otherArm, inFriends.mpr ⟨uToLeaf.symm, uOne⟩⟩
+  have fits := (Finset.card_le_card included).trans attachedCard
+  rw [Finset.card_insert_of_notMem notSecond, secondCard] at fits
+  omega
 
 theorem four_regular_no_eight_order_at_least_thirty_three [Nonempty V]
     (regular : ∀ v, G.degree v = 4)
@@ -1480,8 +1562,8 @@ theorem four_regular_no_eight_order_at_least_thirty_three [Nonempty V]
   obtain ⟨root⟩ := ‹Nonempty V›
   obtain ⟨size, inducedDegree, onePerOuter⟩ :=
     singleton_exterior_at_order_thirty_two G regular noSquare noTriangle noEight small root
-  exact no_singleton_exterior_configuration G regular noSquare noTriangle noEight
-    (Finset.card_pos.mp (by omega)) inducedDegree onePerOuter
+  exact no_cubic_singleton_exterior_configuration G regular noSquare noTriangle noEight
+    (Finset.card_pos.mp (by omega)) inducedDegree (fun x hx => (onePerOuter x hx).trans (by decide))
 
 /-- A four-regular graph of order at most thirty-two and girth at least five contains an eight-cycle. -/
 theorem eight_cycle_for_order_le_thirty_two [Nonempty V]
@@ -2071,6 +2153,411 @@ theorem eight_cycle_for_order_le_forty_three_of_no_five [Nonempty V]
     (noFive : ¬ cycleGraph 5 ⊑ G) (small : Fintype.card V ≤ 43) : cycleGraph 8 ⊑ G := by
   by_contra absent
   have large := four_regular_no_five_or_eight_order_at_least_forty_four G regular noSquare noTriangle noFive absent
+  omega
+
+/-- If one leaf is the other endpoint for three medium vertices, their chosen leaves occupy
+one complete branch. -/
+private theorem full_medium_star_covers_branch
+    (regular : ∀ v, G.degree v = 4)
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
+    (noEight : ¬ cycleGraph 8 ⊑ G) {root : V}
+    (chosen other : ↥(mediumExterior G root) → V) (chosenInjective : Function.Injective chosen)
+    (endpoints : ∀ p, chosen p ∈ outerNeighbors G root p.1 ∧ other p ∈ outerNeighbors G root p.1 ∧
+      chosen p ≠ other p) (v : V)
+    (full : ((mediumExterior G root).attach.filter (fun p => other p = v)).card = 3) :
+    ∃ a ∈ G.neighborFinset root,
+      (((mediumExterior G root).attach.filter (fun p => other p = v)).image chosen) = branch G root a := by
+  classical
+  let incident := (mediumExterior G root).attach.filter (fun p => other p = v)
+  have fullIncident : incident.card = 3 := full
+  obtain ⟨p, hp⟩ := Finset.card_pos.mp (show 0 < incident.card by omega)
+  have pOuter := (mem_outerNeighbors_iff G).mp (endpoints p).1
+  obtain ⟨a, ha, pa⟩ := Finset.mem_biUnion.mp pOuter.2
+  have nearA := (G.mem_neighborFinset _ _).mp ha
+  refine ⟨a, ha, Finset.eq_of_subset_of_card_le ?_ ?_⟩
+  · intro x hx
+    obtain ⟨q, hq, rfl⟩ := Finset.mem_image.mp hx
+    by_cases same : p = q
+    · exact same ▸ pa
+    obtain ⟨b, hb, qb⟩ := Finset.mem_biUnion.mp ((mem_outerNeighbors_iff G).mp (endpoints q).1).2
+    by_cases equal : a = b
+    · exact equal.symm ▸ qb
+    have pAtV : other p = v := (Finset.mem_filter.mp hp).2
+    have qAtV : other q = v := (Finset.mem_filter.mp hq).2
+    have pOut : p.1 ∈ outsideRadiusTwo G root := (Finset.mem_filter.mp p.2).1
+    have qOut : q.1 ∈ outsideRadiusTwo G root := (Finset.mem_filter.mp q.2).1
+    exact (noEight (eight_cycle_of_exterior_path G noSquare noTriangle pOut qOut (fun e => same (Subtype.ext e))
+      (endpoints p).1 (pAtV ▸ (endpoints p).2.1) (qAtV ▸ (endpoints q).2.1) (endpoints q).1
+      (pAtV ▸ (endpoints p).2.2) (qAtV ▸ (endpoints q).2.2)
+      nearA ((G.mem_neighborFinset _ _).mp hb) equal pa qb)).elim
+  · rw [Finset.card_image_of_injective _ chosenInjective, full, card_branch G regular nearA]
+
+/-- An exterior vertex with four second-layer neighbors meets every branch. -/
+private theorem full_exterior_sees_each_branch
+    (regular : ∀ v, G.degree v = 4)
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    {root w a : V} (ext : w ∈ outsideRadiusTwo G root) (full : (outerNeighbors G root w).card = 4)
+    (ha : a ∈ G.neighborFinset root) : ∃ x ∈ branch G root a, G.Adj w x := by
+  classical
+  let leaves := outerNeighbors G root w
+  let parents := G.neighborFinset root
+  have inBranch (x : ↥leaves) : ∃ p ∈ parents, x.1 ∈ branch G root p :=
+    Finset.mem_biUnion.mp ((mem_outerNeighbors_iff G).mp x.2).2
+  let parent (x : ↥leaves) : ↥parents := ⟨Classical.choose (inBranch x), (Classical.choose_spec (inBranch x)).1⟩
+  have onBranch (x : ↥leaves) : x.1 ∈ branch G root (parent x).1 := (Classical.choose_spec (inBranch x)).2
+  have inj : Function.Injective parent := by
+    intro x y eq
+    have same : (parent x).1 = (parent y).1 := congrArg Subtype.val eq
+    have near := (G.mem_neighborFinset _ _).mp (parent x).2
+    apply Subtype.ext
+    exact neighbor_in_branch_unique G noSquare (outside_ne_branch_parent G ext near)
+      (onBranch x) (same.symm ▸ onBranch y) ((mem_outerNeighbors_iff G).mp x.2).1
+      ((mem_outerNeighbors_iff G).mp y.2).1
+  have cards : Fintype.card ↥leaves = Fintype.card ↥parents := by
+    rw [Fintype.card_coe, Fintype.card_coe, show leaves.card = 4 from full, show parents = G.neighborFinset root from rfl,
+      G.card_neighborFinset_eq_degree, regular]
+  have onto := ((Fintype.bijective_iff_injective_and_card parent).mpr ⟨inj, cards⟩).2
+  obtain ⟨x, eq⟩ := onto ⟨a, ha⟩
+  have same : (parent x).1 = a := congrArg Subtype.val eq
+  exact ⟨x.1, same ▸ onBranch x, ((mem_outerNeighbors_iff G).mp x.2).1⟩
+
+/-- At order thirty-eight a full set of high exterior vertices would force an impossible
+cubic graph on the exterior singleton vertices. -/
+private theorem order_thirty_eight_high_exterior_impossible
+    (regular : ∀ v, G.degree v = 4)
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
+    (noEight : ¬ cycleGraph 8 ⊑ G) {root : V}
+    (outsideCard : (outsideRadiusTwo G root).card = 21)
+    (highCard : (highExterior G root).card = 3) (oneCard : (singleExterior G root).card = 18)
+    (markedCard : (markedOuter G root).card = 12)
+    (highIncidence : (∑ y ∈ highExterior G root, (outerNeighbors G root y).card) =
+      (markedOuter G root).card) : False := by
+  have allTypes : (highExterior G root).card + (singleExterior G root).card = (outsideRadiusTwo G root).card :=
+    by omega
+  have highExact : (markedOuter G root).card = 4 * (highExterior G root).card := by omega
+  obtain ⟨cubic, capOf⟩ := singleton_exterior_degree_and_capacity G regular noSquare
+    (root := root) allTypes markedCard highIncidence highExact
+  exact no_cubic_singleton_exterior_configuration G regular noSquare noTriangle noEight
+    (Finset.card_pos.mp (by omega)) cubic (by
+      intro x hx
+      have regularCap := outer_vertex_has_at_most_three_exterior_neighbors G regular hx
+      have limited := capOf x hx
+      omega)
+
+/-- At a sparse root of an order-thirty-eight counterexample, nine exterior vertices each
+have two second-layer neighbors and every other exterior vertex has exactly one. -/
+private theorem order_thirty_eight_sparse_root_counts
+    (regular : ∀ v, G.degree v = 4)
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
+    (noEight : ¬ cycleGraph 8 ⊑ G) (small : Fintype.card V ≤ 38) {root : V}
+    (few : (edgesBetween G (secondLayer G root) (secondLayer G root)).card ≤ 6) :
+    (edgesBetween G (secondLayer G root) (secondLayer G root)).card = 6 ∧
+    (highExterior G root).card = 0 ∧ (mediumExterior G root).card = 9 ∧
+    (singleExterior G root).card = 12 := by
+  classical
+  let outer := secondLayer G root
+  let outside := outsideRadiusTwo G root
+  let high := highExterior G root
+  let two := mediumExterior G root
+  let one := singleExterior G root
+  let marked := markedOuter G root
+  let unmarked := unmarkedOuter G root
+  obtain ⟨population, highIncidence, covers, totalEdges⟩ := exterior_counts G noSquare noTriangle noEight root
+  change high.card + two.card + one.card ≤ outside.card at population
+  change (∑ y ∈ high, (outerNeighbors G root y).card) = marked.card at highIncidence
+  change (edgesBetween G outer outside).card = marked.card + 2 * two.card + one.card at totalEdges
+  have highUpper : marked.card ≤ 4 * high.card := by
+    rw [← highIncidence]
+    calc
+      _ ≤ ∑ _p ∈ high, 4 := Finset.sum_le_sum (fun y _ => outerNeighbors_card_le_four G regular root y)
+      _ = _ := by simp [Nat.mul_comm]
+  have unmarkedCount : unmarked.card + marked.card = 12 := card_unmarked_add_marked G regular noSquare root
+  have cap := medium_exterior_capacity_with_equality G noSquare noTriangle noEight (root := root) unmarked 3 (by
+    intro x hx
+    exact outer_vertex_has_at_most_three_exterior_neighbors G regular (Finset.mem_sdiff.mp hx).1) covers
+  have capacity : 4 * two.card ≤ 3 * unmarked.card := cap.1
+  have order : outside.card + 17 = Fintype.card V := outside_card_add_seventeen G regular noSquare noTriangle root
+  have demand : 48 ≤ 12 + (edgesBetween G outer outer).card + (edgesBetween G outer outside).card :=
+    outer_degree_count G regular noSquare noTriangle root
+  change (edgesBetween G outer outer).card ≤ 6 at few
+  have exacts : outside.card = 21 ∧ (edgesBetween G outer outer).card = 6 ∧
+      high.card + two.card + one.card = 21 ∧ marked.card = 4 * high.card ∧
+      4 * two.card + 3 * marked.card = 36 := by omega
+  obtain ⟨outsideCard, innerCard, allCount, highExact, starExact⟩ := exacts
+  have fullHigh (p : V) (hp : p ∈ high) : (outerNeighbors G root p).card = 4 :=
+    high_exterior_four_of_saturation G regular highIncidence highExact hp
+  have saturation : 4 * two.card = 3 * unmarked.card := by omega
+  have exclusive : high.card = 0 ∨ two.card = 0 := by
+    by_cases h : high.card = 0
+    · exact Or.inl h
+    apply Or.inr
+    by_contra t
+    obtain ⟨p, hp⟩ := Finset.card_pos.mp (Nat.pos_of_ne_zero h)
+    obtain ⟨q, hq⟩ := Finset.card_pos.mp (Nat.pos_of_ne_zero t)
+    obtain ⟨centers, chosen, other, _, _, injective, endpoints, stars⟩ := cap.2 saturation
+    let v : ↥two := ⟨q, hq⟩
+    let c := other v
+    have cIn : c ∈ centers := (endpoints v).2.2.1
+    have endpoints' (w : ↥two) : chosen w ∈ outerNeighbors G root w.1 ∧
+        other w ∈ outerNeighbors G root w.1 ∧ chosen w ≠ other w :=
+      ⟨(endpoints w).1, (endpoints w).2.1, fun eq => (endpoints w).2.2.2 (eq.symm ▸ (endpoints w).2.2.1)⟩
+    obtain ⟨a, ha, whole⟩ :=
+      full_medium_star_covers_branch G regular noSquare noTriangle noEight chosen other injective endpoints' c
+        (stars c cIn).1
+    have outP : p ∈ outside := (Finset.mem_filter.mp hp).1
+    obtain ⟨x, hx, px⟩ := full_exterior_sees_each_branch G regular noSquare outP (fullHigh p hp) ha
+    obtain ⟨w, _, rfl⟩ := Finset.mem_image.mp (whole.symm ▸ hx)
+    have inUnmarked : chosen w ∈ unmarked := covers w.1 w.2 (endpoints w).1
+    have inMarked : chosen w ∈ marked := Finset.mem_filter.mpr
+      ⟨(Finset.mem_sdiff.mp inUnmarked).1, p, hp, px.symm⟩
+    exact (Finset.mem_sdiff.mp inUnmarked).2 inMarked
+  by_cases h : high.card = 0
+  · change (edgesBetween G outer outer).card = 6 ∧ high.card = 0 ∧ two.card = 9 ∧ one.card = 12
+    exact ⟨innerCard, h, by omega, by omega⟩
+  · have absentTwo := exclusive.resolve_left h
+    have three : high.card = 3 := by omega
+    have eighteen : one.card = 18 := by omega
+    have twelve : marked.card = 12 := by omega
+    exact (order_thirty_eight_high_exterior_impossible G regular noSquare noTriangle noEight
+      outsideCard three eighteen twelve highIncidence).elim
+
+private theorem ordered_edges_of_three_vertices_le_four
+    (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
+    (s : Finset V) (small : s.card ≤ 3) : (edgesBetween G s s).card ≤ 4 := by
+  classical
+  let neighbors (x : V) := G.neighborFinset x ∩ s
+  have member {x y : V} : y ∈ neighbors x ↔ G.Adj x y ∧ y ∈ s := by simp [neighbors, G.mem_neighborFinset]
+  have even := ordered_edges_even G s
+  rw [card_edgesBetween] at even ⊢
+  change 2 ∣ ∑ x ∈ s, (neighbors x).card at even
+  change ∑ x ∈ s, (neighbors x).card ≤ 4
+  by_contra many
+  have eachSmall (x : V) (hx : x ∈ s) : (neighbors x).card ≤ 2 := by
+    have subset : neighbors x ⊆ s.erase x := fun y hy =>
+      Finset.mem_erase.mpr ⟨(member.mp hy).1.ne.symm, (member.mp hy).2⟩
+    have le := Finset.card_le_card subset
+    rw [Finset.card_erase_of_mem hx] at le
+    omega
+  have sumBound : (∑ x ∈ s, (neighbors x).card) ≤ 2 * s.card := by
+    simpa [Nat.mul_comm] using Finset.sum_le_sum eachSmall
+  have full : s.card = 3 := by omega
+  have eachTwo (x : V) (hx : x ∈ s) : (neighbors x).card = 2 := by
+    by_contra unequal
+    have strict := Finset.sum_lt_sum eachSmall ⟨x, hx, lt_of_le_of_ne (eachSmall x hx) unequal⟩
+    simp only [Finset.sum_const, nsmul_eq_mul, full] at strict
+    omega
+  obtain ⟨a, ha⟩ := Finset.card_pos.mp (by omega : 0 < s.card)
+  obtain ⟨b, c, bc, pair⟩ := Finset.card_eq_two.mp (eachTwo a ha)
+  obtain ⟨ab, hb⟩ := member.mp (pair.symm ▸ (Finset.mem_insert_self b {c}))
+  obtain ⟨ac, hc⟩ := member.mp (pair.symm ▸ (by simp : c ∈ ({b, c} : Finset V)))
+  have all : ({a, b, c} : Finset V) = s := by
+    apply Finset.eq_of_subset_of_card_le
+    · simp [Finset.insert_subset_iff, ha, hb, hc]
+    · simp [Finset.card_insert_of_notMem, full, ab.ne, ac.ne, bc]
+  obtain ⟨d, hd, da⟩ := Finset.exists_mem_notMem_of_card_lt_card
+    (show ({a} : Finset V).card < (neighbors b).card by simp [eachTwo b hb])
+  obtain ⟨bd, ds⟩ := member.mp hd
+  have dc : d = c := by
+    have present : d ∈ ({a, b, c} : Finset V) := all.symm ▸ ds
+    have h : d = a ∨ d = b ∨ d = c := by simpa using present
+    rcases h with eq | eq | eq
+    · exact (da (Finset.mem_singleton.mpr eq)).elim
+    · exact (bd.ne eq.symm).elim
+    · exact eq
+  exact noTriangle a b c ab (dc ▸ bd) ac.symm
+
+/-- Two inner edges between the leaves of two branches make an eight-cycle if one branch's
+leaves are also attached by medium vertices to a common exterior-star center. -/
+private theorem eight_cycle_of_parallel_inner_and_medium_star
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
+    {root a b center u u' v v' p q : V}
+    (ha : G.Adj root a) (hb : G.Adj root b) (ab : a ≠ b)
+    (uA : u ∈ branch G root a) (u'A : u' ∈ branch G root a)
+    (vB : v ∈ branch G root b) (v'B : v' ∈ branch G root b)
+    (centerOuter : center ∈ secondLayer G root)
+    (centerAway : center ≠ u ∧ center ≠ u' ∧ center ≠ v ∧ center ≠ v')
+    (uDifferent : u ≠ u') (vDifferent : v ≠ v')
+    (pOut : p ∈ outsideRadiusTwo G root) (qOut : q ∈ outsideRadiusTwo G root) (pq : p ≠ q)
+    (pu : G.Adj p u) (pc : G.Adj p center) (qu' : G.Adj q u') (qc : G.Adj q center)
+    (uv : G.Adj u v) (u'v' : G.Adj u' v') : cycleGraph 8 ⊑ G := by
+  have asOuter {x t : V} (near : G.Adj root t) (hx : x ∈ branch G root t) : x ∈ secondLayer G root :=
+    Finset.mem_biUnion.mpr ⟨t, (G.mem_neighborFinset _ _).mpr near, hx⟩
+  have bOff {x : V} (hx : x ∈ secondLayer G root) : b ≠ x := fun eq =>
+    Finset.disjoint_left.mp (first_and_second_layers_disjoint G noTriangle root)
+      ((G.mem_neighborFinset _ _).mpr hb) (eq.symm ▸ hx)
+  have uOuter := asOuter ha uA
+  have u'Outer := asOuter ha u'A
+  have vOuter := asOuter hb vB
+  have v'Outer := asOuter hb v'B
+  have bAway : b ≠ u ∧ b ≠ u' ∧ b ≠ v ∧ b ≠ v' ∧ b ≠ center :=
+    ⟨bOff uOuter, bOff u'Outer, bOff vOuter, bOff v'Outer, bOff centerOuter⟩
+  have outAway {x : V} (hx : x ∈ outsideRadiusTwo G root) :
+      x ≠ b ∧ x ≠ u ∧ x ≠ u' ∧ x ≠ v ∧ x ≠ v' ∧ x ≠ center := by
+    have info := (mem_outsideRadiusTwo_iff G).mp hx
+    have far {y : V} (hy : y ∈ secondLayer G root) : x ≠ y := fun eq => info.2.2 (eq.symm ▸ hy)
+    exact ⟨fun eq => info.2.1 (eq.symm ▸ hb), far uOuter, far u'Outer, far vOuter, far v'Outer, far centerOuter⟩
+  have pAway := outAway pOut
+  have qAway := outAway qOut
+  have pairAway {x y : V} (hx : x ∈ branch G root a) (hy : y ∈ branch G root b) : x ≠ y :=
+    branch_vertex_ne_of_near G noSquare ha hb ab hx hy
+  have cross : u ≠ v ∧ u ≠ v' ∧ u' ≠ v ∧ u' ≠ v' := ⟨pairAway uA vB, pairAway uA v'B, pairAway u'A vB, pairAway u'A v'B⟩
+  let labels : Fin 8 → V := ![u, p, center, q, u', v', b, v]
+  apply eight_cycle_of_labels G labels
+  · intro i j eq
+    fin_cases i <;> fin_cases j <;> simp [labels] at eq ⊢ <;> grind only
+  · intro i
+    fin_cases i
+    · exact pu.symm
+    · exact pc
+    · exact qc.symm
+    · exact qu'
+    · exact u'v'
+    · exact ((G.mem_neighborFinset _ _).mp (Finset.mem_of_mem_erase v'B)).symm
+    · exact (G.mem_neighborFinset _ _).mp (Finset.mem_of_mem_erase vB)
+    · exact uv.symm
+
+/-- In the remaining order-thirty-eight configuration, active leaves from a single full star
+would force an eight-cycle, so there are at most three vertices supporting the inner edges. -/
+private theorem three_medium_stars_prevent_six_inner_edges
+    (regular : ∀ v, G.degree v = 4)
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
+    (noEight : ¬ cycleGraph 8 ⊑ G) {root : V}
+    (highEmpty : (highExterior G root).card = 0) (mediumCard : (mediumExterior G root).card = 9)
+    (inner : (edgesBetween G (secondLayer G root) (secondLayer G root)).card = 6) : False := by
+  classical
+  let outer := secondLayer G root
+  let two := mediumExterior G root
+  have outerCard : outer.card = 12 := card_secondLayer G regular noSquare root
+  have noMarked : unmarkedOuter G root = outer := by
+    simp [unmarkedOuter, markedOuter, Finset.card_eq_zero.mp highEmpty, outer]
+  have covers : ∀ p ∈ two, outerNeighbors G root p ⊆ outer := by
+    simpa only [noMarked] using (exterior_counts G noSquare noTriangle noEight root).2.2.1
+  have cap := medium_exterior_capacity_with_equality G noSquare noTriangle noEight (root := root) outer 3 (by
+    intro x hx
+    exact outer_vertex_has_at_most_three_exterior_neighbors G regular hx) covers
+  have exactCap : (3 + 1) * (mediumExterior G root).card = 3 * outer.card := by rw [mediumCard, outerCard]
+  obtain ⟨centers, chosen, other, centersOuter, centersCount, chosenInjective, endpoints, stars⟩ := cap.2 exactCap
+  have three : centers.card = 3 := by omega
+  let assigned := two.attach.image chosen
+  have assignedCard : assigned.card = 9 := by
+    change (two.attach.image chosen).card = 9
+    rw [Finset.card_image_of_injective _ chosenInjective, Finset.card_attach, show two.card = 9 from mediumCard]
+  have assignedCover : assigned = outer \ centers := by
+    apply Finset.eq_of_subset_of_card_le
+    · intro x hx
+      obtain ⟨t, _, rfl⟩ := Finset.mem_image.mp hx
+      exact Finset.mem_sdiff.mpr ⟨covers t.1 t.2 (endpoints t).1, (endpoints t).2.2.2⟩
+    · have count := Finset.card_sdiff_add_card_eq_card centersOuter
+      omega
+  have endpoints' (p : ↥two) : chosen p ∈ outerNeighbors G root p.1 ∧ other p ∈ outerNeighbors G root p.1 ∧
+      chosen p ≠ other p :=
+    ⟨(endpoints p).1, (endpoints p).2.1, fun eq => (endpoints p).2.2.2 (eq.symm ▸ (endpoints p).2.2.1)⟩
+  let active := outer.filter (fun x => ∃ y ∈ outer, G.Adj x y)
+  have offCenters {x y : V} (hx : x ∈ outer) (hy : y ∈ outer) (xy : G.Adj x y) : x ∉ centers := by
+    intro center
+    have atLeast := (stars x center).2
+    have atMost := outer_vertex_has_at_most_two_exterior_neighbors G regular noTriangle hx hy xy
+    omega
+  have activeAttachment (x : ↥active) : ∃ p : ↥two, chosen p = x.1 := by
+    obtain ⟨xOut, y, yOut, xy⟩ := Finset.mem_filter.mp x.2
+    have there : x.1 ∈ assigned := assignedCover.symm ▸ Finset.mem_sdiff.mpr ⟨xOut, offCenters xOut yOut xy⟩
+    obtain ⟨t, _, eq⟩ := Finset.mem_image.mp there
+    exact ⟨t, eq⟩
+  let attachment (x : ↥active) := Classical.choose (activeAttachment x)
+  have chosenEq (x : ↥active) : chosen (attachment x) = x.1 := Classical.choose_spec (activeAttachment x)
+  let toCenter (x : ↥active) : ↥centers := ⟨other (attachment x), (endpoints (attachment x)).2.2.1⟩
+  have centersInj : Function.Injective toCenter := by
+    intro x y equal
+    by_contra different
+    have xyNe : x.1 ≠ y.1 := fun eq => different (Subtype.ext eq)
+    let u := attachment x
+    let v := attachment y
+    let center := (toCenter x).1
+    have centerU : other u = center := rfl
+    have centerV : other v = center := (congrArg Subtype.val equal).symm
+    have centerIn := (toCenter x).2
+    have uIn : chosen u = x.1 := chosenEq x
+    have vIn : chosen v = y.1 := chosenEq y
+    have uvNe : u.1 ≠ v.1 := fun eq => xyNe (uIn.symm.trans ((congrArg chosen (Subtype.ext eq)).trans vIn))
+    obtain ⟨a, ha, whole⟩ := full_medium_star_covers_branch G regular noSquare noTriangle noEight
+      chosen other chosenInjective endpoints' center (stars center centerIn).1
+    have na := (G.mem_neighborFinset _ _).mp ha
+    have xIn : x.1 ∈ branch G root a := whole ▸ Finset.mem_image.mpr
+      ⟨u, Finset.mem_filter.mpr ⟨Finset.mem_attach _ _, centerU⟩, uIn⟩
+    have yIn : y.1 ∈ branch G root a := whole ▸ Finset.mem_image.mpr
+      ⟨v, Finset.mem_filter.mpr ⟨Finset.mem_attach _ _, centerV⟩, vIn⟩
+    obtain ⟨xOut, w, wOut, xw⟩ := Finset.mem_filter.mp x.2
+    obtain ⟨yOut, z, zOut, yz⟩ := Finset.mem_filter.mp y.2
+    obtain ⟨b, hb, wb⟩ := Finset.mem_biUnion.mp wOut
+    obtain ⟨c, hc, zc⟩ := Finset.mem_biUnion.mp zOut
+    have avoid {p t : V} (near : G.Adj root p) (ht : t ∈ outer) : t ≠ p := fun eq =>
+      Finset.disjoint_left.mp (first_and_second_layers_disjoint G noTriangle root)
+        ((G.mem_neighborFinset _ _).mpr near) (eq ▸ ht)
+    have arm {p t : V} (ht : t ∈ branch G root p) : G.Adj p t :=
+      (G.mem_neighborFinset _ _).mp (Finset.mem_of_mem_erase ht)
+    have ab : a ≠ b := fun eq => noTriangle a x.1 w (arm xIn) xw ((eq.symm ▸ arm wb : G.Adj a w)).symm
+    have ac : a ≠ c := fun eq => noTriangle a y.1 z (arm yIn) yz ((eq.symm ▸ arm zc : G.Adj a z)).symm
+    have nb := (G.mem_neighborFinset _ _).mp hb
+    have nc := (G.mem_neighborFinset _ _).mp hc
+    by_cases bc : b = c
+    · subst c
+      have wz : w ≠ z := fun eq => xyNe (neighbor_in_branch_unique G noSquare (avoid na wOut)
+        xIn yIn xw.symm (eq.symm ▸ yz.symm))
+      have centerAway : center ≠ x.1 ∧ center ≠ y.1 ∧ center ≠ w ∧ center ≠ z :=
+        ⟨fun eq => offCenters xOut wOut xw (eq ▸ centerIn),
+          fun eq => offCenters yOut zOut yz (eq ▸ centerIn),
+          fun eq => offCenters wOut xOut xw.symm (eq ▸ centerIn),
+          fun eq => offCenters zOut yOut yz.symm (eq ▸ centerIn)⟩
+      have su : u.1 ∈ outsideRadiusTwo G root := (Finset.mem_filter.mp u.2).1
+      have sv : v.1 ∈ outsideRadiusTwo G root := (Finset.mem_filter.mp v.2).1
+      have uAdj : G.Adj u.1 center := centerU ▸ ((mem_outerNeighbors_iff G).mp (endpoints u).2.1).1
+      have vAdj : G.Adj v.1 center := centerV ▸ ((mem_outerNeighbors_iff G).mp (endpoints v).2.1).1
+      exact noEight (eight_cycle_of_parallel_inner_and_medium_star G noSquare noTriangle na nb ab
+        xIn yIn wb zc (centersOuter centerIn) centerAway xyNe wz su sv uvNe
+        (uIn ▸ ((mem_outerNeighbors_iff G).mp (endpoints u).1).1)
+        uAdj (vIn ▸ ((mem_outerNeighbors_iff G).mp (endpoints v).1).1) vAdj xw yz)
+    · exact noEight (eight_cycle_of_split_branch G noSquare noTriangle nb na nc ab.symm bc ac
+        wb xIn yIn zc xyNe xw.symm yz)
+  have activeSmall : active.card ≤ 3 := by
+    simpa only [Fintype.card_coe, three] using Fintype.card_le_of_injective toCenter centersInj
+  have edgeSubset : edgesBetween G outer outer ⊆ edgesBetween G active active := by
+    intro e he
+    obtain ⟨both, adj⟩ := Finset.mem_filter.mp he
+    obtain ⟨hx, hy⟩ := Finset.mem_product.mp both
+    exact Finset.mem_filter.mpr ⟨Finset.mem_product.mpr
+      ⟨Finset.mem_filter.mpr ⟨hx, e.2, hy, adj⟩, Finset.mem_filter.mpr ⟨hy, e.1, hx, adj.symm⟩⟩, adj⟩
+  have bound := (Finset.card_le_card edgeSubset).trans
+    (ordered_edges_of_three_vertices_le_four G noTriangle active activeSmall)
+  change (edgesBetween G outer outer).card = 6 at inner
+  omega
+
+/-- A four-regular triangle-free and square-free graph without an eight-cycle has at least
+thirty-nine vertices. -/
+theorem four_regular_no_eight_order_at_least_thirty_nine [Nonempty V]
+    (regular : ∀ v, G.degree v = 4)
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
+    (noEight : ¬ cycleGraph 8 ⊑ G) : 39 ≤ Fintype.card V := by
+  by_contra beyond
+  have small : Fintype.card V ≤ 38 := by omega
+  obtain ⟨root, few⟩ := exists_second_layer_with_at_most_six_edges G regular noSquare noTriangle noEight
+  obtain ⟨inner, high, two, _⟩ := order_thirty_eight_sparse_root_counts G regular noSquare noTriangle noEight small few
+  exact three_medium_stars_prevent_six_inner_edges G regular noSquare noTriangle noEight high two inner
+
+/-- A nonempty four-regular graph of order at most thirty-eight and girth at least five
+contains an eight-cycle. -/
+theorem eight_cycle_for_order_le_thirty_eight [Nonempty V]
+    (regular : ∀ v, G.degree v = 4)
+    (noSquare : ∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y)
+    (noTriangle : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj c a)
+    (small : Fintype.card V ≤ 38) : cycleGraph 8 ⊑ G := by
+  by_contra absent
+  have large := four_regular_no_eight_order_at_least_thirty_nine G regular noSquare noTriangle absent
   omega
 
 end Erdos64
