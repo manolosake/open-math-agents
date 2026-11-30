@@ -140,6 +140,7 @@ theorem five_odd_four_29179_both_large_roots_if_131071_163819_524221_absent {a e
     by_contra missing
     exact excludes_using_reweighted_profile_29179 restricted (by decide +kernel)
       (by decide +kernel) (by decide +kernel) (fun h => (no524221 h).elim)
+      (fun _ => by decide +kernel)
       (no524221_root_bound choice missing) prime balance odd a3 no2mod3 minimum emin four core no313
       p997 p1459 source127 source997 source1459 source2557 source2539 source8191 source19477 absent
       supplierCharges (five_odd_four_deep_chain_default_2539_charge restricted (by decide +kernel)

@@ -106,7 +106,8 @@ theorem five_odd_four_29179_8191_uses_one_of_two_short_suppliers {a e : ℕ} {P 
     · decide +kernel
     · exact directed_profile_charge_at restricted (by decide) larger (by decide +kernel)
   exact excludes_using_reweighted_profile_29179 restricted (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (fun _ => by decide +kernel) late8191_root_bound prime balance odd a3 no2mod3 minimum
+    (by decide +kernel) (by decide +kernel) (fun _ => by decide +kernel) (fun _ => by decide +kernel)
+    late8191_root_bound prime balance odd a3 no2mod3 minimum
     emin four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191
     source19477 absent supplierCharges
     (five_odd_four_deep_chain_default_2539_charge restricted (by decide +kernel) (by decide +kernel)

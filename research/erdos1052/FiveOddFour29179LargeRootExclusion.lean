@@ -8,7 +8,7 @@ open MandatoryRootsAt29179
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1 (facts)
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1 (hK5)
 
-private def updateParentCap (updates : List (ℕ × ℚ)) (row : ParentWeight) : ParentWeight :=
+def updateParentCap (updates : List (ℕ × ℚ)) (row : ParentWeight) : ParentWeight :=
   match updates.find? (fun u => u.1 == row.prime) with
   | none => row
   | some u => {row with cap := u.2}
@@ -23,7 +23,7 @@ private def updateParentCap (updates : List (ℕ × ℚ)) (row : ParentWeight) :
   unfold updateParentCap
   split <;> rfl
 
-private theorem profileWeight_update_caps_le {updates : List (ℕ × ℚ)} {rows : List ParentWeight}
+theorem profileWeight_update_caps_le {updates : List (ℕ × ℚ)} {rows : List ParentWeight}
     (lower : ∀ row∈rows, (updateParentCap updates row).cap ≤ row.cap) (p : ℕ) :
     profileWeight (rows.map (updateParentCap updates)) p ≤ profileWeight rows p := by
   unfold profileWeight
@@ -33,7 +33,7 @@ private theorem profileWeight_update_caps_le {updates : List (ℕ × ℚ)} {rows
   | none => exact le_rfl
   | some row => exact lower row (List.mem_of_find?_eq_some found)
 
-private theorem directed_profile_update_caps
+theorem directed_profile_update_caps
     {updates : List (ℕ × ℚ)} {special : Finset ℕ} {edge : ℕ → ℕ → Bool} {rows : List ParentWeight}
     (checked : directedProfileOK special edge rows = true)
     (caps : ∀ row∈rows, 1 ≤ (updateParentCap updates row).cap ∧
@@ -406,7 +406,8 @@ theorem five_odd_four_29179_one_of_two_large_roots_if_131071_absent {a e : ℕ} 
       have admissible := eachFloor _ selected
       exact directed_profile_charge_at restricted admissible.1 lower admissible.2
   exact excludes_using_reweighted_profile_29179 restricted (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (fun _ => by decide +kernel) (tight_root_bound noRoots.1 noRoots.2) prime balance
+    (by decide +kernel) (by decide +kernel) (fun _ => by decide +kernel) (fun _ => by decide +kernel)
+    (tight_root_bound noRoots.1 noRoots.2) prime balance
     odd a3 no2mod3 minimum emin four core no313 p997 p1459 source127 source997 source1459 source2557
     source2539 source8191 source19477 absent supplierCharges
     (five_odd_four_deep_chain_default_2539_charge restricted (by decide +kernel) (by decide +kernel)

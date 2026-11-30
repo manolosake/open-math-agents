@@ -258,7 +258,7 @@ private def commonProfileCaps29179 : Finset (ℕ × ℚ) :=
 
 private def commonProfileLinks29179 : Finset (ℕ × ℕ) :=
   {(127849, 2557), (2557, 1279), (2539, 127), (9739, 487), (19477, 9739), (24979,
-   1249), (15991, 1999), (31981, 15991), (49957, 24979), (389539, 19477), (623263, 19477), (62497,
+   1249), (15991, 1999), (31981, 15991), (49957, 24979), (623263, 19477), (62497,
    31249), (1249939, 62497), (29179, 1459), (9999511, 1249939), (2497849, 49957)}
 
 set_option maxRecDepth 16000 in
@@ -270,6 +270,7 @@ theorem excludes_using_reweighted_profile_29179 {a e : ℕ} {P special : Finset 
     (links : ∀ link ∈ commonProfileLinks29179,
       abundance link.1 * profileWeight rows link.1 ≤ profileWeight rows link.2)
     (link524221 : 524221∈P → abundance 524221*profileWeight rows 524221≤profileWeight rows 262111)
+    (link389539 : 389539∈P → abundance 389539*profileWeight rows 389539≤profileWeight rows 19477)
     (rootBound : OddFourHigh1459RootBound P rows 131071 57600000 26 13 37
       (directedRootTailFactor 26 13))
     (prime : ∀ p∈P,p.Prime ∧ p≠2)
@@ -309,7 +310,7 @@ theorem excludes_using_reweighted_profile_29179 {a e : ℕ} {P special : Finset 
     (links (2557, 1279) (by decide +kernel)) (links (2539, 127) (by decide +kernel)) (links (9739, 487) (by decide +kernel))
     (links (19477, 9739) (by decide +kernel)) (links (24979, 1249) (by decide +kernel))
     (links (15991, 1999) (by decide +kernel)) (links (31981, 15991) (by decide +kernel))
-    (links (49957, 24979) (by decide +kernel)) (links (389539, 19477) (by decide +kernel))
+    (links (49957, 24979) (by decide +kernel)) link389539
     (links (623263, 19477) (by decide +kernel)) (links (62497, 31249) (by decide +kernel))
     (links (1249939, 62497) (by decide +kernel)) (links (29179, 1459) (by decide +kernel))
     (links (9999511, 1249939) (by decide +kernel)) (links (2497849, 49957) (by decide +kernel))
@@ -376,7 +377,8 @@ private theorem excludes_using_4999_profile_29179 {a e : ℕ} {P : Finset ℕ}
     · exact directed_profile_charge_at restricted (by decide) large
         ((show terminalFactor 1023391≤1023392/1023390 by norm_num [terminalFactor]).trans cap31981)
   exact excludes_using_reweighted_profile_29179 restricted (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (fun _ => by decide +kernel) rootBound prime balance odd a3 no2mod3 minimum
+    (by decide +kernel) (by decide +kernel) (fun _ => by decide +kernel) (fun _ => by decide +kernel)
+    rootBound prime balance odd a3 no2mod3 minimum
     emin four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191
     source19477 absent supplierCharges
     (five_odd_four_deep_chain_default_2539_charge restricted (by decide +kernel) (by decide +kernel)
@@ -573,7 +575,8 @@ theorem five_odd_four_29179_has_131071_or_204793 {a e : ℕ} {P : Finset ℕ}
     · exact directed_profile_charge_at restricted (by decide) large
         ((show terminalFactor 1023391≤1023392/1023390 by norm_num [terminalFactor]).trans cap31981)
   exact excludes_using_reweighted_profile_29179 restricted (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (fun _ => by decide +kernel) root_bound_with_51199_cap prime balance odd a3 no2mod3 minimum
+    (by decide +kernel) (by decide +kernel) (fun _ => by decide +kernel) (fun _ => by decide +kernel)
+    root_bound_with_51199_cap prime balance odd a3 no2mod3 minimum
     emin four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191
     source19477 absent.1 supplierCharges
     (five_odd_four_deep_chain_default_2539_charge restricted (by decide +kernel) (by decide +kernel)
@@ -834,7 +837,8 @@ theorem five_odd_four_29179_has_131071_or_255847 {a e : ℕ} {P : Finset ℕ}
     have floor := five_odd_four_1023391_supplier_floor prime balance no2mod3 core hp div
     exact directed_profile_charge_at restricted (by decide) floor (by decide +kernel)
   exact excludes_using_reweighted_profile_29179 restricted (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (fun _ => by decide +kernel) root_bound_with_1999_cap prime balance odd a3 no2mod3 minimum
+    (by decide +kernel) (by decide +kernel) (fun _ => by decide +kernel) (fun _ => by decide +kernel)
+    root_bound_with_1999_cap prime balance odd a3 no2mod3 minimum
     emin four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191
     source19477 absent.1 supplierCharges
     (five_odd_four_deep_chain_default_2539_charge restricted (by decide +kernel) (by decide +kernel)
@@ -1009,7 +1013,8 @@ theorem five_odd_four_29179_has_131071_or_199399 {a e : ℕ} {P : Finset ℕ}
       exact directed_profile_charge_at restricted (by decide) lower (by decide +kernel)
     · exact (outside base).elim
   exact excludes_using_reweighted_profile_29179 restricted (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (fun _ => by decide +kernel) root_bound_with_499_cap prime balance odd a3 no2mod3 minimum
+    (by decide +kernel) (by decide +kernel) (fun _ => by decide +kernel) (fun _ => by decide +kernel)
+    root_bound_with_499_cap prime balance odd a3 no2mod3 minimum
     emin four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191
     source19477 absent.1 supplierCharges
     (five_odd_four_deep_chain_default_2539_charge restricted (by decide +kernel) (by decide +kernel)
@@ -1193,7 +1198,8 @@ theorem five_odd_four_29179_has_131071_or_126949 {a e : ℕ} {P : Finset ℕ}
       exact directed_profile_charge_at restricted (by decide) floor (by decide +kernel)
     · exact (outside base).elim
   exact excludes_using_reweighted_profile_29179 restricted (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (fun _ => by decide +kernel) root_bound_with_127_cap prime balance odd a3 no2mod3 minimum
+    (by decide +kernel) (by decide +kernel) (fun _ => by decide +kernel) (fun _ => by decide +kernel)
+    root_bound_with_127_cap prime balance odd a3 no2mod3 minimum
     emin four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191
     source19477 absent.1 supplierCharges
     charge2539 charge31981
@@ -1678,7 +1684,8 @@ theorem five_odd_four_29179_two_large_roots_if_131071_and_163819_absent {a e : �
       exact directed_profile_charge_at restricted (by decide) lo (by decide +kernel)
     · exact (outside base).elim
   exact excludes_using_reweighted_profile_29179 restricted (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (fun _ => by decide +kernel) (root_bound_without_two_large_roots noRoots.1 noRoots.2) prime balance odd a3 no2mod3 minimum
+    (by decide +kernel) (by decide +kernel) (fun _ => by decide +kernel) (fun _ => by decide +kernel)
+    (root_bound_without_two_large_roots noRoots.1 noRoots.2) prime balance odd a3 no2mod3 minimum
     emin four core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191
     source19477 absent supplierCharges
     (five_odd_four_deep_chain_default_2539_charge restricted (by decide +kernel) (by decide +kernel)

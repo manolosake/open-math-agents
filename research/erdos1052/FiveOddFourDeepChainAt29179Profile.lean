@@ -45,7 +45,7 @@ theorem five_odd_four_deep_chain_at29179_excludes_with_2539_charge_and_root_boun
     (link15991 : abundance 15991*profileWeight rows 15991≤profileWeight rows 1999)
     (link31981 : abundance 31981*profileWeight rows 31981≤profileWeight rows 15991)
     (link49957 : abundance 49957*profileWeight rows 49957≤profileWeight rows 24979)
-    (link389539 : abundance 389539*profileWeight rows 389539≤profileWeight rows 19477)
+    (link389539 : 389539∈P → abundance 389539*profileWeight rows 389539≤profileWeight rows 19477)
     (link623263 : abundance 623263*profileWeight rows 623263≤profileWeight rows 19477)
     (link62497 : abundance 62497*profileWeight rows 62497≤profileWeight rows 31249)
     (link1249939 : abundance 1249939*profileWeight rows 1249939≤profileWeight rows 62497)
@@ -121,7 +121,7 @@ theorem five_odd_four_deep_chain_at29179_excludes_with_2539_charge_and_root_boun
         ((show terminalFactor 25577983≤25577984/25577982 by norm_num [terminalFactor]).trans cap49957)
   · intro p hp div lower
     rcases five_odd_four_19477_refined_high_supplier_cases prime balance no2mod3 core hp div lower with rfl|large
-    · exact link389539
+    · exact link389539 hp
     · rcases five_odd_four_19477_next_supplier_cases prime balance no2mod3 core hp div large with rfl|further
       · exact link623263
       · exact directed_profile_charge_at checked (by decide) further
@@ -246,7 +246,7 @@ theorem five_odd_four_deep_chain_at29179_excludes_with_refined_charges_and_root_
     cutMin checked slotCap cap2557 charge2539 cap126949 cap163819 cap19477 cap389539 cap49957
     cap255847 cap623263 cap62497 cap1249939 cap9999511 cap2497849 cap262111 cap524221 cap2620927
     cap5408917 link127849 link2557 link2539 link9739 link19477 link24979 link15991 link31981
-    link49957 link389539 link623263 link62497 link1249939 link29179 link9999511 link2497849
+    link49957 (fun _ => link389539) link623263 link62497 link1249939 link29179 link9999511 link2497849
     (fun _ => link524221) iMin jMin tailBound aLower rootBound prime balance odd a3 no2mod3 minimum emin four
     core no313 p997 p1459 source127 source997 source1459 source2557 source2539 source8191 source19477
     mp m2 m5 absent supplierCharges charge31981 chargeExtra
