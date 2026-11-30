@@ -1,0 +1,801 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.77in,bottom=.76in,left=.88in,right=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Filtros ópticos de tres residuos y pares de qubits},
+ pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar}Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{1.3em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\I}{\mathbb I}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\D}{D_{\leftrightarrow}}
+\newcommand{\er}{E_{\rm R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fn}{\hfill$\square$}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Filtros ópticos de tres residuos\\[2pt] y pares de qubits}\\[8pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[3pt]
+30 de noviembre de 2026
+\end{center}
+
+Para el canal gaussiano aditivo de varianza $1-\delta$ por cuadratura
+buscamos una tasa de al menos $c\delta^2$ con operaciones locales y
+comunicación clásica en ambos sentidos (LOCC). Una reducción exacta
+para esta pregunta usa matrices de dos bases con dimensión local
+proporcional a $\ln(1/\delta)$ \cite{dos}. Una preparación anterior
+mezcla posiciones por sumación de Poisson y conserva dos niveles
+por laboratorio \cite{cuad}. Aquí se guardan coherentemente los
+\emph{tres} residuos y se estudia todo el procesamiento colectivo
+que se puede hacer después de esa preparación.
+
+\tit{Resultado y alcance}
+
+Escribamos $t=1-\delta$ y sea $R_{H,t,L}$ el estado ternario
+definido en la sección \ref{tern}, con paso físico $H$ y
+ventana de índices $[-L,L]$. El caso $L=\infty$ se entiende
+como el límite de ventanas crecientes. Sea
+\[
+ \sigma_x=\frac{1+x}{2}\Phi_2+\frac{1-x}{6}(\I-\Phi_2),
+ \qquad 0\le x\le1,
+\]
+donde $\Phi_2$ proyecta sobre el par de Bell canónico.
+Todos los resultados distinguen el estado de éxito de la
+probabilidad de prepararlo.
+
+\textbf{Teorema 1.} En cada intervalo compacto de pasos
+$H\in[H_-,H_+]\subset(0,\sqrt{\pi/6}]$ hay constantes
+$c,p,C,K>0$ uniformes con las siguientes propiedades. Para
+$\delta$ suficientemente pequeño y
+$L\ge K\sqrt{\ln(1/\delta)}$, $R_{H,t,L}$ se prepara de forma
+determinista mediante LOCC a partir de una copia de
+$\sigma_{C\delta}$. A partir de $R_{H,t,L}$ se extrae
+$\sigma_{c\delta}$ con probabilidad al menos $p$. En particular,
+\begin{equation}\label{rates}
+ p\,\D(\sigma_{c\delta})\le \D(R_{H,1-\delta,L})
+                  \le \D(\sigma_{C\delta}).
+\end{equation}
+
+\textbf{Teorema 2.} Para $H$ suficientemente pequeño y $L$
+suficientemente grande, el entrelazamiento relativo de toda la
+salida ternaria satisface
+\begin{equation}\label{smallH}
+                \er(R_{H,1-\delta,L})\le C_0\delta^2 H^2 .
+\end{equation}
+La cota permite guardar los tres niveles de ambos laboratorios
+y procesar las salidas juntas. Las dos afirmaciones se mantienen
+con constantes adicionales si la proyección a tres niveles se
+hace ortogonalmente sobre el espacio de filas del filtro.
+
+\textbf{Consecuencia para bloques críticos.} Considérese un protocolo
+que reduce cada copia a estos tres residuos, descarta el fallo de la
+preparación y luego puede operar colectivamente. Puede escoger el
+paso de cada preparación según el historial clásico. Si usa
+$O(\delta^{-2})$ copias y anuncia un par con probabilidad y exceso
+de fidelidad separados de cero, se puede obtener ese mismo orden
+de rendimiento con $O(x^{-2})$ copias de $\sigma_x$. Para los
+pasos separados de cero se usa la condición de ventana del teorema 1.
+La preparación óptica de pares binarios del expediente da la
+implicación del criterio binario hacia el canal \cite{pares}.
+La pregunta sobre toda LOCC en el canal sigue abierta.
+
+\tit{El registro de tres residuos}\label{tern}
+
+Para $r=0,1,2$ sean
+\begin{align*}
+ a_r(a)&=e^{-\pi a^2/3}e^{-2\pi i r a/3},
+ & b_r(k)&=e^{-\pi k^2/3}\mathbf 1_{\{k\equiv r\pmod 3\}},\\
+ A_r(w)&=\sum_{a\in\Z}a_r(a)e^{aw},
+ & B_r(w)&=\sum_{k\in\Z}b_r(k)e^{kw}.
+\end{align*}
+La sumación de Poisson da la identidad entera
+\begin{equation}\label{poisson}
+ A_r(w)=\sqrt3\,e^{3w^2/(4\pi)} B_r(-iw).
+\end{equation}
+La transformada en el entero $j$ del término continuo de
+$A_r$ es $\sqrt3\,e^{3w^2/(4\pi)}
+e^{-\pi(3j+r)^2/3}e^{-i(3j+r)w}$, lo que prueba la fórmula.
+
+Sea $U_a=(\overline{a_0(a)},\overline{a_1(a)},\overline{a_2(a)})^{\mathsf T}/8$
+y $V_k=(b_0(k),b_1(k),b_2(k))^{\mathsf T}/8$. Para dos normales
+reales independientes $\xi,\eta$ de varianza $v$, definimos
+\begin{equation}\label{vect}
+ S_H(\xi,\eta)=\sum_{a,k=-L}^L U_a\otimes V_k
+     \exp\!\left[\tfrac{tH^2}{2}(a^2+k^2)-iH^2ak
+                                      +iH(a\xi+k\eta)\right].
+\end{equation}
+Escribamos $T_{v,t,H,L}=\mathbb E_v|S_H\rangle\langle S_H|$.
+El estado $R_{H,t,L}$ es $T_{t,t,H,L}/\Tr T_{t,t,H,L}$.
+También usaremos $T_{1,t,H,L}/\Tr T_{1,t,H,L}$, obtenido al
+variar el ruido y mantener las filas del filtro ajustadas a $t$.
+
+\textit{Realización.} En la cuadrícula física de dimensión $M$,
+$h=\sqrt{2\pi/M}$, se toma un paso entero $\ell$ y $H=h\ell$.
+Se hace la medición diagonal por centros de \cite{cuad}, con
+$g_a=Z^{-1/2}e^{-\pi a^2/12}$ sobre la posición $c+\ell a$.
+Se conservan centros con ventana completa $[-L,L]$ y se
+comunican. Si Bob tiene centro $d$, el término de fase
+$(c+\ell a)(d+\ell k)$ tiene dos términos lineales que se
+corrigen localmente. Las filas posteriores al intercambio son
+$\overline{a_r(a)}e^{tH^2a^2/2}/(8g_a)$ y
+$b_r(k)e^{tH^2k^2/2}/(8g_k)$, restringidas a la ventana.
+Son contracciones. Con tres filas, la cota anterior de
+Frobenius pasa a $3Z\sum_{a\in\Z}e^{-\pi a^2/3}/8^2<1$,
+para $H^2\le\pi/6$. Tras cancelar $g$, la salida para cada
+pareja de centros es $M^{-2}T_{t,t,H,L}$. Si
+$L=\lfloor M/(4\ell)\rfloor$, hay al menos $M^2/4$
+parejas admitidas. Sus estados corregidos coinciden, de modo
+que se puede conservar el historial clásico.
+
+La traza de $T$ está acotada por arriba y separada de cero
+uniformemente en las ventanas de la nota. Para la cota superior,
+cada componente de \eqref{vect} tiene módulo a lo sumo $9/64$
+por las dos sumas $\ell^1$. Así $\|S_H\|^2\le 9(9/64)^2<1$.
+Para $H$ cerca de cero y $L$ grande, $T$ tiende a un producto
+no nulo por convergencia dominada. En un compacto de pasos
+positivos, la traza no se anula en la ventana infinita. Por
+ejemplo una componente de \eqref{vect}, con ambas filas de
+residuo cero, tiene un coeficiente de Fourier no nulo en
+$(a,k)=(0,0)$. La ley de $\xi,\eta$ tiene soporte pleno.
+La continuidad y la cota uniforme de colas gaussianas
+dan la afirmación para las ventanas finitas. El éxito completo
+tiene probabilidad al menos una constante positiva. Conservar
+un registro fijo producto en el fracaso completa el instrumento.
+
+En particular $T_{1,t,H,L}/\Tr T_{1,t,H,L}$ es separable.
+Se obtiene del estado separable $J_{M,1}$ con las mismas
+filas, y para $L=\infty$ por el límite en norma de traza.
+Se puede aproximar cualquier paso $H$ permitido por
+pasos de cuadrículas físicas, ya que $h\to0$ y se puede
+elegir $\ell$ para que $h\ell\to H$. Estas preparaciones
+usan una transmisión óptica por intento \cite{dos}.
+
+Un filtro colectivo de Poisson cuyas filas usen combinaciones
+arbitrarias de residuos de $n$ modos actúa linealmente sobre
+el producto de los espacios de tres filas. En efecto, si
+$f:\mathbb F_3^n\to\C$, la fila correspondiente es la suma de
+las filas producto ponderadas por $f(r_1,\ldots,r_n)$.
+Esto abarca indicadores de cosets y sus superposiciones.
+El proyector ortogonal sobre el espacio de filas en cada
+modo se puede insertar antes de cualquier rama ya apoyada
+en su producto, puesto que el mapa de esa rama no cambia.
+Así se puede estudiar la compresión ortogonal incluso si
+el filtro que define las filas originalmente tenía una
+normalización global distinta.
+
+\tit{La cara separable de la fuente ternaria}
+
+Fijemos $H>0$, $L=\infty$ y escribamos
+$G_{\delta,H}=R_{H,1-\delta,\infty}^{\Gamma}$, donde
+$\Gamma$ transpone el segundo laboratorio. Denotemos por
+$P_+$ y $P_-$ los proyectores sobre los subespacios simétrico
+y antisimétrico de $\C^3\otimes\C^3$. La cara de interés
+es el cono
+\[
+ \mathcal C_+=\operatorname{cone}
+       \{|u,u\rangle\langle u,u|:u\in\C^3\}.
+\]
+Se considera dentro de todos los hermíticos sobre el
+subespacio simétrico. Al volver a transponer, cada generador
+de este cono se convierte en un producto positivo.
+
+\textbf{Lema 1.} $G_{0,H}$ pertenece al interior relativo de
+$\mathcal C_+$ dentro de los hermíticos simétricos. Además
+$P_-G'_{0,H}P_-$, con derivada respecto de $\delta$, es
+estrictamente negativo sobre el subespacio antisimétrico.
+
+\textit{Demostración.} Sea $\alpha_{ak}=H(a-ik)$,
+$s=1-\delta/2$ y $\eps=\delta/2$. Después de aplicar las filas
+de \eqref{vect}, la matriz transpuesta sin normalizar se obtiene
+del núcleo
+\[
+ \exp(s\bar\alpha_i\alpha_j-\eps\alpha_i\bar\alpha_j).
+\]
+En efecto, al transponer, la fase pasa a
+$\exp[iH^2(bk-al)]$ para las entradas $ak;bl$. La parte de
+desfasado, multiplicada por los cuatro factores de las filas,
+da $\exp[tH^2(ab+kl)]$. Al desarrollar el núcleo se obtienen
+vectores de momentos, con pesos
+$s^p(-\eps)^q/(p!\,q!)$. Sus funciones generadoras, antes
+de conjugarlas para formar los proyectores, son
+\[
+ \mathcal F_{rj}(z,w)
+   =A_r(H(z+w))B_j(-iH(z-w)).
+\]
+El factor común $8^{-2}$ se ha omitido. Si $Z$ es una normal
+compleja estándar con $\mathbb E|Z|^2=1$, la integral
+gaussiana del cuadrado absoluto de una serie en $Z$ da el peso
+$p!$ de su coeficiente de grado $p$. Por tanto el término
+$q=0$ al borde se integra con $\mathcal F(Z,0)$ y el término
+$q=1$ de la derivada con $\partial_w\mathcal F(Z,0)$, este
+último con signo negativo y factor $1/2$. Las sumas se
+intercambian con las integrales por los pesos gaussianos
+de las filas y la cota $H^2\le\pi/6$. Las derivadas
+hasta segundo orden en $\delta$ se dominan también por
+una gaussiana fija multiplicada por un polinomio.
+
+Al aplicar \eqref{poisson}, $\mathcal F(Z,0)$ es proporcional
+a $B(-iHZ)\otimes B(-iHZ)$, donde $B$ reúne las tres series.
+La integral vive en $\mathcal C_+$. Las seis funciones
+$B_r B_j$ con $r\le j$ son linealmente independientes.
+Para comprobarlo, con $\zeta=e^{2\pi i/3}$ se tiene
+\[
+ B_r(w+2\pi i/3)=\zeta^r B_r(w),\qquad
+ B_r(w+2\pi/3)=e^{w+\pi/3}B_{r-1}(w).
+\]
+La primera identidad separa las seis funciones en tres
+caracteres, con dos funciones en cada carácter. Para el
+carácter cero se comparan $B_0^2$ y $B_1B_2$. En $w=0$,
+$B_0(0)=u$ y $B_1(0)=B_2(0)=v$ con $u>v>0$. Esto se
+sigue de $u\ge1$ y $\sum_{k\ne0}e^{-\pi k^2/3}<1$.
+El cociente $B_0^2/(B_1B_2)$ vale $u^2/v^2$ en cero
+y $v/u$ en $2\pi/3$. Los otros dos caracteres se obtienen
+por la segunda identidad.
+
+Si un hermítico $W$ tiene esperanza no negativa en todos
+los generadores de $\mathcal C_+$ y esperanza cero en
+$G_{0,H}$, su esperanza se anula en toda esta curva
+holomorfa, por continuidad y positividad de la densidad
+gaussiana. Si $f(z)$ es el vector holomorfo de la curva,
+polarizar $\langle f(z),Wf(z)\rangle=0$ implica
+$\langle f^{(j)}(0),Wf^{(k)}(0)\rangle=0$ para todo $j,k$.
+Se deriva en $z$ y $\bar z$ por separado. Las derivadas
+generan el espacio simétrico por la independencia de las
+seis funciones. Así $W=0$. El cono $\mathcal C_+$ es
+cerrado porque su base de traza uno es la envolvente
+convexa de un compacto. La separación de conos en
+dimensión finita prueba el interior afirmado.
+
+La parte antisimétrica de $\partial_w\mathcal F(Z,0)$
+es proporcional a las tres componentes
+\[
+ -iH\,[B_r'B_j-B_rB_j'](-iHZ),\qquad r<j.
+\]
+La derivada del factor escalar de Poisson sólo contribuye
+al subespacio simétrico. Cada una de estas tres funciones
+tiene un carácter distinto bajo el desplazamiento
+$w\mapsto w+2\pi i/3$. Ninguna es idénticamente cero, pues
+$B_r/B_j$ no es constante. Su matriz de Gram gaussiana
+es definida positiva. Cambiar $s$ en el término $q=0$
+sólo modifica el bloque simétrico. Normalizar la traza
+tampoco genera un término antisimétrico de primer orden.
+Queda, por tanto, estrictamente negativa la derivada de
+ese bloque. \fn
+
+En un compacto de pasos positivos, la distancia de
+$G_{0,H}$ a la frontera de $\mathcal C_+$ y el menor
+autovalor de $-P_-G'_{0,H}P_-$ tienen cotas inferiores
+positivas. Se usa continuidad y que ambas afirmaciones
+del lema son estrictas. La ventana finita cambia la
+matriz normalizada por $O(e^{-c_1 L^2})$ en norma de
+traza, uniformemente en dicho compacto. Basta sumar
+las colas de \eqref{vect} y usar la cota inferior de
+su traza. La transposición parcial es un operador
+acotado en dimensión fija. Así la aproximación conserva
+la negatividad estricta de orden $\delta$ si
+$L\ge K\sqrt{\ln(1/\delta)}$.
+
+\tit{Cómo sintetizar la salida a partir de un par binario}
+
+\textbf{Lema 2.} Sea $G_0$ de traza uno en el interior
+de $\mathcal C_+$ y sea $G$ un hermítico de traza uno
+tal que $G^\Gamma$ es un estado. Supongamos
+$\|G-G_0\|\le B\delta$ y $P_-GP_-\preceq0$.
+Para $\delta$ suficientemente pequeño, $G^\Gamma$ se
+prepara determinísticamente por LOCC desde $\sigma_{C\delta}$,
+con $C$ constante. La construcción es uniforme si los
+$G_0$ recorren un compacto interior del cono y $B$ es fijo.
+
+\textit{Demostración.} Primero se reproduce exactamente
+el bloque cruzado $P_-GP_+$. Sean $u,v\in\C^3$ y
+\[
+ \psi_{u,v}(\eta)=(u+\eta v)\otimes(u-\eta v)
+                 =s_u+\eta k_{u,v}-\eta^2 s_v,
+ \quad s_u=u\otimes u,\quad
+ k_{u,v}=v\otimes u-u\otimes v .
+\]
+Los $k_{u,v}s_u^\dagger$ generan, sobre los reales, todo
+el espacio de aplicaciones del subespacio simétrico al
+antisimétrico. En efecto, una aplicación ortogonal a
+ellos en el producto escalar real también lo es en el
+complejo, variando $v$ por $iv$. En coordenadas, para
+cada componente de $v$ la identidad es un polinomio
+en los monomios $\bar u_i\bar u_j u_k$. Estos monomios
+son independientes después de identificar el orden
+de $i,j$. Esto se verifica escribiendo $u=x+iy$ y
+$\bar u=x-iy$, un cambio lineal invertible sobre
+$\C$. La simetría del bloque de entrada y la
+antisimetría del bloque de salida obligan a que
+todos los coeficientes de la aplicación sean cero.
+
+Escojamos una base real de estos generadores,
+indexada por $i$, y pesos estrictamente positivos
+$w_i$ tan pequeños que restar
+$\sum_i w_i|s_{u_i}\rangle\langle s_{u_i}|$ deje
+$G_0$ en el interior del cono. El mapa de parámetros
+reales $(\eta_i)_i$ al bloque cruzado de
+\[
+                    B(\boldsymbol\eta)
+     =\sum_i w_i|\psi_{u_i,v_i}(\eta_i)\rangle
+                     \langle\psi_{u_i,v_i}(\eta_i)|
+\]
+tiene derivada invertible en cero. El teorema
+de la función inversa da parámetros $\eta_i=O(\delta)$
+para igualar el bloque cruzado de $G$.
+De forma equivalente, el mapa es lineal invertible
+más un término cúbico y se puede invertir por contracción
+en un entorno de cero. $B^\Gamma$ es separable positivo.
+
+Tras sustraer $B$, los bloques cruzados desaparecen,
+el simétrico permanece en el interior elegido y
+$A=-P_-(G-B)P_-\succeq0$ tiene traza $O(\delta)$.
+En $\C^3$, cualquier vector antisimétrico unitario
+es de la forma $(u\otimes v-v\otimes u)/\sqrt2$
+con $u,v$ ortonormales, salvo fase. Su matriz
+antisimétrica tiene rango dos, y su soporte
+local común es un plano. Escribamos
+$A=\sum_r\lambda_r|\zeta_r\rangle\langle\zeta_r|$
+en una base ortonormal. Para cada $r$ sea $E_r$
+la isometría del plano que lleva el singlete a
+$\zeta_r$ mediante $E_r\otimes E_r$.
+
+La transpuesta de $\sigma_x$ tiene autovalor
+$(2+x)/6$ en el subespacio simétrico de dos
+qubits y $-x/2$ en el singlete. Por tanto el
+estado que se prepara con isometrías locales
+$E_r,\bar E_r$ a partir de $\sigma_x$ representa,
+en la transpuesta, el bloque antisimétrico
+$-x|\zeta_r\rangle\langle\zeta_r|/2$. Se le asigna
+peso $p_r=2\lambda_r/x$, con $x=C\delta$.
+El bloque antisimétrico queda exactamente
+reproducido y $\sum_r p_r=O(1/C)$.
+Para $C$ grande, las contribuciones simétricas
+de estas preparaciones se pueden restar del
+bloque todavía interior. Queda un elemento de
+$\mathcal C_+$, que se prepara por azar compartido.
+
+Los operadores positivos construidos, al
+volver a transponer, suman $G^\Gamma$. La
+normalización de cada uno convierte su traza
+en probabilidad, y la suma de probabilidades
+es uno. En las ramas separables se descarta
+la copia inicial. En cada otra rama se aplican
+las isometrías indicadas a esa misma copia.
+Ello da un canal LOCC determinista. En un
+compacto de $G_0$ interiores se eligen los
+mismos pesos y el mismo $C$ usando la
+distancia mínima a la frontera. \fn
+
+Al aplicar el lema 2 al lema 1 y sus cortes
+finitos se obtiene la primera conversión del
+teorema 1. Para la segunda, se proyectan ambos
+qutrits sobre el mismo plano, por ejemplo
+el de residuos cero y uno. Para el singlete
+$\psi_-$ del plano, el exceso ponderado del
+estado de éxito es
+$p(2F-1)=-2\langle\psi_-|G|\psi_-\rangle$.
+Es de orden $\delta$ por la cota estricta
+del bloque antisimétrico. La probabilidad
+del proyector está separada de cero ya en
+el límite $G_0$, uniformemente en el compacto.
+Se isotropiza el éxito y se reduce el margen
+al valor establecido mezclando con $\sigma_0$.
+Repetir y agrupar las salidas prueba \eqref{rates}.
+
+\subsection*{Sectores fotónicos de dimensión fija}
+
+El lema 2 vale en cualquier dimensión finita si
+$-P_-GP_-$ pertenece al cono generado por proyectores
+sobre cuñas simples $u\otimes v-v\otimes u$. La prueba
+del bloque cruzado es idéntica. Sustraer $B(\boldsymbol
+\eta)$ sólo añade a $-P_-GP_-$ una suma de esos proyectores,
+y se usan los mismos pares binarios embebidos en sus
+planos. La suma de sus pesos se calcula a partir de
+la traza del bloque negativo.
+
+Esto da otra aplicación para la fuente óptica simétrica
+de energía fija cerca del umbral \cite{flujos}. Ambos
+laboratorios pueden proyectar sobre el mismo conjunto
+finito $\mathcal M$ de niveles de fotones con sumas
+$i+j$ distintas para los pares no ordenados $i\le j$
+en $\mathcal M$. Supondremos al menos dos niveles.
+Al transponer y cambiar al modo común y el diferencial,
+el común está en una térmica y el diferencial en el
+vacío al borde. La primera derivada negativa del
+bloque antisimétrico proviene de un fotón diferencial
+\cite[sección 7]{flujos}. Representemos la térmica
+común como mezcla gaussiana de coherentes. Al volver
+a los dos laboratorios y proyectar, el vector al
+borde es proporcional a $f(z)\otimes f(z)$, con
+$f(z)=(z^m/\sqrt{m!})_{m\in\mathcal M}$. Un fotón
+diferencial da $f'(z)\otimes f(z)-f(z)\otimes f'(z)$,
+salvo un factor escalar. En efecto, desplazar un fotón
+añade a la derivada un múltiplo de $f$, que se anula en
+la cuña.
+
+Los productos de las componentes de $f$ son monomios
+de grados distintos. Las componentes antisimétricas
+son también monomios de grados distintos, $i+j-1$,
+con coeficientes no nulos para $i<j$. La polarización
+del lema 1 muestra que la primera integral está en
+el interior simétrico y que la derivada negativa está
+en el interior del cono de cuñas simples. Para la
+segunda se prueba contra un funcional no negativo en
+ese cono y se usa que las derivadas de la curva de
+cuñas generan todo el subespacio. La perturbación de
+orden $\delta^2$ conserva la pertenencia al cono tras
+dividir por $\delta$. Por tanto el lema extendido
+prepara exactamente el estado condicionado desde un
+par $\sigma_{C_{\mathcal M}\delta}$. La proyección
+fija sobre dos niveles da la conversión inversa con
+probabilidad separada de cero y margen
+$c_{\mathcal M}\delta$. Las constantes pueden
+depender de $\mathcal M$.
+
+\tit{Qué se pierde cuando el paso físico tiende a cero}
+
+Consideremos las tres columnas de momentos
+$\sum_a a^j U_a$ y $\sum_k k^j V_k$ para $j=0,1,2$.
+En cada laboratorio son linealmente independientes
+uniformemente para $L$ grande. En el límite de Bob,
+el momento de grado cero es $(u,v,v)$ con $u,v>0$,
+y el de grado uno es $(0,m,-m)$ con $m>0$.
+Para ver el signo de $m$, en el residuo uno se
+empareja $3j+1$ con $-(3j+2)$ para $j\ge0$ y se
+usa que $x e^{-\pi x^2/3}$ decrece para $x\ge1$.
+En el momento de grado dos, la razón entre el
+valor de la entrada cero y su masa es menor que
+uno, mientras las otras dos razones son al menos
+uno. Para la primera basta
+$18\sum_{j\ge1}j^2 e^{-3\pi j^2}<1$.
+En Alicia, \eqref{poisson} transforma estos tres
+momentos por una matriz triangular invertible.
+Las sumas truncadas convergen con todos estos
+momentos, así que la independencia es uniforme.
+
+Se eligen bases locales por Gram--Schmidt en este orden.
+El vector de momento de grado $j$ tiene componentes cero
+en los niveles posteriores a $j$ y su componente nueva
+está separada de cero. En estas bases sea $D_H$ diagonal
+en los pares de índices $j,k$, con entrada $H^{j+k}$.
+El vector $\widehat S=D_H^{-1}S_H$ de \eqref{vect} tiene
+un límite a $H$ pequeño descrito por nueve polinomios.
+En la componente $jk$, el límite es un múltiplo no nulo
+del coeficiente de $z^j w^k$ en
+\begin{equation}\label{polynomials}
+ \exp\!\left[i(z\xi+w\eta)+\tfrac{t}{2}(z^2+w^2)-izw\right].
+\end{equation}
+En efecto, un término de orden $d$ en la expansión de
+\eqref{vect} es homogéneo de grado $d$ en $a,k$.
+Uno de grado menor que $j+k$ se anula al menos en un
+laboratorio. Los términos de grado $j+k$ dejan sólo el
+monomio $a^j k^k$. Las cinco primeras derivadas en $H$
+se acotan por gaussianas en $a,k$ y polinomios en
+$\xi,\eta$. De ahí se obtiene un error de orden
+$H(1+|\xi|+|\eta|)^5$, uniforme para $L$ grande
+y $t\in[1/2,1]$.
+
+Cada polinomio de \eqref{polynomials} tiene monomio líder
+$i^{j+k}\xi^j\eta^k/(j!k!)$ y sus otros términos tienen
+grado total menor. Son nueve polinomios independientes.
+Sea $\tau_v=D_H^{-1}T_{v,t,H,L}D_H^{-1}$ en las bases
+rotadas. La matriz de Gram de los nueve polinomios
+tiene autovalor mínimo uniformemente positivo para
+$t,v\in[1/2,1]$, por independencia, compacidad y las
+cotas uniformes de los coeficientes nuevos.
+Las $\tau_v$ y sus primeras derivadas en $v$ difieren
+de las correspondientes matrices de Gram en $O(H)$.
+Para derivar se multiplica por
+$-1/v+(\xi^2+\eta^2)/(2v^2)$ bajo la esperanza.
+La entrada diagonal $00$ de la Gram límite es
+constante en $v$, y las entradas que unen $00$ con
+$01,10$ son nulas, por la media cero de los términos
+lineales. Por ello
+\begin{align*}
+ \tau_1&\succeq c\I,\qquad
+ \|\Delta\tau\|\le C\delta,\qquad
+ |\Delta\tau_{00,00}|+\sum_{j+k=1}
+                 |\Delta\tau_{00,jk}|\le C\delta H ,
+ \quad \Delta\tau=\tau_t-\tau_1 .
+\end{align*}
+Las mismas cotas valen al normalizar $T_t,T_1$:
+sus trazas son positivas y
+$|\Tr(T_t-T_1)|\le C\delta H$.
+
+Denotemos por $R,S$ los dos estados normalizados.
+$S$ es separable. Pongamos $\Delta=R-S=D_H U D_H$.
+El operador $S$ domina $cD_H^2$. Por monotonía de la
+raíz después de invertir,
+$\|S^{-1/4}D_H^{1/2}\|\le c^{-1/4}$. Entonces
+\begin{equation}\label{chi}
+ \|S^{-1/4}\Delta S^{-1/4}\|_2^2
+      \le c^{-1}\|D_H^{1/2}UD_H^{1/2}\|_2^2
+      \le C\delta^2 H^2 .
+\end{equation}
+Aquí $\|\cdot\|_2$ es la norma de Hilbert--Schmidt.
+Al desarrollar el cuadrado, dos índices distintos
+de $00$ aportan factores de $D_H$ cuyo producto es
+a lo sumo $H^2$. Las entradas que unen $00$ con
+grado uno usan la cota mejorada $O(\delta H)$,
+y todas las de grados dos o más ya llevan
+un factor a lo sumo $H^2$.
+
+La entropía relativa natural está acotada por
+la divergencia de Rényi sándwich de orden dos
+\cite{muller}. Para estados normalizados ésta es
+$\ln(1+\|S^{-1/4}\Delta S^{-1/4}\|_2^2)$.
+La identidad se obtiene al expandir el cuadrado
+y usar $\Tr\Delta=0$. Así \eqref{chi} da
+$D(R\|S)\le C\delta^2 H^2$, y se divide por
+$\ln2$ al medir en bits. La monotonía y la
+subaditividad del entrelazamiento relativo
+prueban el teorema 2 para cualquier procesamiento
+posterior de las salidas con bandera. \fn
+
+\tit{Proyecciones ortogonales y elección adaptativa}
+
+Sea $K_X$ la matriz de tres filas posterior al
+intercambio de centros, con el factor $1/g$.
+La compresión ortogonal de su espacio de filas
+tiene matriz $(K_XK_X^\dagger)^{-1/2}K_X$.
+En Bob, las filas tienen soportes disjuntos y
+normas separadas de cero. En Alicia, las filas
+son independientes porque en las tres clases
+actúa la matriz de Fourier de orden tres
+multiplicada por pesos positivos. Para ver
+la cota inferior uniforme de $K_AK_A^\dagger$,
+basta restringir las filas a $a=0,1,-1$.
+Los tres pesos en esos índices están separados
+de cero en el intervalo de pasos. Las cotas
+superiores ya se usaron para los filtros.
+Por tanto, ambas versiones del estado
+condicionado se obtienen una de otra mediante
+filtros locales invertibles de éxito separado
+de cero, conociendo los centros.
+
+Para la proyección ortogonal, la simulación
+desde qubits del teorema 1 puede gastar un número
+medio constante de intentos por qutrit de salida,
+repitiendo un filtro de éxito uniforme. Al
+normalizar, la comparación con el estado
+separable del teorema 2 tampoco pierde más que
+una constante. En efecto, para un instrumento
+con bandera la desigualdad de procesamiento de
+datos para la entropía relativa acota el
+producto de la probabilidad física de un
+resultado por la divergencia de los estados
+condicionados en ese resultado. La versión
+ortogonal así conserva el orden de las tres
+estimaciones de tasa.
+
+\textit{Un bloque con pasos elegidos por historial.}
+Fijemos $n\delta^2\le B$ y una cota pequeña
+$H_*>0$. En los intentos con $H<H_*$, sustituyamos
+la salida por el comparador separable, conservando
+la misma ley de banderas de éxito y fracaso.
+Se pueden sortear las etiquetas de centros con
+su ley física. La divergencia condicional por
+intento es a lo sumo $C\delta^2 H_*^2$.
+Esto vale aunque $H$ se haya elegido tras
+mensajes de intentos anteriores.
+
+Para acumularlo, un registro clásico de historias
+$b$ con distribución $p_b$ y estados cuánticos
+$\omega_b$ se compara con otro de pesos $q_b$
+y estados $\widetilde\omega_b$. Adjuntar un
+nuevo estado independiente dentro de cada
+historia aumenta la divergencia en
+$\sum_b p_b D(R_b\|S_b)$, por la regla de la
+cadena para una bandera clásica y la aditividad
+en productos. Los pasos LOCC intermedios
+no aumentan la divergencia. Al acabar, la
+distancia de traza media es $O(\sqrt{B}\,H_*)$
+por Pinsker.
+
+En los intentos con $H\ge H_*$ se usa la
+conversión desde $\sigma_{C(H_*)\delta}$,
+uniforme en el intervalo restante, y con la
+ventana del teorema 1. Se conserva la ley
+de la bandera y se simula el estado
+condicionado. Para proyecciones ortogonales,
+la repetición de la conversión de base
+tiene cola geométrica uniforme. Un presupuesto
+total múltiplo fijo de $n$ se excede con
+probabilidad exponencialmente pequeña en $n$,
+por dominación por una suma de geométricas.
+Puede acolcharse un protocolo que gaste menos
+de $n$ con intentos que no se usan.
+
+Supongamos que el bloque original daba
+$P(2F-1)\ge b_0>0$. Se elige $H_*$ fijo tan
+pequeño que el error de traza de la sustitución
+sea menor que $b_0/4$. El observable de
+Bell con bandera tiene norma uno. La
+simulación con qubits sigue dando exceso
+ponderado separado de cero, a un coste
+$O(\delta^{-2})=O(x^{-2})$ con $x=C(H_*)\delta$.
+Esto prueba la consecuencia anunciada.
+Si todos los pasos tienden a cero, la
+misma comparación separable hace tender
+a cero el exceso ponderado en el bloque
+crítico, incluso con todas las banderas.
+
+\tit{Una versión conjunta de la identidad de Poisson}
+
+Queda disponible aplicar Poisson a una forma cuadrática
+que mezcle copias antes de reducir cada una a tres
+residuos. Sea $G$ real definida positiva de orden $n$,
+con $G^{-1}$ de entradas enteras para que Bob pueda
+usar las posiciones físicas $G^{-1}k$ de su cuadrícula.
+Sea $r\in\mathbb F_3^n$. Definamos las series
+\begin{align*}
+ A_{r,G}(w)&=\sum_{a\in\Z^n}
+       e^{-\pi a^{\mathsf T}G a/3}
+       e^{-2\pi i r\cdot a/3}e^{a\cdot w},\\
+ B_{r,G}(w)&=\sum_{k\equiv r\ (3)}
+       e^{-\pi k^{\mathsf T}G^{-1}k/3}e^{(G^{-1}k)\cdot w}.
+\end{align*}
+Poisson en $n$ variables da exactamente
+\begin{equation}\label{conjunta}
+ A_{r,G}(w)=\frac{3^{n/2}}{\sqrt{\det G}}\,
+       e^{3w^{\mathsf T}G^{-1}w/(4\pi)}B_{r,G}(-iw).
+\end{equation}
+La transformada gaussiana se evalúa completando el
+cuadrado y poniendo $k=3j+r$. La identidad admite
+combinaciones lineales, incluidos indicadores $f,g$
+de dos clases de un código. Con las abreviaturas
+$A_f,B_f$ para estas combinaciones, formemos el testigo
+$u=A_f\otimes B_g-A_g\otimes B_f$, donde ahora $A_f,B_f$
+representan también las filas de coeficientes.
+
+Para las posiciones físicas
+$\alpha_{ak}=H(a-iG^{-1}k)$, escribamos
+$\mathcal H_\delta$ para el núcleo transpuesto extendido,
+con parámetros $s,\eps$ de la sección 3. La señal
+$-u^\dagger\mathcal H_\delta u$ se anula al borde por
+\eqref{conjunta}. Su derivada natural respecto de $\delta$
+es
+\begin{align}
+ \left.\frac{d}{d\delta}[-u^\dagger\mathcal H_\delta u]\right|_0
+  =\frac{2\,3^nH^2}{\det G}\,
+  \mathbb E\!\left[
+     \left|e^{3H^2Z^{\mathsf T}G^{-1}Z/(4\pi)}\right|^2
+     \big\|(\nabla B_f)B_g-B_f(\nabla B_g)\big\|^2(-iHZ)
+  \right],                                                    \label{gradient}
+\end{align}
+donde $Z$ tiene $n$ componentes normales complejas
+estándar independientes. La derivada sale de los
+términos de exactamente un grado antiholomorfo.
+Al diferenciar $A_f(H(z+w))B_g(-iH(z-w))$ menos el
+término intercambiado, la derivada del factor
+gaussiano escalar se anula y queda $-2iH$ por la
+diferencia de gradientes. El factor restante en
+\eqref{gradient} incluye $1/2$ de
+$\eps=\delta/2$. Para intercambiar sumas e integrales
+basta $H^2<(\pi/6)\lambda_{\min}(G)$, que mantiene
+sumables las colas de ambas familias en sus
+coordenadas físicas.
+
+En el borde, la traza antes de normalizar se calcula
+por el término holomorfo de las cuatro componentes
+de salida. Para $\lambda(Z)=|e^{3H^2 Z^{\mathsf T}G^{-1}Z/(4\pi)}|^2$
+la traza es
+$(3^n/\det G)\mathbb E[\lambda(|B_f|^2+|B_g|^2)^2]$,
+con las series evaluadas en $-iHZ$. Dividir
+\eqref{gradient} por esta traza da la pendiente
+del exceso de fidelidad condicionado a esta rama. La
+probabilidad física todavía incluye la normalización
+de las filas, las ventanas y todos los fracasos.
+Para una
+forma no diagonal, la medición suave de
+localización puede multiplicar la posición relativa
+$a$ por una gaussiana en $a^{\mathsf T}G a$.
+Se completa como medición diagonal al sumar sus
+traslaciones por todos los centros. Para Bob, se
+restringe esa envolvente a $G^{-1}\Z^n$ y se
+suman todos los centros, incluyendo sus clases
+laterales. Esto permite preservar un registro
+coherente de bloque antes de escoger las dos filas.
+El siguiente cálculo consiste en controlar la
+suma de las probabilidades completas y la
+contribución de \eqref{gradient} después de que
+los dos laboratorios intercambien sus resultados.
+
+\textit{Ejemplo de dos copias.}
+Tomemos los dos residuos colectivos
+$r_1-r_2=0$ y $r_1-r_2=1$, y $H=0.32$.
+Se compara la forma producto con
+$G=\frac13\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$,
+cuya inversa tiene entradas enteras. Se usan
+máscaras de centros con amplitud proporcional a
+$e^{-\pi a^{\mathsf T}G a/12}$. Se dividen ambas
+matrices locales de dos filas por sus normas de
+operador, incluyendo los factores que compensan
+la máscara. En una sucesión de ventanas con
+proporción de centros admitidos que tiende a uno,
+la suma de todos los centros elimina el factor
+$M^{-4}$ del estado de dos copias. Así se estima
+la probabilidad completa en el borde y la
+pendiente del exceso ponderado.
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+Forma & Éxito en el borde & $\partial_\delta[P(2F-1)]\vert_0$\\
+\midrule
+Producto & $0.06869$ & $0.00048863$\\
+Acoplada & $0.05147$ & $0.00112745$\\
+\bottomrule
+\end{tabular}
+\end{center}
+El cálculo de la integral compleja se hizo por
+cuadratura real de Gauss--Hermite. La forma
+acoplada aumenta aquí la pendiente ponderada
+por un factor aproximado de $2.31$. Se trata de
+un bloque de dos usos. Para un margen que tiende
+a cero todavía hace falta amplificar de forma
+colectiva sin perder la probabilidad de éxito.
+
+\clearpage
+\tit{Verificación y referencias}
+
+\texttt{verificar-residuos-ternarios.py} verifica
+exactamente el rango real $36$ del bloque tangente
+por reducción de una matriz entera módulo $101$.
+Además construye directamente las matrices de
+qutrits con ventanas finitas y contrasta las
+cotas del borde y la comparación de Rényi.
+Los números de la tabla son aproximaciones
+para una ventana de radio ocho y margen
+$\delta=10^{-3}$.
+\begin{center}\small
+\begin{tabular}{rccc}
+\toprule
+$H$ & mínimo simétrico al borde
+    & mínimo de $-P_-GP_-/\delta$
+    & $\|P_-GP_+\|_2/\delta$\\
+\midrule
+$0.30$ & $7.17\cdot10^{-9}$ & $1.20\cdot10^{-5}$ & $0.00122$\\
+$0.45$ & $8.91\cdot10^{-7}$ & $1.31\cdot10^{-4}$ & $0.00589$\\
+$0.60$ & $2.62\cdot10^{-5}$ & $6.93\cdot10^{-4}$ & $0.01739$\\
+\bottomrule
+\end{tabular}
+\end{center}
+La tabla muestra que el bloque cruzado es de primer
+orden. La construcción del lema 2 lo reproduce
+mediante la modificación de los productos locales.
+En \texttt{contrastar-sintesis.py} se reconstruye una
+mezcla numérica completa para $H=0.60$,
+$\delta=2\cdot10^{-7}$ y $x=0.10$. Los pesos de
+preparación son positivos y el residuo de
+Frobenius es menor que $10^{-12}$. El programa
+\texttt{contrastar-reticula-acoplada.py} reproduce
+la tabla de dos copias.
+Las conversiones exactas y las cotas uniformes
+proceden de las pruebas. La prioridad de estas
+conversiones para la fuente gaussiana concreta
+queda por contrastar de forma independiente.
+
+\begingroup\small
+\renewcommand{\refname}{Fuentes}
+\begin{thebibliography}{8}\setlength{\itemsep}{1pt}
+\bibitem{dos} M. A. Ponce Martínez. \emph{Dos bases de Fourier para la conjetura de capacidad óptica}. Cuaderno, 30 de noviembre de 2026, \texttt{dos-bases-gaussianas.pdf}.
+\bibitem{cuad} M. A. Ponce Martínez. \emph{Transposición parcial y filtros locales en la cuadrícula gaussiana}. Cuaderno, 30 de noviembre de 2026, \texttt{umbrales-de-la-cuadricula.pdf}.
+\bibitem{pares} M. A. Ponce Martínez. \emph{Elección del par lógico después de observar los errores}. Cuaderno, 30 de noviembre de 2026, \texttt{eleccion-del-par.pdf}, secciones 10--12.
+\bibitem{muller} M. M\"uller-Lennert, F. Dupuis, O. Szehr, S. Fehr y M. Tomamichel. \emph{On quantum Rényi entropies: a new generalization and some properties}. J. Math. Phys. 54, 122203 (2013). \href{https://arxiv.org/abs/1306.3142}{arXiv:1306.3142}.
+\bibitem{flujos} M. A. Ponce Martínez. \emph{Flujos de pares de Bell y señal óptica en el umbral}. Cuaderno, 29 de noviembre de 2026, \texttt{flujos-y-senal-optica.pdf}, sección 7.
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi. \emph{Fundamental limits of repeaterless quantum communications}. Nat. Commun. (2017). \href{https://arxiv.org/abs/1510.08863}{arXiv:1510.08863}.
+\end{thebibliography}
+\endgroup
+\end{document}

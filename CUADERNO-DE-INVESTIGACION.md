@@ -22,6 +22,16 @@ La conjetura exige una tasa de pares casi perfectos de al menos cδ², con una m
 
 [Dos bases de Fourier para la conjetura de capacidad óptica](capacidad-termica-critica/dos-bases-gaussianas.pdf) · [Fuentes, certificado racional y pruebas de las dos bases](capacidad-termica-critica/fuentes-dos-bases-gaussianas.zip)
 
+## De la cuadrícula a los filtros colectivos
+
+La transpuesta parcial de la cuadrícula tiene un autovalor negativo cuando $\ln(1/\delta_{\rm PPT})=M^2\ln M+O(M^2)$. La extracción de dos qubits entrelazados de una copia requiere, en cambio, $\ln(1/\delta_1)=\Theta(M^2)$. A un mismo margen $\delta=\exp[-M^2\ln M/2]$, hasta $c\ln M$ copias siguen sin producir un par entrelazado. El filtro de Poisson entrega pares de ventaja pequeña con éxito uniforme desde $M$ del orden de $\sqrt{\ln(1/\delta)}$. Su tasa, aun combinando arbitrariamente todos esos pares, es $o(\delta^2)$ si $M=o(\ln(1/\delta))$. [Prueba y certificados](capacidad-termica-critica/umbrales-de-la-cuadricula.pdf)
+
+Conservar los tres residuos de una copia, para un paso físico fijo, da un recurso de la misma escala que los pares isotrópicos de qubits. Achicar el paso $H$ reduce su entrelazamiento relativo a $O(\delta^2H^2)$. Un acoplamiento entre dos copias antes de reducir el registro aumenta numéricamente de 0,00048863 a 0,00112745 la pendiente de la ventaja de Bell ponderada cuando se cuentan los centros y los intentos que fallan. [Prueba y cálculo de Poisson](capacidad-termica-critica/residuos-coherentes.pdf)
+
+La cota nueva controla el tamaño de bloque arbitrario. Si $D_b$ es la traza del efecto total de éxito después del centro $b$, la ventaja ponderada queda acotada por $4e\delta\,\mathbb E_b\sqrt{\ln(e+D_b)}$. Un filtro a dos qubits por cada centro, como el del ejemplo acoplado, da $O(\delta)$ aunque aumenten los centros o el bloque. Si se pretende producir un par de ventaja y probabilidad uniformes con $O(\delta^{-2})$ copias, deben conservarse suficientes grados de libertad para que la traza del efecto de éxito sea exponencial en $\delta^{-2}$ en centros de probabilidad total positiva. La prueba admite una cota adicional en términos de la dispersión que dejan las ventanas. [Teorema, demostración y alcance](capacidad-termica-critica/ramas-y-filtros-colectivos.pdf)
+
+El objetivo para un nuevo instrumento es conservar la señal de las copias a escala crítica mientras se aprende qué subsistema lógico conviene destilar. La pregunta general sigue siendo la tasa con toda LOCC, contando éxitos y fracasos. [Índice actualizado](INDICE-INVESTIGACION.md)
+
 ## Un par óptico por intento y la elección de su código
 
 Con un solo uso del canal, Alicia codifica un qubit en dos paquetes de posición separados por 3/2. Bob mide la posición módulo esa separación y conserva un registro entero. Al agrupar niveles vecinos y usar filtros locales según el resultado, la probabilidad de obtener un par crudo tiende a 0,44613964. Su exceso sobre la frontera separable satisface 2F−1 ∼ 0,55144128 δ. Los paquetes de energía finita aproximan estas cifras a ruido fijo. El factor con que una tasa cuadrática de qubits se trasladaría al canal vale 0,13566548, frente a 1/27 en la preparación anterior.

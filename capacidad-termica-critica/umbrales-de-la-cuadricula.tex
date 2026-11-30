@@ -1,0 +1,634 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.77in,bottom=.74in,left=.91in,right=.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Transposición parcial y filtros locales en la cuadrícula gaussiana},
+ pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar}Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.1pt}
+\setlength{\emergencystretch}{1.3em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\I}{\mathbb I}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\D}{D_{\leftrightarrow}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fn}{\hfill$\square$}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Transposición parcial y filtros locales\\[2pt] en la cuadrícula gaussiana}\\[8pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[3pt]
+30 de noviembre de 2026
+\end{center}
+
+Para el canal gaussiano aditivo de varianza $1-\delta$ por cuadratura, se pregunta
+si la capacidad bidireccional bajo operaciones locales y comunicación clásica
+(LOCC) es al menos $c\delta^2$ para todo $\delta>0$ suficientemente pequeño.
+La reducción anterior formuló la misma pregunta sobre matrices explícitas
+$J_{M,1-\delta}$ de dimensión local $M=O(\ln(1/\delta))$ \cite{dos}.
+La primera aparición de un autovalor negativo de la transpuesta parcial
+y la primera posibilidad de extraer un par de qubits entrelazado ocurren
+a escalas diferentes en esta familia.
+
+\tit{Enunciados}
+
+Para $M=2m+1\ge3$, sea $I_M=\{-m,\ldots,m\}$ y $h=\sqrt{2\pi/M}$. Usamos
+\begin{equation}\label{state}
+ J_{M,t}[a,k;b,l]=M^{-2}\exp\!\left[
+ -\tfrac{t h^2}{2}\big((a-b)^2+(k-l)^2\big)-i h^2(ak-bl)
+ \right],\qquad a,b,k,l\in I_M .
+\end{equation}
+Aquí $t=1-\delta$ y $\Gamma$ transpone a Bob. Sea $\delta_{\rm PPT}(M)$ el
+ínfimo de los márgenes en que $J_{M,1-\delta}^{\Gamma}$ tiene un autovalor
+negativo. Sea $\delta_1(M)$ el ínfimo en que una sola copia puede entregar
+dos qubits entrelazados con probabilidad positiva mediante LOCC.
+Añadir desfasado gaussiano local aumenta $t$, de modo que ambos ínfimos
+delimitan intervalos. Usamos el criterio de rango de Schmidt dos para
+detectar si $n$ copias permiten esa extracción \cite{hhh,dist,watrous}.
+
+\textbf{Teorema 1.} Al crecer $M$ por los impares,
+\begin{align}
+ \ln(1/\delta_{\rm PPT}(M)) &= M^2\ln M+O(M^2), \label{ptscale}\\
+ \ln(1/\delta_1(M)) &=\Theta(M^2),\qquad
+ \liminf_{M\to\infty} M^{-2}\ln(1/\delta_1(M))\ge\pi/4. \label{rankscale}
+\end{align}
+Si $\delta_M=\exp[-\tfrac12 M^2\ln M]$, hay una constante $c>0$ tal que,
+para todo $M$ suficientemente grande, $J_{M,1-\delta_M}^{\Gamma}$ es
+indefinida y aun así todas las ramas LOCC de salida de dos qubits
+sobre hasta $\lfloor c\ln M\rfloor$ copias producen estados separables.
+
+\textbf{Teorema 2.} Hay constantes positivas universales $K,c,C$ con
+la siguiente propiedad. Si $\delta>0$ es suficientemente pequeño y
+$M\ge K\sqrt{\ln(1/\delta)}$, un instrumento local explícito en una sola
+copia entrega un par con probabilidad total $P\ge c$ y
+\begin{equation}\label{robust}
+ c\,\delta\min\{1,M/\ln(1/\delta)\}\le 2F-1
+ \le C\,\delta\min\{1,M/\ln(1/\delta)\}.
+\end{equation}
+Se cuentan los fracasos de ambos laboratorios. La sección \ref{rate}
+da la tasa por copia que se obtiene con la destilación anterior.
+El teorema 3 acota además la tasa de esta preparación cuando se
+procesan colectivamente todos los pares que entrega.
+
+\tit{La transpuesta parcial como matriz de Gram}
+
+Pongamos $\alpha_{ak}=h(a-ik)$, $G_t=M^2 J_{M,t}^\Gamma$,
+$s=(1+t)/2$ y $\eps=(1-t)/2$. Sea $D_t$ diagonal con
+$D_t[ak]=\exp(-t|\alpha_{ak}|^2/2)$. Entonces $G_t=D_t H_tD_t$, donde
+\begin{equation}\label{kernel}
+ H_t[i,j]=\exp(s\bar\alpha_i\alpha_j-\eps\alpha_i\bar\alpha_j),\qquad
+ u^\dagger H_t u=\sum_{p,q\ge0}\frac{s^p(-\eps)^q}{p!\,q!}
+ \left|\sum_i u_i\alpha_i^p\bar\alpha_i^q\right|^2 .
+\end{equation}
+La congruencia diagonal es producto en los dos registros y preserva
+el rango de Schmidt de los vectores. En $t=1$, $G_1$ es la Gram de
+coherentes normalizados $|\alpha_i\rangle$. Para $t\ge1/2$, la
+derivada de cada entrada de $G_t$ en módulo es a lo sumo $2/e$.
+
+\subsection*{La cota de positividad}
+Escribamos $N=M^2$, $\zeta_i=a-ik$ y $z_i=\zeta_i/M$. Los polinomios
+cardinales $L_i(z)=\prod_{j\ne i}(z-z_j)/(z_i-z_j)$ tienen norma
+de coeficientes $\ell^1$ a lo sumo $e^{CN}$. En efecto $|z_j|\le1$, y
+para $r\ge 1/M$ el número de otros puntos a distancia a lo sumo $r$
+de $z_i$ no excede $C N r^2$. Al integrar esta cota respecto de
+$dr/r$ hasta uno se obtiene
+$\sum_{j\ne i}\max(0,-\ln|z_i-z_j|)\le C'N$.
+La norma del numerador no excede $2^{N-1}$.
+
+Escribamos $L_i(w/\sqrt{2\pi M})=\sum_p \ell_{ip}w^p$. Su dual de Fock
+para los coherentes normalizados tiene coordenadas
+$e^{|\alpha_i|^2/2}\overline{\ell_{ip}}\sqrt{p!}$, pues su producto
+escalar con $|\alpha_j\rangle$ vale $\mathbf 1_{i=j}$. Por la cota
+anterior, el cuadrado de su norma es a lo sumo
+\[
+ e^{CN}\max_{p<N}\frac{p!}{(2\pi M)^p}\le e^{N\ln M+C' N}.
+\]
+La última desigualdad usa $p!\le N^p$. Cauchy--Schwarz con todos los
+duales da $\lambda_{\min}(G_1)\ge e^{-N\ln M-C''N}$. La perturbación
+$\|G_{1-\delta}-G_1\|\le (2/e)N\delta$ prueba la cota inferior de
+$\delta_{\rm PPT}$ de \eqref{ptscale}.
+
+\subsection*{Un testigo negativo que usa toda la cuadrícula}
+Sea $p_*(w)$ el interpolante de grado menor que $N$ de los datos
+$p_*(\zeta_i)=\bar\zeta_i$. Su grado $d$ es al menos $N-M+1$ porque
+$p_*(w+1)-p_*(w)-1$ se anula en los $N-M$ puntos con vecino a la
+derecha. Es un polinomio no nulo, ya que si fuese idénticamente cero,
+$p_*(w)=w+\mathrm{constante}$ y los datos en dos filas distintas
+serían incompatibles. Su grado es a lo sumo $d-1$.
+
+Necesitamos además una cota para el coeficiente líder. Para cada nodo
+sea $d_i=\prod_{j\ne i}(\zeta_i-\zeta_j)\in\Z[i]$ y sea $L$ un mínimo
+común múltiplo de los $d_i$ en $\Z[i]$. Entonces
+\begin{equation}\label{mcm}
+ \max_i \ln |L/d_i|=O(M^2),\qquad
+ |L|\le M^{N-1}e^{C N}.
+\end{equation}
+Para probarlo, fijemos un primo gaussiano $\pi_g$ y una potencia
+$\pi_g^j$ de módulo $R$. El número de factores de $d_i$ divisibles
+por ella es el número de puntos de $\pi_g^j\Z[i]$ en la cuadrícula
+trasladada, con el cero excluido. Contando celdas cuadradas rotadas
+se obtiene $M^2/R^2+O(M/R+1)$, con una constante uniforme en el
+traslado. Las celdas que tocan el borde quedan en una banda de
+anchura $O(R)$, lo que da el término de error. Sólo se necesita
+$R\le\sqrt2 M$, pues todo factor no nulo tiene módulo menor.
+Por factorización única, la diferencia de los exponentes entre
+$L$ y $d_i$ se acota sumando las discrepancias de esos conteos.
+
+En efecto $\Psi_G(X)=\sum_{|\pi_g|^j\le X}\ln|\pi_g|=O(X^2)$, sumando
+un representante por clase de asociados. Todo primo gaussiano divide
+un primo racional $p$. Su norma es $p$ o $p^2$ y hay a lo sumo dos
+factores primos sobre $p$, por multiplicatividad de la norma.
+Se aplica $\sum_{p^j\le Y}\ln p=O(Y)$ con $Y=X^2$.
+Esta última cota se obtiene acotando el producto de los primos
+entre $r$ y $2r$ por $\binom{2r}{r}$, sumando intervalos diádicos y
+añadiendo las potencias de exponente al menos dos, de coste
+$O(\sqrt Y\ln Y)$. Por sumación parcial
+$\sum_{|\pi_g|^j\le\sqrt2 M}(M/|\pi_g|^j+1)\ln|\pi_g|=O(M^2)$.
+Esto da la primera parte de \eqref{mcm} y la segunda usa
+$|d_i|\le(\sqrt2 M)^{N-1}$.
+
+Los coeficientes de $L p_*(w)$ son enteros gaussianos. Por tanto el
+coeficiente de $z^d$ en $M^{-1}p_*(Mz)$ tiene módulo al menos
+$M^{d-1}/|L|\ge e^{-C N}$, usando $N-d\le M-1$.
+Tomemos $u_i=[z^d]L_i(z)$. Sus momentos holomorfos hasta orden $d-1$
+se anulan, y su momento antiholomorfo de grado uno cumple
+\[
+ \left|\sum_i u_i\bar\alpha_i\right|
+ =\sqrt{2\pi M}\,\left|[z^d]\big(M^{-1}p_*(Mz)\big)\right|\ge e^{-C N}.
+\]
+Además $\sum_i|u_i|\le e^{C N}$. En \eqref{kernel}, la cola $q=0$
+está acotada por $e^{C N}\sum_{p\ge d}(C'M)^p/p!$.
+Como $d\ge N-M+1$, $d!\ge(d/e)^d$ y la razón entre términos
+es menor que $1/2$ para $M$ grande, esto es $e^{-N\ln M+C''N}$.
+Los términos positivos con $q\ge2$ suman a lo sumo
+$\eps^2 e^{C'''N}$, usando $|\alpha_i|^2\le CM$ en las dos series.
+El término $(p,q)=(0,1)$ es a lo sumo $-\eps e^{-C N}$.
+Escoger $\delta=\exp[-N\ln M+B N]$ con $B$ fijo suficientemente
+grande hace dominar ese término negativo. Con ello queda probada
+\eqref{ptscale}. \fn
+
+\tit{Varios usos y rango de Schmidt dos}
+
+La siguiente cota usa un producto de $n$ cuadrículas y vale para
+operaciones locales colectivas. Para alguna constante $C>0$ y
+$1\le n\le\ln M$,
+\begin{equation}\label{ranklower}
+ \langle v,G_1^{\otimes n}v\rangle
+ \ \ge\ e^{-C n M^2}\|v\|^2
+ \qquad\text{si el rango de Schmidt de $v$ es a lo sumo dos.}
+\end{equation}
+El rango se toma entre todo el registro de Alicia y todo el de Bob.
+
+\subsection*{Una cota para valores de polinomios}
+Para un polinomio $P$ en $n$ variables de grado por variable a lo
+sumo $d\ge1$ escribamos $\|P\|_{\mathrm c}$ para la norma $\ell^2$
+de sus coeficientes. Cada variable recorre $e^{i\theta}$ o
+$e^\theta$, con los $\theta$ independientes y uniformes en
+$[0,2\pi]$. Para $0<r\le1$,
+\begin{equation}\label{small}
+ \Pr\{|P|<(c_0 r)^{nd}(d+1)^{-n/2}\|P\|_{\mathrm c}\}
+ \le C_0 nd r .
+\end{equation}
+En una variable, con raíces $\xi_j$ y coeficiente líder $b$,
+$\|P\|_{\mathrm c}\le |b|\prod_j(1+|\xi_j|)$.
+Para cada raíz el conjunto de parámetros en que
+$|u-\xi_j|<c_0 r(1+|\xi_j|)$ tiene longitud $O(r)$.
+En el círculo se acota por un arco, y en el intervalo exponencial
+se usa $d e^\theta/d\theta\ge1$ junto con $e^\theta\le e^{2\pi}$.
+Fuera de la unión de esos conjuntos se multiplica la cota de
+cada factor. En varias variables se elige un coeficiente polinómico
+respecto de la última variable con norma al menos
+$\|P\|_{\mathrm c}/\sqrt{d+1}$, y se aplica la inducción a ese
+coeficiente y el caso univariante a la última variable. Esto da
+\eqref{small} por unión de los dos sucesos.
+
+\subsection*{Cuantificar la separación de dos polinomios}
+Sea $q_0=e^{2\pi}$ y sea $T_j$ la transformación que multiplica por
+$q_0$ la coordenada $y_j$. Para dos polinomios $B,D$ ortonormales en
+la norma de coeficientes, de grados por variable menores que $M$,
+pongamos $H_j(\boldsymbol y)=B(\boldsymbol y)D(T_j\boldsymbol y)
+-D(\boldsymbol y)B(T_j\boldsymbol y)$. Entonces
+\begin{equation}\label{wedge}
+ \max_j\|H_j\|_{\mathrm c}\ge e^{-C n M^2},\qquad 1\le n\le\ln M .
+\end{equation}
+Por \eqref{small}, existe un $\boldsymbol y^0$ en el toro unitario
+tal que $|B(\boldsymbol q_0^{\boldsymbol j}\boldsymbol y^0)|
+\ge e^{-C n M^2}$ para cada $\boldsymbol j\in\{0,\ldots,M-1\}^n$,
+donde la multiplicación se toma coordenada a coordenada.
+Para verlo, se aplica \eqref{small} a cada polinomio escalado,
+cuya norma de coeficientes es al menos uno, con
+$r=[4(1+C_0)nM^{n+1}]^{-1}$. La unión de los $M^n$ sucesos malos
+tiene probabilidad menor que uno. El logaritmo recíproco del
+umbral de \eqref{small} está acotado por
+$C n M[(n+1)\ln(M+1)+\ln(n+1)]$, que es $O(nM^2)$ en el rango dado.
+
+Sea $\eta=\max_j\|H_j\|_{\mathrm c}$. Los valores de cada $H_j$ en
+la cuadrícula geométrica son de módulo a lo sumo $\eta e^{C n M^2}$,
+por la cota sobre su grado. Tenemos
+\[
+ (D/B)(T_j\boldsymbol y)-(D/B)(\boldsymbol y)
+ = H_j(\boldsymbol y)/(B(\boldsymbol y)B(T_j\boldsymbol y)).
+\]
+Sumar por un camino de a lo sumo $n(M-1)$ aristas muestra que
+$D-\lambda B$, con $\lambda=D(\boldsymbol y^0)/B(\boldsymbol y^0)$,
+vale a lo sumo $\eta e^{C'nM^2}$ en cada nodo. Aquí también se usó
+$|B|\le e^{C nM^2}$ en esa cuadrícula. La interpolación en cada
+variable tiene norma de coeficientes a lo sumo $e^{CM^2}$ por
+polinomio cardinal. En su denominador todas las diferencias tienen
+módulo mayor que uno y la norma $\ell^1$ del numerador se acota por
+$\prod_{l=0}^{M-1}(1+q_0^l)$. En el producto de las $n$ cuadrículas
+se obtiene $\|D-\lambda B\|_{\mathrm c}\le\eta e^{C'' nM^2}$.
+Por ortogonalidad esta norma es al menos uno, lo que prueba
+\eqref{wedge}. \fn
+
+\subsection*{Aplicar la estimación al espacio de Fock}
+Supongamos $\|v\|=1$. El vector de Fock de $G_1^{\otimes n}$ asociado a
+$v$ tiene función generadora
+\[
+ f(\boldsymbol z)=\sum_{\boldsymbol a,\boldsymbol k}
+ d_{\boldsymbol a,\boldsymbol k}
+ e^{h(\boldsymbol a-i\boldsymbol k)\cdot\boldsymbol z},
+ \qquad
+ d_{\boldsymbol a,\boldsymbol k}
+   =v_{\boldsymbol a,\boldsymbol k}
+          e^{-h^2(\|\boldsymbol a\|^2+\|\boldsymbol k\|^2)/2}.
+\]
+Su norma de Fock satisface
+$\|f\|^2=\langle v,G_1^{\otimes n}v\rangle$ y
+$|f(\boldsymbol z)|\le\|f\|e^{\|\boldsymbol z\|^2/2}$.
+La matriz de coeficientes $d$ tiene rango a lo sumo dos y norma
+de Frobenius al menos $e^{-C nM}$. Al trasladar los índices a
+$\{0,\ldots,M-1\}$ y escribir $x_j=e^{hz_j}$, $y_j=e^{-ihz_j}$,
+se obtiene $f(\boldsymbol z)=e^{-hm(1-i)\sum_j z_j}
+ P(\boldsymbol x,\boldsymbol y)$. Descompongamos
+$P=A(\boldsymbol x)B(\boldsymbol y)+C_1(\boldsymbol x)D(\boldsymbol y)$
+por valores singulares, con $B,D$ ortonormales y
+$\|A\|_{\mathrm c}\ge e^{-C nM}/\sqrt2$. Si el rango es uno, se
+toma $C_1=0$ y se completa $B$ a un par ortonormal.
+
+Escogemos $j$ mediante \eqref{wedge}. Por \eqref{small} se pueden
+elegir $\theta_i\in[0,2\pi]$ con
+$|A(e^{i\boldsymbol\theta})H_j(e^{\boldsymbol\theta})|
+\ge e^{-C nM^2}$. Se aplica la cota a ambos polinomios con
+$r=1/[8(1+C_0)nM]$. Con $\boldsymbol z=i\boldsymbol\theta/h$,
+el desplazamiento $z_j\mapsto z_j+2\pi i/h$ deja fija
+$\boldsymbol x$ y reemplaza $\boldsymbol y$ por $T_j\boldsymbol y$.
+Tenemos la identidad
+\[
+ P(\boldsymbol x,\boldsymbol y)\,D(T_j\boldsymbol y)
+ -P(\boldsymbol x,T_j\boldsymbol y)\,D(\boldsymbol y)
+ = A(\boldsymbol x)\,H_j(\boldsymbol y).
+\]
+En las dos evaluaciones $\|\boldsymbol z\|^2=O(nM)$ y
+$|D|\le e^{C nM}$. La cota de evaluación de Fock y el prefactor
+explícito de $f$ dan $\|f\|\ge e^{-C nM^2}$. Ajustando la
+constante se obtiene \eqref{ranklower}. \fn
+
+Como $\|G_t\|\le M^2$ para $t\ge1/2$, la perturbación en $n$ copias
+es a lo sumo $(2/e)n M^{2n}\delta$. Por \eqref{ranklower} y el criterio
+de rango dos, si $\delta\le e^{-C' n M^2}$ con una constante
+suficientemente grande, ningún filtro LOCC de $n$ copias produce
+dos qubits entrelazados. En cada rama refinada los operadores son
+producto. Los testigos de la salida tienen rango de Schmidt a lo
+sumo dos al trasladarlos a la entrada. Agrupar las ramas mantiene
+la positividad parcial. Para $\delta_M$ del teorema 1 y
+$n\le c\ln M$ se cumple esta desigualdad con holgura para $c$
+pequeño y $M$ grande. Por \eqref{ptscale}, la matriz de una copia
+ya tiene una transpuesta parcial indefinida. Ambas propiedades son
+estrictas y persisten bajo pequeñas perturbaciones en norma de
+traza a $M,n$ fijos. Por lo tanto también se pueden obtener en la
+preparación óptica de la matriz con paquetes de energía finita
+suficientemente estrechos \cite{dos}. El enunciado deja disponible
+la destilación con más copias.
+
+\tit{Dos filas construidas por sumación de Poisson}
+
+Para $j=0,1$ definamos, primero en todos los enteros,
+\begin{align*}
+ a_j(a)&=e^{-\pi a^2/3}e^{2\pi i j a/3},&
+ b_j(k)&=e^{-\pi k^2/3}\mathbf 1_{k\equiv -j\ {\rm mod}\ 3},\\
+ A_j(w)&=\sum_a a_j(a)e^{aw},&
+ B_j(w)&=\sum_k b_j(k)e^{kw}.
+\end{align*}
+La fórmula de sumación de Poisson para $e^{-\pi x^2/3+(w+2\pi i j/3)x}$
+da
+\[
+ A_j(w)=\sqrt3\, e^{3w^2/(4\pi)}B_j(-iw).
+\]
+En efecto, la transformada en el entero $r$ es
+$\sqrt3 e^{3w^2/(4\pi)}e^{-\pi(3r-j)^2/3}e^{-i(3r-j)w}$, y
+sumar sobre $r$ da el resultado. La identidad se extiende a $w$
+complejo por convergencia local uniforme.
+
+Para $u_{ak}=a_0(a)b_1(k)-a_1(a)b_0(k)$, esto hace cero
+$\sum_{a,k}u_{ak}e^{(a-ik)w}$ como función entera. Por otro lado,
+\begin{equation}\label{moment}
+ \sum_{a,k}u_{ak}(a+ik)=2i\sqrt3 B_0(0)B_1'(0)\ne0.
+\end{equation}
+Se usaron $B_0'(0)=0$ y $A_1'(0)=-i\sqrt3 B_1'(0)$.
+En la clase $k\equiv-1$, se emparejan cada $-(3r+1)$ con $3r+2$,
+para $r\ge0$. La función $x e^{-\pi x^2/3}$ decrece estrictamente
+en $x\ge1$, de modo que $B_1'(0)<0$.
+
+Trunquemos a $|a|,|k|\le L$ y usemos en \eqref{kernel}
+$\alpha_{ak}=H(a-ik)$, donde $0<H\le H_0$ con $H_0$ pequeño fijo.
+Denotemos por $\mathcal H$ esa matriz sobre la ventana. El término
+$q=0$ es el cuadrado de la norma de un vector de coherentes
+no normalizados con amplitudes $\sqrt s\,\alpha_{ak}$.
+La serie en todo el plano se anula por la identidad de Poisson.
+Al quitar colas, su norma es a lo sumo
+$C\exp[-(\pi/3-sH^2/2)(L+1)^2]$.
+Esto se obtiene sumando las normas de los coherentes, que valen
+$e^{s|\alpha|^2/2}$, por los pesos gaussianos. La suma de la cola
+unidimensional se acota por un múltiplo fijo de su primer término.
+
+El término $(p,q)=(0,1)$ es a lo sumo $-c\eps H^2$ para $L$
+suficientemente grande, por \eqref{moment}. Todos los términos
+positivos con $q\ge2$ suman a lo sumo $C\eps^2 H^4$. Para verlo,
+se acota el cuadrado de un momento por
+$(\sum |u_i|)\sum |u_i|\,|\alpha_i|^{2(p+q)}$. La suma de series
+con $q\ge2$ queda a lo sumo $(\eps|\alpha_i|^2)^2 e^{|\alpha_i|^2}$.
+Los momentos se suman uniformemente si $H_0^2\le\pi/6$.
+Con $q\ge1$ la misma prueba da $C\eps H^2$ para el módulo de toda
+la contribución. De aquí resultan constantes uniformes tales que
+\begin{equation}\label{theta-neg}
+  c_2\delta H^2\le -u^\dagger\mathcal H u\le C_2\delta H^2
+ \quad\text{si}\quad e^{-c_3 L^2}\le c_4\delta H^2,\quad
+ 0<\delta\le\delta_0 .
+\end{equation}
+
+Para la última cota de \eqref{rankscale}, se usa módulo dos en lugar
+de tres, con peso $e^{-\pi a^2/2}$ y fases $1,(-1)^a$.
+Ahora $B_0,B_1$ son las series de los enteros pares e impares y
+$A_j(w)=\sqrt2 e^{w^2/(2\pi)}B_j(-iw)$.
+El primer momento antiholomorfo se anula por paridad. El momento
+$(1,1)$, dividido por $H^2$, es
+$2\sqrt2\,[B_0(0)B_1''(0)-B_1(0)B_0''(0)]>0$.
+En efecto $B_1''(0)/B_1(0)\ge1$ y
+$B_0''(0)\le 8\sum_{r\ge1} r^2 e^{-2\pi r^2}<1\le B_0(0)$.
+La desigualdad estricta sigue de
+$\sum_{r\ge1} r^2 z^r=z(1+z)/(1-z)^3$ para $z=e^{-2\pi}<1/40$.
+Ponemos $H=h$ y $L=m$. La cota de la cola elevada al cuadrado es
+$\exp[-\pi M^2/4+O(M)]$, y la contribución negativa es al menos
+$c\delta/M^2$ en módulo. Los términos positivos con $q\ge2$ son
+$O(\delta^2 H^4)$ como antes. Así el testigo es negativo para un
+margen $\exp[-\pi M^2/4+C M]$ y tiene rango de Schmidt dos.
+La cota opuesta procede de \eqref{ranklower} con $n=1$. \fn
+
+\tit{Un instrumento con probabilidad total uniforme}\label{rate}
+
+Escojamos un paso entero $\ell\ge1$, $H=h\ell\le H_0$ y
+$L=\lfloor M/(4\ell)\rfloor$. Una primera medición en cada espacio
+de posiciones tiene etiquetas de centro $c\in\Z$. Su Kraus diagonal
+es cero fuera de $c+\ell\Z$ y multiplica la posición $c+\ell a$
+por $g_a=Z^{-1/2}e^{-\pi a^2/12}$, con
+$Z=\sum_{a\in\Z}e^{-\pi a^2/6}$. La suma de sus efectos vale
+$\I$, ya que para cualquier posición cada entero $a$ determina
+exactamente un centro. Basta implementar los centros tales que
+$[c-\ell L,c+\ell L]\subset I_M$, con un solo resultado de fracaso
+para el resto. Hay al menos $M/2$ centros admisibles.
+
+Se intercambian los centros $c,d$ de los dos laboratorios y se
+corrigen las fases locales de la traslación en \eqref{state}.
+En la ventana, $(c+\ell a)(d+\ell k)$ se expande como
+$cd+\ell da+\ell ck+\ell^2 ak$. Los dos términos lineales
+se eliminan mediante fases en los registros correspondientes.
+Cada segundo filtro se anula fuera de $[-L,L]$ en sus índices
+relativos, y sus dos filas son
+\[
+ K_{A,j}(a)=\frac{\overline{a_j(a)}\,e^{tH^2 a^2/2}}{8g_a},
+ \qquad
+ K_{B,j}(k)=\frac{b_j(k)\,e^{tH^2 k^2/2}}{8g_k},
+ \qquad j=0,1 .
+\]
+Son contracciones. Si $H^2\le\pi/6$, sus normas de Frobenius al
+cuadrado están acotadas por
+\[
+ \frac{2Z}{8^2}\sum_{a\in\Z}e^{-\pi a^2/3}<1.
+\]
+Usamos $\sum_{a\in\Z}e^{-\beta a^2}\le1+\sqrt{\pi/\beta}$.
+Los factores $g$ se cancelan en el mapa compuesto. Todos los centros
+admitidos dan la misma salida sin normalizar después de la corrección.
+
+Para cada pareja de centros, denote $p_{cd}$ su probabilidad completa
+y $w_{cd}=p_{cd}(2F_{cd}-1)$ su exceso ponderado.
+La transpuesta parcial del test $2\Phi_2-\I$ es $-2$ por el proyector
+sobre el singlete. Llevar ese vector al espacio de entrada por los
+filtros transpuestos lleva a $D_t^{-1}u/(\sqrt2\,8^2)$ en los índices
+relativos de la ventana. Por eso
+\[
+ w_{cd}=-\frac{u^\dagger\mathcal H u}{M^2\,8^4}.
+\]
+Además $c'/M^2\le p_{cd}\le C'/M^2$ uniformemente para $H_0$ pequeño
+y $L$ grande. Para la cota superior se usan las normas $\ell^1$ de
+las filas y $|J_{ij}|\le1/M^2$. Para la inferior, al multiplicar por
+$M^2$ y tomar $H\to0$ y $L\to\infty$, se obtiene el límite positivo
+\[
+ \frac{(|A_0(0)|^2+|A_1(0)|^2)(|B_0(0)|^2+|B_1(0)|^2)}{8^4}.
+\]
+Las series están dominadas por gaussianas fijas y las entradas de
+la ventana, multiplicadas por $M^2$, convergen a uno uniformemente
+en $t\in[1/2,1]$ en cualquier subconjunto finito de índices.
+Esto da cotas uniformes para $H_0$ pequeño y $L$ grande.
+
+Al sumar al menos $M^2/4$ parejas de centros, se obtiene éxito
+total separado de cero. Para $\mathfrak l=\ln(1/\delta)$ y $K$ fijo
+suficientemente grande, tomamos
+\[
+ \ell=\left\lfloor\min\left\{\frac{M}{K\sqrt{\mathfrak l}},\frac{H_0}{h}\right\}\right\rfloor .
+\]
+Si $M\ge K\sqrt{\mathfrak l}$ y $\delta$ es pequeño, entonces
+$\ell\ge1$ y $L\ge K\sqrt{\mathfrak l}/4-1$.
+Se tiene $H^2\asymp\min(1,M/\mathfrak l)$, porque el entero inferior
+de un número real al menos uno es por lo menos su mitad.
+En particular $H^2\gtrsim\mathfrak l^{-1/2}$, de modo que se cumple
+\eqref{theta-neg} tomando $K$ grande. Así se obtiene \eqref{robust}.
+\fn
+
+\textbf{Tasa que se puede garantizar.} La isotropización bilateral
+conserva $F$. Repitiendo el instrumento a $\delta,M$ fijos se obtienen
+lotes independientes con fracción de éxito separada de cero. La
+cota del protocolo de flujos \cite{flujos}, con
+$s_{\mathrm f}=15300551/4194304$, da
+\[
+ \D(J_{M,1-\delta})\ \ge\
+ c\,\delta^{s_{\mathrm f}}
+       \min\{1,M/\ln(1/\delta)\}^{s_{\mathrm f}}.
+\]
+Cada copia se puede aproximar con un uso del canal gaussiano
+\cite{dos}. La cota superior publicada para el canal es de
+orden $\delta^2$ y la positividad puntual está establecida
+\cite{plob,mele}. La construcción entrega un exceso que tiende a
+cero, y sigue pendiente concentrarlo mediante LOCC a coste
+$O(\delta^{-2})$ por par de fidelidad fija, o probar una tasa
+cuadrática por algún otro régimen de bloques.
+
+\tit{Tasa máxima después de este filtro}
+
+\textbf{Teorema 3.} Para el instrumento de la sección \ref{rate},
+conservando íntegro el par de salida y la bandera, el
+entrelazamiento relativo de una copia de la salida es a lo sumo
+$C\delta^2 H^2$. Esto acota la tasa por copia de entrada incluso
+si se permite destilación colectiva de todos los éxitos. Para
+$M=o(\ln(1/\delta))$ y $M\ge K\sqrt{\ln(1/\delta)}$, la tasa
+de esta preparación es $o(\delta^2)$.
+
+\textit{Demostración.} Compare la entrada $J_{M,t}$ con
+$J_{M,1}$ y mantenga el filtro ajustado a $t=1-\delta$ en ambas
+evaluaciones. El segundo estado es separable, ya que se prepara
+por el canal óptico que mide y prepara en el umbral \cite{dos}.
+Para la entrada $J_{M,v}$, $v\in[t,1]$, el estado de éxito por
+una pareja de centros corregidos es $M^{-2}$ por el promedio de
+un vector de dos qubits por su adjunto. Dicho vector es
+\[
+ S_H(\xi,\eta)=
+ \sum_{a,k=-L}^L U_a\otimes V_k
+ \exp\!\left\{\frac{tH^2(a^2+k^2)}{2}-i H^2 ak
+                         +iH(a\xi+k\eta)\right\},
+\]
+donde $U_a=(\overline{a_0(a)},\overline{a_1(a)})^{\mathsf T}/8$,
+$V_k=(b_0(k),b_1(k))^{\mathsf T}/8$, y $\xi,\eta$ son gaussianas
+independientes de varianza $v$. Promediar las fases da
+\eqref{state} en la ventana.
+
+Dos unitarias locales llevan $\sum_a U_a$ y $\sum_k V_k$ a
+$(u,0)^{\mathsf T}$ y $(b,0)^{\mathsf T}$. En estas bases sean
+$u_1,b_1'$ las segundas coordenadas de $\sum_a aU_a$ y
+$\sum_k kV_k$, respectivamente. Los cuatro módulos $|u|,|b|,
+|u_1|,|b_1'|$ están separados de cero uniformemente para $L$
+grande. En el límite de las sumas, las componentes de orden uno
+en los índices son cero en sus primeras filas originales y
+proporcionales a $B_1'(0)\ne0$ en las segundas. Las componentes de
+orden cero en las primeras filas son no nulas. Así los vectores
+de orden cero y uno de cada parte son linealmente independientes.
+
+En el orden $00,01,10,11$, sea $D_H=\operatorname{diag}(1,H,H,H^2)$.
+En las bases rotadas, $D_H^{-1}S_H(\xi,\eta)$ difiere de
+\begin{equation}\label{poly}
+ S_0^*(\xi,\eta)=
+ \big(ub,\ i u b_1'\eta,\ i u_1 b\,\xi,\
+              -u_1 b_1'(\xi\eta+i)\big)^{\mathsf T}
+\end{equation}
+en norma a lo sumo $C H(1+|\xi|+|\eta|)^3$.
+Para verlo, expanda hasta primer orden en las dos componentes
+intermedias y hasta segundo en $11$. Los términos que sólo
+dependen de uno de los índices se anulan en $11$ porque el otro
+vector tiene suma cero en esa componente. Quedan los términos
+cruzados $-H^2ak\xi\eta$ y $-iH^2ak$. El error uniforme se
+obtiene acotando las tres derivadas de la exponencial respecto
+de $H$ bajo la suma, con mayorantes de la forma de un polinomio
+en $a,k,\xi,\eta$ multiplicado por una gaussiana fija en $a,k$.
+
+Sea $\tau_v$ el promedio de $D_H^{-1}S_H$ por su adjunto en
+esas bases y $\tau_v^*$ el promedio análogo de \eqref{poly}.
+Uniformemente en $v\in[1/2,1]$ se tiene
+$\|\tau_v-\tau_v^*\|+\|\partial_v(\tau_v-\tau_v^*)\|\le CH$.
+Para la derivada se multiplica el integrando por
+$-1/v+(\xi^2+\eta^2)/(2v^2)$, que tiene momentos uniformemente
+acotados. Los cuatro polinomios de \eqref{poly} son independientes
+y la matriz $\tau_v^*$ tiene autovalor mínimo separado de cero.
+Esto se ve en la base ortogonal $1,\xi,\eta,\xi\eta$ con
+normas al cuadrado $1,v,v,v^2$. La primera fila de $\tau_v^*$
+es independiente de $v$, porque sólo los términos constantes
+del otro factor tienen media no nula. En consecuencia,
+para $H_0$ suficientemente pequeño se cumple
+\[
+ \tau_1\succeq c\I,\qquad
+ \|\tau_t-\tau_1\|\le C\delta,\qquad
+ \|(\tau_t-\tau_1)|00\rangle\|\le C\delta H .
+\]
+
+Escribamos $T_v=D_H\tau_vD_H$ y $\Delta\tau=\tau_t-\tau_1$.
+Como $T_1^{-1}\preceq c^{-1}D_H^{-2}$,
+\[
+ \Tr[(T_t-T_1)T_1^{-1}(T_t-T_1)]
+ \ \le\ c^{-1}\Tr[D_H(\Delta\tau)^2 D_H]
+ \ \le\ C\delta^2 H^2 .
+\]
+El último paso usa la cota mejorada en la columna $00$ y los
+tres factores diagonales de $D_H$ a lo sumo $H$.
+Si se reúnen todos los centros exitosos, su bloque es
+$q_M T_v$, con $q_M$ el número de parejas admitidas dividido
+por $M^2$. Retener las etiquetas también da el mismo cálculo,
+ya que los bloques son idénticos. Cada componente de $S_H$
+antes de las unitarias tiene módulo a lo sumo $9/64$, usando
+las dos sumas $\ell^1$ de pesos. Por tanto la probabilidad
+de fracaso está separada de cero. La variación de su masa
+es $O(\delta H)$ por las mismas cotas en $\Delta\tau$.
+
+Para dos estados $R,S$ con el mismo soporte, la entropía relativa
+natural satisface
+$D(R\|S)\le\ln\Tr(R^2S^{-1})\le\Tr[(R-S)S^{-1}(R-S)]$.
+La primera desigualdad se obtiene por Jensen usando ambas
+descomposiciones espectrales, y la segunda con $\ln(1+x)\le x$.
+Apliquemos esto al bloque de éxito junto a un bloque de fracaso
+que prepara un estado producto fijo. El comparador es separable
+e incluye su propia probabilidad de éxito. El bloque de fallo
+añade a lo sumo $C\delta^2 H^2$ al cuadrado relativo y el bloque
+de éxito cumple la misma cota. Para medir en bits se divide
+por $\ln2$. Por subaditividad y monotonía del entrelazamiento
+relativo, ésta es una cota de tasa para las copias independientes
+de la salida con bandera. \fn
+
+\clearpage
+\tit{Certificado y punto de continuación}
+
+El programa \texttt{certificar-filtro-theta.py} verifica el filtro
+de módulo tres en una ventana de toda la cuadrícula, con un solo
+centro por lado. Usa aritmética de intervalos, acota $\pi$ por la
+fórmula de Machin y el coseno por Taylor, y encierra los valores de la
+exponencial decimal. Aquí las filas son las del instrumento después
+de cancelar $g$, incluyendo el factor $1/8$ en cada lado. Los valores
+se muestran redondeados. La verificación usa los intervalos completos.
+\begin{center}\small
+\begin{tabular}{rrcc}
+\toprule
+$M$ & $\delta$ & $P$ & $P(2F-1)$\\
+\midrule
+7  & $2^{-20}$  & $2.74138\cdot10^{-5}$ & $6.76697\cdot10^{-12}$\\
+9  & $2^{-40}$  & $1.48272\cdot10^{-5}$ & $2.58959\cdot10^{-18}$\\
+13 & $2^{-100}$ & $6.44529\cdot10^{-6}$ & $6.14443\cdot10^{-37}$\\
+17 & $2^{-160}$ & $3.61056\cdot10^{-6}$ & $2.12710\cdot10^{-55}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Las garantías uniformes y el intervalo donde pocas copias son
+insuficientes proceden de las demostraciones. El archivo Lean
+\texttt{UmbralesCuadricula.lean} comprueba que interpolar la conjugación
+en la cuadrícula exige grado al menos $M(M-1)+1$, incluso con
+un origen trasladado. Watrous estableció la
+existencia general de estados destilables que requieren un número
+arbitrariamente grande de copias \cite{watrous}. La comparación de
+prioridad para estas escalas y estos filtros en la cuadrícula
+gaussiana queda por revisar.
+
+La misma identidad de Poisson vale para clases de
+$\Z^n/3\Z^n$, combinadas linealmente. El siguiente cálculo es
+determinar si se pueden seleccionar dos clases de un código tras un
+síndrome común, preservando las dos filas, y sumar los éxitos sin
+perder la pendiente ganada al usar muchas coordenadas. El criterio
+es un exceso ponderado separado de cero con
+$n=O(\delta^{-2})$. La prueba de rango dos cuantifica el régimen de
+márgenes mucho menores en el que esa estrategia debe fallar.
+
+\begingroup\small
+\renewcommand{\refname}{Fuentes}
+\begin{thebibliography}{8}\setlength{\itemsep}{1pt}
+\bibitem{dos} M. A. Ponce Martínez. \emph{Dos bases de Fourier para la conjetura de capacidad óptica}. Cuaderno, 30 de noviembre de 2026, \texttt{dos-bases-gaussianas.pdf}.
+\bibitem{flujos} M. A. Ponce Martínez. \emph{Flujos de pares de Bell y señal óptica en el umbral}. Cuaderno, 29 de noviembre de 2026, secciones 2 a 4.
+\bibitem{hhh} M. Horodecki, P. Horodecki y R. Horodecki. \emph{Separability of mixed states: necessary and sufficient conditions}. Phys. Lett. A (1996). \href{https://arxiv.org/abs/quant-ph/9605038}{arXiv:quant-ph/9605038}.
+\bibitem{dist} M. Horodecki, P. Horodecki y R. Horodecki. \emph{Mixed-state entanglement and distillation: is there a bound entanglement in nature?} Phys. Rev. Lett. (1998). \href{https://arxiv.org/abs/quant-ph/9801069}{arXiv:quant-ph/9801069}.
+\bibitem{watrous} J. Watrous. \emph{Many copies may be required for entanglement distillation}. Phys. Rev. Lett. (2004). \href{https://arxiv.org/abs/quant-ph/0312123}{arXiv:quant-ph/0312123}.
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi. \emph{Fundamental limits of repeaterless quantum communications}. Nat. Commun. (2017). \href{https://arxiv.org/abs/1510.08863}{arXiv:1510.08863}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti. \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. Nat. Photon. (2025). \href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\end{thebibliography}
+\endgroup
+\end{document}

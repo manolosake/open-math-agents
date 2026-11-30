@@ -1,0 +1,21 @@
+Ramas de éxito en filtros gaussianos colectivos
+Cuaderno de Manuel Alejandro Ponce Martínez, 30 de noviembre de 2026
+
+Tras extraer el archivo, verifique que las fuentes coinciden:
+    shasum -a 256 -c SHA256SUMS
+
+Para compilar con Tectonic:
+    tectonic ramas-y-filtros-colectivos.tex
+
+Para contrastar el rango numérico, los rayos de contracción y el ejemplo
+binomial, use Python 3 y NumPy:
+    python3 verificar-ramas-colectivas.py
+
+Para comprobar la identidad angular y la desigualdad escalar a p=3/2,
+ejecute desde el proyecto umbral-fotonico-lean con el Mathlib fijado:
+    lake env lean -DwarningAsError=true /ruta/a/RamasColectivas.lean
+
+La prueba del sector para todo 1<p<=2 y sus consecuencias para el
+instrumento están en la nota. Las comprobaciones con NumPy usan
+punto flotante. El resultado se refiere a extraer un solo par después
+de la localización diagonal. La conjetura general sigue abierta.

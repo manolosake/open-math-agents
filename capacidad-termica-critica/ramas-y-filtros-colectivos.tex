@@ -1,0 +1,384 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.77in,bottom=.76in,left=.88in,right=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Ramas de éxito en filtros gaussianos colectivos},
+ pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar}Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\I}{\mathbb I}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\fn}{\hfill$\square$}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+
+\renewcommand{\refname}{Referencias}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Ramas de éxito en filtros\\[2pt] gaussianos colectivos}\\[8pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[3pt]
+30 de noviembre de 2026
+\end{center}
+
+Cuando el ruido por cuadratura del canal gaussiano aditivo es
+$t=1-\delta$, la pregunta es si su capacidad bidireccional bajo
+operaciones locales y comunicación clásica (LOCC) tiene orden
+$\delta^2$. La cota superior tiene ese orden \cite{plob}.
+Una reducción usa matrices finitas con dos bases de posición
+\cite{dos}. En dos copias, acoplar dos ejes antes de elegir las
+filas del filtro aumentó la pendiente numérica de la ventaja
+de Bell \cite{tern}. Demostramos aquí una cota uniforme al acoplar
+cualquier número de copias y contar todos los centros y fracasos.
+
+\tit{La cuenta que incluye todos los centros}
+
+Para un entero $M\ge2$, tome $h=\sqrt{2\pi/M}$ y posiciones
+$a,k\in\{0,\ldots,M-1\}^n$. Puede usarse cualquier traslación
+de cada intervalo. Escribimos $A=ha$ y $K=hk$, y análogamente
+$B=hb$, $L=h\ell$. Las $n$ copias de la matriz de dos bases tienen
+entradas
+\begin{equation}\label{eq:model}
+ J_t[(a,k),(b,\ell)]=M^{-2n}
+ e^{-t(\|A-B\|^2+\|K-L\|^2)/2-i(A\cdot K-B\cdot L)}.
+\end{equation}
+Alicia tiene el registro $a$ y Bob tiene $k$.
+La primera etapa puede adaptar las máscaras diagonales locales
+a los mensajes anteriores y tener muchas rondas. En un historial
+refinado \(b\) sólo se ha aplicado una máscara producto diagonal.
+Por ejemplo, \(b\) puede listar los centros por los que se trasladan
+dos ventanas locales, aunque cada ventana mezcle los ejes de las
+$n$ copias. En lo que sigue \(p_b\) es la probabilidad de ese
+historial, y cada laboratorio conserva su registro de posiciones
+hasta el final de esta primera etapa.
+
+En la segunda etapa se permite un instrumento LOCC que, al
+anunciar éxito, produce dos qubits. Cada salida de éxito se puede
+corregir con su marco local antes de tomar el solapamiento \(F_s\)
+con el proyector de Bell \(\Phi_2\). Definimos
+\[
+ \mathcal A(t)=\sum_s p_s(t)[2F_s(t)-1]_+,\qquad
+ \mathcal J(t)=\sum_s p_s(t)[2F_s(t)-1]_+^2 .
+\]
+Las probabilidades son incondicionales. Los fracasos contribuyen
+cero. Sea \(E_b\) el efecto total de los resultados de éxito
+después de \(b\), con \(0\le E_b\le\I\), y \(D_b=\Tr E_b\).
+El efecto actúa sobre los registros disponibles en \(b\), antes
+de los filtros terminales.
+
+\textbf{Teorema 1.} Para \(0<\delta\le1/2\) se cumple
+\begin{equation}\label{eq:main}
+ \mathcal J(1-\delta)\le\mathcal A(1-\delta)\le
+ \sum_b p_b\min\{1,\,4e\delta\sqrt{\ln(e+D_b)}\}.
+\end{equation}
+Si tras \(b\) hay \(L_b\) ramas de éxito refinadas, cada una
+con un solo operador de Kraus de salida \(2\times2\), se puede
+usar \(D_b\le4L_b\). También se puede usar
+\(D_b\le r_A r_B\) si todos los éxitos posteriores a \(b\)
+están soportados en un mismo subespacio local de rango \(r_A\)
+para Alicia y otro de rango \(r_B\) para Bob.
+
+En particular, un solo filtro a dos qubits por centro produce
+\(\mathcal A=O(\delta)\) uniformemente en \(M,n\) y en
+las máscaras. Si \(\mathcal A\ge a>0\), entonces
+\begin{equation}\label{eq:necessity}
+ \mathbb P_b\left\{\ln(e+D_b)>\frac{a^2}{64e^2\delta^2}\right\}
+ \ge \frac a2 .
+\end{equation}
+Bajo el presupuesto \(n\le C\delta^{-2}\), una ventaja fija exige
+que, en un conjunto de historiales de probabilidad positiva, el
+efecto de éxito tenga traza al menos \(\exp(cn)\) para algún
+\(c>0\) y \(n\) suficientemente grande. La misma necesidad
+alcanza al número de ramas refinadas. El número de centros ya
+está sumado en \eqref{eq:main}.
+
+\tit{Comparación de medidas tras la localización}
+
+Enumeramos las posiciones bipartitas por \(j\) y ponemos
+\(x_j=(A,K)\). Para una matriz \(X\) definimos
+\[
+ (P_z X)_{jk}=e^{-z\|x_j-x_k\|^2/2}X_{jk}.
+\]
+Con \(t\ge0\), \(P_t\) es una mezcla de conjugaciones por
+unitarios diagonales con fases gaussianas. La diagonal de
+\eqref{eq:model} es independiente de \(t\), y lo mismo ocurre
+con la probabilidad de toda máscara diagonal. Si \(p_b>0\),
+el estado normalizado de la rama es \(P_t X_b\), donde \(X_b\)
+es el proyector sobre el vector puro de \eqref{eq:model} a
+\(t=0\) multiplicado por la máscara y normalizado.
+
+En el umbral, \(J_1\) es separable. En efecto, sea
+\(Z\in\C^n\) una gaussiana circular estándar,
+\(\E Z_i\bar Z_j=\mathbf1_{\{i=j\}}\). El vector de entradas
+\[
+ v_{a,k}(Z)=M^{-n}\exp[-(\|A\|^2+\|K\|^2)/2+(A+iK)\cdot Z]
+\]
+es producto entre los dos registros.
+La identidad \(\E e^{u\cdot Z+\bar v\cdot\bar Z}=e^{u\cdot\bar v}\)
+da \(J_1^\Gamma=\E[v(Z)v(Z)^\dagger]\), con \(\Gamma\) la
+transposición en Bob. Al transponer otra vez se obtiene una
+mezcla de productos en \(J_1\). En particular \(P_1 X_b\)
+es separable para cada \(b\).
+
+Fijamos el protocolo diseñado para el ruido \(t=1-\delta\).
+Agrupamos en una operación \(\Lambda_b\) solamente los
+resultados finales con \(F_s(t)>1/2\), después de sus
+correcciones. Usamos esa misma operación al compararla con
+\(t=1\). Si \(W_b=\Lambda_b^\dagger(2\Phi_2-\I)\),
+\[
+ -E_b\le W_b\le E_b,\qquad
+ \mathcal A(t)=\sum_b p_b\Tr[W_b P_t X_b],\qquad
+ \Tr[W_b P_1 X_b]\le0 .
+\]
+La última desigualdad utiliza el solapamiento máximo \(1/2\)
+de un estado separable de dos qubits con \(\Phi_2\).
+Además \(\|W_b\|_\infty\le1\) y \(\|W_b\|_1\le D_b\).
+Para esta última, las proyecciones \(P_+\) y \(P_-\) sobre los
+espacios espectrales de signos opuestos de \(W_b\) dan
+\(\Tr|W_b|\le\Tr[(P_++P_-)E_b]\le D_b\).
+
+\tit{Cota para el semigrupo gaussiano en norma de Schatten}
+
+Para \(1<p\le2\) escribimos \(\|X\|_p=(\Tr|X|^p)^{1/p}\).
+El ángulo que usaremos coincide con el conocido para semigrupos
+simétricos de contracciones en \(L^p\) conmutativo \cite{angle}.
+La siguiente prueba matricial se aplica directamente a las
+distancias euclidianas que aparecen en \eqref{eq:model}.
+
+\textbf{Lema 2.} \(P_z\) es contracción en \(S_p\) para
+\(|\arg z|\le\theta_p\), donde
+\(\cos\theta_p=(2-p)/p\) y
+\(\sin\theta_p=2\sqrt{p-1}/p\). En particular, si \(0<t<1\),
+\begin{equation}\label{eq:schatten}
+ \|P_1-P_t\|_{S_p\to S_p}
+ \le \frac{p}{\sqrt{p-1}}\ln(1/t).
+\end{equation}
+
+\textit{Demostración.}
+El generador positivo \(L\), con \(P_z=e^{-zL}\), es
+\(\frac12\sum_r[D_r,[D_r,\cdot]]\) para matrices diagonales
+\(D_r=\operatorname{diag}(x_{j,r})\).
+Si \(X=U s V^\dagger\) es una descomposición en valores
+singulares, el funcional derivado de la potencia \(p\) de la
+norma está dado por \(p\operatorname{Re}\Tr(s^{p-1}U^\dagger
+\,\cdot\,V)\). Esta fórmula vale con valores singulares nulos.
+Una justificación consiste en derivar la traza de la función
+\(g(v)=|v|^p\) de la matriz hermítica de bloques con \(X,X^\dagger\)
+fuera de la diagonal y ceros en la diagonal. Su traza es \(2\Tr|X|^p\).
+Se obtiene la regla mediante polinomios y aproximación uniforme
+de \(g'\) en un intervalo que contiene los espectros, incluso en cero.
+
+Para un \(D_r=D\) ponemos \(H=U^\dagger D U\) y
+\(K'=V^\dagger D V\), ambas hermíticas. La contribución de
+\([D,[D,X]]\) a la traza compleja del funcional es
+\[
+ \sum_{i,j}
+ \big[s_i^p(|H_{ij}|^2+|K'_{ij}|^2)
+      -2s_i^{p-1}s_j H_{ij}\overline{K'_{ij}}\big].
+\]
+Los sumandos con \(i=j\) son reales no negativos.
+Para \(i<j\) se agrupan los dos órdenes. Si los valores
+singulares son \(\alpha,\beta\), sean
+\[
+ T=\alpha^p+\beta^p,\qquad
+ U_0=\alpha^{p-1}\beta+\beta^{p-1}\alpha,\qquad
+ V_0=\alpha^{p-1}\beta-\beta^{p-1}\alpha .
+\]
+Escribimos \(u=H_{ij}\), \(v=K'_{ij}\).
+La parte real es \(T(|u|^2+|v|^2)-2U_0\operatorname{Re}(u\bar v)\)
+y la imaginaria es \(-2V_0\operatorname{Im}(u\bar v)\).
+Si \(\alpha=\beta\) o \(\alpha\beta=0\), el sumando es real
+no negativo. En los otros casos \(T>U_0\). Al usar
+\(|u|^2+|v|^2\ge2|uv|\) y maximizar sobre el ángulo de \(u\bar v\),
+la razón entre el valor absoluto de la parte imaginaria y la
+parte real es a lo sumo \(|V_0|/\sqrt{T^2-U_0^2}\).
+En efecto, para \(c=\cos\varphi\) se tiene
+\((T-U_0 c)^2-(T^2-U_0^2)(1-c^2)=(Tc-U_0)^2\).
+
+Tomamos \(q_0=p-1\) y \(\ell=|\ln(\alpha/\beta)|\).
+Al expandir \(T^2-U_0^2\) y agrupar factores,
+\begin{align*}
+ T^2-U_0^2
+   &=(\alpha^2-\beta^2)(\alpha^{2p-2}-\beta^{2p-2}),\\
+ \frac{|V_0|}{\sqrt{T^2-U_0^2}}
+   &=\frac{\sinh((1-q_0)\ell/2)}{\sqrt{\sinh(\ell)\sinh(q_0\ell)}}
+     \le \frac{1-q_0}{2\sqrt{q_0}} .
+\end{align*}
+Para la última cota usamos que
+\(\ln(\sinh v/v)\) es convexa y creciente para \(v\ge0\).
+Su segunda derivada es \(v^{-2}-(\sinh v)^{-2}\ge0\) y
+su primera derivada se anula en el origen.
+Se aplica convexidad entre \(\ell\) y \(q_0\ell\), y
+monotonía entre \((1-q_0)\ell/2\) y \((1+q_0)\ell/2\).
+Para \(p=2\) la parte imaginaria es cero directamente.
+
+Al sumar sobre \(r,i,j\), obtenemos para \(Y=LX\) que el
+funcional \(z_X=\Tr(s^{p-1}U^\dagger YV)\) satisface
+\(|\operatorname{Im} z_X|\le (2-p)\operatorname{Re} z_X/
+(2\sqrt{p-1})\) y \(\operatorname{Re}z_X\ge0\).
+Por tanto \(\operatorname{Re}(e^{i\theta} z_X)\ge0\)
+si \(|\theta|\le\theta_p\). A lo largo de
+\(X_u=P_{u e^{i\theta}}X\), la derivada de \(\|X_u\|_p^p\)
+es \(-p\operatorname{Re}(e^{i\theta}z_{X_u})\le0\).
+La contracción queda probada.
+Un círculo de radio \(u\sin\theta_p/2\) centrado en \(u>0\)
+queda en el sector. La fórmula de Cauchy acota
+\(\|P'_u\|_{S_p\to S_p}\le 2/(u\sin\theta_p)\).
+Integrar en \(u\) de \(t\) a \(1\) da \eqref{eq:schatten}. \fn
+
+\textit{Demostración del teorema.}
+En cada centro \(b\) elegimos
+\(p=1+1/\ln(e+D_b)\), con exponente dual \(q=p/(p-1)\).
+Por interpolación elemental de valores singulares
+\(\|W_b\|_q\le D_b^{1/q}\le e\) cuando \(D_b>0\).
+Si \(D_b=0\) la contribución es cero.
+Como \(\|X_b\|_p=1\), Hölder y \eqref{eq:schatten} dan
+\[
+ \Tr[W_b P_t X_b]\le
+ |\Tr[W_b(P_t-P_1)X_b]|
+ \le 2e\ln(1/t)\sqrt{\ln(e+D_b)}.
+\]
+Esta contribución es también a lo sumo \(1\).
+Para \(t=1-\delta\ge1/2\) usamos \(\ln(1/t)\le2\delta\).
+La desigualdad \(\mathcal J\le\mathcal A\) resulta de
+\(0\le[2F-1]_+\le1\).
+Cada operador de Kraus con salida de dimensión cuatro tiene
+efecto de rango a lo sumo cuatro y norma a lo sumo uno.
+Si todo efecto está soportado en el producto de dos subespacios
+fijos, \(E_b\le\I\) da la cota alternativa por dimensión.
+En los historiales que no cumplen la condición de
+\eqref{eq:necessity}, la contribución por unidad de probabilidad
+es a lo sumo \(a/2\). En los demás es a lo sumo uno. Esto
+demuestra \eqref{eq:necessity}. \fn
+
+\newpage
+\tit{La dispersión que queda en las ventanas}
+
+Si \(w_{b,j}=(X_b)_{jj}\), escribimos
+\(\sigma_b^2=\sum_j w_{b,j}\|x_j-\bar x_b\|^2\), con
+\(\bar x_b=\sum_j w_{b,j}x_j\). Hay una cota complementaria,
+\begin{equation}\label{eq:var}
+ \mathcal A(1-\delta)
+ \le 2(1-\sqrt{1-\delta})\sum_b p_b \sigma_b
+ \le 2\delta\sqrt{\sum_b p_b\sigma_b^2}.
+\end{equation}
+Para verla, representamos \(P_t\) por fases
+\(\sqrt t\,(x_j-\bar x_b)\cdot g\) para una misma gaussiana
+real estándar \(g\) en los dos ruidos. Se pueden quitar las
+fases comunes. La distancia de norma de traza entre proyectores
+de vectores unitarios está acotada por dos veces la distancia
+euclidiana de los vectores. Se aplica
+\(|e^{iu}-e^{iv}|\le|u-v|\), se promedia \(g\) y se usa
+Cauchy--Schwarz. Así
+\(\|P_t X_b-P_1 X_b\|_1\le2(1-\sqrt t)\sigma_b\).
+Al probar con \(W_b\) se obtiene \eqref{eq:var}.
+
+Como ejemplo, cada laboratorio tiene posiciones de la forma
+\(H a\) en una subcolección finita de una retícula de rango
+completo. La máscara de centro \(c\) tiene módulo cuadrado
+\[
+ g_\Lambda(a-c)=\frac{e^{-\kappa(a-c)^\top G(a-c)}}
+                    {\sum_{u\in\Lambda}e^{-\kappa u^\top G u}},
+ \qquad c\in\Lambda ,
+\]
+donde \(G\) es simétrica definida positiva, \(H,\kappa>0\) y
+la retícula puede diferir entre laboratorios. Medir todos
+los centros define un instrumento normalizado. Para cada
+entrada de posición, el desplazamiento respecto al centro
+tiene ley \(g_\Lambda\). Incluso con la ventana inicial
+finita, el promedio de \(\sigma_b^2\) queda acotado por la
+media cuadrática del desplazamiento físico al centro.
+
+La variable \(U\sim g_\Lambda\) es centrada. Completar el
+cuadrado y aplicar Poisson a la suma gaussiana trasladada da
+\(\E e^{v^\top U}\le e^{v^\top G^{-1}v/(4\kappa)}\).
+En efecto, la suma trasladada de la gaussiana es máxima
+en una traslación nula, ya que todos sus coeficientes de
+Fourier son reales positivos. Derivar en el origen, o
+comparar los términos de segundo orden en cada dirección,
+da \(\E UU^\top\le G^{-1}/(2\kappa)\).
+Sumando ambas partes,
+\[
+ \sum_b p_b\sigma_b^2\le H^2\Tr(G^{-1})/\kappa .
+\]
+Supongamos que \(\kappa\) queda fija y que se impone el
+régimen \(H^2\lambda_{\max}(G^{-1})\le C_0\).
+Si \(G^{-1}=m\I+R\), \(R\ge0\), entonces
+\[
+ H^2\Tr(G^{-1})\le
+ C_0\left(\frac{nm}{m+\|R\|}+\operatorname{rank}R\right).
+\]
+Si \(\operatorname{rank}R=o(n)\) y \(\|R\|/m\to\infty\),
+la ventaja se anula para \(n\delta^2=O(1)\), incluso con
+muchas ramas terminales. Por ejemplo, para
+\(R=\mathbf1\mathbf1^\top\) y \(m\) fijo, la cota es
+\(O(\delta)\) con esa escala de \(H\).
+La hipótesis sobre \(H\) es parte de esta conclusión.
+
+\newpage
+\tit{Qué restringe la cota y qué paso queda abierto}
+
+La dependencia \(\sqrt{\ln D}\) se alcanza en orden para
+pruebas estadísticas arbitrarias del semigrupo. Considere
+\(\lvert+\rangle^{\otimes n}\) en posiciones binarias con distancia
+\(\sqrt{2b_0}\) en cada coordenada, \(b_0>0\).
+Después de \(P_t\), medir en la base de Pauli \(X\) produce
+\(n\) signos independientes, con probabilidad
+\(p_t=(1+e^{-tb_0})/2\) del signo positivo. Sea \(S\) su
+conteo. Fijando el observable que vale
+\(\operatorname{sgn}(S-np_1)\), la derivada absoluta de
+su media en \(t=1\) es
+\[
+ \frac{|p'_1|}{p_1(1-p_1)}\E_1|S-np_1|
+ \sim |p'_1|\sqrt{\frac{2n}{\pi p_1(1-p_1)}} .
+\]
+El límite se sigue del teorema central del límite y de la
+acotación del segundo momento normalizado. El efecto
+controlador puede ser \(\I\), de traza \(2^n\).
+Esta prueba consume la señal que mide. Un protocolo de
+destilación debe conservar un par después de usar esa
+información.
+
+El resultado excluye, como vía del criterio de un par con
+probabilidad y fidelidad fijas, todo filtro con centros
+diagonales y un número subexponencial de ramas terminales
+por centro, cuando \(n=O(\delta^{-2})\).
+La misma prueba vale si \(\E_b\ln(e+D_b)=o(n)\) por Jensen.
+El filtro acoplado de dos copias de \cite{tern} usa una única
+salida por par de centros. Su mejora a tamaño fijo es
+compatible con el límite uniforme.
+Sigue abierta la construcción de un instrumento que retenga
+y aproveche suficiente señal de los registros colectivos,
+así como la conjetura general sobre la tasa de LOCC.
+La cota considera una sola salida de Bell en el instrumento
+descrito. La definición de capacidad también permite muchas
+salidas y otras preparaciones.
+
+\begin{thebibliography}{9}
+\bibitem{plob} S.~Pirandola, R.~Laurenza, C.~Ottaviani y L.~Banchi,
+\emph{Fundamental limits of repeaterless quantum communications},
+Nature Communications 8, 15043 (2017).
+\href{https://arxiv.org/abs/1510.08863}{arXiv:1510.08863}.
+\bibitem{dos} Cuaderno de investigación,
+\emph{Dos bases gaussianas para la capacidad óptica} (2026).
+\href{dos-bases-gaussianas.pdf}{Nota y reducción finita}.
+\bibitem{tern} Cuaderno de investigación,
+\emph{Filtros ópticos de tres residuos y pares de qubits} (2026).
+\href{residuos-coherentes.pdf}{Nota, sección 7}.
+\bibitem{angle} M.~Haase, P.~C.~Kunstmann y H.~Vogt,
+\emph{On the numerical range of generators of symmetric
+\(L_\infty\)-contractive semigroups} (2016).
+\href{https://arxiv.org/abs/1603.08862}{arXiv:1603.08862}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,22 @@
+Filtros ópticos de tres residuos y pares de qubits
+Cuaderno de Manuel Alejandro Ponce Martínez, 30 de noviembre de 2026
+
+Para comprobar los archivos después de extraer el ZIP:
+    shasum -a 256 -c SHA256SUMS
+En Linux puede utilizarse sha256sum -c SHA256SUMS.
+
+Con Python 3 y NumPy:
+    python3 verificar-residuos-ternarios.py
+    python3 contrastar-sintesis.py
+    python3 contrastar-reticula-acoplada.py
+
+El primer programa verifica con enteros el rango de la aplicación tangente
+tras reducir sus coordenadas módulo 101. Contrasta además los espectros
+de la fuente de tres niveles y el cuadrado relativo de Rényi. El segundo
+calcula una mezcla con pesos positivos en un caso finito. El tercero
+calcula la probabilidad y la pendiente en dos copias mediante la fórmula
+de Poisson. Los contrastes con NumPy usan punto flotante. Las afirmaciones
+uniformes y la síntesis exacta se demuestran en la nota.
+
+Para compilar el texto:
+    tectonic residuos-coherentes.tex

@@ -1,0 +1,23 @@
+Transposición parcial y filtros locales en la cuadrícula gaussiana
+Cuaderno de Manuel Alejandro Ponce Martínez, 30 de noviembre de 2026
+
+Para verificar la integridad después de extraer el archivo:
+    shasum -a 256 -c SHA256SUMS
+En Linux puede utilizarse sha256sum -c SHA256SUMS.
+
+Para reproducir las cuatro comprobaciones por intervalos con Python 3:
+    python3 certificar-filtro-theta.py
+El programa usa únicamente la biblioteca estándar. Evalúa los pesos
+agrupados por argumentos racionales y acota el error en cada operación.
+El filtro contrastado emplea un solo centro y las dos filas de módulo tres.
+Las cotas uniformes para todos los centros y para la tasa están en la prueba.
+
+Para compilar la nota:
+    tectonic umbrales-de-la-cuadricula.tex
+
+Para verificar el lema del grado de interpolación con Lean 4.20.0,
+ejecutar desde el proyecto umbral-fotonico-lean, con el Mathlib allí fijado:
+    lake env lean -DwarningAsError=true /ruta/a/UmbralesCuadricula.lean
+Lean verifica el lema de interpolación. El conteo de primos gaussianos,
+las cotas en el espacio de Fock, el instrumento y su tasa se demuestran
+en la nota. El resultado general sobre capacidad cuadrática sigue abierto.
