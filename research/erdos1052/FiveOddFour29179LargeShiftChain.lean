@@ -1,4 +1,5 @@
 import research.erdos1052.FiveOddBinaryDivisorSieve
+import research.erdos1052.FiveOddBinaryLargeOrder
 import research.erdos1052.FiveOddFour29179ExpandedCofactors
 import research.erdos1052.FiveOddFour29179IntermediateSuppliers
 import research.erdos1052.FiveOddFour29179Requires524221
@@ -12,120 +13,139 @@ open Erdos1052.DenseSmallSupport (dense_no_seed_period)
 
 private def startPrime (early : Bool) : ℕ := if early then 163819 else 524221
 
-private def largePrimeBound (early : Bool) : ℕ := if early then 10733945100379 else 60390259199999
+private def largePrimeBound (early : Bool) : ℕ := if early then 18871948799999 else 60390259199999
 
 set_option maxRecDepth 8000 in
 /-- A prime in the chain, a cofactor cutoff, and proper divisors for composite shifts. -/
 private def largeShiftRows (early : Bool) : List (ℕ × ℕ × List ℕ) :=
   if early then
-    [(163819, 65523200, [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 73,
-      79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139,
-      149, 167, 173, 181, 193, 227, 239, 241, 251, 257, 263, 277, 281,
-      283, 307, 331, 353, 397, 409, 433, 439, 499, 557, 577, 619, 643,
-      743, 751, 787, 881, 883, 911, 947, 1009, 1109, 1117, 1223, 1231,
-      1297, 1307, 1423, 1481, 1483, 1619, 1667, 1693, 2113, 2153,
-      2267, 2341, 2399, 2549, 2687, 2731, 2957, 4073, 4111, 4139,
-      4229, 4931, 4973, 5569, 5827, 5843, 6359, 7307, 7309, 8009,
-      8243, 8311, 9341, 9521, 10501, 20177, 21577, 23311, 28289,
-      28559, 29803, 32647, 32999, 33409, 40699, 44189, 44741, 52627,
-      68207, 73693, 101737, 137153, 149143, 156671, 168851, 223133,
-      244243, 266027, 281419, 358441, 377831, 503647, 566431, 631259,
-      670193, 935603, 1071227, 1289333, 1291079, 1611697]),
-     (524220799, 20477, [7, 11, 13, 17, 23, 29, 71, 89, 109, 113, 179, 419, 617, 2683, 30133,
-      72931, 241973]),
-     (819094999, 13105, [7, 11, 13, 17, 29, 53, 73, 79, 89, 97, 127, 317, 397, 1451, 184879]),
-     (1638189997, 6553, [5, 7, 11, 13, 17, 53, 59, 167, 647, 1213, 13477, 141319]),
-     (6551449447, 1639, [5, 7, 11, 17, 23, 29, 59, 313, 587, 967, 60443]),
-     (13420052479, 800, [7, 11, 13, 19, 23, 79, 3019, 14243]),
-     (16378623619, 656, [7, 11, 13, 19, 137, 257, 757, 2081]),
-     (16381899979, 656, [7, 11, 17, 23, 107, 167, 599, 1201, 71437, 81937]),
-     (20968831999, 512, [7, 11, 13, 19, 29, 419]),
-     (26205797791, 410, [7, 11, 19, 23, 41, 83, 1069, 263621]),
-     (26834862751, 400, [7, 11, 13, 19, 31, 431]),
-     (41619855139, 258, [7, 11, 13, 19, 29, 1301]),
-     (41937663997, 256, [5, 7, 13, 19, 47, 191]),
-     (51193437499, 210, [7, 11, 41, 34381, 255733]),
-     (65526289447, 164, [5, 17, 19, 47]),
-     (66591768223, 162, [5, 7, 13, 53, 985433]),
-     (104823191167, 103, [5, 7, 11, 31, 3637, 3659]),
-     (107359109287, 100, [5, 19, 89, 179, 563, 383627]),
-     (214678902007, 51, [5, 13, 23, 347, 40883]),
-     (262057977919, 41, [19, 43, 47, 127]),
-     (262105157791, 41, [7, 29, 421, 2339]),
-     (262110072361, 41, [7, 11, 151]),
-     (327572472349, 33, [13, 337, 5573]),
-     (382405968079, 29, [13, 17, 89]),
-     (409547499499, 27, [11, 21313, 109321]),
-     (419343876199, 26, [11, 71, 527057]),
-     (419371397791, 26, [11, 71, 211]),
-     (511934374999, 21, [19, 619]),
-     (536697255019, 20, []),
-     (611849548927, 18, [5]),
-     (654712462639, 17, [7, 11633]),
-     (670950201919, 16, [7]),
-     (670979689339, 16, [7, 17]),
-     (819094998499, 14, [7, 809]),
-     (819094999999, 14, [29, 97]),
-     (838585529311, 13, [139, 246731]),
-     (1047204766549, 11, [7, 11]),
-     (1048236826249, 11, [7, 59]),
-     (1048436357791, 11, [7, 17]),
-     (1048441599949, 11, [11, 43]),
-     (1073394510037, 11, [5, 113]),
-     (1073394510079, 10, [47, 113]),
-     (1073591092879, 10, [7, 663881]),
-     (1073603870761, 10, [23, 37]),
-     (1078554808579, 10, [11]),
-     (1223699097853, 9, [5, 7]),
-     (1310524478407, 9, [5, 7]),
-     (1310525788939, 9, [17, 191]),
-     (1310535290461, 9, [13]),
-     (1342005247903, 8, [5]),
-     (1637862361999, 7, [11]),
-     (1638110056327, 7, [31]),
-     (1638188689447, 7, [839]),
-     (1638189999967, 7, [37]),
-     (1677375504799, 7, [13]),
-     (1677449223349, 7, [7]),
-     (1677485591167, 7, [953]),
-     (1677506559919, 7, []),
-     (2047639208599, 6, [11]),
-     (2096880578887, 6, [11]),
-     (2552562130399, 5, [11]),
-     (2620579779199, 5, [7]),
-     (2680844202367, 5, [15319]),
-     (2683800807679, 4, [806951]),
-     (2683869611659, 4, [2677]),
-     (2683977732199, 4, [17]),
-     (2684010490879, 4, [7]),
-     (3276311196019, 4, [8419]),
-     (3276314472349, 4, [11]),
-     (3329588411119, 4, [17]),
-     (3355013119837, 4, []),
-     (3988378328749, 3, [19]),
-     (4095393090499, 3, [7]),
-     (4293578040151, 3, [17]),
-     (4293578040319, 3, [186793]),
-     (4294415483047, 3, [7]),
-     (4294416793279, 3, [7]),
-     (5242207990399, 3, [11]),
-     (5242207999999, 3, [17]),
-     (5366972222761, 3, [11]),
-     (5367601615351, 2, []),
-     (5367738895681, 2, []),
-     (5368020991999, 2, []),
-     (5496853495807, 2, []),
-     (6551449446979, 2, []),
-     (6710026239673, 2, []),
-     (8190949984999, 2, []),
-     (8323957922479, 2, []),
-     (8587152804259, 2, []),
-     (8628438468631, 2, []),
+    [(163819, 115200000, [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67,
+      71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131,
+      137, 139, 149, 167, 173, 181, 193, 227, 229, 233, 239, 241,
+      251, 257, 263, 269, 271, 277, 281, 283, 307, 331, 353, 397,
+      409, 433, 439, 449, 461, 499, 557, 577, 613, 619, 643, 739,
+      743, 751, 787, 881, 883, 911, 947, 1009, 1019, 1109, 1117,
+      1223, 1231, 1279, 1297, 1307, 1423, 1481, 1483, 1493, 1619,
+      1621, 1667, 1693, 1747, 2113, 2153, 2267, 2341, 2399, 2549,
+      2687, 2731, 2957, 4073, 4111, 4139, 4229, 4931, 4973, 5569,
+      5641, 5827, 5843, 6359, 7307, 7309, 8009, 8243, 8311, 9341,
+      9521, 9623, 10501, 10979, 11119, 12841, 20177, 21577, 23311,
+      28289, 28559, 29803, 30697, 32647, 32999, 33409, 40699, 44189,
+      44273, 44741, 52627, 59779, 68207, 73693, 101737, 137153,
+      149143, 156671, 168851, 223133, 244243, 261977, 266027,
+      281419, 358441, 377831, 398543, 459593, 503647, 551489,
+      566431, 627901, 631259, 670193, 725099, 935603, 1071227,
+      1289333, 1291079, 1611697, 2671901]),
+     (524220799, 36001, [7, 11, 13, 17, 23, 29, 31, 61, 71, 89, 101, 109, 113, 179, 419, 617,
+      2683, 30133, 72931, 241973, 2549009]),
+     (819094999, 23041, [7, 11, 13, 17, 29, 53, 73, 79, 89, 97, 127, 317, 397, 1451, 184879]),
+     (1638189997, 11521, [5, 7, 11, 13, 17, 53, 59, 167, 647, 1213, 13477, 141319]),
+     (6551449447, 2881, [5, 7, 11, 17, 23, 29, 59, 313, 587, 967, 60443]),
+     (13420052479, 1407, [7, 11, 13, 19, 23, 43, 79, 107, 3019, 14243]),
+     (16378623619, 1153, [7, 11, 13, 19, 23, 137, 257, 757, 2081]),
+     (16381899979, 1153, [7, 11, 17, 23, 107, 167, 599, 1201, 71437, 81937]),
+     (20968831999, 901, [7, 11, 13, 19, 29, 37, 53, 419]),
+     (26205797791, 721, [7, 11, 19, 23, 37, 41, 83, 1069, 263621]),
+     (26834862751, 704, [7, 11, 13, 17, 19, 31, 431]),
+     (41619855139, 454, [7, 11, 13, 19, 29, 1301]),
+     (41937663997, 451, [5, 7, 13, 19, 47, 191]),
+     (51193437499, 369, [7, 11, 19, 41, 34381, 255733]),
+     (65526289447, 289, [5, 13, 17, 19, 47]),
+     (66591768223, 284, [5, 7, 13, 23, 53, 985433]),
+     (104823191167, 181, [5, 7, 11, 31, 3637, 3659]),
+     (107359109287, 176, [5, 19, 89, 179, 563, 383627]),
+     (214678902007, 88, [5, 13, 23, 101, 347, 40883]),
+     (262057977919, 73, [19, 43, 47, 97, 127]),
+     (262105157791, 73, [7, 29, 421, 2339]),
+     (262110072361, 73, [7, 11, 89, 151]),
+     (327572472349, 58, [13, 19, 337, 5573]),
+     (382405968079, 50, [7, 13, 17, 89]),
+     (409547499499, 47, [11, 5323, 21313, 109321]),
+     (419343876199, 46, [11, 59, 71, 527057]),
+     (419371397791, 46, [11, 71, 211, 4211]),
+     (511934374999, 37, [19, 619, 2870513]),
+     (536697255019, 36, [7]),
+     (611849548927, 31, [5, 31]),
+     (654712462639, 29, [7, 1559, 11633]),
+     (670950201919, 29, [7, 19]),
+     (670979689339, 29, [7, 17, 37]),
+     (819094998499, 24, [7, 401, 809]),
+     (819094999999, 24, [29, 97, 4049]),
+     (838585529311, 23, [19, 139, 246731]),
+     (1047204766549, 19, [7, 11]),
+     (1048236826249, 19, [7, 59]),
+     (1048436357791, 19, [7, 17]),
+     (1048441599949, 19, [11, 43]),
+     (1073394510037, 18, [5, 113]),
+     (1073394510079, 18, [47, 113]),
+     (1073591092879, 18, [7, 663881]),
+     (1073603870761, 18, [23, 37]),
+     (1078554808579, 18, [11]),
+     (1223699097853, 16, [5, 7]),
+     (1310524478407, 15, [5, 7]),
+     (1310525788939, 15, [17, 191]),
+     (1310535290461, 15, [13]),
+     (1342005247903, 15, [5, 145501]),
+     (1637862361999, 12, [11]),
+     (1638110056327, 12, [5, 31]),
+     (1638188689447, 12, [5, 839]),
+     (1638189999967, 12, [5, 37]),
+     (1677375504799, 12, [7, 13]),
+     (1677449223349, 12, [7, 43]),
+     (1677485591167, 12, [5, 953]),
+     (1677506559919, 12, [7]),
+     (2047639208599, 10, [11, 29]),
+     (2096880578887, 10, [5, 11]),
+     (2552562130399, 8, [11]),
+     (2620579779199, 8, [7]),
+     (2680844202367, 8, [15319]),
+     (2683800807679, 8, [806951]),
+     (2683869611659, 8, [2677]),
+     (2683977732199, 8, [17]),
+     (2684010490879, 8, [7]),
+     (3276311196019, 6, [8419]),
+     (3276314472349, 6, [11]),
+     (3329588411119, 6, [17]),
+     (3355013119837, 6, []),
+     (3988378328749, 5, [19]),
+     (4095393090499, 5, [7]),
+     (4293578040151, 5, [17]),
+     (4293578040319, 5, [186793]),
+     (4294415483047, 5, [7]),
+     (4294416793279, 5, [7]),
+     (5242207990399, 4, [11]),
+     (5242207999999, 4, [17]),
+     (5366972222761, 4, [11]),
+     (5367601615351, 4, [496579]),
+     (5367738895681, 4, []),
+     (5368020991999, 4, [11]),
+     (5496853495807, 4, [59]),
+     (6551449446979, 3, [23]),
+     (6710026239673, 3, [5]),
+     (8190949984999, 3, [97]),
+     (8323957922479, 3, [19]),
+     (8587152804259, 3, []),
+     (8628438468631, 3, [13]),
      (10238687499979, 2, []),
      (10404947075461, 2, []),
      (10482319116799, 2, []),
      (10484282323687, 2, []),
-     (10654682915839, 2, [])]
+     (10654682915839, 2, []),
+     (10733945100379, 2, []),
+     (10735477791361, 2, []),
+     (10785577573219, 2, []),
+     (13102898893999, 2, []),
+     (13102898895991, 2, []),
+     (13104890935039, 2, []),
+     (13105355853361, 2, []),
+     (13404220684201, 2, []),
+     (13419384098479, 2, []),
+     (13419393927619, 2, []),
+     (13420052479039, 2, []),
+     (16381110392419, 2, []),
+     (16381899979999, 2, []),
+     (17174305608517, 2, []),
+     (17177654068879, 2, [])]
   else
     [(524221, 115200000, [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67,
       71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137,
@@ -292,12 +312,13 @@ private def cubicObstructions : Finset ℕ :=
   {16378623619, 16381899979, 41619855139, 51193437499, 134190091579, 209688399499, 409547499499,
    523770169939, 670979689339, 819094998499, 1078554808579, 2147135825059, 2147209215979,
    3329589681499, 4095393090499, 4193767989979, 5367603662779, 5496845108539, 6551449446979,
-   6709494094579, 10238687499979, 13094254248499, 41936841246379, 53273340544219}
+   6709494094579, 10238687499979, 10785577573219, 13094254248499, 13419393927619,
+   16381110392419, 41936841246379, 53273340544219}
 
 private def wideResidueObstructions : Finset ℕ :=
   {43142339857, 86284679713, 262110072361, 1048236826249, 1073603870761, 2621101854673,
-   5366972222761, 5367738895681, 5367839562649, 6710026239673, 13740408004657, 24473991236041,
-   27480816009313}
+   5366972222761, 5367738895681, 5367839562649, 6710026239673, 10735477791361, 13105355853361,
+   13404220684201, 13740408004657, 24473991236041, 27480816009313}
 
 private def supportCutoffBinaryObstructions : Finset ℕ :=
   oddBinaryDivisorObstructionPrimes ∪ {8587152804259, 26840115135499, 32763802015579}
@@ -322,7 +343,7 @@ set_option maxRecDepth 16000 in
 private theorem chain_prime_cases (early : Bool) :
     ∀ q∈chainPrimes early,
       q=startPrime early ∨ (q%8=5 ∨ q%8=7) ∨ q∈cubicObstructions ∨
-        q∈wideResidueObstructions ∨ q=268380183139 ∨ q∈supportCutoffBinaryObstructions := by
+        q∈wideResidueObstructions ∨ q=268380183139 ∨ q=10733945100379 ∨ q∈supportCutoffBinaryObstructions := by
   cases early <;> decide +kernel
 
 private theorem fifth_seed_blocked_of_mod_eight {e q : ℕ} (qp : q.Prime) (q2 : q≠2) (four : 4∣e)
@@ -343,7 +364,7 @@ private theorem cubic_seed_blocked {a q : ℕ} (a3 : ¬3∣a) (mem : q∈cubicOb
     simp only [cubicObstructions, Finset.mem_insert, Finset.mem_singleton] at mem
     rcases mem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
       rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-      rfl | rfl | rfl | rfl <;>
+      rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       simp (disch := decide) only [cubicExponent, if_pos, if_neg] <;> reduce_mod_char <;> decide
 
 private theorem fifth_seed_blocked_by_even_power {p e m : ℕ} (four : e%8=4)
@@ -369,7 +390,7 @@ private theorem wide_residue_seeds_blocked {a e q : ℕ} (odd : Odd a) (a3 : ¬3
   have fourDvd : 4∣e := ⟨e/4, by omega⟩
   simp only [wideResidueObstructions, Finset.mem_insert, Finset.mem_singleton] at mem
   rcases mem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl
+    rfl | rfl | rfl | rfl | rfl | rfl
   · exact ⟨odd_binary_blocked_by_negative_even_power (m:=3595194988)
       (by reduce_mod_char) (by decide) odd (by decide),
       fifth_seed_blocked_by_even_power (m:=5392792482) four (by reduce_mod_char) (by decide) (by decide)⟩
@@ -407,6 +428,17 @@ private theorem wide_residue_seeds_blocked {a e q : ℕ} (odd : Odd a) (a3 : ¬3
     have blocked : ¬6710026239673∣5^e+1 :=
       no_seed_of_three_in_order (b:=5) (m:=319525059032) e3 (by reduce_mod_char) (by reduce_mod_char; decide)
     simpa only [Nat.add_comm] using blocked
+  · exact ⟨odd_binary_blocked_by_negative_even_power (m:=383409921120)
+      (by reduce_mod_char) (by decide) odd (by decide),
+      fifth_seed_blocked_by_even_power (m:=134193472392) four (by reduce_mod_char) (by decide) (by decide)⟩
+  · exact ⟨odd_binary_blocked_by_negative_even_power (m:=3276338963340)
+      (by reduce_mod_char) (by decide) odd (by decide),
+      dense_no_seed_period (b:=5) (k:=4) (u:=273028246945)
+        (by decide) (by reduce_mod_char) fourDvd (by decide)⟩
+  · exact ⟨odd_binary_blocked_by_negative_even_power (m:=670211034210)
+      (by reduce_mod_char) (by decide) odd (by decide),
+      dense_no_seed_period (b:=5) (k:=1) (u:=1675527585525)
+        (by decide) (by reduce_mod_char) (one_dvd e) (by decide)⟩
   · exact ⟨odd_binary_blocked_by_negative_even_power (m:=3435102001164)
       (by reduce_mod_char) (by decide) odd (by decide),
       fifth_seed_blocked_by_even_power (m:=1717551000582) four (by reduce_mod_char) (by decide) (by decide)⟩
@@ -455,6 +487,7 @@ private theorem chain_forces_large_prime {a e : ℕ} {P : Finset ℕ} {early : B
     (balance : (2^a+1)*(1+5^e)*(∏ q∈P,(q+1))=2^(a+1)*5^e*(∏ q∈P,q))
     (odd : Odd a) (a3 : ¬3∣a) (no2mod3 : ∀ p∈P,p%3≠2) (no313 : ∀ p∈P,¬313∣p+1)
     (four : e%8=4)
+    (newSeedBlocked : ∀ q∈chainPrimes early, q=10733945100379 → ¬q∣2^a+1)
     (classified : P.filter (fun p => p<255848) =
       oddFour29179LowSupportWithout131071 ∪ ({163819} : Finset ℕ).filter (fun p => p∈P))
     (has : decide (163819∈P)=early) (short : 163819∈P ∨ 262111∈P)
@@ -462,7 +495,7 @@ private theorem chain_forces_large_prime {a e : ℕ} {P : Finset ℕ} {early : B
   have fourDvd : 4∣e := ⟨e/4, by omega⟩
   have e3 := five_odd_four_three_not_dvd_fifth_exponent prime balance four no2mod3
   have next (q : ℕ) (hq : q∈P) (onChain : q∈chainPrimes early) : ∃ r∈P, q<r ∧ q∣r+1 := by
-    rcases chain_prime_cases early q onChain with rfl | regular | cubic | high | rfl | special
+    rcases chain_prime_cases early q onChain with rfl | regular | cubic | high | rfl | rfl | special
     · cases early
       · exact next_after_524221 prime balance odd a3 fourDvd hq
       · obtain ⟨r, hr, dr, cases⟩ := five_odd_four_29179_163819_large_supplier_cases
@@ -483,6 +516,8 @@ private theorem chain_forces_large_prime {a e : ℕ} {P : Finset ℕ} {early : B
     · have no103 := five_odd_binary_excludes_103 prime balance odd no2mod3
       exact five_simple_supplier_from_seed_exclusion prime balance hq
         (five_odd_binary_seed_excludes_268380183139 no103)
+        (fifth_seed_blocked_of_mod_eight (prime _ hq).1 (prime _ hq).2 fourDvd (by decide))
+    · exact five_simple_supplier_from_seed_exclusion prime balance hq (newSeedBlocked _ onChain rfl)
         (fifth_seed_blocked_of_mod_eight (prime _ hq).1 (prime _ hq).2 fourDvd (by decide))
     · have sieve := five_odd_binary_divisor_sieve prime balance odd a3 no2mod3
       have no73 := five_odd_binary_excludes_73 prime balance odd no2mod3
@@ -510,6 +545,48 @@ private theorem chain_forces_large_prime {a e : ℕ} {P : Finset ℕ} {early : B
   · exact ⟨r, hr, threshold.trans outside⟩
 
 set_option maxRecDepth 16000 in
+theorem five_odd_four_29179_full_support_prime_bound_if_131071_absent {a e : ℕ} {P : Finset ℕ}
+    (prime : ∀ p∈P,p.Prime ∧ p≠2)
+    (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
+    (odd : Odd a) (a3 : ¬3∣a) (no2mod3 : ∀ p∈P,p%3≠2) (minimum : 20≤a) (emin : 284≤e)
+    (four : e%8=4) (core : oddFourCore⊆P) (no313 : ∀ p∈P,¬313∣p+1)
+    (p997 : 997∈P) (p1459 : 1459∈P)
+    (source127 : ∃ p∈P,127∣p+1 ∧ 2539≤p)
+    (source997 : ∃ p∈P,∃ k : ℕ, p+1=997*k ∧ k%6=2 ∧ 121633≤p)
+    (source1459 : ∃ p∈P,1459∣p+1 ∧ 29179≤p)
+    (source2557 : ∃ p∈P,2557∣p+1 ∧ 127849≤p)
+    (source2539 : ∃ p∈P,2539∣p+1 ∧ 126949≤p)
+    (source8191 : ∃ p∈P,8191∣p+1 ∧ 163819≤p)
+    (source19477 : ∃ p∈P,19477∣p+1 ∧ 389539≤p)
+    (absent : 131071∉P) : ∃ r∈P, (if 163819∈P then 18871948799999 else 60390259199999)≤r := by
+  have classified := five_odd_four_29179_support_up_to_255847_if_131071_absent
+    prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459 source127 source997
+    source1459 source2557 source2539 source8191 source19477 absent
+  have earlyBound : largePrimeBound true=18871948799999 := by decide +kernel
+  have lateBound : largePrimeBound false=60390259199999 := by decide +kernel
+  by_cases has : 163819∈P
+  · by_cases multiple : 1788990850063∣a
+    · obtain ⟨q, hq, bound⟩ := five_odd_binary_seed_index_forces_prime prime balance odd no2mod3 multiple
+      exact ⟨q, hq, by rw [if_pos has]; exact (by decide : 18871948799999 ≤ 42935780401513).trans bound⟩
+    · have blocked (q : ℕ) (_ : q∈chainPrimes true) (equal : q=10733945100379) : ¬q∣2^a+1 := by
+        rw [equal]
+        exact five_odd_binary_seed_blocks_10733945100379 multiple
+      simpa only [if_pos has, earlyBound] using chain_forces_large_prime (early:=true) prime balance odd a3 no2mod3
+        no313 four blocked classified (decide_eq_true has) (Or.inl has) has
+  · have startMem := five_odd_four_29179_has_524221_if_131071_163819_absent
+      prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459 source127 source997
+      source1459 source2557 source2539 source8191 source19477 absent has
+    have short := five_odd_four_29179_8191_uses_one_of_two_short_suppliers
+      prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459 source127 source997
+      source1459 source2557 source2539 source8191 source19477 absent
+    have p262111 := (short.resolve_left (fun h => has h.1)).1
+    have blocked (q : ℕ) (mem : q∈chainPrimes false) (equal : q=10733945100379) : ¬q∣2^a+1 := by
+      rw [equal] at mem
+      exact ((by decide +kernel : 10733945100379∉chainPrimes false) mem).elim
+    simpa only [if_neg has, lateBound] using chain_forces_large_prime (early:=false) prime balance odd a3 no2mod3
+      no313 four blocked classified (decide_eq_false has) (Or.inr p262111) startMem
+
+set_option maxRecDepth 16000 in
 theorem five_odd_four_29179_support_cutoff_prime_bound_if_131071_absent {a e : ℕ} {P : Finset ℕ}
     (prime : ∀ p∈P,p.Prime ∧ p≠2)
     (balance : (2^a+1)*(1+5^e)*(∏ p∈P,(p+1))=2^(a+1)*5^e*(∏ p∈P,p))
@@ -524,23 +601,13 @@ theorem five_odd_four_29179_support_cutoff_prime_bound_if_131071_absent {a e : �
     (source8191 : ∃ p∈P,8191∣p+1 ∧ 163819≤p)
     (source19477 : ∃ p∈P,19477∣p+1 ∧ 389539≤p)
     (absent : 131071∉P) : ∃ r∈P, (if 163819∈P then 10733945100379 else 60390259199999)≤r := by
-  have classified := five_odd_four_29179_support_up_to_255847_if_131071_absent
-    prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459 source127 source997
-    source1459 source2557 source2539 source8191 source19477 absent
-  have earlyBound : largePrimeBound true=10733945100379 := by decide +kernel
-  have lateBound : largePrimeBound false=60390259199999 := by decide +kernel
-  by_cases has : 163819∈P
-  · simpa only [if_pos has, earlyBound] using chain_forces_large_prime (early:=true) prime balance odd a3 no2mod3
-      no313 four classified (decide_eq_true has) (Or.inl has) has
-  · have startMem := five_odd_four_29179_has_524221_if_131071_163819_absent
-      prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459 source127 source997
-      source1459 source2557 source2539 source8191 source19477 absent has
-    have short := five_odd_four_29179_8191_uses_one_of_two_short_suppliers
-      prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459 source127 source997
-      source1459 source2557 source2539 source8191 source19477 absent
-    have p262111 := (short.resolve_left (fun h => has h.1)).1
-    simpa only [if_neg has, lateBound] using chain_forces_large_prime (early:=false) prime balance odd a3 no2mod3
-      no313 four classified (decide_eq_false has) (Or.inr p262111) startMem
+  obtain ⟨r, hr, bound⟩ := five_odd_four_29179_full_support_prime_bound_if_131071_absent
+    prime balance odd a3 no2mod3 minimum emin four core no313 p997 p1459 source127 source997 source1459
+    source2557 source2539 source8191 source19477 absent
+  have weaker : (if 163819∈P then 10733945100379 else 60390259199999) ≤
+      (if 163819∈P then 18871948799999 else 60390259199999) := by
+    by_cases h : 163819∈P <;> norm_num [h]
+  exact ⟨r, hr, weaker.trans bound⟩
 
 set_option maxRecDepth 16000 in
 theorem five_odd_four_29179_long_chain_prime_bound_if_131071_absent {a e : ℕ} {P : Finset ℕ}
