@@ -14,7 +14,7 @@ private def commonIntermediateCandidates : Finset ℕ :=
 def oddFour29179IntermediateCandidates (has163819 : Bool) : Finset ℕ :=
   commonIntermediateCandidates ∪ (if has163819 then ∅ else {262111, 524221, 1048447})
 
-private theorem prime_in_candidate_table {p : ℕ} {candidates witnesses : Finset ℕ}
+theorem prime_in_candidate_table {p : ℕ} {candidates witnesses : Finset ℕ}
     (prime : p.Prime)
     (entry : p∈candidates ∨ ∃ d∈witnesses, 1<d ∧ d<p ∧ d∣p) : p∈candidates := by
   rcases entry with candidate | ⟨d, _, lower, upper, divides⟩
@@ -51,7 +51,7 @@ private theorem smooth_intermediate_candidate {p : ℕ} (prime : p.Prime) (res :
 private def shortCofactors : Finset ℕ := {2, 8, 20, 32, 50, 80, 128, 200}
 
 set_option maxRecDepth 16000 in
-private theorem available_shift_factor_floor (has : Bool) :
+theorem oddFour29179_available_shift_factor_floor (has : Bool) :
     ∀ q∈oddFour29179AvailableLargeCofactorPrimes has, 4999≤q := by
   cases has <;> decide +kernel
 
@@ -110,7 +110,7 @@ theorem five_odd_four_29179_intermediate_support {a e r : ℕ} {P : Finset ℕ}
     by_cases qSmall : q<255848
     · have available := five_odd_four_29179_available_low_shift_factor prime balance no2mod3 no313
         classified mem large qSmall qp q2 q5 ⟨k,shift⟩
-      have qFloor := available_shift_factor_floor has163819 q available
+      have qFloor := oddFour29179_available_shift_factor_floor has163819 q available
       have short : k<263 := by
         by_contra! h
         have tooBig : 4999*263≤q*k := Nat.mul_le_mul qFloor h
