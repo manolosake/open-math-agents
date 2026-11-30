@@ -1,0 +1,7 @@
+import BandwidthParityGraph
+import BandwidthIntegralInverse
+
+#print axioms BandwidthParityGeneral.singular_iff
+#print axioms BandwidthParityGeneral.all_widths
+#print axioms BandwidthParityGeneral.odd_iff_joined
+#print axioms BandwidthIntegralInverse.transfer_unit
