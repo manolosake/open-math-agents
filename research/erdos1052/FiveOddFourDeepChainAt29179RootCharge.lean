@@ -1,5 +1,6 @@
 import research.erdos1052.FiveOddFourDeepChainAt29179ExteriorPair
 import research.erdos1052.FiveOddFour199399LargeNext
+import research.erdos1052.FiveOddFour29179RootTail
 
 /-! The certified 4999 supplier floor forces 524287 if 131071 is absent. -/
 
@@ -1372,6 +1373,34 @@ private theorem highRootFilter_retains {P excluded : Finset ℕ} (absent : ∀ p
   simp only [highRootFilter, Bool.and_eq_true, decide_eq_true_eq]
   exact ⟨kept, fun h => absent p h hp⟩
 
+private theorem reweighted_rectangle_bound {special excluded : Finset ℕ}
+    {rows : List ParentWeight} {selected : Finset (ℕ × ℕ)} {oldProduct newProduct : ℚ}
+    (specialContains : oddFourDeepChainAt29179Special ⊆ special)
+    (checked : directedProfileOK special (oddFourHigh1459Edge 11) rows = true)
+    (weight : ∀ p, profileWeight rows p ≤ profileWeight rowsWith4999Cap p)
+    (subset : selected ⊆ rectangle29179)
+    (oldSelected : (∏ v∈selected, directedRootFilteredFactorAt 57600000 keepWithout131071
+      rowsWith4999Cap v.1 v.2) = oldProduct)
+    (newSelected : (∏ v∈selected, directedRootFilteredFactorAt 57600000 (highRootFilter excluded)
+      rows v.1 v.2) = newProduct)
+    (oldPositive : 0 < oldProduct) (newNonnegative : 0 ≤ newProduct) :
+    directedRootRectangleSizedAt 26 13 57600000 (highRootFilter excluded) rows ≤
+      rootCaps.prod / factor131071 * (ratio4999 * (newProduct/oldProduct)) := by
+  have comparison := root_rectangle_bound_with_selected_factors subset specialContains checked weight
+    (highRootFilter_restricts excluded)
+  rw [oldSelected, newSelected] at comparison
+  calc
+    _ ≤ rootCaps.prod / factor131071 * ratio4999 / oldProduct * newProduct :=
+      comparison.trans (mul_le_mul_of_nonneg_right
+        (div_le_div_of_nonneg_right rectangle_with_4999_reweighted oldPositive.le) newNonnegative)
+    _ = _ := by ring
+
+private theorem root_reweighting_nonnegative {oldProduct newProduct : ℚ}
+    (oldPositive : 0 < oldProduct) (newNonnegative : 0 ≤ newProduct) :
+    0 ≤ ratio4999 * (newProduct/oldProduct) :=
+  mul_nonneg (by norm_num [ratio4999, factor4999Before, factor4999After, abundance])
+    (div_nonneg newNonnegative oldPositive.le)
+
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 2000000 in
 theorem reweighted_root_bound_with_filter {P special excluded : Finset ℕ}
@@ -1389,18 +1418,55 @@ theorem reweighted_root_bound_with_filter {P special excluded : Finset ℕ}
     (oldPositive : 0 < oldProduct) (newNonnegative : 0 ≤ newProduct)
     (margin : (20000221/10000000 : ℚ) / factor131071 * (ratio4999 * (newProduct/oldProduct)) < 2) :
     OddFourHigh1459RootBound P rows 131071 57600000 26 13 37 (directedRootTailFactor 26 13) := by
-  have comparison := root_rectangle_bound_with_selected_factors subset specialContains checked weight
-    (highRootFilter_restricts excluded)
-  rw [oldSelected, newSelected] at comparison
-  refine root_bound_of_reweighting_with_filter (ratio:=ratio4999 * (newProduct/oldProduct))
-    (highRootFilter_retains absent) three ?_
-    (mul_nonneg (by norm_num [ratio4999, factor4999Before, factor4999After, abundance])
-      (div_nonneg newNonnegative oldPositive.le)) margin
+  exact root_bound_of_reweighting_with_filter (highRootFilter_retains absent) three
+    (reweighted_rectangle_bound specialContains checked weight subset oldSelected newSelected oldPositive newNonnegative)
+    (root_reweighting_nonnegative oldPositive newNonnegative) margin
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 2000000 in
+set_option exponentiation.threshold 512 in
+/-- Retain the same factor reweighting and include rows 27 and 28 before applying the tail bound. -/
+theorem reweighted_root_bound_with_extended_rectangle {P special excluded : Finset ℕ}
+    {rows : List ParentWeight} {selected : Finset (ℕ × ℕ)} {oldProduct newProduct : ℚ}
+    (absent : ∀ p∈excluded, p∉P)
+    (specialContains : oddFourDeepChainAt29179Special ⊆ special)
+    (checked : directedProfileOK special (oddFourHigh1459Edge 11) rows = true)
+    (weight : ∀ p, profileWeight rows p ≤ profileWeight rowsWith4999Cap p)
+    (three : profileWeight rows 3 = profileWeight commonRows 3)
+    (subset : selected ⊆ rectangle29179)
+    (oldSelected : (∏ v∈selected, directedRootFilteredFactorAt 57600000 keepWithout131071
+      rowsWith4999Cap v.1 v.2) = oldProduct)
+    (newSelected : (∏ v∈selected, directedRootFilteredFactorAt 57600000 (highRootFilter excluded)
+      rows v.1 v.2) = newProduct)
+    (oldPositive : 0 < oldProduct) (newNonnegative : 0 ≤ newProduct)
+    (margin : (20000221/10000000 : ℚ) / factor131071 *
+      (ratio4999 * (newProduct/oldProduct)) * (999999975/1000000000 : ℚ) < 2) :
+    OddFourHigh1459RootBound P rows 131071 57600000 28 13 37 (directedRootTailFactor 28 13) := by
+  let keep := highRootFilter excluded
+  let ratio := ratio4999 * (newProduct/oldProduct)
+  let tailReduction : ℚ := 999999975/1000000000
+  have rectangle : directedRootRectangleSizedAt 26 13 57600000 keep rows ≤
+      rootCaps.prod / factor131071 * ratio :=
+    reweighted_rectangle_bound specialContains checked weight subset oldSelected newSelected oldPositive newNonnegative
+  have afterExtension := directed_root_29179_tail_with_two_more_rows checked keep
+  have withTail : directedRootRectangleSizedAt 28 13 57600000 keep rows * directedRootTailFactor 28 13 ≤
+      (rootCaps.prod / factor131071 * ratio) * directedRootTailFactor 26 13 * tailReduction :=
+    afterExtension.trans (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right rectangle (by decide +kernel)) (by norm_num [tailReduction]))
+  refine ⟨keep, highRootFilter_retains absent, ?_⟩
+  rw [three]
   calc
-    _ ≤ rootCaps.prod / factor131071 * ratio4999 / oldProduct * newProduct :=
-      comparison.trans (mul_le_mul_of_nonneg_right
-        (div_le_div_of_nonneg_right rectangle_with_4999_reweighted oldPositive.le) newNonnegative)
-    _ = _ := by ring
+    _ = (1+1/(2:ℚ)^37)*(1+1/(5:ℚ)^284) * ((abundance 3*profileWeight commonRows 3)*
+        (directedRootRectangleSizedAt 28 13 57600000 keep rows * directedRootTailFactor 28 13)) := by ring
+    _ ≤ (1+1/(2:ℚ)^37)*(1+1/(5:ℚ)^284) * ((abundance 3*profileWeight commonRows 3)*
+        ((rootCaps.prod / factor131071 * ratio) * directedRootTailFactor 26 13 * tailReduction)) := by
+      exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left withTail (by decide +kernel)) (by positivity)
+    _ = fullRootBound / factor131071 * ratio * tailReduction := by unfold fullRootBound; ring
+    _ ≤ (20000221/10000000 : ℚ) / factor131071 * ratio * tailReduction :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+        (div_le_div_of_nonneg_right fullRootBound_le (by norm_num [factor131071, abundance]))
+        (root_reweighting_nonnegative oldPositive newNonnegative)) (by norm_num [tailReduction])
+    _ < 2 := margin
 
 private abbrev factor799999 := abundance 799999 * (29599963/29599962 : ℚ)
 private abbrev factor1249999 := abundance 1249999 * (29999976/29999963 : ℚ)
