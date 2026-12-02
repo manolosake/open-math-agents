@@ -9,6 +9,14 @@ cp "$repo/tools/pending_states.py" "$ROOT/base/tools/"
 sed -n '/^list_pending_pulls()/,/^}/p; /^publish_pending()/,/^}/p' "$repo/tools/merger_loop.sh" > publish.sh
 source publish.sh
 iso() { echo '2020-01-01T00:00:00Z'; }
+date() {
+  if [[ "$*" == "-u +%s" ]]; then
+    # The listing starts at 00:05 UTC and its pages take until 00:10 to read.
+    if [[ -e "$ROOT/page" ]]; then echo 1796083800; else echo 1796083500; fi
+  else
+    command date "$@"
+  fi
+}
 gh() {
   case "$2" in
     graphql)
@@ -49,7 +57,8 @@ touch "$ROOT/verdicts.log"
 sleep() { :; }
 FLAKY_PAGE=1 publish_pending
 [[ -e "$ROOT/retried" ]]
-jq -e '(.items|length) == 100 and (.prs|length) == 103 and
+jq -e '.listedFrom == "2026-12-01T00:05:00Z" and
+       (.items|length) == 100 and (.prs|length) == 103 and
        .prs[0].st == "checking" and .prs[1].st == "verdict" and
        .prs[2].reason == "fix this" and .prs[102].st == "review" and
        .items[0].id == "p-4" and .queue.queued == 123' "$ROOT/posted" >/dev/null

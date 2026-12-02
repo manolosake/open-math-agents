@@ -319,7 +319,7 @@ git -C "$fx/seed" checkout -q batch
 # 12e. Filing order with single pull requests: an earlier open one from another author keeps its problem's file out of
 # the batch; the same author's, or a later one, does not; without the site's list nothing is checked (tried later).
 setup; main0=$(git --git-dir="$fx/origin.git" rev-parse main)
-echo '{"asOf": "2099-01-01T00:00:00Z", "earliest": {"proofs/s2.lean": {"pr": 5, "by": "Carol"}, "proofs/orphan.lean": {"pr": 9, "by": "Dan"}}}' > "$fx/order.json"
+echo '{"asOf": "2026-12-01T00:10:00Z", "listedFrom": "2026-12-01T00:05:00Z", "earliest": {"proofs/s2.lean": {"pr": 5, "by": "Carol"}, "proofs/orphan.lean": {"pr": 9, "by": "Dan"}}}' > "$fx/order.json"
 run || fail "filing order: $(tail -5 "$fx/err")"
 jq -r .body "$fx/comment.json" | grep -qF '`proofs/s2.lean` | rejected | an earlier open pull request from another author (#5)' || fail "filing order: s2 not held back: $(jq -r .body "$fx/comment.json" | head -12)"
 jq -r .body "$fx/comment.json" | grep -qF '`statements/new.lean` | merged' || fail "filing order: a file nobody else has was held back"
@@ -333,6 +333,9 @@ BATCH_ORDER_FILE="$fx/stale.json" run || rc=$?
 [[ $rc == 4 && $(git --git-dir="$fx/origin.git" rev-parse main) == "$main0" ]] || fail "a list older than the batch was trusted: rc $rc"
 # listedFrom: a list whose listing began after the batch was opened is enough (no 30-minute wait); one that began
 # before it is not, however recent
+echo '{"asOf": "2026-12-01T00:10:00Z", "earliest": {}}' > "$fx/listed.json"; rc=0
+BATCH_ORDER_FILE="$fx/listed.json" run || rc=$?
+[[ $rc == 4 && $(git --git-dir="$fx/origin.git" rev-parse main) == "$main0" ]] || fail "a ten-minute list with no start was trusted: rc $rc"
 echo '{"asOf": "2026-12-01T00:10:00Z", "listedFrom": "2026-12-01T00:05:00Z", "earliest": {}}' > "$fx/listed.json"; rc=0
 BATCH_ORDER_FILE="$fx/listed.json" run || rc=$?
 [[ $rc == 0 && $(git --git-dir="$fx/origin.git" rev-parse main) != "$main0" ]] || fail "a list whose listing began after the batch was refused: rc $rc"
