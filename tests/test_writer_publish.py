@@ -92,6 +92,42 @@ class PublisherTest(unittest.TestCase):
         return writer.prepare(self.repo, self.github, self.tips, self.rows,
                               lambda members: self.read(members, missing=1), lambda row: True, {}, self.root)
 
+    def test_growing_plan_reuses_only_successful_checks_on_the_same_main(self):
+        checked, lints = set(), []
+        real_run = subprocess.run
+
+        def count_lint(args, *positional, **kwargs):
+            if 'tools/lint.py' in args:
+                lints.append(args[3])
+            return real_run(args, *positional, **kwargs)
+
+        def plan(rows, missing=None):
+            with TemporaryDirectory(dir=self.root) as temp:
+                return writer.prepare(self.repo, self.github, self.tips, rows,
+                                      lambda members: self.read(members, missing=missing), lambda row: True,
+                                      {}, Path(temp), checked_proofs=checked)
+
+        with patch.object(subprocess, 'run', side_effect=count_lint):
+            self.assertEqual(plan(self.rows[:1])[1], self.rows[:1])
+            self.assertEqual(plan(self.rows)[1], self.rows)
+            self.assertEqual(plan(self.rows, missing=2)[1], [self.rows[0], self.rows[2]])
+            self.assertEqual(lints, [r['path'] for r in self.rows])
+            row = self.rows[0]
+            amended = self.git('commit-tree', self.git('rev-parse', f"{row['head']}^{{tree}}"),
+                               '-p', row['head'], '-m', 'amended proof')
+            revised = [dict(row, head=amended), *self.rows[1:]]
+            self.assertEqual(plan(revised)[1], revised)
+            self.assertEqual(lints, [r['path'] for r in self.rows] + [row['path']])
+            self.git('commit', '--allow-empty', '-qm', 'new base')
+            self.main = self.tips[writer.MAIN] = self.git('rev-parse', 'HEAD')
+            self.assertEqual(plan(revised)[1], revised)
+            self.assertEqual(len(lints), 7)
+            self.assertIsNone(plan([dict(revised[0], blob='0' * 40)]))
+            path = self.repo / self.rows[0]['path']
+            path.write_text('dirty worktree')
+            with self.assertRaisesRegex(ValueError, 'clean checkout'):
+                plan(self.rows)
+
     def test_publisher_rechecks_the_shared_push_gap_at_transport(self):
         private, _, _ = self.setup_handoff()
         config = self.repo / '.github/merger-push-gap'

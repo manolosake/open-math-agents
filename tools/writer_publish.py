@@ -107,7 +107,11 @@ def independent_library_additions(repo, checked_base, main):
     return None
 
 
-def inputs_match(repo, main, row):
+def proof_check_key(main, row):
+    return (main, row['checked_base'], row['policy_tree'], row['head'], row['path'], row['blob'])
+
+
+def inputs_match(repo, main, row, checked_proofs=None):
     """Retain the same lint policy and recheck the exact file at current main."""
     if git(repo, 'rev-parse', f'{main}:tools') != row['policy_tree']:
         return False
@@ -125,6 +129,12 @@ def inputs_match(repo, main, row):
     path = repo / row['path']
     if path.is_symlink() or path.parent.is_symlink():
         return False
+    # A new proof's lint and prerequisite checks depend on the recorded inputs and this clean main.
+    cache_key = None
+    if checked_proofs is not None and row['mode'] == 'new' and row['path'].startswith('proofs/'):
+        cache_key = proof_check_key(main, row)
+        if cache_key in checked_proofs:
+            return True
     original = path.read_bytes() if path.is_file() else None
     path.parent.mkdir(exist_ok=True)
     try:
@@ -148,15 +158,17 @@ def inputs_match(repo, main, row):
             additions = independent_library_additions(repo, row['checked_base'], main)
             if additions is None or os.fsencode(prerequisite) in additions:
                 return False
-        return True
     finally:
         if original is None:
             path.unlink(missing_ok=True)
         else:
             path.write_bytes(original)
+    if cache_key is not None:
+        checked_proofs.add(cache_key)
+    return True
 
 
-def prepare(repo, github_repo, tips, rows, read, turn_clear, titles, scratch, returned=None):
+def prepare(repo, github_repo, tips, rows, read, turn_clear, titles, scratch, returned=None, *, checked_proofs=None):
     """Plan an independently checked chain. Keep excluded rows available."""
     main = tips[MAIN]
     if (not 1 <= len(rows) <= 64 or git(repo, 'rev-parse', 'HEAD') != main
@@ -175,6 +187,9 @@ def prepare(repo, github_repo, tips, rows, read, turn_clear, titles, scratch, re
         if row['pr'] not in by_pr and row['path'] not in paths and turn_clear(row):
             by_pr[row['pr']] = row
             paths.add(row['path'])
+    if checked_proofs is not None:
+        # Retain successful checks only for revisions in the current plan.
+        checked_proofs.intersection_update(proof_check_key(main, row) for row in by_pr.values())
     if not by_pr:
         return None
     members = [Revision(pr, row['head']) for pr, row in by_pr.items()]
@@ -190,7 +205,7 @@ def prepare(repo, github_repo, tips, rows, read, turn_clear, titles, scratch, re
     for member in selected:
         row = by_pr[member.pr]
         try:
-            if not inputs_match(repo, main, row):
+            if not inputs_match(repo, main, row, checked_proofs):
                 if returned is not None:
                     returned.append(row)
                 continue
@@ -417,6 +432,7 @@ class Publisher:
         self.possible_owner = None
         self.reconciliation = False
         self.prepared = None
+        self.checked_proofs = set()
         self.deferred = {}
         self.last_scan = None
 
@@ -430,6 +446,7 @@ class Publisher:
         if (root / 'writer-stop').exists():
             config = None
         if config is None or paused or plan:
+            self.checked_proofs.clear()
             next_push.unlink(missing_ok=True)
             admission(root)
             rows = waiting()  # Offers may have committed before admission closed.
@@ -513,13 +530,16 @@ class Publisher:
         elif eligible:
             fetched = checkout_inputs(repo, tips, eligible)
             returned = [row for row in eligible if row not in fetched]
+            started = time.monotonic()
             with TemporaryDirectory(dir=repo.parent) as directory:
                 prepared = prepare(repo, self.github_repo, tips, fetched, self.read, lambda _: True, {},
-                                   Path(directory), returned) if fetched else None
+                                   Path(directory), returned, checked_proofs=self.checked_proofs) if fetched else None
+            prepare_seconds = time.monotonic() - started
             return_to_review(root, returned)
             self.prepared = (key, prepared) if prepared else None
             if prepared:
-                print(f'durable writer: prepared {len(prepared[1])}/{len(eligible)} selected reviews', flush=True)
+                print(f'durable writer: prepared {len(prepared[1])}/{len(eligible)} selected reviews '
+                      f'in {prepare_seconds:.2f}s', flush=True)
         else:
             prepared = None
         if not prepared:

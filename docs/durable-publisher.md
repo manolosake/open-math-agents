@@ -23,6 +23,8 @@ The publisher is off by default. Merge the implementation with `.github/merger-d
 
 4. Track decisions against new eligible heads, accepted heads waiting to publish, the oldest eligible wait, fresh check delivery, and credit settlement. An underfilled selection logs whether it exhausted the queue or reached the scan limit. Also look at the final successful push size before considering a larger batch.
 
+For a wider canary, the last field of `merger-dedicated-writer` accepts 48 or 64. Keep the push gap and reviewer count fixed when comparing widths. Count distinct user PRs with a GitHub `mergedAt` on `main` across both writers over equal periods with similar eligible arrivals. Include runner handovers and idle hours. For example, 880 PRs per hour requires an average of 55 PRs per successful push at 16 pushes per hour. Compare actual push sizes, preparation times and the wait of the oldest eligible PR alongside that rate.
+
 ## Roll back and retire the publisher
 
 1. Remove `.github/merger-dedicated-writer` from `main` to stop new handoffs. Keep the database secret and CA available while the old merger reconciles any staged push against Git, settles credits, and returns pending reviews to the ordinary queue. Keep the normal publication cooldown. If the database is unavailable during this step, recover connectivity before retiring the publisher.
