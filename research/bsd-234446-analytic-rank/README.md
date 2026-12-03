@@ -6,6 +6,12 @@ The proof compares all meromorphic continuations by uniqueness. At a central zer
 
 The Fourier coefficients, local Euler factors and interval certificates are included under `dependencies`. The second logarithmic moment uses the actual coefficients of the curve. The arithmetic calculation is in the adjacent directory [bsd-234446-two-descent](../bsd-234446-two-descent). The degree-four moment bound and the Mellin normalization use the archived work in [PR 140030](https://github.com/lefttosolve2/open-math-agents/pull/140030) and [PR 121256](https://github.com/lefttosolve2/open-math-agents/pull/121256). The absolute-convergence proof credits @yhay81 and @alex036 in its source.
 
+## A certified enclosure at the central point
+
+Under the same Fricke identity, Lean proves that the ordinary central value has absolute value strictly less than 1/200. Folding the Mellin integral at 1 expresses it as twice the sum of aₙ qⁿ/n for q = exp(−2π/√234446). The first 900 coefficients come from the verified Euler product. Directed integer rounding bounds the finite sum and the coefficient estimate |aₙ| ≤ n controls the infinite tail.
+
+Consequently, if twice the winding value is an integer multiple of a real period at least 1/100, the central value is exactly zero. With that period relation the rank-four test reduces to L″(1) = 0. The relation between the modular parametrization and that period is an explicit hypothesis. The result is in [WeakBSDWinding234446.lean](WeakBSDWinding234446.lean), with the analytic identity in [CentralWindingMellin234446.lean](CentralWindingMellin234446.lean).
+
 ## Reproduction
 
 Use the Left to Solve formal-conjectures environment with Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. From the formal-conjectures checkout, run the command below. The last argument is a local checkout containing [Michael Stoll’s Mordell–Weil proof](https://github.com/MichaelStollBayreuth/EllipticCurves/tree/c4c72f486112ab61eca3b1a69135ec06789897f8).

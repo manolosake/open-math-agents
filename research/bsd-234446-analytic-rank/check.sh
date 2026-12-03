@@ -33,3 +33,8 @@ check_module "$here" ArithmeticAnalytic234446
 for name in model234446_rank_four weakBSD234446_iff_central_value_and_moment weakBSD234446_iff_second_derivative; do
   grep -F "'LeftToSolve.BSD.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$tmp/module.log"
 done
+
+for name in CentralWindingSeries234446 CentralWindingMellin234446 WeakBSDWinding234446; do
+  check_module "$here" "$name"
+  cat "$tmp/module.log"
+done
