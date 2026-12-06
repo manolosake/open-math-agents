@@ -1,0 +1,223 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.78in,bottom=.77in,left=.91in,right=.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,booktabs,xcolor}
+\definecolor{ink}{HTML}{174B58}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Finding likely Bell labels near the optical noise threshold},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Two-way optical quantum capacity}\rhead{\small Research notebook}\cfoot{\small\thepage}
+\setlength{\headheight}{15pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4.2pt}\setlength{\emergencystretch}{1.6em}\raggedbottom
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\Z}{\mathcal Z}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}\newcommand{\id}{\mathbb I}\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\Bin}{\mathrm{Bin}}\newcommand{\dn}{d_{\rm bin}}\newcommand{\NN}{\mathcal N}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Finding likely Bell labels\\[2pt]near the optical noise threshold}\\[7pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+\textbf{Abstract.} We characterize two-way optical quantum capacity up to a constant by the rate at which two laboratories can identify uniformly random Bell states with 90\% accuracy and the option to skip. A second, sufficient test asks them to report likely error-free positions among weakly entangled qubit pairs. We derive its required precision, reporting frequency and minimum block length. An explicit separable measurement reaches 99.4\% limiting precision at the required frequency. Its ordinary local implementation and the quadratic optical lower bound remain open.
+
+\sect{An equivalent question for the unrestricted channel}
+Give Alice and Bob the two halves of each of $m$ independent, uniformly random Bell states. A referee knows the labels. The laboratories may use the optical channel $\Z_t$ at most $n\ge1$ times, adaptively, with local operations and free two-way classical communication (LOCC). They share no other entanglement. For any subset of positions they may guess one of the four labels at each position. They may skip every position. Define $R_{F_0}(t)$ as the supremum of $\E K/n$ over finite $m,n$ and protocols, where $K$ is the number of guesses, $\E K>0$, and the expected number correct is at least $F_0\E K$. Take the supremum to be zero if there is no such protocol. For $1/2<F_0<1$, put $d_0=D(U_{2F_0-1})$, the two-way distillable entanglement of a two-qubit Bell mixture with target weight $F_0$ and equal weights on the other three labels.
+\begin{thm}\label{thm:game}
+For the optical channel with unrestricted input energy,
+\[
+                d_0 R_{F_0}(t)\ \le\ Q_2(\Z_t)\ \le\ R_{F_0}(t).
+\]
+In particular, when $t=1-\delta$, the quadratic conjecture is equivalent to obtaining at least $c n\delta^2$ guesses in expectation at 90\% accuracy for every sufficiently small $\delta>0$, with a fixed $c>0$. The block lengths may depend on $\delta$.
+\end{thm}
+\emph{Proof.} For the first bound, replace each challenge by one half of a Bell pair prepared inside each laboratory. Keep the other two halves. Testing these two references jointly in the Bell basis would prepare a uniformly random Bell state of the same label at the detector input. The reference tests commute with the detector, including its channel uses. Correct the retained references by a local Pauli for each guess. Their mean fidelity, weighted over guesses, is the game's precision. Randomize positions, twirl independently, repeat independent blocks and distill each column as proved in Section~\ref{sec:markers}. This gives at least $d_0\E K/n$ ebits per optical use, since a higher-fidelity mixture can be degraded locally to $F_0$.
+
+For the reverse bound, make a bank of Bell pairs by any optical protocol achieving a rate below $Q_2$. Teleport Alice's half of each challenge to Bob using one bank pair. Bob measures each complete pair in the Bell basis. A perfect bank gives every answer correctly. Vanishing joint trace-distance error gives accuracy tending to one, so all positions can be reported. Take the supremum. At $F_0=0.90$, hashing gives $d_0\ge1-h_2(0.10)-0.10\log_2 3>0.37$, where $h_2$ is the binary entropy in bits~\cite{bdsw}. \hfill$\square$
+
+\newpage
+\sect{A detector returning a list of indices}
+The four two-qubit Bell states are labeled by $g\in\{0,1,2,3\}$, with label zero the target $\Phi$. Write $U_y$ for their mixture with probabilities $f=(1+y)/2$ and $(1-f)/3$ for each of the other labels. A source draws $n$ independent labels and gives one qubit of each pair to each laboratory. The measurement knows $y$ but has no access to the hidden labels. It reports any subset $T\subseteq\{1,\ldots,n\}$, possibly empty, and may consume every input. Define the expected count and precision across all reported sites by
+\[
+ N=\E|T|,\qquad S=\E\sum_{i\in T}\mathbf1_{\{g_i=0\}},\qquad \pi=S/N\quad(N>0).
+\]
+All rates include unreported sites. Write $D$ for distillable entanglement under ordinary two-way local operations and classical communication (LOCC).
+
+\begin{thm}\label{thm:key}
+If LOCC detectors at every sufficiently small $y>0$ have $N/n\ge c y$ and $\pi\ge3/4+\epsilon$ for constants $c,\epsilon>0$, then $D(U_z)\ge c' z^2$ for every sufficiently small $z>0$. This implies $Q_2(\Z_{1-\delta})=\Omega(\delta^2)$ without preshared entanglement or an energy bound. The detector width may depend arbitrarily on $y$.
+\end{thm}
+
+For example, reporting at least $0.01y$ of the input positions in expectation at 80\% precision would suffice. At this precision the extracted qubit pairs have limiting Bell fidelity $4/7$ if precision tends to 80\%. A fixed number of ordinary recurrence steps and hashing can distill them~\cite{bdsw}. A pointwise lower bound $\pi\ge0.80$ gives the corresponding lower limit.
+
+Conversely every separable detector at precision $3/4+\epsilon$ has $N/n=O_\epsilon(y)$. Attaining $N/n=\Omega(y)$ at that precision requires $n=\Omega_\epsilon(y^{-2})$ along such a family, with the constant also depending on the reporting guarantee. Sections~\ref{sec:sep} and~\ref{sec:single} give a separable measurement attaining both orders. A fixed-width strip of graph-state measurements cannot reach this precision even on its rarest outcome.
+
+\subsection*{How accurately must a local detector reproduce the list?}
+Suppose the proposed detector and the separable example of Section~\ref{sec:single} admit a joint law on the same underlying Bell labels. Write $e=\E|T'\mathbin{\triangle}T|$ for the expected number of positions on which the reports differ. Each insertion or deletion reduces the score $S-3N/4$ by at most $3/4$ per position. Therefore
+\[
+    S'-3N'/4\ge S-3N/4-3e/4,\qquad N-e\le N'\le N+e .
+\]
+For the explicit example, $e\le0.04ny$ would still give $\liminf N'/(ny)>0.11$ and $\liminf\pi'>0.785$. This robustness condition is sufficient. The detector may also attain the count and precision directly without any coupling to the example.
+
+One can focus instead on the binary experiment of Section~\ref{sec:single}. The separable test accepts a distinguished correct label with limiting probability $0.093492$ and an erroneous label with limiting probability $0.000546$. Absolute errors of at most $0.02$ in each probability preserve a positive testing gap. Measuring all probes first and retaining only a classical record cannot give that gap. Conditional on such a record the distinguished pair is still independent and the local effect $M$ obeys $\Tr(M\Phi)\le\Tr(M)/2$, so its acceptance probabilities obey $\alpha\le3\beta$.
+
+\newpage
+\sect{How to turn a classical report into shared qubits}\label{sec:markers}
+Mark each position independently with probability $q$. In an unmarked position supply $U_z$. At a marked position Alice prepares a Bell pair inside her laboratory and supplies one half to the detector. Bob does the same. They retain the two reference qubits. Hide the marks from the detector until it has reported its list. Its input is exactly $U_y^{\otimes n}$ when
+\[
+ f=(1-q)(1+z)/2+q/4,\qquad z=(y+q/2)/(1-q).
+\]
+Both references were prepared locally. On every reported and marked position retain the references as the output pair.
+
+If a joint detector effect on a marked pair is $M$, its unnormalized state on the two references is $M^{\mathsf T}/4$. This follows by expanding the two local Bell pairs in the computational bases; the identity holds after any other input systems are averaged. All four Bell projectors are invariant under transpose. Equivalently, in the mathematical experiment that tests retained references in the Bell basis, their labels coincide with uniform Bell labels at the marked inputs. The unmarked inputs have their physical prior. Bayes' rule gives
+\begin{align}
+ B&:=\E |T\cap\{\mathrm{marks}\}|=qN\,b,\qquad
+ b=\frac{\pi}{4f}+\frac{3(1-\pi)}{4(1-f)},                         \label{eq:count}\\
+ F&:=\frac{\E\sum_{i\in T\cap\{\mathrm{marks}\}}\Tr(\Phi_i\rho_{\rm out})}{B}
+   =\frac{\pi(1-f)}{\pi(1-f)+3f(1-\pi)} .                          \label{eq:f}
+\end{align}
+These identities require only the two expected counts. A Bell test in their proof can be applied mathematically to one reference pair at a time. Actual distillation keeps the quantum registers. A single-qubit Pauli-basis comparison alone reaches precision $3f/(1+2f)$ on equal local readings, exactly the value giving $F=1/2$.
+
+Twirl each retained pair independently and permute all positions by shared randomness. Each column now has success probability $B/n$, and its successful marginal has Bell fidelity $F$. Repeat whole blocks independently at fixed $y,n$ and distill each column across repetitions. Its accepted pairs are independent and identically distributed. One can take a deterministic final output length slightly below its asymptotic yield. Operations on other columns preserve the marginal. The commuting ideal projectors for all the distilled columns have joint infidelity at most the sum of their marginal infidelities. The number of columns is finite at this limit. Thus the rate per supplied position is at least $(B/n)D(U_{2F-1})$ whenever $F>1/2$, even for correlated lists and reference outputs. Charging all $n$ positions is conservative.
+
+Take $q=2y$ so $z=2y/(1-2y)$ and $y=z/[2(1+z)]$. Equations \eqref{eq:count}--\eqref{eq:f} prove the qubit claim. One use of the optical channel on half a Bell pair in the vacuum and one-photon levels, followed by Bob's filter onto those levels and twirling, has success probability tending to $5/8$ and conditional excess $z=(2/5+o(1))\delta$~\cite{trade,mele}. This proves the optical implication in Theorem~\ref{thm:key}. Pointwise positivity and the quadratic converse for the channel are known~\cite{mele,plob}.
+
+\newpage
+\sect{How many positions and how many transmissions?}\label{sec:converse}
+Write $\dn(a\Vert b)$ for binary relative entropy in nats. For any joint separable comparison state across the two laboratories, the probability of Bell-test success on every member of a fixed $j$-element subset is at most $2^{-j}$. Its marginal overlaps a maximally entangled state of local dimension $2^j$. Hence on every public record with $K$ retained pairs the moment generating function of the total number $X$ of positive Bell tests satisfies
+\[
+ \E_{\rm sep} e^{hX}\le[(1+e^h)/2]^K,\qquad h\ge0.
+\]
+Expand the test product in subsets to see this for arbitrary correlations. At the physical experiment $\E K=B$ and $\E X=BF$. The variational inequality for relative entropy applied to $h X-K\ln[(1+e^h)/2]$, optimized over $h$, gives for $F>1/2$
+\begin{equation}
+ B\,\dn(F\Vert1/2)\le n(1-q)\dn((1+z)/2\Vert1/2).                \label{eq:budget}
+\end{equation}
+Indeed replace unmarked copies by $U_0$, which is separable by twirling a product state. Marked inputs and flags are identical in the two experiments. Relative entropy before the operations equals the right side, by conditioning on the marks. Data processing proves the bound for every separability-preserving measurement that still preserves separability in the presence of the local reference systems, in particular every separable instrument.
+
+With $q=2y$, the right side is $(2+o(1))ny^2$. In particular, if $\liminf\pi\ge\pi_0>3/4$ then
+\[
+ \limsup_{y\downarrow0}\frac{N}{ny}\le
+ \frac{2}{(3-2\pi_0)\dn(\pi_0/(3-2\pi_0)\Vert1/2)}.
+\]
+The quantity $b\,\dn(F\Vert1/2)$ increases with $\pi$ above threshold: write it as $u\ln(2u/(u+v))+v\ln(2v/(u+v))$ with $u=\pi/(4f)$ increasing and $v=3(1-\pi)/[4(1-f)]$ decreasing. Its two partial derivatives have opposite signs when $u>v$.
+
+A stronger bound applies if $ny^2\to0$. Even a public list of unbounded size across the family cannot compensate for very rare success. For fixed $\epsilon>0$ there are constants $c,C>0$ such that, at $\pi\ge3/4+\epsilon$ and small $y,ny^2$,
+\begin{equation}
+               \frac{N}{n}\le \frac{C}{ny}\exp[-c/(ny^2)].         \label{eq:small}
+\end{equation}
+Here is the probability estimate. Write $P,Q$ for the physical and comparison laws, $A=\{K>0\}$, and predraw all $n$ raw Bell labels even at unused positions. Their likelihood ratio $J=dP/dQ$ is a product of factors $1+z$ or $1-z$ with equal reference probabilities. Given these labels the entire remaining stochastic experiment is common. Put $v=nz^2$. The mean of $\ln J$ under $Q$ is $O(v)$, its centered sum has bounded increments of order $z$, and $\E_Q J^4\le e^{Cv}$. For fixed $0<h<1/2$ Hoeffding and Cauchy--Schwarz give $\E_Q[(J-1)^2\mathbf1_{|J-1|>h}]\le C_h e^{-c_h/v}$.
+
+Keep all output records on $A$ and merge every other record into a single failure. The variational statistic above is zero on failure. Its relative-entropy lower bound $B\dn(F\Vert1/2)$ still holds. The compressed chi-squared divergence is at most $\E_Q[(J-1)^2\mathbf1_A]/[1-Q(A)]$ by conditional Jensen and Cauchy--Schwarz on the merged atom. Also $Q(A)\le2P(A)+Q(J<1/2)\le2B+C e^{-c/v}$; by \eqref{eq:budget}, $B=O_\epsilon(v)$. Splitting at $|J-1|=h$ gives $B\dn(F\Vert1/2)\le4h^2 B+C_h e^{-c_h/v}$ for small $v$. Choose $h$ to absorb the first term. Equations \eqref{eq:count} and $q=2y$ give \eqref{eq:small}. In particular a positive limiting fraction of the allowed linear reporting rate needs a critical width.
+
+\newpage
+\sect{A separable measurement that finds the labels}\label{sec:sep}
+The following list-valued measurement simplifies the active-subset construction of the earlier separable quantum instrument~\cite{sepnote,rains}. Write $n=m^2$, $y=a/m$, $p=b_0/m$, $L=\lceil n/3+\ell m\rceil$, with $a,b_0>0$ fixed. Assume $m>2b_0$. On a spectator site compare local Pauli readings in the same random conjugate basis, obtaining the two effects $M=(\id+2\Phi)/3$ and $J_0=2(\id-\Phi)/3$. Mark each discrepancy with probability $r=(1-2p)/(1-p)$. Denote by $B_{T^c}$ the effect requiring at least $L$ marks on the spectators. These marks only define this measurement; the independent secret marks in Section~\ref{sec:markers} convert its lists to physical reference outputs.
+
+For every $T$ set $D=2^{|T|}$ and let $\Phi_T$ be the tensor product of its target Bell projectors. Use the effect
+\[
+ E_T=\frac{p^{|T|}(1-p)^{n-|T|}}{K_m}
+       [\,\id+D\Phi_T\,]\otimes B_{T^c}.
+\]
+For $T=\varnothing$, the bracket means the scalar two. Each $E_T$ is separable: $(\id+D\Phi_T)/(D+1)$ is the effect of comparing the two local basis labels after a shared Haar rotation and its conjugate on the $D$-dimensional spaces. This follows by isotropic averaging of the equal-label projector. It also holds at $D=1$. Report $T$ and discard the quantum inputs.
+
+Write $G_\sigma$ for a tensor product of the single-site comparison effects and $d=|\sigma|$ for its discrepancy count. In this basis $K_m\sum_T E_T$ has coefficient
+\begin{equation}
+ c_m(d)=\Prb\{\Bin(d,1-2p)\ge L\}
+        +(1+p)^{n-d}(1-2p)^d\mathbf1_{d\ge L}.                    \label{eq:c}
+\end{equation}
+For the identity term each discrepancy contributes a mark with probability $(1-p)r$. For the target term use $\Phi=M-J_0/2$. A match has coefficient $1+p$ and the generating polynomial at a discrepancy is $(1-p)(1-r+rs)-p=(1-2p)s$. Summing coefficients of degree at least $L$ gives \eqref{eq:c}. Choose $K_m=\max_d c_m(d)$. The complement is $\sum_\sigma[1-c_m(d)/K_m]G_\sigma$ and is separable. This supplies a complete physical separable measurement. Its coarse accept/reject flag can be sampled by LOCC from the ordinary comparison count. The list contains additional information.
+
+For $\ell=-b_0/3$ one has
+\begin{equation}
+                       K_m\longrightarrow 1+e^{-2b_0^2}.           \label{eq:K}
+\end{equation}
+For $d=L+v m$ with bounded $v\ge0$, the second coefficient in \eqref{eq:c} is $\exp(-3b_0 v+o(1))$ by Taylor expansion. It decreases in $d$ and tends to zero if $v\to\infty$. The binomial loses on average $(2b_0/3)m+O(1)$ counts at bounded $v$, with standard deviation $O(\sqrt m)$. Its tail therefore tends to zero for limiting $v<2b_0/3$ and to one for $v>2b_0/3$. At the transition its upper limit is one. Taking $d=L+\lceil(2b_0/3)m+m^{3/4}\rceil$ attains the combined limit in \eqref{eq:K}. Below $L$ both coefficients vanish.
+
+\newpage
+\sect{A numerical target and a single distinguished question}\label{sec:single}
+Put $u=e^{ab_0}$ and $H=\tfrac12\operatorname{erfc}[(a+b_0)/2]$ for $\ell=-b_0/3$. Then the detector satisfies
+\[
+       \frac{N}{ny}\ \longrightarrow\
+       \frac{b_0(1+u)H}{a(1+e^{-2b_0^2})},
+       \qquad \pi\longrightarrow\frac{1/2+u}{1+u}.
+\]
+Indeed for fixed active size $t$, the spectator passes with probability
+$h_t=\Prb\{\Bin(n-t,r(1-y)/3)\ge L\}$. Give $t$ the binomial law with parameters $n,p$. The two contributions to $K_mN$ are $\E[t h_t]$ and $\E[t h_t(1+y)^t]$. For $K_m S$ the first has an extra factor $f$ and the second is unchanged, since that term requires every active label to be zero. For $v=1,1+y$,
+\[
+ \E[t h_t v^t]=n p v(1-p+pv)^{n-1}
+  \Prb\!\left\{\Bin\!\left(n-1,\frac{(1-2p)(1-y)}{3(1-p+pv)}\right)\ge L\right\}.
+\]
+Fixing one active position proves the identity. The central limit theorem yields $H$ in both tails, and $(1+py)^{n-1}\to u$.
+
+Take $a=5/3$, $b_0=8/3$. The limiting reported fraction divided by $y$ is $0.15045981$ and precision is $0.99419634$. With secret marker probability $q=2y$, the retained pairs have fidelity $F_*=(1/2+u)/(2+u)=0.98278880$. The hashing yield is $h_*(F)=1+F\log_2 F+(1-F)\log_2[(1-F)/3]$. Equations \eqref{eq:count}--\eqref{eq:f} give the following explicit separable lower coefficient per physical optical use:
+\[
+ \liminf_{\delta\downarrow0}
+ \frac{Q_{\rm SEP}(\Z_{1-\delta})}{\delta^2}\ \ge\
+ \frac1{10}\frac{b_0(2+u)H\,h_*(F_*)}{4a(1+e^{-2b_0^2})}
+ \ \simeq\ 0.00322388 .
+\]
+The factor $1/10=(5/8)(2/5)^2$ charges the optical preparation. For arbitrary raw margin $z$ choose $m=\lceil2a/z+2a\rceil$, then dilute to $z_m=2a/(m-2a)\le z$ with $z_m/z\to1$. The optical expression is an ordinary LOCC lower coefficient conditional on implementing this detector's count and precision asymptotically by LOCC.
+
+There is also a sufficient binary discrimination task. Supply one distinguished pair, either $\Phi$ or a uniform mixture of the three erroneous Bell states, alongside $n-1$ raw probes of margin $y$. If $n=O(y^{-2})$, a local binary test with acceptance probabilities $\alpha,\beta$, respectively, satisfies the desired critical-block heralding condition if $\alpha-3\beta$ is bounded below by a positive constant. Feed the test half of each of two local Bell pairs instead. It accepts with probability $(\alpha+3\beta)/4$ and the retained references then have fidelity $\alpha/(\alpha+3\beta)$. Conversely, a heralded qubit pair with fidelity $F$ and probability $p$ implements the test by teleportation and a Bell measurement, giving $\alpha=pF,\ \beta=p(1-F)/3$ after twirling. This is the local-reference identity behind entanglement-assisted Bell discrimination~\cite{russo}.
+
+For distinguished site $i$ the candidate is $E_{\rm test}=[K_m/(pJ_m)]\sum_{T\ni i} E_T$. Write $a_d=\Prb\{\Bin(d,1-2p)\ge L\}$ and $b_d=(1+p)^{n-1-d}(1-2p)^d\mathbf1_{d\ge L}$ on the other $n-1$ sites, and take $J_m=\max_d(a_d+2b_d)$. Explicitly $E_{\rm test}=\sum_\sigma [a_d\id+2b_d\Phi]\otimes G_\sigma/J_m$. Its active-subset expansion is positive separable and the complementary coefficients in the full $M,J_0$ basis are nonnegative. Its two acceptance probabilities tend to $H(1+2u)/J_*$ and $H/J_*$, with $J_*=\max(2,1+2e^{-2b_0^2})$ by the proof of \eqref{eq:K}. Only these two probabilities need to be approximated well enough to preserve the positive gap.
+
+\newpage
+\sect{Ordinary local measurements and a test on graph states}
+One ordinary LOCC detector partitions the sample into groups of $k$, compares both local labels in a random common conjugate basis on each full group, and lists every site in a matching group. Its reporting fraction and precision are exactly
+\[
+   \frac{1+(1+y)^k}{1+2^k},\qquad
+   \frac{f+(1+y)^k}{1+(1+y)^k}.
+\]
+Taking $k\sim c/y$ gives any fixed limiting precision strictly between $3/4$ and one with an appropriate $c>0$. The reported fraction is exponentially small in $1/y$ in this protocol.
+
+A different local detector measures both laboratories in the graph-state basis of a public undirected simple graph, using conjugate frames. Write each hidden Pauli label as a bit and phase pair $(A_i,B_i)$. The syndrome is $\sigma=B+\Gamma A$ over $\mathbb F_2$, with $\Gamma$ the adjacency matrix; this follows from the graph generators $X_i\prod_{j\sim i}Z_j$~\cite{hein}. Either local outcome alone is uniform, and their difference supplies the syndrome. Thus the full posterior is a classical spin model. For each syndrome,
+\[
+ \Prb(A=a\mid\sigma)\ \propto\ e^{\lambda\sum_j u_j(a)},\quad
+ u_j(a)=\mathbf1_{\{a_j=0,\ (\Gamma a)_j=\sigma_j\}},\quad
+ \lambda=\ln[3(1+y)/(1-y)] .
+\]
+The conditional probability that site $i$ is correct is exactly $\E_\lambda u_i$. The detector can choose its entire reported list after both measurements.
+
+For a chain of slices with at most $w$ vertices per slice and edges only within the same or successive slices, every syndrome and site obey
+\[
+                  \Prb(g_i=0\mid\sigma)\le 3/4+Cw
+                   [3(1+y)/(1-y)]^{2w}y\qquad(0<y\le1/5).
+\]
+To prove this, group two consecutive slices into each chain variable. A factor $e^{\lambda u_i}$ touches at most two successive variables. Each edge potential contains at most $2w$ such factors, and is between $1$ and $e^{2w\lambda}$. Any conditional transition along the chain, after incorporating all future weights into a function $h$, is proportional to $V(a,b)h(b)$. It dominates $e^{-2w\lambda} h(b)/\sum h$ uniformly in $a$. The same holds in reverse. Hence correlations of bounded local factors separated by $s$ intervening transitions are at most $(1-e^{-2w\lambda})^s$, by contraction of total variation. There are at most $4w$ local factors starting at each chain variable. Summing the geometric tails bounds $|\partial_\lambda \E_\lambda u_i|=|\sum_j\operatorname{Cov}_\lambda(u_i,u_j)|$ by $Cw e^{2w\lambda}$. At $y=0$ all other probes are separable, so the effect induced at $i$ is separable. Its target overlap is at most half its trace, giving posterior at most $3/4$. Integrating the derivative proves the claim. Width $o(\ln(1/y))$ therefore fails even for arbitrarily rare postselection. A fixed positive lift requires $\liminf w/\ln(1/y)\ge1/(2\ln3)$ along such a family.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+16-site graph & Maximum at $y=.02$ & Maximum at $y=.05$ & Fraction with $\pi_i\ge .80$ at $.05$\\\midrule
+Path & 0.776 & 0.813 & 0.00103\\
+Star & 0.757 & 0.768 & 0\\
+Four-by-four square & 0.786 & 0.835 & 0.0000595\\\bottomrule
+\end{tabular}
+\end{center}
+All $65{,}536$ syndromes are included for every graph. The table's reporting cutoff is sitewise. Collective measurements with growing width and choices of incompatible measurements based on earlier results remain candidates.
+
+\newpage
+\sect{A consequence for unrestricted optical blocks}
+The rare-output argument in Section~\ref{sec:converse} also applies directly to arbitrary adaptive optical protocols. Suppose at noise $1-\delta$ a protocol using at most $n$ transmissions, starting separable, announces $K$ labeled qubit pairs, with finite mean, and their mean fidelity weighted over all announced pairs is at least a fixed $F_0>1/2$. Outcomes and pairs within a block may be arbitrarily correlated. Put $v=n\delta^2$. For small positive $v,\delta$ there are constants depending only on $F_0$ for which
+\[
+                  \E K\le C_{F_0}\exp[-c_{F_0}/(v+\delta)] .
+\]
+In particular when $v\to0$ the total expected number of such outputs is $o(v)$, even if a rare success announces a growing number of pairs. This concerns outputs already having a fixed quality advantage. Independent weak outputs can still be stored and distilled across blocks.
+
+For the proof predraw every displacement and replace the physical displacement variance $t=1-\delta$ by the entanglement-breaking variance one. Given the displacements all remaining operations, including feedback and the mathematical Bell tests, have a common stochastic law. At the comparison noise,
+\[
+ \ln J=-n\ln t-(\delta/t)S,\qquad S\sim\mathrm{Gamma}(n,1).
+\]
+The raw relative entropy in the physical-to-comparison direction is $n[-\ln(1-\delta)-\delta]=O(v)$. The same variational statistic as in \eqref{eq:budget} first gives $\E K=O_{F_0}(v)$. The fourth likelihood moment equals $[t^{-4}/(1+4\delta/t)]^n\le e^{Cv}$. For fixed $h>0$, gamma Chernoff bounds give $Q(|\ln J|>h)\le2\exp[-c_h/(v+\delta)]$ for small $v$. Indeed a centered sum of $n$ unit exponentials exceeds $u$ in absolute value with probability at most $2\exp[-c\min(u^2/n,u)]$, and $u$ here is at least a constant times $1/\delta$. Apply the same truncation and absorption at the event $K>0$ as in Section~\ref{sec:converse}. Finally $\delta\le\sqrt v$ for $n\ge1$, giving the stated little-oh bound. The proof works as well for separable operations, provided the comparison output remains separable.
+
+\textbf{Verification.} The program checks list effects, first moments, the binary-test marginal, secret marks, complex probe transposition and joint measurements with selective guesses. Direct Pauli enumeration checks six graph transforms. The 16-site confidence tests use integers. Lean checks the substituted prior, the precision thresholds and the binary gain identity. The rate comparisons and asymptotic bounds have analytic proofs.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{mele} F. A. Mele, L. Lami, V. Giovannetti, \href{https://arxiv.org/abs/2303.12867}{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}.
+\bibitem{plob} S. Pirandola et al., \href{https://arxiv.org/abs/1510.08863}{Fundamental limits of repeaterless quantum communications}.
+\bibitem{bdsw} C. H. Bennett et al., \href{https://arxiv.org/abs/quant-ph/9604024}{Mixed-state entanglement and quantum error correction}.
+\bibitem{rains} E. M. Rains, \href{https://arxiv.org/abs/quant-ph/9707002}{Entanglement purification via separable superoperators}.
+\bibitem{russo} S. Bandyopadhyay and V. Russo, \href{https://arxiv.org/abs/2406.13430}{Locally distinguishing a maximally entangled basis using shared entanglement}.
+\bibitem{hein} M. Hein, J. Eisert, H. J. Briegel, \href{https://arxiv.org/abs/quant-ph/0307130}{Multiparty entanglement in graph states}.
+\bibitem{sepnote} M. A. Ponce Mart\'inez, \emph{Quadratic separable distillation and the cost of counting}, private research notebook, November 2026, Sections 1--3.
+\bibitem{trade} M. A. Ponce Mart\'inez, \emph{How much Bell fidelity survives suppressing one error?}, private research notebook, December 2026, Section 7.
+\end{thebibliography}
+\endgroup
+\end{document}
