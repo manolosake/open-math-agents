@@ -1,0 +1,307 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.73in,bottom=.77in,left=.89in,right=.89in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\definecolor{deepteal}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=deepteal,citecolor=deepteal,urlcolor=deepteal]{hyperref}
+\hypersetup{pdftitle={Entanglement stability at the critical optical budget},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{deepteal}Two-way quantum capacity}
+\rhead{\small Research notebook}
+\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\researchsection}[1]{\section[#1]{\color{deepteal}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\ER}{E_{\mathrm R}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Zed}{\mathcal Z}
+\renewcommand{\refname}{References}
+\renewcommand{\proofname}{Proof}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Entanglement stability\\[3pt]
+at the critical optical budget}\\[7pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]
+December 2, 2026
+\end{center}
+
+For a protocol using at most \(N\) optical transmissions at noise margin \(\delta\), bounded \(N\delta^2\) makes the relative entropy of entanglement continuous at the separable set with a dimension-independent modulus. We apply the bound to heterodyne detection in the critical photon sector. If Bob retains a vanishing power fraction, the yield per block vanishes even with all number coherences and joint distillation. At fixed transmission \(\eta>0\), a local protocol simulates \(d-o(d)\) optical uses at margin asymptotic to \(\eta v/(3\sqrt d)\). A second protocol extracts independent isotropic qubit pairs of exact excess \(u/(3+u)\), averaging one pair per 24 modes at half transmission. We also determine what can be gained by grouping more than two modes before the one-photon tests.
+
+\researchsection{Distance from separable states}
+Write \(T(\rho,\sigma)=\|\rho-\sigma\|_1/2\). We measure relative entropy of entanglement in bits, \(\ER(\rho)=\inf_{\omega\in\Sep}D(\rho\Vert\omega)/\ln2\), with natural logarithms in \(D\). The argument uses one separable state close to \(\rho\) and another that controls all test probabilities.
+
+\begin{theorem}\label{th:modulus}
+Suppose a separable state \(\tau\) and a constant \(C\) satisfy, for every effect \(0\le M\le I\),
+\begin{equation}\label{eq:test}
+              (\Tr M\rho)^2\le C\,\Tr M\tau .
+\end{equation}
+If \(0<\epsilon=\inf_{\sigma\in\Sep}T(\rho,\sigma)\le 1/2\), then
+\begin{equation}\label{eq:mod}
+ \frac{2\epsilon^2}{\ln2}\le \ER(\rho)
+ \le f_C(\epsilon),\qquad
+ f_C(x)=\frac{2x}{\ln2}
+     \left[2+\ln_+\left(\frac{C}{8x^2}\right)\right],
+ \quad \ln_+(a)=\max(0,\ln a).
+\end{equation}
+Set \(f_C(0)=0\). Any channel sending \(\tau\) to a separable state preserves the same test constant, by applying the adjoint to the output effect.
+\end{theorem}
+
+\begin{proof}
+In finite dimension take a closest separable \(\sigma\). For \(0<\lambda\le1\), the separable mixture \(\omega=(1-\lambda)\sigma+\lambda\tau\) obeys \(T(\rho,\omega)\le b=\epsilon+\lambda\). Let \(E_z(\rho\Vert\omega)=\Tr(\rho-z\omega)_+\), the maximum of \(\Tr M(\rho-z\omega)\) over effects. Both orders of \(E_z\) are bounded by \(b\) for \(z\ge1\). With \(a=\Tr M\omega\), \eqref{eq:test} also gives
+\[
+  \Tr M(\rho-z\omega)\le\sqrt{Ca/\lambda}-za
+                         \le \frac{C}{4\lambda z}.
+\]
+Frenkel's integral representation, in the form of Hirche and Tomamichel, applies to noncommuting states. \cite{frenkel,ht}
+\[
+ D(\rho\Vert\omega)=
+ \int_1^\infty\!\left[
+   \frac{E_z(\rho\Vert\omega)}z+
+   \frac{E_z(\omega\Vert\rho)}{z^2}
+ \right]dz .
+\]
+The second integral is at most \(b\). In the first integrate \(\min(b,C/(4\lambda z))/z\), splitting at \(\max(1,C/(4\lambda b))\). This gives at most \(b[1+\ln_+(C/(4\lambda b))]\). Set \(\lambda=\epsilon\) for the upper bound. Pinsker's inequality applied to each separable comparator gives the lower bound. A sequence approaching the infimum also suffices.
+
+On separable Hilbert spaces compress the two local registers with increasing finite-rank projections and an overflow flag. The test condition and trace-distance bound survive compression. The re-embedded compressions of \(\rho,\sigma,\tau\) converge in trace norm. Lower semicontinuity of \(D\) gives the bound for \(\rho,\omega\). For continuous classical flags, take conditional averages of the operator-valued densities on refining finite partitions under a common dominating measure. These converge in \(L^1\) for standard classical registers. Refining the partitions and the quantum cutoffs gives the same bound.
+\end{proof}
+
+\emph{Sharp order for the test class.}
+Consider orthogonal local flags and \(\rho=(1-p)\ket{00}\bra{00}\oplus p\Phi_m\), where \(p=1/\sqrt m\) and \(\Phi_m\) is a maximally entangled projector of local dimension \(m\). The separable state \(\tau=\frac12\ket{00}\bra{00}\oplus\frac12\gamma_m\), with \(\gamma_m=m^{-1}\sum_i\ket{ii}\bra{ii}\), commutes with \(\rho\). The likelihood ratio has second moment \(2(1-p)^2+2p^2m\le4\), so Cauchy--Schwarz gives \eqref{eq:test}. The distance to separable states is \(p(1-1/m)\). Matching the physical flags and using \(\gamma_m\) gives the upper bound. The observable \(\Phi_m-I/m\) on success and zero on failure has spectral range one and nonpositive expectation on separable states, proving the reverse inequality. Using the same flags in relative entropy and distilling the successes gives \(\ER(\rho)=p\log_2m\). These abstract states attain order \(\epsilon\ln(1/\epsilon)\) at fixed \(C\).
+
+\researchsection{The optical channel and rare outcomes}
+Each use of \(\Zed_{1-\delta}\) applies a complex displacement with density \(e^{-|z|^2/(1-\delta)}/[\pi(1-\delta)]\). At \(\delta=0\) the channel breaks entanglement. \cite{holevo} The laboratories start without shared entanglement and may use unbounded input energy, memories, classical messages in both directions, and at most \(N\) channel uses. For each fixed \(\delta\) the comparison uses the same protocol design at both noise levels.
+
+\begin{cor}\label{co:physical}
+The full output \(\rho\), including all flags, satisfies \eqref{eq:test} with \(C=(1-\delta^2)^{-N}\) and the threshold output \(\tau\). If \(N\delta^2\le A\) and \(\delta\le1/2\), one may take \(C=e^{2A}\).
+\end{cor}
+\begin{proof}
+Draw all \(N\) displacements in advance even if the protocol stops early. Conditional on that list, every final effect has the same probability \(m\in[0,1]\) in both experiments. For the respective list laws \(\mu,\nu\) and \(L=d\mu/d\nu\), Gaussian integration gives \(\E_\nu L^2=(1-\delta^2)^{-N}\). Apply Cauchy--Schwarz and \(m^2\le m\). The threshold output is separable by induction through the channel uses and the history-dependent local steps. \cite{blocks}
+\end{proof}
+
+Let \(S\) be a classical event of physical probability \(p>0\), and let \(\rho_S\) include all remaining registers conditional on it. The following estimate also retains the factor \(N\delta^2\) when this tends to zero.
+\begin{equation}\label{eq:rare}
+          p\,\ER(\rho_S)\le C_A N\delta^2\sqrt p,
+          \qquad N\delta^2\le A,\quad 0<\delta\le1/8 .
+\end{equation}
+The preparation cost is incurred on every attempt. To see the bound, put \(R=d\nu/d\mu\). Extend both list laws by sampling the event with its common probability at fixed displacements, and write \(q=\Prb_\nu(S)\). The conditioned threshold output \(\tau_S\) is separable. Data processing from the conditioned classical laws and \(\ln(q/p)\le q/p-1\) give
+\begin{align*}
+ p D(\rho_S\Vert\tau_S)
+ &\le \E_\mu[\mathbf1_S(-\ln R)]+p\ln(q/p)\\
+ &\le\E_\mu[\mathbf1_S(R-1-\ln R)].
+\end{align*}
+Under \(\mu\), \(H=\ln R=N\ln(1-\delta)+\delta G\) for \(G\sim\operatorname{Gamma}(N,1)\). For \(B=N\delta^2\le A\), \(\E_\mu H^8\le C_A B^4\). Indeed, expanding the eighth moment of a sum of \(N\) centered exponentials gives \(O(N^4)\) and \(|\E_\mu H|=O(B)\). Also \(\E_\mu R^4=[(1-\delta)^4/(1-4\delta)]^N\le C_A\). Use \(0\le e^H-1-H\le H^2(1+e^H)/2\), twice apply Cauchy--Schwarz, and convert to bits to obtain \eqref{eq:rare}. Related conditioning bounds appear in the screening argument. \cite{screening}
+
+\researchsection{Retaining a vanishing fraction of the light}
+Start from the exact sector \(\rho_{d,d,d}(v/\sqrt d)\) for fixed \(v>0\). Here the three indices count modes, Alice's photons, and Bob's photons. Bob retains the same power fraction \(\eta\) in every mode and heterodynes the entire reflected port. Write \(H_{d,\eta}\) for the full quantum output and its classical record. Both parties may preserve all number coherences and jointly distill independent blocks.
+
+Relative to the separable sector \(\sigma_{d,d,d}\), the initial spectral likelihood \(L\) obeys \(\E_\sigma L^2\le C_v\) by the sector reduction. The two states commute, so the argument of Corollary~\ref{co:physical} gives \eqref{eq:test} for the sector and all its local outputs. The heterodyne decomposition constructs a subnormalized separable \(B_\eta\) carrying the physical flag, with
+\begin{align*}
+ \|H_{d,\eta}-B_\eta\|_1
+ &\le C_v\sqrt{\eta+1/d},\\
+ 1-\Tr B_\eta &= \E[1-(1-\eta)^K]\le \eta\,\E K
+ \le C_v\eta.
+\end{align*}
+Here \(K\) counts the orthogonal excitations in the pure-state decomposition. The latent labels are integrated out. Filling the missing mass with a product state gives a normalized separable comparator at trace distance \(x_d\le C'_v\sqrt{\eta+1/d}\). \cite{thinning,heterodyne}
+
+\begin{theorem}\label{th:vanish}
+If \(\eta_d\to0\), including \(\eta_d=c/\ln d\), then, for all sufficiently large \(d\),
+\[
+ D_{\leftrightarrow}(H_{d,\eta_d})
+ \le \ER(H_{d,\eta_d})
+ \le f_{C_v}(x_d)=o(1)
+ \quad\text{ebits per block.}
+\]
+An optical preparation with \(N\delta^2\le A\) that approximates the complete target register to trace error \(o(1)\) obeys the same conclusion after heterodyne detection. For \(N=\Theta(\delta^{-2})\) the resulting yield per optical use is \(o(\delta^2)\).
+\end{theorem}
+\begin{proof}
+Relative entropy of entanglement upper-bounds distillable entanglement and is subadditive on independent blocks. \cite{vedral,plob} Apply Theorem~\ref{th:modulus}, using its modulus near zero, where it is increasing. For approximate preparation, contraction increases the distance bound by at most \(o(1)\). Corollary~\ref{co:physical} supplies the physical output's test comparator.
+\end{proof}
+
+The conclusion extends to adaptive uniform splitters and passive rotations with complete reflected heterodyne detection. Alice may act and send messages before the cut, and the parties may use arbitrary LOCC afterward. Let \(\tau_d\) be the product of the transmissions on the actual branch. If \(\tau_d\to0\) in probability, choose \(a_d\downarrow0\) with \(\Prb(\tau_d>a_d)\to0\). Declaring failure on these exceptional branches gives an instrument simulable from a fixed splitter of transmission \(a_d\). Restoring them changes the trace distance by at most their probability. The original sector still gives \eqref{eq:test} for the full output. Thus \(\ER=o(1)\). Section 3 of the heterodyne note proves the splitter simulation. \cite{heterodyne}
+
+For a fixed partition of particles, let Bob keep \(q=o(d)\) of his \(d\) photons and give Alice the removed particles. The sector mixture is within \(C_v\sqrt{q/d}\) of a separable state across this new cut. The original comparator remains separable because each condensate factors across the particle groups. The isometric inclusion preserves \eqref{eq:test}. Theorem~\ref{th:modulus} gives \(o(1)\) ebits per block, including joint operations by Alice on her system and the removed particles. \cite{observed}
+
+\researchsection{Simulating optical uses at fixed transmission}
+\begin{theorem}\label{th:sim}
+For fixed \(0<\eta\le1\), the state \(H_{d,\eta}\) simulates up to \(d-\lceil d/\ln d\rceil\) adaptive uses of \(\Zed_{1-s_d}\) by LOCC, with
+\begin{equation}\label{eq:margin}
+  s_d\sqrt d\longrightarrow \frac{\eta v}{3}.
+\end{equation}
+The full-register trace error is \(O_{\eta,v}(\ln d/\sqrt d)\), uniformly in the receiver protocol and input energy. The simulator may discard the heterodyne record. Moreover,
+\begin{equation}\label{eq:positive}
+ \liminf_{d\to\infty}\ER(H_{d,\eta})
+         \ge \frac{\eta v^2}{18\ln2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set \(B_d=\lceil\sqrt d\ln d\rceil\) and \(p=\lfloor\eta d-3B_d\rfloor\). Discarding the record leaves pure loss at Bob. The retained total \(q\) has law \(\operatorname{Bin}(d,\eta)\) for every input in the sector. Conditional on \(q\), loss traces out \(d-q\) particles in the symmetric embedding. Indeed, each creation operator splits across the same two ports, and at fixed \(q\) the embedding has amplitude \(\binom dq^{1/2}\eta^{q/2}(1-\eta)^{(d-q)/2}\). On \(q\ge p\), discard down to \(p\) particles on each side. The resulting state is \(\mathcal T_{d,d}^{p,p}\rho_{d,d,d}(u)\), \(u=v/\sqrt d\), on every successful branch. Charge \(\Prb(q<p)=O(e^{-c\ln^2d})\) to the error.
+
+The photon-removal calibration, uniform when both final totals are proportional to \(d\), approximates \(\rho_{d,p,p}(u')\) to trace-norm error \(O_{\eta,v}(d^{-1/2})\), where \(u'=u(d+2p-1)/(3d-1)\). \cite{thinning} Set \(M=p/d-3B_d/d\). The symmetric Gaussian source of occupation \(n=(1-s)M-s/2\) and correlation \(c=(1-s)M\) has sector parameter \(u(s,M)=(2+1/M)s+O(s^2)\), uniformly for \(M\) near \(\eta>0\). Inverting locally at zero gives \(s_d\) satisfying \eqref{eq:margin}, since \((1+2\eta)/(3(2+1/\eta))=\eta/3\).
+
+To reconstruct the source dephased in both totals, sample its joint totals for \(d\) independent copies. Each marginal is a sum of \(d\) geometrics of total mean \(p-3B_d+O(\sqrt d)\). With probability \(1-O(e^{-c_\eta\ln^2d})\) both sampled totals are at most \(p\) and within \(O(B_d)\) of it. Thin the sector to these totals at fixed \(u'\), with error \(O_{\eta,v}(d^{-1/2}+B_d/d)\), and discard the flags. Opposite-phase invariance identifies double dephasing with one uniform common phase on Alice's modes. \cite{thinning}
+
+Use \(\lceil d/\ln d\rceil\) copies to estimate that phase from the products of the parties' heterodyne readings. Their conditional mean is \(ce^{i\theta}\), with \(c\to\eta>0\), and their second moments are uniformly bounded. The residual angle \(\varphi\) obeys \(\E(1-\cos\varphi)=O_\eta(\ln d/d)\). Unit-gain teleportation on each remaining mode adds variance \(1-s_d+2c(1-\cos\varphi)\). Gaussian relative entropy and Pinsker bound the \(L^1\) error of a list of at most \(d\) displacements by \(O_\eta(\sqrt d\,\E(1-\cos\varphi))\). Contractivity yields the full error bound, including memory and feedback. \cite{thinning}
+
+For \eqref{eq:positive}, retain all Alice's photons and thin Bob to \(p\) on \(q\ge p\). The successful state is \(\mathcal T_{d,d}^{d,p}\rho_{d,d,d}(u)\). Its relative entropy of entanglement tends to \(\eta v^2/(18\ln2)\) by the blind-removal formula and \(p/d\to\eta\). Local flagging bounds the initial relative entropy of entanglement below by the success probability times that value, and the success probability tends to one. \cite{thinning}
+\end{proof}
+
+\emph{The one-pair criterion.}
+Any fixed \(\eta>0\), for instance \(1/2\), preserves the sufficient task of obtaining a Bell pair with uniform success probability and fidelity advantage in a critical block, since \(v\) can be chosen. For a heralding protocol needing \(N\le A s^{-2}\) optical uses, choose \(v>3\sqrt A/\eta\) in Theorem~\ref{th:sim}. Conversely the initial sector can be prepared with \(d\) uses at margin \((2v/3+o(1))/\sqrt d\) and vanishing error. Such a pair on dyadic sectors would imply the quadratic lower bound by recurrence and distillation of the successes. \cite{thinning} Equation~\eqref{eq:positive} is an entanglement-measure bound. The required achievable yield remains open.
+
+\researchsection{Exact extraction of qubit pairs}
+Write \(\iota_x\) for the isotropic two-qubit state of Bell fidelity \((1+x)/2\). Bob sends the direction \(h\) of his heterodyne outcome. Both parties choose conjugate mode bases, with \(h\) first on Bob's side. They partition the other \(d-1\) modes into \(J_d=\lfloor(d-1)/2\rfloor\) groups of two modes. Each laboratory measures its total photon number in each group. When both totals equal one, the mode occupied by the photon encodes a local qubit. They keep those qubits and their classical record and discard the rest. Multimode photon encodings occur in the protocols of Mele, Lami, and Giovannetti. Here the groups are selected in the orthogonal complement of the heterodyne direction of a conditioned sector. \cite{mele}
+
+\begin{theorem}\label{th:qubits}
+On every measurement history of nonzero probability (almost surely for the continuous record), the \(S_d\) accepted groups contain exactly \(\iota_{x_d}^{\otimes S_d}\), where
+\[
+ x_d=\frac{v/\sqrt d}{3+v/\sqrt d}.
+\]
+For fixed \(v>0\) and \(d\eta_d\to\infty\),
+\begin{equation}\label{eq:count}
+ \frac{S_d}{d\,c(\eta_d)}\longrightarrow1
+ \quad\text{in probability and in }L^1,\qquad
+ c(\eta)=\frac{\eta(2-\eta)^2}{27}.
+\end{equation}
+At each fixed \(d\) the ordinary two-way distillable rate of the flagged output equals \(\E S_d\,D_{\leftrightarrow}(\iota_{x_d})\) ebits per independently prepared block.
+\end{theorem}
+
+\begin{proof}
+For a recorded \(\sqrt R\,h\), the conditional beam-splitter operator on the perpendicular modes is \(\eta^{N_{B_\perp}/2}\). It acts by a scalar on each group of fixed local photon number. Before conditioning on the global totals \((d,d)\), the Gaussian source factors over groups in every conjugate basis. Once local totals in an accepted group are fixed, the two global projections constrain only the residual totals on the complement. Consequently every accepted group factors from the rest in state \(\rho_{2,1,1}(u)\), jointly for all successes and conditional on the flags. Its separable comparator is \(\sigma=(I+2\Phi_2)/6\), its contraction is \(2\Phi_2\), and its combinatorial parameter is \(2+1+1-1=3\). Thus \(\rho_{2,1,1}(u)=\sigma(I+2u\Phi_2/3)/(1+u/3)\). This gives the Bell fidelity \((3+2u)/(2(3+u))\). \cite{thinning}
+
+First compute the frequency at the threshold comparator \(\sigma_{d,d,d}\). The retained total \(q\) commutes with group counts, and measuring it for this calculation leaves the accepted states unchanged after discarding the rest. We have \(q\sim\operatorname{Bin}(d,\eta)\). Conditional on \(q,h\) and the latent direction \(e\), the states are condensates of \(d\) and \(q\) photons. The posterior law of \(e\) is Haar measure weighted by \(|\langle h,e\rangle|^{2(d-q)}\), from applying \(b_h^{d-q}\) to the condensate. In the \(h\) basis the intensities therefore have Dirichlet parameters \((d-q+1,1,\ldots,1)\). \cite{heterodyne}
+
+For \(j=1,2\) let \(r_i\) be the intensities of \(j\) named disjoint two-mode groups and set \(\ell=d-q\). Each group has Dirichlet parameter two. Conditional on \(e,q,h\), the laboratories' multinomial photon allocations are independent. The probability that the named groups all pass is
+\begin{align}
+ F_j(d,q)
+ &= (d)_{\underline j}(q)_{\underline j}\,
+    \E\left[\prod_{i=1}^j r_i^2
+                (1-\textstyle\sum_i r_i)^{d+q-2j}\right]\nonumber\\
+ &=6^j (d)_{\underline j}(q)_{\underline j}
+       \frac{(2d-q-1)_{\underline{2j}}}
+            {(3d-1)_{\underline{4j}}}.                 \label{eq:dir}
+\end{align}
+The factorials are falling, \(d\ge2j+1\), and \(F_j=0\) for \(q<j\). The remaining intensity has parameter \(d+\ell-2j\), the initial total parameter is \(d+\ell\), and the moment has total degree \(d+q\). This explains the denominator independent of \(q\).
+
+When \(d\eta\to\infty\), \(q/(d\eta)\to1\) in probability. On this typical range \eqref{eq:dir} gives \(F_1/(2c(\eta))\to1\) and \(F_2/F_1^2\to1\), also for \(\eta\to0\). Exchangeability gives conditional mean \(J_dF_1\) and second factorial moment \(J_d(J_d-1)F_2\). Since \(J_dF_1\to\infty\), conditional Chebyshev gives concentration at the comparator. Applying \eqref{eq:test} to each deviation flag transfers it to the physical sector. Also \(S_d\le q\), and \(q\) has the same binomial law in the physical sector. The bounded second moment of \(q/(d\eta)\) and \(c(\eta)\ge\eta/27\) give uniform integrability and \(L^1\) convergence.
+
+At fixed \(d\), pool the identical pairs from many independent blocks to attain their ordinary distillable rate. Conversely, \(\lceil n(\E S_d+\varepsilon)\rceil\) pairs suffice to simulate \(n\) output blocks by sampling the physical flags and allocating pairs as prescribed. Overflow has vanishing probability. Composition with any distiller and \(\varepsilon\downarrow0\) give the equality, including zero rate.
+\end{proof}
+
+Half transmission gives \(c(1/2)=1/24\). The maximum of this extraction rule is \(32/729\) at \(\eta=2/3\). The project protocol gives \(D_{\leftrightarrow}(\iota_x)\ge c_0x^s\), \(s=60993429/16777216\). \cite{probes} At fixed \(\eta\) this yields \(\Omega_{\eta,v}(d^{1-s/2})\) ebits per sector. A uniform lower bound \(c_1x^2\) would give positive asymptotic sector yield. The direct optical preparation of isotropic pairs with excess \(\Theta(\delta)\) at constant mean cost would then imply the general conjecture.
+
+More precisely, writing \(Y_d\) for the distillable rate of the flagged output at fixed \(\eta>0\), we have
+\begin{equation}\label{eq:equiv}
+ \liminf_{d\to\infty}Y_d
+ =\frac{c(\eta)v^2}{9}\,
+     \liminf_{x\downarrow0}\frac{D_{\leftrightarrow}(\iota_x)}{x^2},
+\end{equation}
+The same equality holds for the upper limits. Indeed, \(d x_d^2\to v^2/9\). For \(x_{d+1}\le x\le x_d\), bound the distillation rate by the two endpoints, since mixing locally with \(\iota_0\) lowers the excess, and \(x_d/x_{d+1}\to1\). The separable comparator \(\iota_0\) gives the upper bound
+\[
+  D_{\leftrightarrow}(\iota_x)
+  \le 1-h_2((1+x)/2)=x^2/(2\ln2)+O(x^4).
+\]
+Here \(h_2\) is binary entropy. The characterization applies to this instrument. The optical channel admits other choices of measurement and decoding.
+
+\researchsection{Groups with more than two modes}
+Let \(m\ge2\), and let \(\Phi_m\) denote the maximally entangled projector on the one-photon subspaces of two conjugate \(m\)-mode groups. Write \(I_m(y)\) for the isotropic state with fidelity \((1+y)/m\). Thus \(I_2(y)=\iota_y\). Enlarging the group preserves the one-photon encoding and changes both the fidelity and the probability of the required coincidence.
+
+\begin{theorem}\label{th:groups}
+A one-photon coincidence in an \(m\)-mode perpendicular group gives exactly
+\[
+ G_m(u)=\frac{I+m(1+u)\Phi_m}{m(m+1+u)}
+        =I_m\!\left(\frac{(m-1)u}{m+1+u}\right).
+\]
+Accepted disjoint groups factor conditional on the measurement history. For a predetermined partition into equal groups of fixed size \(m\), if \(d\eta_d\to\infty\), the success count divided by \(d\,c_m(\eta_d)\) tends to one in probability and in \(L^1\), where
+\[
+ c_m(\eta)=\frac{(m+1)\eta(2-\eta)^m}{3^{m+2}} .
+\]
+\end{theorem}
+\begin{proof}
+The factorization proof of Theorem~\ref{th:qubits} holds for each group size. In the one-photon sector the comparator is \((I+m\Phi_m)/(m(m+1))\) and the contraction is \(m\Phi_m\). The spectral reweighting is \(I+u m\Phi_m/(m+1)\) before normalization. This gives the displayed state. Equivalently the Gaussian kernel has an identity term and a contraction of relative weight \(1+u\).
+
+At the comparator, \(j\) named groups of \(m\) modes have Dirichlet parameters \(m\) each. Conditional on Bob retaining \(q\) photons, the probability of all \(j\) coincidences is
+\[
+ F_{j,m}(d,q)=[m(m+1)]^j(d)_{\underline j}(q)_{\underline j}
+ \frac{(2d-q-1)_{\underline{mj}}}{(3d-1)_{\underline{(m+2)j}}}
+\]
+for \(mj\le d-1\), with value zero for \(q<j\). Indeed, if \(r_i\) is the group intensity, the multinomial factors give \((d)_{\underline j}(q)_{\underline j}\prod r_i^2(1-\sum r_i)^{d+q-2j}\). Integrating the monomial gives the formula. The complement has parameter \(2d-q-mj\). With \(q/(d\eta)\to1\), \(F_{1,m}/(m c_m(\eta))\to1\) and \(F_{2,m}/F_{1,m}^2\to1\). Use \(\lfloor(d-1)/m\rfloor\) groups and the second-moment, test-transfer, and uniform-integrability argument of Theorem~\ref{th:qubits}. For fixed \(m\), \(c_m(\eta)/\eta\) is bounded away from zero throughout \(0<\eta\le1\).
+\end{proof}
+
+\begin{cor}\label{co:large}
+Allow unequal, growing, or classically chosen disjoint group sizes. Each measurement acts on still unused perpendicular modes. The two parties may share the previous counts, rotate the unused modes in conjugate bases, and choose the next group. The output consists of the accepted one-photon registers and the classical history. At \(u=v/\sqrt d\le1\), for flags \(f\) with \(S(f)\) accepted groups, the distillable rate of this output per independent sector satisfies
+\[
+ D_{\leftrightarrow}(\mathrm{output})\le \E[S]\,D_{\leftrightarrow}(\iota_u).
+\]
+In particular, if all accepted group sizes are at least \(M_d\to\infty\), the yield is \(O_v(1/M_d)=o(1)\).
+\end{cor}
+\begin{proof}
+For any \(m\), the excess \(y_m=(m-1)u/(m+1+u)\) lies in \([0,u]\). Mix \(\iota_u\) locally with the separable \(\iota_0\) to obtain \(\iota_{y_m}\). Embed that pair in two levels on each side and average over conjugate local \(m\)-dimensional unitaries. The overlap of the embedded Bell vector with the \(m\)-dimensional Bell vector is \(\sqrt{2/m}\). Thus the averaged state has fidelity \((2/m)(1+y_m)/2=(1+y_m)/m\), giving exactly \(G_m(u)\).
+
+Conditioning on each earlier count fixes the selected group's two photon totals. Factorization of the Gaussian source and the residual total projections leaves the untouched modes in a Gaussian product subject to residual global constraints, including the parallel mode. A conjugate rotation of unused perpendicular modes preserves this factorization and commutes with their total number. Induction therefore factors all accepted registers, even when their sizes depend on the past. To simulate \(n\) flagged output sectors, sample the joint flags from their physical law and prepare one appropriate \(G_m(u)\) from a copy of \(\iota_u\) for every accepted group. A reserve of \(\lceil n(\E S+\varepsilon)\rceil\) copies has vanishing overflow probability at fixed \(d\). Composition with a distiller proves the rate bound. This state-preparation comparison allows collective distillation and correlations in the flags.
+
+For the final assertion \(S\le(d-1)/M_d\), while \(D_{\leftrightarrow}(\iota_u)\le 1-h_2((1+u)/2)=O(u^2)\). More generally \(S\le(d-1)/2\). A uniform positive per-sector yield anywhere in this class therefore requires \(D_{\leftrightarrow}(\iota_{v/\sqrt d})=\Omega(1/d)\), which interpolates to a uniform quadratic qubit bound by monotonicity. Conversely that bound suffices for the fixed two-mode protocol at positive transmission. This equivalence concerns the specified measured registers. A decoder retaining discarded modes, other photon totals, or their coherences has additional quantum information.
+\end{proof}
+
+For fixed \(m,\eta>0\), the separable product comparator gives the asymptotic upper bound
+\[
+ \limsup_{d\to\infty} D_{\leftrightarrow}(\mathrm{output})
+ \le \frac{v^2}{2\ln2}\,
+ \frac{\eta(m-1)(2-\eta)^m}{(m+1)3^{m+2}}.
+\]
+Indeed the isotropic threshold comparator gives binary relative entropy
+\(D_{\rm bin}((1+y_m)/m\Vert1/m)/\ln2
+=y_m^2/[2(m-1)\ln2]+O_m(y_m^3)\).
+Multiply by the expected success count. The ratio of successive leading coefficients is
+\(m(m+1)(2-\eta)/[3(m-1)(m+2)]\), at most \(1-\eta/2<1\) for \(m\ge2\). The two-mode rule therefore has the largest of these upper bounds. Comparing upper bounds alone does not order the actual achievable rates.
+
+\emph{Reproducibility.}
+The rational verifiers use a sequential reinforced urn for group counts and the Gaussian kernel for the one-photon matrices. Numerical quadrature independently tests the relative entropy integral on noncommuting matrix pairs. The Lean files check the finite test comparison, the scalar integrand and Gaussian identities, and the transmission and group-coefficient formulas. The operator statements, asymptotic limits, and protocol reductions have analytic proofs above.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{frenkel} P. E. Frenkel,
+\emph{Integral formula for quantum relative entropy implies data processing inequality},
+Quantum 7, 1102 (2023).
+\href{https://doi.org/10.22331/q-2023-09-07-1102}{DOI}.
+\bibitem{ht} C. Hirche and M. Tomamichel,
+\emph{Quantum Rényi and \(f\)-divergences from integral representations},
+Corollary 2.3.
+\href{https://arxiv.org/abs/2306.12343}{arXiv:2306.12343}.
+\bibitem{holevo} A. S. Holevo, \emph{Entanglement-breaking channels in infinite
+ dimensions}, \href{https://arxiv.org/abs/0802.0235}{arXiv:0802.0235}.
+\bibitem{blocks} M. A. Ponce Martínez, research notebook,
+\emph{Distillation near threshold with multipair blocks}, 2026.
+\bibitem{screening} M. A. Ponce Martínez, research notebook,
+\emph{Bell-pair flows and the optical signal at threshold}, 2026.
+\bibitem{thinning} M. A. Ponce Martínez, research notebook,
+\emph{Photon removal and adaptive simulation}, 2026.
+\bibitem{heterodyne} M. A. Ponce Martínez, research notebook,
+\emph{Heterodyne detection and distillation in the critical optical sector}, 2026.
+\bibitem{observed} M. A. Ponce Martínez, research notebook,
+\emph{Observed photons and the condensate direction}, 2026.
+\bibitem{vedral} V. Vedral and M. B. Plenio,
+\emph{Entanglement Measures and Purification Procedures},
+\href{https://arxiv.org/abs/quant-ph/9707035}{arXiv:quant-ph/9707035}.
+\bibitem{mele} F. A. Mele, L. Lami and V. Giovannetti,
+\emph{Maximum tolerable excess noise in continuous-variable quantum
+key distribution and improved lower bound on two-way capacities},
+Supplement, Section IV.
+\href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\bibitem{probes} M. A. Ponce Martínez, research notebook,
+\emph{Distillation with inputs chosen after the syndrome}, 2026.
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani and L. Banchi,
+\emph{Fundamental limits of repeaterless quantum communications},
+\href{https://doi.org/10.1038/ncomms15043}{Nat. Commun. 8, 15043 (2017)}.
+\end{thebibliography}
+\end{document}

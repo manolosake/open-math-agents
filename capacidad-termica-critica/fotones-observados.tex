@@ -1,0 +1,689 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.73in,bottom=.77in,left=.89in,right=.89in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor,booktabs}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Fotones observados y dirección del condensado},pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar} Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{4.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{teo}{Teorema}
+\newtheorem{cor}[teo]{Corolario}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\proofname}{Demostración}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Fotones observados y dirección del condensado}\\[7pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[2pt]
+30 de noviembre de 2026
+\end{center}
+
+En el sector óptico crítico con \(t\asymp d\) fotones
+por laboratorio, Bob puede separar partículas,
+medir las retiradas y comunicar los resultados.
+Si la parte que queda cuánticamente disponible
+contiene \(q=o(d)\) partículas de una partición fija,
+ninguna operación posterior con acceso sólo clásico
+a las retiradas puede dar un par de Bell de éxito
+y fidelidad uniformes. Se obtiene una cota análoga
+para un subespacio fijo de modos cuando se mide su
+número total. La prueba descompone el estado en
+condensados desplazados con un número acotado de
+excitaciones ortogonales entrelazadas. En el límite
+crítico, el número de pares en esas direcciones
+tiene una ley de Poisson.
+
+\tit{Una descomposición pura del sector}
+
+Sea \(d\) el número de modos, \(ad\le t\le bd\) el
+número de fotones en cada laboratorio y
+\(0\le u\sqrt d\le U\), con \(a,b,U\) fijos.
+Se usa la notación \(\rho_{d,t,t}(u)\) de las notas
+sectoriales. En la fuente gaussiana simétrica
+\(\omega_{s,M}\) la ocupación marginal y la correlación
+anómala son
+\[
+ N=(1-s)M-s/2,\qquad C=(1-s)M.
+\]
+Con \(T=(N+1)^2-C^2\), \(H=1-(N+1)/T\),
+\(J=C/T\), la proyección sobre \((t,t)\) tiene
+\(u=(J/H)^2-1=(2+1/M)s+O(s^2)\).
+Tomamos \(M=t/d\) y elegimos \(s\ge0\) mediante
+esa igualdad cerca de cero. Es una elección posible
+para todo \(d\) grande porque la derivada en cero
+está separada de cero uniformemente.
+\cite[apéndice K]{bp}\cite{sectores,descarte}
+
+Póngase
+\[
+ \lambda=\frac{s}{2-s},\qquad
+ N_0=\frac{\lambda^2}{1-\lambda^2},\qquad
+ C_0=\frac{\lambda}{1-\lambda^2},\qquad
+ D=N-N_0=C-C_0.
+\]
+Se tiene \(\lambda=O(u)\) y \(D=M+O(s)>0\).
+Una fuente pura comprimida de dos modos,
+\[
+ \ket{\Psi_\lambda}=
+    \sqrt{1-\lambda^2}\sum_{j\ge0}\lambda^j\ket{j,j},
+\]
+tiene parámetros \((N_0,C_0)\). Desplazar sus dos modos
+por amplitudes gaussianas complejas conjugadas,
+de varianza \(D\), produce exactamente
+\(\omega_{s,M}\). En efecto, se añade \(D\)
+a ambas entradas de la covarianza y se conservan
+los restantes momentos de una fuente gaussiana
+centrada. La descomposición usa una fuente pura
+y desplazamientos correlacionados, como en el
+estudio del entrelazamiento de formación gaussiano.
+\cite{giedke}
+
+Para \(d\) copias, el desplazamiento de Bob es un
+vector gaussiano complejo \(\alpha=\sqrt X\,e\), donde
+\(X=\|\alpha\|^2\) tiene ley gamma de forma \(d\)
+y escala \(D\), y \(e\) es unitario uniforme,
+independiente de \(X\).
+El producto de los \(d\) estados comprimidos es
+invariante bajo una misma rotación de modos
+en marcos conjugados. Para cada \(e\) se coloca
+el desplazamiento en el primer modo. Los \(d-1\)
+pares de modos ortogonales quedan en el producto
+de fuentes puras no desplazadas.
+
+Para \(x\ge0\), sea \(D_{\rm opt}(\sqrt x)\) el
+desplazamiento en un modo. La amplitud de obtener
+\((n,n)\) en el par desplazado paralelo a \(e\) es
+\begin{equation}\label{eq:amplitude}
+ A_n(x)=\sqrt{1-\lambda^2}
+  \sum_{j\ge0}\lambda^j
+  \big|\langle n|D_{\rm opt}(\sqrt x)|j\rangle\big|^2 .
+\end{equation}
+Las amplitudes de los dos factores son conjugadas,
+por lo cual todos los términos de esta suma son
+no negativos. Sea \(K\) el número total de pares
+fuera de la dirección desplazada. Antes de
+condicionar en los totales, su ley es
+\begin{equation}\label{eq:prior}
+ p_d(k)=\binom{d+k-2}{k}(1-\lambda^2)^{d-1}\lambda^{2k},
+ \qquad k\ge0 .
+\end{equation}
+Al proyectar a \((t,t)\), para \(X=x\) y \(e\)
+queda un vector sin normalizar
+\begin{equation}\label{eq:pure}
+ \sum_{k=0}^t\sqrt{p_d(k)},A_{t-k}(x)
+ \ket{\bar e^{\otimes(t-k)}}\ket{e^{\otimes(t-k)}}
+ \otimes\ket{\Phi_{d-1,k}} .
+\end{equation}
+Aquí \(\Phi_{d-1,k}\) es el vector máximamente
+entrelazado entre los espacios simétricos de
+\(k\) fotones de los \(d-1\) modos ortogonales.
+Los subespacios de número paralelo y perpendicular
+se identifican con su producto de Fock.
+Los sumandos son ortogonales para distintos \(k\).
+Se normaliza el vector para cada \((x,e)\) y se pondera
+la medida inicial por su norma al cuadrado.
+Esa mezcla da exactamente el estado condicionado.
+La orientación \(e\) queda distribuida uniformemente.
+
+Escribamos \(B_{d,k}=\E_X A_{t-k}(X)^2\) para
+\(0\le k\le t\), y \(B_{d,k}=0\) después.
+En la mezcla condicionada, las probabilidades del
+número ortogonal, al medirlo en la dirección
+correspondiente a cada término puro, son
+\begin{equation}\label{eq:post}
+ f_d(k)=\frac{p_d(k)B_{d,k}}{\sum_{j\ge0}p_d(j)B_{d,j}} .
+\end{equation}
+La dirección de esta descomposición es una variable
+auxiliar. El vector \eqref{eq:pure} conserva las
+coherencias entre números ortogonales hasta que se
+miden.
+
+\tit{La ley de las excitaciones ortogonales}
+
+\begin{teo}\label{th:poisson}
+En el sector \((t,t)\), \(\E_{f_d}K\le C d u^2\).
+Cuando \(t/d\to a_*>0\) y \(\sqrt d\,u\to v\ge0\),
+\begin{equation}\label{eq:mu}
+   f_d\ \longrightarrow\ \operatorname{Pois}(\mu),
+   \qquad
+   \mu=\frac{v^2}{4(2+1/a_*)^2}.
+\end{equation}
+La convergencia vale en variación total y para
+todos los momentos fijos.
+\end{teo}
+
+\begin{proof}
+Sea \(P_n(x)=e^{-x}x^n/n!\), el término de
+vacío desplazado de \eqref{eq:amplitude}.
+Por unitariedad del desplazamiento,
+\[
+ \sqrt{1-\lambda^2}\,P_n(x)\le A_n(x)
+ \le P_n(x)+\lambda.
+\]
+Para \(n\ge t/2\) se tiene
+\(\sup_x P_n(x)\le C/\sqrt d\), por Stirling
+en el máximo \(x=n\). Como \(\lambda=O(d^{-1/2})\),
+\(B_{d,k}\le C/d\) para \(k\le t/2\).
+En todo caso \(B_{d,k}\le1\).
+
+La ley gamma tiene \(\E X=t+O(\sqrt d)\) y
+\(\Var X=O(d)\). Para una constante \(L\) suficientemente
+grande, \(\lvert X-t\rvert\le L\sqrt d\) tiene
+probabilidad separada de cero. En ese intervalo,
+\(P_t(X)\ge c_L/\sqrt d\), otra vez por Stirling.
+Así, \(B_{d,0}\ge c/d\).
+El factor \(p_d(0)=(1-\lambda^2)^{d-1}\) también
+está separado de cero. Se deduce que la probabilidad
+del sector \((t,t)\), denominador de \eqref{eq:post},
+es al menos \(c'/d\).
+
+La ley \eqref{eq:prior} tiene función generadora
+\(( (1-\lambda^2)/(1-\lambda^2 z))^{d-1}\).
+Para todo \(c_0>0\) fijo, la media de
+\(K e^{c_0 K}\) antes de condicionar está acotada
+por \(C_{c_0} d\lambda^2\).
+La región \(k\le t/2\) aporta a la media
+condicionada a lo sumo \(C\E_{p_d} K\).
+El resto aporta a lo sumo
+\(C d e^{-c_0t/2}\E_{p_d}[K e^{c_0 K}]\).
+Esto da \(\E_{f_d}K\le C d\lambda^2\le C'du^2\).
+El mismo argumento con funciones exponenciales
+da una cota uniforme de \(\E_{f_d}e^{c_0K}\)
+para cada \(c_0\) fijo.
+
+Para obtener el límite, fijemos \(k\).
+En \(\lvert x-t\rvert\le L\sqrt d\) y
+\(n=t\) o \(t-k\), se tiene
+\(P_n(x)\asymp_L d^{-1/2}\).
+El término \(j=1\) de \eqref{eq:amplitude}
+satisface
+\[
+ \big|\langle n|D_{\rm opt}(\sqrt x)|1\rangle\big|^2
+    =P_n(x)\frac{(n-x)^2}{x}.
+\]
+La fórmula se obtiene desplazando el operador
+de creación sobre el vacío. En este intervalo,
+la fracción está acotada. Las contribuciones
+con \(j\ge2\) son a lo sumo \(\lambda^2\)
+por unitariedad. Por tanto
+\(A_n(x)=P_n(x)(1+O_L(d^{-1/2}))\).
+Además \(P_{t-k}(x)/P_t(x)=
+ t(t-1)\cdots(t-k+1)/x^k\to1\) uniformemente
+en el mismo intervalo. En el complemento,
+\(d A_n(x)^2\) está uniformemente acotado,
+y la cola gamma se puede hacer pequeña tomando
+\(L\) grande. Primero dejando crecer \(d\)
+y después \(L\), se obtiene
+\(B_{d,k}/B_{d,0}\to1\).
+
+Ahora \((d-1)\lambda^2\to\mu\) por la relación entre
+\(s\) y \(u\), de modo que \(p_d\) converge a
+\(\operatorname{Pois}(\mu)\). Los pesos relativos
+\(B_{d,k}/B_{d,0}\) convergen a uno en cada número
+fijo. Las cotas uniformes de las colas controlan
+la normalización y todos los momentos.
+\end{proof}
+
+\tit{Las coherencias que lleva el sector}
+
+Escribamos \(P_e\) para el condensado producto de
+\(t\) fotones a cada lado y \(T_{e,k}\) para el
+vector normalizado del sumando \(k\) de \eqref{eq:pure},
+sin el escalar que depende del radio.
+Se tiene \(T_{e,0}=P_e\). Sean
+\(C_+=(\sum_i a_i b_i)^\dagger\),
+\(C_j=C_+^j C_-^j\), y \((t)_j=t!/(t-j)!\).
+Para \(D_k=\dim\Sym^k\mathbb C^{d-1}\),
+\begin{equation}\label{eq:orthopoly}
+ T_{e,k}=Q_{d,k}P_e,qquad
+ Q_{d,k}=\frac{(t)_k}{k!\sqrt{D_k}}
+  \sum_{j=0}^k(-1)^{k-j}\binom kj\frac{C_j}{(t)_j^2}.
+\end{equation}
+En efecto, se aplica
+\((C_+-a^\dagger_{\bar e}b^\dagger_e)^k\)
+al condensado con \(t-k\) fotones por lado.
+Sobre los modos ortogonales esto crea
+\(k!\sqrt{D_k}\) veces el par simétrico
+normalizado. En el término con \(j\) potencias
+de \(C_+\), las otras \(k-j\) creaciones
+paralelas llevan el factor \((t)_k/(t)_j\).
+Además
+\(C_+^j P_{e,t-j}=C_jP_e/(t)_j\),
+pues \(C_-^jP_e=(t)_jP_{e,t-j}\).
+De ahí resulta \eqref{eq:orthopoly}.
+
+Bajo la ley sectorial \(\pi\) del comparador
+separable \(\sigma\), los \(Q_{d,k}\) son
+ortopolinomios
+\(\Tr(\sigma Q_{d,j}Q_{d,k})=\mathbf 1_{j=k}\).
+Esto sigue promediando la ortogonalidad de
+los vectores \(T_{e,k}\) a dirección fija.
+Con \(A=d+2t-1\), la variable normalizada es
+\[
+ X_d=\frac{C_1-t^2}{t\sqrt{d-1}} .
+\]
+En particular \(Q_{d,0}=I\), \(Q_{d,1}=X_d\),
+y el promedio de
+\(\lvert T_{e,1}\rangle\langle P_e\rvert\)
+es exactamente \(\sigma X_d\).
+
+\begin{teo}\label{th:coherent}
+Bajo las hipótesis de \eqref{eq:mu}, el sector
+\(\rho_{d,t,t}(u)\) está a distancia de
+traza \(o(1)\) del promedio sobre \(e\) de
+los siguientes vectores normalizados
+\begin{equation}\label{eq:coherent}
+ \left(\sum_{j=0}^t\frac{\mu^j}{j!}\right)^{-1/2}
+   \sum_{k=0}^t\frac{\mu^{k/2}}{\sqrt{k!}}\,T_{e,k}.
+\end{equation}
+La aproximación conserva las coherencias entre
+distintos números ortogonales.
+\end{teo}
+
+\begin{proof}
+La razón de verosimilitudes sectorial \(L\)
+conmuta con \(\sigma\) y es invariante
+bajo rotaciones conjugadas. Se tiene la
+descomposición pura exacta
+\(\rho=\int |\sqrt L P_e\rangle\langle\sqrt L P_e|\,de\).
+El cuadrado de la norma de \(\sqrt L P_e\)
+es independiente de \(e\) y su promedio es uno.
+En la base \(T_{e,k}\), el coeficiente de
+\(\sqrt L P_e\) es \(\E_\pi[\sqrt L Q_{d,k}]\).
+En efecto, el producto de los dos operadores
+es invariante, así que su esperanza en
+\(P_e\) coincide con el promedio en \(\sigma\).
+
+Los autovalores de \(C_j\) son
+\(\prod_{i=0}^{j-1}(c(h)-i(A-i))\), con
+\(c(h)=h(A-h)\). Por tanto \(Q_{d,k}\) tiene
+grado \(k\) y coeficiente principal positivo
+como polinomio de \(X_d\).
+La ley de \(X_d\) bajo \(\pi\) converge a
+una normal estándar con todos los momentos
+fijos y momentos exponenciales acotados.
+Por Gram--Schmidt, para \(k\) fijo los
+coeficientes de los ortopolinomios convergen
+a los de \(H_k/\sqrt{k!}\), donde
+\(H_k\) es el Hermite probabilista.
+La aproximación sectorial de las notas
+anteriores da
+\(\E_\pi|L-\exp(\tau_d X_d-\tau_d^2/2)|=o(1)\),
+con \(\tau_d=u t\sqrt{d-1}/A\to2\sqrt\mu\).
+Al tomar raíces cuadradas se obtiene una
+aproximación en \(L^2(\pi)\).
+\cite{sectores,descarte}
+
+Con \(Z\) normal estándar,
+el coeficiente límite es entonces
+\[
+ \E\left[e^{\sqrt\mu Z-\mu}
+   \frac{H_k(Z)}{\sqrt{k!}}\right]
+ = e^{-\mu/2}\frac{\mu^{k/2}}{\sqrt{k!}},
+\]
+por la función generadora de Hermite.
+Los coeficientes exactos tienen norma
+\(\ell^2\) igual a uno, y el vector de
+coeficientes límite también. La convergencia
+componente a componente implica convergencia
+en \(\ell^2\), rellenando con ceros para
+\(k>t\). Esto da una aproximación en norma
+vectorial uniforme en \(e\). Al promediar
+los estados puros se obtiene la cota de traza.
+\end{proof}
+
+Para relacionarlo con un instrumento, sea \(M_d\)
+el observable de entrada obtenido al retrotraer
+el contraste de Bell, con \(\|M_d\|_\infty\le1\).
+En \(t=d\) definamos
+\[
+ \beta_d=\operatorname{Re}\int
+  \langle P_e|M_d|T_{e,1}\rangle\,de .
+\]
+Para \(u=v/\sqrt d\), con \(v>0\) fijo y pequeño,
+\begin{equation}\label{eq:criterion}
+ W_d(u)=W_d(0)+\frac v3\,\beta_d+O(v^2)+o_d(1).
+\end{equation}
+En efecto, \(\sqrt\mu=v/6\), y en \eqref{eq:coherent}
+las componentes con \(k\ge2\) tienen norma \(O(v^2)\).
+La cota del resto es uniforme en \(M_d\).
+Por tanto, una familia LOCC con \(W_d(0)\to0\)
+y \(\liminf_d\beta_d>0\) en los tamaños
+diádicos daría la cota cuadrática, al fijar
+un \(v\) suficientemente pequeño y aplicar
+la reducción adaptativa de \cite{descarte}.
+La magnitud que se debe conservar es una
+coherencia entre el condensado y el par
+ortogonal, aunque la dirección de ambos se
+promedie en la fuente.
+
+\tit{Retirar partículas y comunicar los resultados}
+
+La inclusión simétrica de los \(t\) fotones de Bob
+se divide en dos sistemas. \(Q\) contiene una
+partición prefijada de \(q\) partículas y
+\(L\) las otras \(t-q\).
+Para obtener el mayor protocolo permitido
+en esta clase, se admite cualquier operación
+cuántica conjunta de Alicia y \(L\), y
+comunicación clásica ilimitada entre ese
+laboratorio ampliado y \(Q\).
+Esto cubre mediciones cuánticas conjuntas
+sobre los fotones retirados, el uso de sus
+resultados por Alicia y Bob y las decisiones
+posteriores sobre qué hacer con lo que queda
+en \(Q\). Los auxiliares empiezan separables
+entre \(Q\) y Alicia con \(L\).
+
+Sea \(W=P(2F-1)\) el contraste ponderado de un
+par anunciado, con probabilidad \(P\) y fidelidad
+condicional \(F\) respecto al par de Bell.
+
+\begin{teo}\label{th:particles}
+En el sector \(\rho_{d,t,t}(u)\), cualquier
+protocolo de la clase anterior satisface
+\begin{equation}\label{eq:trace}
+ W\ \le\ 2\sqrt{b_d(q)}\ \le\ C u\sqrt q,
+ \qquad
+ b_d(q)=\sum_k f_d(k)
+  \left[1-\frac{\binom{t-q}{k}}{\binom tk}\right].
+\end{equation}
+El coeficiente binomial superior vale cero
+cuando \(k>t-q\). Bajo las hipótesis de
+\eqref{eq:mu}, si \(q/t\to\theta\in[0,1]\),
+\(b_d(q)\to1-e^{-\mu\theta}\).
+Si \(0<q=o(d)\), se cumple además
+\(b_d(q)/(q/t)\to\mu\).
+\end{teo}
+
+\begin{proof}
+Para cada componente puro de la mezcla,
+se proyecta matemáticamente \(Q\) sobre
+\(\ket{e^{\otimes q}}\). Dado \(K=k\),
+la colocación de las \(k\) partículas ortogonales
+en los \(t\) lugares es uniforme por simetría.
+Por tanto el cuadrado del solapamiento con
+esa proyección es
+\(\binom{t-q}{k}/\binom tk\).
+La probabilidad se suma sobre \(k\) sin
+términos cruzados, pues las ocupaciones de
+Alicia para distintos \(k\) son ortogonales.
+
+La proyección, al normalizarla, da un producto
+entre \(Q\) y el resto. La distancia de traza
+al vector original es dos veces la raíz de
+la probabilidad de quedar fuera.
+Si la proyección tiene masa cero se usa
+cualquier producto, con la misma cota trivial.
+Al mezclar esos productos y aplicar Jensen,
+se obtiene un separable para el corte ampliado
+a distancia no mayor que \(2\sqrt{b_d(q)}\).
+El observable de éxito \(2\Phi_2-I\), igual
+a cero en el fracaso, tiene norma uno.
+Su esperanza sobre una salida separable
+es a lo sumo cero. La contractividad para
+todo el protocolo da la primera cota.
+
+La probabilidad de guardar al menos una marca
+en \(q\) lugares es a lo sumo \(kq/t\).
+Con el Teorema~\ref{th:poisson} y \(t\asymp d\)
+se obtiene \(C u\sqrt q\).
+Para un \(k\) fijo y \(q/t\to\theta\), la razón
+de combinaciones converge a \((1-\theta)^k\).
+Aplicando el límite de Poisson da el primer límite.
+Para \(q/t\to0\), las dos primeras cotas de
+inclusión--exclusión dan error como máximo
+\(\binom{k}{2} q(q-1)/(t(t-1))\) respecto a \(kq/t\).
+El segundo momento está acotado y el primero
+tiende a \(\mu\), lo cual da el último límite.
+\end{proof}
+
+\begin{cor}\label{cor:rate}
+Para repeticiones independientes de ese
+procesamiento preliminar, con posibilidad
+de destilar después entre bloques, una cota
+sobre los ebits por bloque es
+\[
+ (d-1)g\!\left(\frac{(q/t)\E_{f_d}K}{d-1}\right),
+ \quad
+ g(x)=(1+x)\log_2(1+x)-x\log_2 x .
+\]
+En la ventana crítica es
+\(O((q/d)\log_2(e d^2/q))\) para \(1\le q\le t\).
+En particular, si \(q=o(d/\ln d)\) el rendimiento
+por uso es \(o(\delta^2)\) al preparar sectores
+de \(d=\Theta(\delta^{-2})\) modos.
+\end{cor}
+
+\begin{proof}
+Para cada vector puro, el sistema \(Q\)
+se incluye isométricamente en el espacio
+de Fock de los \(d-1\) modos ortogonales
+a \(e\). El número de fotones de la dirección
+\(e\) queda determinado por los demás y
+por \(q\). Su media ortogonal condicionada
+es \((q/t)\E(K\mid X,e,t,t)\).
+Por subaditividad, la entropía del marginal
+de \(Q\) está acotada por la de modos
+térmicos con esa media repartida uniformemente.
+Se promedia por concavidad de \(g\).
+La entropía de cada componente puro acota
+el entrelazamiento relativo de la mezcla
+por convexidad. Su subaditividad y su
+cota sobre la destilación incluyen cualquier
+procesamiento LOCC posterior entre bloques.
+\cite{plob}
+\end{proof}
+
+\tit{Conservar un subespacio fijo de modos}
+
+En una segunda realización, \(Q\) es un
+subespacio prefijado de \(b\) modos y se lee
+su número total, o el número del complemento.
+El número completo de Bob es \(t\), de modo
+que ambas lecturas determinan la misma etiqueta.
+Después se permiten todas las operaciones
+del corte ampliado anterior, con ese registro.
+
+\begin{cor}\label{cor:modes}
+En la realización por modos, \(1\le b\le d\),
+\[
+  W \le 2\sqrt{c_d(b)}\le C u\sqrt{b-1},
+  \qquad
+  c_d(b)=\sum_k f_d(k)\left(1-
+  \frac{\dim\Sym^k\mathbb C^{d-b}}
+       {\dim\Sym^k\mathbb C^{d-1}}\right).
+\]
+Se toma \(\dim\Sym^0\mathbb C^0=1\).
+Si \((b-1)/(d-1)\to\theta\) bajo
+\eqref{eq:mu}, entonces
+\(c_d(b)\to1-e^{-\mu\theta}\).
+\end{cor}
+
+\begin{proof}
+Sea \(e_Q\) la dirección de la proyección
+de \(e\) sobre \(Q\), definida salvo en
+un conjunto de medida cero.
+Dentro de \(Q\), las otras \(b-1\) direcciones
+están en \(e^\perp\).
+Condicionado a \(e,X,K=k\), el estado marginal
+de Bob en los \(d-1\) modos ortogonales
+es uniformemente mixto en su subespacio
+simétrico de \(k\) fotones.
+La probabilidad de que no ocupe las
+\(b-1\) direcciones es la razón de
+dimensiones indicada. El número medio
+en ellas es \(k(b-1)/(d-1)\).
+
+Al medir el total en \(Q\), para cada
+resultado \(n\) se proyecta como comparación
+sobre el condensado \(e_Q\) de \(n\) fotones.
+La condición de tener cero fotones en las
+demás direcciones conmuta con la lectura del
+total. Su probabilidad no cambia al promediar
+las ramas. Se obtiene, como en el
+Teorema~\ref{th:particles}, una comparación
+separable en cada rama y la cota de traza
+promedio. El límite usa
+\[
+ \frac{\dim\Sym^k\mathbb C^{d-b}}
+      {\dim\Sym^k\mathbb C^{d-1}}
+   =\prod_{i=0}^{k-1}\frac{d-b+i}{d-1+i}
+   \ \longrightarrow\ (1-\theta)^k
+\]
+para \(k\) fijo, con las convenciones en
+dimensión cero.
+\end{proof}
+
+\tit{Si la dirección se entrega como información auxiliar}
+
+\begin{cor}\label{cor:side}
+Si ambos laboratorios reciben como información
+auxiliar la dirección \(e\) de \eqref{eq:pure}
+y disponen de sus sectores completos, pueden
+obtener un par de Bell exacto con probabilidad
+\(1-f_d(0)\) para \(d\ge3\).
+El límite es \(1-e^{-\mu}\) bajo \eqref{eq:mu}.
+\end{cor}
+
+\begin{proof}
+Las dos partes miden el número de fotones
+ortogonales a sus direcciones conjugadas.
+El resultado coincide y tiene ley \(f_d\).
+Para \(k\ge1\), queda el par máximamente
+entrelazado \(\Phi_{d-1,k}\), de dimensión
+\(D_k=\dim\Sym^k\mathbb C^{d-1}\ge2\).
+Alicia mide los efectos
+\((\ket i\!\bra i+\ket j\!\bra j)/(D_k-1)\)
+sobre los pares \(i<j\) de su base de Schmidt.
+Los efectos suman la identidad y cada
+resultado deja un par perfecto tras relabelar
+localmente. Se anuncia fracaso cuando \(k=0\).
+\end{proof}
+
+\begin{teo}\label{th:estimate}
+Para cualquier medición conjunta del sector
+que entregue una estimación clásica \(\hat e\)
+de la dirección de la mezcla, incluso con
+fracaso anunciado, se cumple
+\[
+ \Prb\bigl(\text{éxito y }
+       1-|\langle e,\hat e\rangle|^2\le\varepsilon\bigr)
+ \ \le\ \binom{d+t-1}{t}^{\!2}\varepsilon^{d-1},
+ \qquad 0\le\varepsilon\le1 .
+\]
+En particular, para \(t=d\) y cualquier
+\(\varepsilon<1/16\) fijo, esta probabilidad
+decrece exponencialmente.
+\end{teo}
+
+\begin{proof}
+Al promediar el radio en la descomposición
+condicionada, se obtiene un estado de traza
+uno \(\rho_e\) para cada dirección uniforme
+\(e\). Se tiene \(\rho_e\le I\).
+Para una estimación dada, la tapa esférica
+\(1-|\langle e,\hat e\rangle|^2\le\varepsilon\)
+tiene masa \(\varepsilon^{d-1}\).
+En efecto, el cuadrado del módulo de un
+componente de un vector complejo uniforme
+tiene ley beta de parámetros \(1,d-1\).
+Se integra \(\rho_e\) en la tapa y se acota
+el resultado por \(\varepsilon^{d-1} I\).
+La traza del efecto de cada resultado
+multiplica esa cota. La suma de efectos
+de éxito es a lo sumo la identidad, cuya
+traza es la dimensión bipartita del sector.
+La misma integración vale para una medición
+con resultados continuos. Finalmente
+\(\binom{2d-1}{d}\le4^d\).
+\end{proof}
+
+La dirección auxiliar permitiría extraer la señal.
+En el sector original se promedia, y la cota de
+estimación cuantifica el costo de obtenerla como
+registro clásico. Un instrumento LOCC que condicione
+su registro cuántico a los mensajes debe
+preservar el entrelazamiento durante la
+selección. Las cotas anteriores se aplican a
+particiones fijas con acceso clásico a lo retirado.
+La cota cuadrática para toda LOCC sigue abierta.
+
+\tit{Comprobaciones reproducibles}
+
+El cálculo exacto utiliza la amplitud equivalente
+\[
+ A_n(x)=\sqrt{1-\lambda^2}\,e^{-(1-\lambda)x}
+ \sum_{j=0}^{n}\binom nj
+    \frac{[(1-\lambda)^2x]^j\lambda^{n-j}}{j!}.
+\]
+Se obtiene expandiendo
+\(\exp[\lambda a^\dagger b^\dagger+
+(1-\lambda)\sqrt x(a^\dagger+b^\dagger)]\)
+sobre el vacío. Integrar el cuadrado contra
+la densidad gamma da una suma finita de
+momentos. La normalización de cinco ejemplos
+se contrasta con matrices racionales de Fock
+del sector, de manera independiente de la
+descomposición desplazada. El verificador
+comprueba también la ortogonalidad de las
+formas sectoriales, el reparto de cada ocupación
+de Fock y la fórmula combinatoria
+de \eqref{eq:trace}. Lean valida las
+identidades escalares de covarianza.
+
+La tabla toma \(M=1\), \(t=d\) y
+\(\lambda=1/\sqrt d\), para lo cual
+\(\sqrt d\,u\to6\) y \(\mu=1\).
+Los valores de la segunda columna son
+medias condicionadas y los de la tercera
+usan \(q=\lfloor\sqrt d\rfloor\).
+
+\begin{center}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+\(d\)& \(\E_{f_d}K\) & \(b_d(q)/(q/d)\) & \(b_d(d/2)\) \\
+\midrule
+32   & 1,59778 & 1,43998 & 0,55303 \\
+128  & 1,22244 & 1,16513 & 0,45782 \\
+512  & 1,09853 & 1,07407 & 0,42274 \\
+2048 & 1,04659 & 1,03491 & 0,40746 \\
+Límite & 1 & 1 & 0,39347 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bp} M. Barber y S. Pirandola,
+\emph{PPT-assisted capacities of bosonic Gaussian channels},
+\href{https://arxiv.org/html/2610.26783v2}{arXiv:2610.26783v2} (2026).
+\bibitem{giedke} G. Giedke, M. M. Wolf, O. Krüger,
+R. F. Werner y J. I. Cirac,
+\emph{Entanglement of formation for symmetric Gaussian states},
+\href{https://arxiv.org/abs/quant-ph/0304042}{Physical Review Letters 91, 107901} (2003).
+\bibitem{sectores} M. A. Ponce Martínez,
+\emph{Sectores fotónicos iguales en la ventana crítica},
+cuaderno de investigación (2026).
+\bibitem{descarte} M. A. Ponce Martínez,
+\emph{Descarte de fotones y simulación adaptativa},
+cuaderno de investigación (2026).
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi,
+\emph{Fundamental limits of repeaterless quantum communications},
+\href{https://arxiv.org/abs/1510.08863}{Nature Communications 8, 15043} (2017).
+\end{thebibliography}
+\end{document}

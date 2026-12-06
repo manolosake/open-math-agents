@@ -1,0 +1,235 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.73in,bottom=.74in,left=.88in,right=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{174B58}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Photon counts and collective optical decoding},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Two-way optical quantum capacity}\rhead{\small Research notebook}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4.1pt}\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\secx}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\ket}[1]{\lvert#1\rangle}\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\Z}{\mathcal Z}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\PP}{\mathbb P}\newcommand{\EE}{\mathbb E}\newcommand{\id}{\mathbb I}
+\newcommand{\fall}[2]{#1^{\underline{#2}}}\newcommand{\rise}[2]{#1^{\overline{#2}}}
+\newcommand{\RE}{E_{\rm R}}\newcommand{\rank}{\operatorname{rank}}
+\newtheorem{thm}{Theorem}\newtheorem{prop}[thm]{Proposition}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Photon counts and collective optical decoding}\\[8pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+\textbf{Abstract.}
+We send a fixed total of $k$ photons across $d$ uses of the additive Gaussian channel with noise $t=1-\delta$. At $t=0.99$, 383 photons in 384 modes produce a flagged pair of Bell fidelity $0.900106$ with probability approximately $10^{-257.76}$. Allowing arbitrarily many photons, exactly 257 modes suffice for 90\% fidelity within the decoding family considered here. Recording a subspace selected by the receiver improves the probability of success. We prove a uniform upper bound on the entanglement left by averaging the retained registers over all logical rotations. This identifies where information needed for a quadratic capacity lower bound is lost.
+
+\secx{What counts as success}
+One use of $\Z_t$ adds $t$ mean photons to vacuum. Two laboratories begin without shared entanglement and can exchange classical messages in both directions. Alice prepares a maximally entangled state between a local register and the entire $k$-photon space $V_{d,k}=\Sym^k\mathbb C^d$. Its dimension is $D_{d,k}=\binom{d+k-1}{k}$. She sends the $d$ modes. Bob measures their total output photon number $b$. No measurement of the individual occupations is required.
+
+In the first decoder Bob retains $b=k$. Both sides average the two $D_{d,k}$-level registers over conjugate local unitaries, then select matching two-level subspaces. A second decoder uses all $b\ge k$ and lets Bob tell Alice which physical subspace to keep. Bell fidelity $f$ means the overlap with a maximally entangled qubit pair conditional on the declared success. Probabilities below include the entire experiment.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule Decoder at $t=0.99$ & Uses & Photons & Bell fidelity & $\log_{10}p$\\ \midrule
+Separate two-mode signals \cite{previous} &766&383&0.900100&$-391.44$\\
+Joint signal, equal counts &384&383&0.900106&$-257.76$\\
+Joint signal, equal counts &257&50,000&0.900118&$-698.15$\\
+Joint signal, Bob reports subspace &500&262&0.900106&$-248.93$\\
+Joint signal, Bob reports subspace &768&192&0.900491&$-246.98$\\ \bottomrule
+\end{tabular}
+\end{center}
+The unrestricted conjecture concerns the number of reliable Bell pairs per attempted physical channel use. A construction that succeeds with fixed positive probability in $O(\delta^{-2})$ uses at fixed $f>1/2$ would suffice by repetition and ordinary qubit distillation. The probabilities here tend to zero exponentially in $1/\delta$. The general conjecture remains open.
+
+\newpage
+\secx{The received sector and its Bell overlap}
+Write $D=D_{d,k}$, $g=1+t$ and $z=t^2$. The maximally entangled projector $\Phi_D$ pairs identical Fock occupations. The probability $P$ of $b=k$ and the normalized rescaled overlap $a=D\Tr(\Phi_D\rho_{d,k,k})$ are exactly
+\begin{equation}
+ c_j=\binom{k}{j}\binom{d+k-1}{j},\qquad
+ P=g^{-d-2k}\sum_{j=0}^{k}c_jz^j,\qquad
+ a=\frac{\sum_{j=0}^{k}c_j z^{k-j}}{\sum_{j=0}^{k}c_j z^j}.       \label{eq:reverse}
+\end{equation}
+Pure loss of transmissivity $1/g$ followed by the quantum-limited amplifier of gain $g$ realizes $\Z_t$~\cite{ivan}. Losing $j$ of $k$ photons has probability $\binom{k}{j}t^j/g^k$. Conditional on the surviving $k-j$, adding $j$ across $d$ modes has probability $\binom{d+k-1}{j}t^j/g^{d+k}$. These distributions depend only on the total input number.
+
+For Bell overlap, the unnormalized entanglement fidelity is $\sum_\mu|\Tr K_\mu/D|^2$ for the sector Kraus operators. A nonzero trace requires the same occupation vector $\ell$ of lost and added photons. On input occupation $v$ the diagonal coefficient is $g^{-d/2-k}t^j\prod_i\binom{v_i}{\ell_i}$ for $j=|\ell|$. Multiplying the scalar generating functions $x^{\ell_i}(1-x)^{-1-\ell_i}$ gives $\sum_{|v|=k}\prod_i\binom{v_i}{\ell_i}=\binom{d+k-1}{k-j}$. There are $D_{d,j}$ such loss words. The identity $D\binom{k}{j}/D_{d,j}=\binom{d+k-1}{k-j}$ now gives the numerator in \eqref{eq:reverse}.
+
+The joint average over $\bar U,U$ on the logical $D$-level registers preserves $a$. Its output is isotropic. Writing $\beta=(Da-1)/(D-a)$, the state and its optimal one-pair decoder satisfy
+\begin{equation}
+ \tau_{D,\beta}=\frac{\id+\beta D\Phi_D}{D(D+\beta)},\quad
+ F_*=\frac{1+2\beta}{2(2+\beta)},\quad
+ M_*=\frac{2+\beta}{D+\beta}.                                      \label{eq:match}
+\end{equation}
+Here $F_*$ is the largest conditional qubit fidelity and $M_*$ is the largest probability at that fidelity, for $\beta>1$~\cite{previous}. Alice's POVM uses every two-level coordinate projector $P_S$ with weight $1/(D-1)$. Bob keeps the same two levels. The success probability from the physical channel is $P M_*$.
+
+For completeness, refine any local branch into product Kraus matrices $A,B$ into two dimensions. Set $C=AB^{\mathsf T}$, $z_0=\Tr CC^\dagger$, $s=|\Tr C|^2$, $n=\Tr AA^\dagger\Tr BB^\dagger$, and $r=\Tr[(AA^\dagger)^{\mathsf T}BB^\dagger]$. Its fidelity is $(r+\beta s)/[2(n+\beta z_0)]$. The output on the separable state $\tau_{D,1}$ has $r+s\le n+z_0$. Also $s\le n$ by Cauchy--Schwarz and $s\le2z_0$. Consequently $(s-z_0)/(n+\beta z_0)\le1/(2+\beta)$, which proves the fidelity bound. For the probability, $\tau_{D,\beta}=w\Phi_D+(1-w)\tau_{D,1}$ with $w=(\beta-1)/(D+\beta)$. The success-weighted witness $p(2F-1)$ is at most $w$, with equality for matching subsets.
+
+\newpage
+\secx{A sharp ceiling on the number of modes}
+\begin{thm}\label{th:ceiling}
+For fixed $0<t<1$ and $d\ge2$, the rescaled overlap in \eqref{eq:reverse} obeys
+\[
+ 1\le a\le\min\{t^{-2k},t^{-(d-1)}\},\qquad
+ \lim_{k\to\infty}a=t^{-(d-1)}.
+\]
+\end{thm}
+Let $m=d-1$ and put $v_j=\binom{k}{j}t^j$, extended by zero, with correlations $C_\ell=\sum_j v_jv_{j-\ell}$. Expand $\binom{k+m}{j}$ by Vandermonde. Each term $\binom{k}{j}\binom{k}{j-\ell}$ is symmetric under $j\mapsto k+\ell-j$, giving
+\[
+ a=\frac{\sum_{\ell=0}^m\binom m\ell C_\ell\,t^{-\ell}}
+         {\sum_{\ell=0}^m\binom m\ell C_\ell\,t^\ell}.
+\]
+The sequence $C_\ell$ decreases for $\ell\ge0$. Its Laurent generating polynomial is the $k$th power of $1+t^2+t(x+x^{-1})$. A symmetric decreasing sequence is a nonnegative combination of centered interval indicators, and convolutions of two such indicators are symmetric decreasing. Reweighting a binomial law from odds $t$ to odds $t^{-1}$ increases its random index, hence decreases its mean of $C_\ell$. The resulting ratio bound is $(1+t^{-1})^m/(1+t)^m=t^{-m}$. Positivity and $a\ge1$ follow from the displayed sums. The photon bound follows termwise in \eqref{eq:reverse}. For fixed $\ell$, $C_\ell/C_0$ is the mean of $\cos(\ell\theta)$ with density proportional to $(1+t^2+2t\cos\theta)^k$ on $[-\pi,\pi]$. This density concentrates at its unique maximum at zero. The limit follows.
+
+\textbf{A finite threshold.} At $f=0.90$, equation \eqref{eq:match} requires $\beta\ge13$. For $d\le256$, $a\le0.99^{-255}<12.973$. If $d\le19$ or $k\le4$, then $a<1.2$, and $D\ge2$ gives $\beta<1.75$. Otherwise $D\ge\binom{24}{5}=42{,}504$, giving $\beta<13$ by direct substitution at the largest $a$ and smallest $D$. For $d=257$, the limiting $\beta=0.99^{-256}>13$. A finite $k$ suffices. Theorem~\ref{th:retention} extends the lower bound to arbitrary received counts followed by a symmetric particle trace and a joint logical average.
+
+\textbf{Joint photon and mode budgets.} Suppose $\delta d\to B>0$, $\delta k\to c>0$. With weights $c_j/\sum_i c_i$, $J$ is hypergeometric on $d+2k-1$ objects with $d+k-1$ marked and $k$ draws. Its variance is at most $k$. Thus $\delta J\to c(B+c)/(B+2c)$ in probability. The exponential factors $z^{\pm J}$ are uniformly bounded. Taking their expectations in \eqref{eq:reverse} gives
+\begin{equation}
+ \ln a\longrightarrow\frac{2Bc}{B+2c},\qquad
+ F_*\longrightarrow\frac{1+2\exp[2Bc/(B+2c)]}{2(2+\exp[2Bc/(B+2c)])}. \label{eq:frontier}
+\end{equation}
+For $r_f=(4f-1)/[2(1-f)]$, any $B>\ln r_f$ and $c>B\ln r_f/[2(B-\ln r_f)]$ suffice. Conversely any sequence reaching fixed $f>1/2$ must have $k\to\infty$, hence $D\to\infty$, and $\liminf\delta d\ge\ln r_f$ even with unbounded energy. This is the exact infimum of the mode coefficient for these decoders. Separate single-photon signals with equal numbers of modes and the same final averaging require at least $3\ln r_f$ in this scaling~\cite{previous}.
+
+\newpage
+\secx{Using the receiver's choice of subspace}
+Fix $2\le r<d$. On receiving $b\ge k$ photons Bob measures a covariant POVM indexed by $r$-dimensional subspaces $S$ of the physical mode space. The seed projector $\Pi_{S,b}$ places $k$ photons in $S$ and $b-k$ in $S^\perp$. Its rank is $D_{r,k}D_{d-r,b-k}$. The Haar average of that projector is its rank divided by $D_{d,b}$ times the identity, by irreducibility on $\Sym^b\mathbb C^d$. This gives the POVM density and its square-root implementation. A finite weighted family also exists since the scalar identity lies in the finite-dimensional convex hull of the orbit. Bob sends the label $S$ to Alice. She checks that all $k$ reference particles occupy the conjugate subspace. On a match they discard the perpendicular modes.
+
+\begin{prop}\label{prop:feedback}
+The accepted state is exactly the equal-count state of $r$ modes and $k$ photons, for every $b\ge k$ and every reported subspace. Before the logical decoder, its total probability is
+\[
+ P_{\rm fb}=P_{r,k}(t)\,
+     \frac{g^{r+k}}{D_{d,k}\,t^k}\,\PP[X\ge k],\qquad
+ \PP[X=b]=D_{d,b}\,g^{-d}(t/g)^b .
+\]
+\end{prop}
+By covariance take a coordinate subspace. Alice's projection supplies a factor $D_{r,k}/D_{d,k}$ from the source normalization. The signal input in the perpendicular modes is vacuum. Each perpendicular output word of total $b-k$ has thermal probability $g^{-(d-r)}(t/g)^{b-k}$. Tracing out those words gives a multiplicity $D_{d-r,b-k}$. Multiply by the POVM scale $D_{d,b}/(D_{r,k}D_{d-r,b-k})$. The retained matrix is the physical equal-count matrix in $r$ modes, multiplied by
+\[
+ \frac{D_{d,b}}{D_{d,k}}\,g^{-(d-r)}(t/g)^{b-k}.
+\]
+Summing over $b\ge k$ proves the formula. All messages and local filters are included. In particular the continuum of orientations incurs no extra success factor.
+
+\textbf{The probability exponent.} Take $r=d-1$ in the feedback construction and let $B,c$ have the scaling of \eqref{eq:frontier}. Both decoders have the same limiting fidelity. Put $H(x)=x\ln x$. For the protocol demanding $b=k$,
+\[
+ -\delta\ln p\ \longrightarrow\
+ E=(B+2c)\ln2+2H(B+c)-H(B)-H(B+2c).
+\]
+At $t=1$, $P_{d,k}=2^{-d-2k}\binom{d+2k-1}{k}$. For $t=1-\delta$, each summand and the common normalization change by factors with bounded logarithms. Stirling's formula gives the photon-count cost. The two-level match costs $\ln D+O(1)$ in negative log probability.
+
+For the feedback decoder the exponent is $E-G$ with
+\[
+ G=\begin{cases}
+ (B+c)\ln2-H(B+c)+H(B)+H(c),& c<B,\\
+ 0,& c\ge B.
+ \end{cases}
+\]
+The negative-binomial tail in Proposition~\ref{prop:feedback} equals $\PP[\operatorname{Bin}(d+k-1,t/g)\ge k]$. Below the limiting mean its exponential cost is zero. Above the mean the cost equals the first upper-tail term to exponential order. At equality the tail has zero exponential cost as well, by the first-term bound and Stirling. Substitution gives $G$.
+
+\newpage
+\secx{What extra photons can do after averaging}
+When the received photon number is $b$, the laboratories can keep any common number $s\le\min(k,b)$ of symmetric tensor factors. This operation is a local partial trace after the usual Fock-to-symmetric-tensor isometry. They then average jointly over the logical unitaries on $V_{d,s}$. Write $a_s$ for their rescaled Bell overlap.
+
+\begin{thm}\label{th:retention}
+For every $d\ge2$, $k,b\ge s\ge1$ and $0<t\le1$, $a_s$ is at most the equal-count value \eqref{eq:reverse} for $k=b=s$ in the same physical modes. In particular the exact threshold of 257 modes at $t=0.99$ holds over all such photon-count branches. In the scaling of \eqref{eq:frontier}, no received count or choice of $s$ raises the limiting conditional fidelity above the right-hand side of \eqref{eq:frontier}.
+\end{thm}
+To prove finite domination, use unnormalized coherent vectors. With irrelevant positive scalars suppressed, the kernel in sectors $(m,b)$ is the corresponding bidegree of
+\[
+ \exp\!\left(\bar z z'+\bar w w'+\sqrt{\alpha}\,[\bar z\bar w+z'w']\right),
+ \qquad \alpha=t^{-2}.
+\]
+Each product denotes contraction over the physical modes. Indeed the unscaled Choi kernel for $\Z_t$ has prefactor $g^{-d}$, diagonal coefficient $t/g$, and paired coefficient $1/g$. One direct derivation integrates the product of coherent matrix elements of a displacement and its conjugate against the centered complex Gaussian of variance $t$. Rescaling the homogeneous components gives the expression above, also used in the invariant Gaussian sector expansion~\cite{bp,sectors}.
+
+Index the paired monomials by $j$. Their kernel coefficients are $\alpha^j/[(m-j)!(b-j)!(j!)^2]$. Write $h_j$ for any additional multiplicative weight, initially one. Tracing a single symmetric particle on the first side is proportional to $\sum_i\partial_{\bar z_i}\partial_{z'_i}$ in this kernel. Differentiation gives the weight at $(m-1,b)$ as
+\[
+ h'_j=(d+m-1+j)h_j+\alpha(b-j)h_{j+1}.
+\]
+A term with zero prefactor is omitted. The difference $h'_j-h'_{j+1}$ is the sum of $(d+m-1+j)(h_j-h_{j+1})$, $\alpha(b-j-1)(h_{j+1}-h_{j+2})$ and $(\alpha-1)h_{j+1}$. Thus nonnegative decreasing weights stay decreasing. The same holds when tracing the other side.
+
+On the final sector $(s,s)$ put $c_j=\binom{s}{j}\binom{d+s-1}{j}$. The $j$th kernel term, excluding $\alpha^j$, has Bell expectation $c_j$ and trace $D_{d,s}c_{s-j}$. This also follows by coefficient comparison in \eqref{eq:reverse} with physical prefactor $t^{2s}/[D_{d,s}g^{d+2s}]$. The rescaled Bell expectation on that term is $c_j/c_{s-j}$, increasing in $j$ since its successive ratio is $(d+s-1-j)(d+j)/[(j+1)(s-j)]$. Weighting by decreasing $h_j$ can only lower its mean. This proves finite domination. At finite budgets, take any subsequence on which $\delta s$ converges. If its limit is positive, apply \eqref{eq:frontier} with that limit in place of $c$ and use monotonicity of the limiting formula. If it is zero, $a_s\le t^{-2s}\to1$. In either case $D_{d,s}\ge d\to\infty$. The equal-count branch attains the frontier.
+
+\newpage
+\secx{A uniform rate bound over all photon counts}
+Write $u=t^{-2}-1$, $A=d+k+b-1$, $D=D_{d,s}$ and $a_s=1+x_s$. For all $d\ge2$, $b,k\ge s\ge1$ and $0<u\le1/8$, the relative entropy of entanglement of the logically averaged state, measured in nats, satisfies
+\begin{equation}
+ \RE\ \le\ \frac{7u^2}{d+k+b-1}.                                    \label{eq:rate}
+\end{equation}
+Hence even collecting every output photon count and processing the resulting averaged states together gives at most $7u^2/[d(d+k-1)\ln2]$ reliable Bell pairs per optical use. This is $o(\delta^2)$ whenever $d+k\to\infty$. The photon density can grow arbitrarily fast.
+
+Here are details of the estimate. An exact retained-particle moment identity~\cite{sectors} uses falling and rising factorials. With $J$ distributed proportionally to $u^j\fall{k}{j}\fall{b}{j}/[j!\fall{A}{j}]$,
+\begin{equation}
+ a_s=\sum_{i=0}^s\binom{s}{i}\rise{(d-1)}{i}
+                \frac{\EE[\fall{J}{i}]}{\fall{k}{i}\fall{b}{i}} .     \label{eq:mom}
+\end{equation}
+One derivation writes $C_j=(C_-^j)^\dagger C_-^j$ for $C_-=\sum_i a_i b_i$ and lets $\sigma$ be the Haar mixture of aligned condensates at $u=0$. The sector expansion is proportional to $\sigma\sum_j u^j C_j/[j!\fall{A}{j}]$~\cite[App.~K]{bp}. The symmetric Bell test gives $a_s=\langle C_s\rangle/(\fall{k}{s}\fall{b}{s})$. On a fixed aligned condensate, $C_j/(\fall{k}{j}\fall{b}{j})$ creates each configuration of $i$ jointly moved photons with amplitude $\fall{j}{i}/\sqrt{\fall{k}{i}\fall{b}{i}}$. There are $\binom{d+i-2}{i}$ such configurations. Taking the inner product for $s,j$, and averaging, gives \eqref{eq:mom}.
+
+Shifting the weights for $J$ by $i$ gives $\EE[\fall{J}{i}]/(\fall{k}{i}\fall{b}{i})\le u^i/\fall{A}{i}$. Indeed the remaining shifted weights are termwise at most the original ones. Also $\fall{s}{i}/\fall{A}{i}\le(s/A)^i$. Summing the negative-binomial series yields
+\[
+ a_s\le(1-us/A)^{-(d-1)},\qquad
+ \ln a_s\le \kappa u\,s(d-1)/A,\qquad \kappa=16/15,
+\]
+using $s/A\le1/2$. Set $\ell=\min(s,d-1)$, $h=\max(s,d-1)$. Then $D-1\ge h2^{\ell-1}$ by the product for $\binom{h+\ell}{\ell}$. Twirling the separable comparison state shows that $\RE$ is the binary relative entropy at Bell probabilities $a_s/D$ and $1/D$. Its Pearson upper bound is $x_s^2/(D-1)$. Using $e^v-1\le ve^v$, $h\le A$, and $2\kappa u\le4/15$, we obtain
+\[
+ \RE\le\frac{2\kappa^2u^2}{A}\ell^2e^{-(\ln2-4/15)\ell}
+       \le\frac{7u^2}{A}.
+\]
+The continuous maximum of $v^2e^{-\lambda v}$ is $4/(e^2\lambda^2)$. Conditional classical labels can be included in the separable comparison, and relative entropy is subadditive and upper bounds distillable entanglement~\cite{vedral}. This proves the rate bound. A subspace selection as on page 4 leaves the core with $(r,k,k)$ and the same argument there applies before multiplying by its probability and dividing by $d$.
+
+\newpage
+\secx{Comparing particle traces and success probabilities}
+The relative entropy test has a definite preference for very short outputs at large mode count. For $d\ge7$, every $m,b\ge1$ and $0<u\le1/1000$, keeping a single symmetric particle on each side gives the largest relative entropy after the logical average among all particle counts $1\le s\le\min(m,b)$.
+
+For the one-particle output put $y=d-1$. From \eqref{eq:mom}, $x_1=y\EE J/(mb)$. The adjacent weight identity gives $\EE J=u\,\EE[(m-J)(b-J)/(A-J)]$. Its integrand lies between $[mb-(m+b)J]/A$ and $mb/A$. Hence
+\[
+ uy/[A+u(m+b)]\ \le x_1\le uy/A.
+\]
+Let $R_D(x)$ denote the binary relative entropy above. Its second derivative is $[(1+x)(D-1-x)]^{-1}$, with $R_D(0)=R_D'(0)=0$. For $\kappa=(1-u/2)^{-1}$, section 6 gives $x_s\le \kappa usy\,e^{\kappa u\ell}/A$ and $x_s/(D-1)\le e^{\kappa u}-1$, since $D-1\ge2^\ell-1$ and $e^{\kappa u}\le2$. Integrating the two derivative bounds gives
+\[
+ \frac{R_D(x_s)}{R_d(x_1)}
+ \le \frac{\kappa^2(1+u)^3}{2-e^{\kappa u}}\,
+      \frac{s^2y}{\binom{s+y}{s}-1}\,e^{2\kappa u\ell}.             \tag{8}
+\]
+For $y\ge6$, $s\ge2$, the middle factor is at most $8/9$. It decreases in $y$ by expanding $\binom{s+y}{s}-1=\sum_{i\ge1}\binom{s}{i}\binom{y}{i}$ and dividing by $y$. To see it decreases in $s$, divide the same sum by $s^2$. The first two terms are $\binom y2/2+[y-\binom y2/2]/s$, an increasing function for $y\ge6$, and each higher term increases as well. Evaluate at $s=2,y=6$. For $\ell\le10$, substitution in (8) gives a ratio below $0.92$. For $\ell>10$, monotonicity bounds the middle factor by its value at $s=y=\ell$, at most $\ell^2/2^{\ell-1}$. The resulting bound decreases from $\ell=10$ and is less than $0.21$. This compares the entanglement upper bounds available after averaging.
+
+\begin{center}
+\includegraphics[width=.85\linewidth]{joint-photon-success-exponents.pdf}\\[-1pt]
+\parbox{.9\linewidth}{\small Success cost at the limiting fidelity frontier. With $B>\ln r_f$ the plotted value is approached as the photon budget decreases to the threshold in \eqref{eq:frontier} from above. The curves split at $c=B$, or $B/\ln r_f=3/2$.}
+\end{center}
+
+\newpage
+\secx{A check on the value of keeping separate locations}
+There is a simple example where retaining the location of a local match changes the exponent of its success probability. Start with six independent copies of $\tau_{d,2}$ and seek a qubit of fidelity at least $0.70$. As $d\to\infty$ the best ordinary two-way success probability is $\Theta(d^{-2})$. Averaging all six registers together before processing gives $\Theta(d^{-6})$.
+
+More generally $\tau_{d,\beta}$ is a mixture of $\Phi_d$ and $\id/d^2$ with the first weight $\beta/(d+\beta)$. In a product of $n$ copies let $H$ count the first mixture terms. The separable comparison uses $\beta=1$. For every hidden string the physical-to-comparison likelihood ratio is $L_0\beta^H$, where $L_0=[(d+1)/(d+\beta)]^n$. For an accepted output, write good and bad weights using the two outcomes of its $\Phi_2$ test. Up to $H=j$ the physical good weight is at most $L_0\beta^j$ times all comparison good weight. The latter is at most the comparison bad weight, which is at most the physical bad weight divided by $L_0$. Adding the physical tail gives
+\[
+ [f-\beta^j(1-f)]\,p\ \le\ \PP[H>j].
+\]
+For $n=6,\beta=2,j=1,f=0.70$ this is $O(d^{-2})$. For the lower bound select matching eight-level subsets separately at the first two sites. Each match has probability $10/(d+2)$ and outputs $\tau_{8,2}$. A logical average of those two matches followed by \eqref{eq:match} gives fidelity $0.700617\ldots$ and a fixed positive probability. If all six are averaged at once, their logical dimension is $d^6$ and rescaled overlap tends to $2^6$. The success-weighted bound on page 2 and the matching decoder give the order $d^{-6}$. These are probabilities conditional on the six specified inputs. Their physical preparation costs must be included in an optical rate.
+
+\textbf{Allowing arbitrary decoding at large local dimension.} Let $I_M(a)$ denote the isotropic state of Bell overlap $a/M$. Suppose the raw product has factors $I_{d_i}(a_i)$, all $a_i\ge1$. Set $d_0=\min_i d_i$, $D=\prod_i d_i$ and $a=\prod_i a_i<d_0$. Write $B(M,a)$ for $F_*$ in \eqref{eq:match} with dimension $M$ and $\beta=(Ma-1)/(M-a)$. Then its best possible conditional qubit fidelity under ordinary two-way LOCC obeys
+\[
+ B(D,a)\ \le F_{\rm opt}\le\ B(d_0,a).
+\]
+For the lower bound average over one joint logical rotation. For the upper bound use exact deterministic dilution of $I_{d_0}(a)$ into $\bigotimes_i I_{d_i}(a_i)$~\cite{dilution}. Any decoder of the product can be run after that local preparation. This comparison allows arbitrary success probabilities and retains all classical locations available to the decoder.
+
+For one photon transmitted over $d_i$ modes conditional on one returned photon, \eqref{eq:reverse} gives $a_i=(d_i+t^2)/(1+d_it^2)$. If $n\delta\to c>0$ and $d_0\to\infty$, $\ln a_i=2\delta(1+o(1))$ uniformly over sites, and $a\to e^{2c}$. Both endpoints then have the same limit,
+\[
+ \lim F_{\rm opt}=\frac{1+2e^{2c}}{2(2+e^{2c})}.
+\]
+For 90\% fidelity the sharp infimum of the signal-photon coefficient in this independent, wide-mode, one-returned-photon model is $\ln(13)/2$. Preserving the locations can still improve the probability at attainable fidelities, as the six-site example shows.
+
+\newpage
+\secx{Typical counts and the open capacity question}
+A separate construction can begin with photon counts that occur on almost every attempt. Suppose $\delta d\to B>0$, $\delta k\to c>0$ and Bob retains the first $k$ symmetric factors when $b\ge k$. Conditional on $\delta b\to h>0$ and $\delta s\to v>0$, the weights for $J$ in \eqref{eq:mom} converge to Poisson weights of mean $\lambda=2ch/(B+c+h)$. Indeed $(j+1)w_{j+1}/w_j=u(k-j)(b-j)/(A-j)\le ukb/A$, and for fixed $j$ this ratio tends to $\lambda$. The bound by a multiple of $\lambda_0^j/j!$ for fixed $\lambda_0>\lambda$ also gives convergence of every factorial moment. For each fixed $i$ the summand in \eqref{eq:mom} tends to $[2Bv/(B+c+h)]^i/i!$. The tail after index $I$ is bounded by $2^{-I}(1-2us/A)^{-(d-1)}$, which is uniform on compact positive parameter intervals. Consequently $\ln a_s\to 2Bv/(B+c+h)$.
+
+The output photon count has mean $k+dt$ and variance $2tk+dt(1+t)$. These follow by conditioning the amplifier's negative-binomial law on the binomial number of survivors of the pure-loss stage. Therefore $\delta b\to B+c$ in probability and $\PP[b\ge k]\to1$. For $s=k$, the typical rescaled overlap tends to $\exp[Bc/(B+c)]$. If $Bc/(B+c)>\ln r_f$, almost every photon-count result supports the desired fidelity after a matching logical projection. The latter step still costs order $1/D_{d,k}$ on those typical counts.
+
+\textbf{Where the capacity question stands.} The channel has positive two-way quantum capacity at each fixed $t<1$~\cite{mele}. Its ordinary upper bound $[-\delta-\ln(1-\delta)]/\ln2$ is quadratic~\cite{plob}. Positive-partial-transpose assistance attains that upper bound~\cite{bp}. The best constructive ordinary exponent in the private notebook is $118337/32768=3.6113586\ldots$~\cite{previous}. A direct question left by \eqref{eq:rate} is whether an operation on the intact occupation registers, with $d,k$ of order $\delta^{-2}$, can retain a qubit of fixed fidelity above $1/2$ with success probability bounded below. Such an operation would give the desired ordinary rate.
+
+\textbf{Reproducibility.} The accompanying verifier constructs optical Kraus matrices for 24 feedback sectors and 16 symmetric partial traces. It checks 720 rational equal-count cases, 1,344 exact retention cases, and three complete finite probabilities by rational arithmetic. The graph uses analytical limits. The size-50,000 example is evaluated by shifted log sums. The 257-mode existence proof uses the exact large-photon limit. The numerical checks supplement the proofs.
+
+\begingroup\footnotesize\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{ivan} J. S. Ivan, K. K. Sabapathy and R. Simon, \emph{Operator-sum representation for bosonic Gaussian channels}. \href{https://arxiv.org/abs/1012.4266}{Phys. Rev. A 84, 042311}.
+\bibitem{mele} F. A. Mele, L. Lami and V. Giovannetti, \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. \href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani and L. Banchi, \emph{Fundamental limits of repeaterless quantum communications}. \href{https://doi.org/10.1038/ncomms15043}{Nature Communications 8, 15043}.
+\bibitem{bp} M. Barber and S. Pirandola, \emph{PPT-assisted capacities of bosonic Gaussian channels}. \href{https://arxiv.org/abs/2610.26783}{arXiv:2610.26783}, App.~K.
+\bibitem{vedral} V. Vedral and M. B. Plenio, \emph{Entanglement measures and purification procedures}. \href{https://arxiv.org/abs/quant-ph/9707035}{Phys. Rev. A 57, 1619}.
+\bibitem{sectors} M. A. Ponce Martínez, \emph{Distillation by photon sectors with two-way communication}, private notebook, November 29, 2026, sections 4 and 5.1 (English translation of title).
+\bibitem{dilution} M. A. Ponce Martínez, \emph{Exact pair dilution and lattice codes for the Gaussian channel}, private notebook, November 29, 2026, Theorem 1 (English translation of title).
+\bibitem{previous} M. A. Ponce Martínez, \emph{Photon requirements for heralded optical entanglement} and the joint-fidelity distillation certificate, private notebook, December 2, 2026.
+\end{thebibliography}\endgroup
+\end{document}

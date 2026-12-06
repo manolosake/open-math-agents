@@ -1,0 +1,579 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.73in,bottom=.77in,left=.89in,right=.89in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor,booktabs}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Grado de los filtros y coherencia de Bell},pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar} Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{4.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{teo}{Teorema}
+\newtheorem{cor}[teo]{Corolario}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Id}{\mathbb I}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\proofname}{Demostración}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Grado de los filtros y coherencia de Bell}\\[7pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[2pt]
+30 de noviembre de 2026
+\end{center}
+
+Para extraer un par de Bell cerca del umbral, se puede
+buscar una respuesta de primer orden que conserve la
+coherencia entre un condensado y un par ortogonal.
+La respuesta de cualquier instrumento separable de
+dos qubits queda limitada por el grado de los
+polinomios que determinan el qubit de cada laboratorio.
+La cota tolera un déficit en el umbral que tienda a
+cero. También obtenemos una identidad para la
+información angular que se conserva o se convierte
+en resultados clásicos en un árbol LOCC. Esta
+identidad da una restricción de rango para
+un protocolo con un mensaje de vuelta.
+
+\tit{El contraste y la derivada en el sector}
+
+Consideramos \(d\ge2\) modos y \(t\) fotones por
+laboratorio, con \(t\asymp d\).
+El sector se denota \(\rho_{d,t,t}(u)\), y su estado
+separable de borde es \(\sigma=\rho_{d,t,t}(0)\).
+Sea \(P_e=\ket{\bar e^{\otimes t}}\ket{e^{\otimes t}}\)
+para \(e\in\mathbb C^d\) unitario.
+Entonces \(\sigma=\int|P_e\rangle\langle P_e|\,de\),
+con medida de probabilidad uniforme.
+Sea \(T_e\) el vector máximamente entrelazado
+entre las \(d-1\) direcciones perpendiculares
+a \(e\) y a \(\bar e\), con \(t-1\) fotones
+paralelos por lado.
+En la notación sectorial previa,
+\[
+ \int |T_e\rangle\langle P_e|\,de
+ =\sigma\,\frac{C_1-t^2}{t\sqrt{d-1}},
+ \qquad C_1=\left(\sum_i a_i b_i\right)^\dagger
+                  \left(\sum_i a_i b_i\right).
+\]
+La fórmula procede de sustituir un par del
+condensado por el par ortogonal.
+\cite[apéndice K]{bp}\cite{sectores,observados}
+
+Para un instrumento que anuncia un par, sea
+\(W(u)=P(2F-1)\), con \(P\) probabilidad de éxito
+y \(F\) fidelidad condicional.
+La matriz de prueba sobre dos qubits es
+\(B=2\Phi_2-\Id\).
+Se refina cada rama de éxito en operadores
+producto \(R_i=A_i\otimes B_i\) de dos filas
+por lado, incorporando todas las correcciones
+locales. Se escribe \(M=\sum_i R_i^\dagger B R_i\).
+La completitud da
+\(\sum_i R_i^\dagger R_i\le\Id\).
+Se definen
+\[
+ \epsilon=-W(0),\qquad
+ \beta=\operatorname{Re}\int\langle P_e|M|T_e\rangle\,de .
+\]
+Para \(t=d\), la expansión del sector en la
+ventana crítica da, a \(v>0\) pequeño y fijo,
+\begin{equation}\label{eq:criterion}
+ W(v/\sqrt d)=-\epsilon+(v/3)\beta+O(v^2)+o_d(1),
+\end{equation}
+uniformemente en los instrumentos.
+Así, \(\epsilon\to0\) y \(\liminf\beta>0\)
+en los tamaños diádicos bastarían para la
+cota cuadrática con LOCC.
+\cite{observados,descarte}
+
+Identificamos las dos filas de una rama con
+vectores de polinomios holomorfos homogéneos
+de grado \(t\),
+\[
+ F_i(e)=\overline{A_i\ket{\bar e^{\otimes t}}},\qquad
+ G_i(e)=B_i\ket{e^{\otimes t}}.
+\]
+Sea \(P_i(e)=\|F_i(e)\|^2\|G_i(e)\|^2\).
+Sobre el producto \(P_e\),
+\begin{equation}\label{eq:deficit}
+ \langle P_e|R_i^\dagger B R_i|P_e\rangle
+ =-|det(F_i(e),G_i(e))|^2,
+ \qquad
+ \epsilon=\int\sum_i|det(F_i,G_i)|^2 .
+\end{equation}
+Para un vector holomorfo no nulo \(F(e)\)
+se denota por \(J_F(e)\) la matriz del
+producto interno entre sus derivadas
+horizontales, normalizadas por \(\|F(e)\|\).
+Con una base ortonormal del espacio
+complejo tangente a \(e\), su forma es
+\begin{equation}\label{eq:metric}
+ (J_F)_{\alpha\gamma}
+ =\frac{\langle \partial_\alpha F,
+   (\Id-\hat F\hat F^\dagger)\partial_\gamma F\rangle}
+       {\|F\|^2},
+ \qquad \hat F=F/\|F\|.
+\end{equation}
+Es la métrica de Fubini--Study del vector
+proyectivo. Un factor escalar holomorfo
+multiplica el vector y deja esta matriz
+igual donde el factor es distinto de cero.
+Al trabajar con qubits la matriz tiene
+rango a lo sumo uno.
+
+\tit{Una cota robusta en el grado de los filtros}
+
+En cada rama escribimos \(F_i=p_i K_i\) y
+\(G_i=q_i L_i\), al retirar el máximo
+común divisor de sus dos filas.
+El grado \(\ell_{A,i}\) de \(K_i\) y
+el grado \(\ell_{B,i}\) de \(L_i\) miden
+la parte del filtro que cambia la dirección
+del qubit. Una rama de dirección constante
+tiene grado cero. Se ponen
+\[
+ \bar\ell_A=\int\sum_i P_i(e)\ell_{A,i},
+ \qquad
+ \bar\ell_B=\int\sum_i P_i(e)\ell_{B,i}.
+\]
+Estos promedios incluyen la probabilidad
+de éxito en el borde.
+
+\begin{teo}\label{th:degree}
+Para todo instrumento de éxito con operadores
+producto, se tiene
+\begin{equation}\label{eq:degree}
+ |\beta|\le 2\sqrt{2\epsilon}
+   +\frac{d+2t-1}{t\sqrt{d-1}}\,
+      \sqrt{\bar\ell_A\bar\ell_B}.
+\end{equation}
+Por tanto, para \(t=d\), una respuesta de
+primer orden separada de cero y
+\(\epsilon\to0\) exige
+\(\bar\ell_A\bar\ell_B=\Omega(d)\).
+Si todas las ramas de éxito saturan el
+borde, sus dos factores primitivos
+coinciden hasta un escalar constante.
+En ese caso la condición exige un
+grado común ponderado \(\Omega(\sqrt d)\).
+\end{teo}
+
+\begin{proof}
+Fijemos una dirección y una rama con
+\(F_i,G_i\ne0\). El ángulo entre las dos
+rayas tiene seno
+\(s_i=|\det(F_i,G_i)|/(\|F_i\|\|G_i\|)\).
+Existe una rotación unitaria \(U_i\)
+del qubit de Bob que alinea las rayas,
+con \(\|U_i-\Id\|_\infty\le\sqrt2 s_i\).
+Se elige el ángulo en \([0,\pi/2]\) tras
+fijar la fase relativa. Para el cálculo
+del elemento de matriz, se usa \(U_i\)
+como una matriz fija en esa dirección.
+El cambio en el elemento de matriz
+de esa rama es a lo sumo
+\[
+ 2\sqrt2\,|\det(F_i,G_i)|\,\|R_iT_e\|.
+\]
+Por Cauchy--Schwarz y completitud en
+\(T_e\), su suma e integral está acotada
+por \(2\sqrt{2\epsilon}\).
+
+En el cálculo alineado, el vector producto
+de salida apunta a \(\ket{00}\) en bases
+conjugadas de los dos qubits. La única
+entrada de \(B\) que lo conecta con el
+par ortogonal de salida apunta a
+\(\ket{11}\).
+El vector \(T_e\) se evalúa por
+derivadas tangentes, una por lado,
+normalizadas por \(\sqrt t\) cada una,
+y por \(1/\sqrt{d-1}\) en la suma.
+El valor absoluto del elemento de
+matriz de la rama alineada queda
+acotado por
+\begin{equation}\label{eq:align}
+ \frac{P_i(e)}{t\sqrt{d-1}},
+   \sqrt{\Tr J_{F_i}\,\Tr J_{G_i}} .
+\end{equation}
+Aquí la proyección de cada derivada
+a la dirección ortogonal elimina
+las derivadas de los factores escalares.
+
+Para integrar \eqref{eq:align} usamos una
+desigualdad de multiplicación de polinomios.
+Sea \(\|\cdot\|_{\rm F}\) la norma de
+Fischer, con monomios ortogonales y
+\(\|z^\alpha\|_{\rm F}^2=\alpha!\).
+Si \(h,k\) son homogéneos y \(k\)
+tiene grado \(\ell\), entonces
+\[
+ \sum_j\|h\partial_j k\|_{\rm F}^2
+       \le \ell \|hk\|_{\rm F}^2.
+\]
+En esta norma \(M_h^\dagger=\bar h(\partial)\),
+donde \(M_h\) es la multiplicación
+y \(\bar h\) conjuga sus coeficientes.
+Por la regla de Leibniz,
+\[
+ M_h^\dagger M_h
+   =\sum_\gamma \frac1{\gamma!}
+     M_{\partial^\gamma h}M_{\partial^\gamma h}^\dagger .
+\]
+Cada sumando es positivo.
+Los adjuntos del lado derecho conmutan
+con las derivadas. Al aplicarlos a
+\(k\) su grado es a lo sumo \(\ell\),
+y para cualquier polinomio homogéneo
+\(f\) se tiene
+\(\sum_j\|\partial_j f\|_{\rm F}^2
+=\deg(f)\|f\|_{\rm F}^2\).
+Esto demuestra la desigualdad.
+El paso de Fischer a la esfera para
+polinomios de grado \(2t-1\) y \(2t\)
+multiplica la cota por \(d+2t-1\),
+mediante los momentos radiales gaussianos.
+
+Ahora \(P_i\Tr J_{F_i}\) está acotado
+por \(|p_iq_i|^2\|L_i\|^2\sum_j\|\partial_j K_i\|^2\).
+Se aplica la desigualdad a
+\(h=p_iq_i(L_i)_b\) y \(k=(K_i)_a\)
+para cada par de componentes.
+Así
+\[
+  \int P_i\Tr J_{F_i}
+   \le (d+2t-1)\ell_{A,i}\int P_i
+\]
+y se obtiene la cota análoga para Bob.
+Cauchy--Schwarz en la integral y en las
+ramas de \eqref{eq:align} da \eqref{eq:degree}.
+La factorización al saturar el borde
+se deduce de \(\det(F_i,G_i)=0\) como identidad
+polinómica y de la coprimalidad de las
+parejas primitivas.
+\end{proof}
+
+\tit{Cálculo exacto de la respuesta}
+
+Hay una identidad que evita construir
+la matriz densa del sector. Para cada
+rama, escribamos \(\Delta_i=\det(F_i,G_i)\),
+\(a_{ij}=\det(F_i,\partial_j G_i)\) y
+\(b_{ij}=\det(G_i,\partial_j F_i)\),
+con derivadas cartesianas holomorfas.
+Entonces
+\begin{equation}\label{eq:exact}
+ t\sqrt{d-1}\,\beta
+  =\operatorname{Re}\int\sum_{i,j}a_{ij}\overline{b_{ij}}
+          +t^2\epsilon .
+\end{equation}
+En efecto, para qubits de salida
+\(\bar F\otimes G\) y
+\(\overline U\otimes V\),
+\[
+ \langle \bar F\otimes G|B|\overline U\otimes V\rangle
+     =\det(F,V)\,\overline{\det(G,U)}.
+\]
+La suma de derivadas tangentes elimina
+la contribución radial. Por Euler, esa
+contribución es
+\(t\Delta_i\,\overline{(-t\Delta_i)}\),
+que da \(+t^2\epsilon\) al restarla.
+Para las ramas saturadas
+\(F_i=p_iK_i\), \(G_i=q_iK_i\),
+\eqref{eq:exact} también da
+\begin{equation}\label{eq:positive}
+ \beta=\frac{1}{t\sqrt{d-1}}int\sum_i
+     P_i(e)\Tr J_{K_i}(e)\ge0 .
+\end{equation}
+Esta última fórmula incluye todos los
+resultados de éxito con sus pesos.
+Es válida aunque cada rama use un
+factor escalar y un qubit distintos.
+
+\tit{Qué se conserva en un árbol LOCC}
+
+Consideremos un árbol LOCC finito con
+auxiliares iniciales producto.
+En cada nodo \(\gamma\), la entrada de
+borde \(P_e\) produce vectores locales
+holomorfos \(F_\gamma,G_\gamma\) y
+el peso \(p_\gamma(e)\).
+Se puede refinar una operación local
+en sus operadores de Kraus al llevar
+las cuentas. Los refinamientos pueden
+quedar invisibles para las decisiones
+del protocolo.
+Para un instrumento local \(L_j\) sobre
+un vector \(F\), sea
+\(p_j=\|L_j F\|^2/\|F\|^2\) y
+\(\mathcal L=\sum_j p_j(\partial\ln p_j)^*
+ (\partial\ln p_j)\).
+Se utiliza la derivada de Wirtinger
+en las coordenadas tangentes.
+Incluimos los operadores de fracaso
+para que el instrumento sea completo.
+
+\begin{teo}\label{th:balance}
+En cada nodo se cumple
+\begin{equation}\label{eq:fisher}
+ J_F=\sum_j p_j J_{L_jF}+\mathcal L .
+\end{equation}
+Por tanto, para casi toda dirección,
+\begin{align}
+ t^2(d-1)
+ &=\sum_{\gamma\,\mathrm{hoja}}p_\gamma
+           \Tr(J^A_\gamma J^B_\gamma)\notag\\
+ &\quad+\sum_{\gamma\,\mathrm{interno}}
+    p_\gamma\Tr(\mathcal L_\gamma
+                 J^{\mathrm{otro}}_\gamma).
+ \label{eq:budget}
+\end{align}
+\end{teo}
+
+\begin{proof}
+Sea \(F_j=L_j F\),
+\(\eta_j=\langle F_j,\partial F_j\rangle/\|F_j\|^2\)
+y \(\eta=\langle F,\partial F\rangle/\|F\|^2\).
+Por completitud, \(\sum_j p_j\eta_j=\eta\),
+y las sumas de los productos internos
+de las derivadas no proyectadas
+reconstruyen los de \(F\).
+La diferencia entre \(J_F\)
+y \(\sum_j p_j J_{F_j}\)
+es la covarianza de \(\eta_j\)
+bajo los pesos \(p_j\).
+Por holomorfía, \(\eta_j-\eta=\partial\ln p_j\),
+lo que da \eqref{eq:fisher}.
+Las ramas de probabilidad cero se
+omiten fuera de los conjuntos nulos de
+ceros de los vectores holomorfos.
+En el nodo donde mide Alicia, se
+multiplica la identidad por
+\(J^B_\gamma\), que sólo cambia en
+las operaciones de Bob.
+Se procede de modo análogo para Bob.
+El telescopio empieza con las dos
+métricas \(t\,\Id\) de los condensados
+en un espacio tangente de dimensión
+\(d-1\). Así se obtiene \eqref{eq:budget}.
+\end{proof}
+
+Cuando se satura el borde, en cada hoja
+exitosa de dos qubits las dos
+métricas coinciden y tienen rango
+a lo sumo uno. Si \(\lambda_i(e)\)
+denota su traza, la contribución
+final al balance es
+\(P_i(e)\lambda_i(e)^2\).
+La respuesta \eqref{eq:positive}
+promedia \(P_i(e)\lambda_i(e)/(t\sqrt{d-1})\).
+Por Cauchy--Schwarz, al promediar
+\eqref{eq:budget}, su cuadrado se acota
+por la probabilidad total de éxito
+multiplicada por la fracción del
+balance que llega a las hojas de éxito.
+Así se puede comprobar dónde se gasta
+el presupuesto al diseñar las
+mediciones intermedias.
+
+\tit{Rango necesario con un mensaje de vuelta}
+
+\begin{cor}\label{cor:rank}
+Supongamos que Alicia mide primero y
+comunica su resultado \(i\).
+Bob mide después, fija su qubit y
+comunica el resultado. Alicia termina
+con un instrumento sobre el registro
+que conservó. Se admiten correcciones
+unitarias en Bob tras el último anuncio.
+Si se satura el borde y la primera
+rama de Alicia tiene rango a lo sumo
+\(r_i\), entonces
+\[
+ \beta\le \frac{1}{\sqrt{d-1}}
+        \int\sum_i p_i(e)\min\{r_i-1,d-1\}.
+\]
+En particular, si ese registro tiene
+dimensión \(o(\sqrt d)\), el término lineal
+no puede dar un contraste uniforme.
+\end{cor}
+
+\begin{proof}
+Fijemos \(e,i\), y sea \(S_i\) el soporte
+de \(J^A_i(e)\). En cualquier
+dirección del núcleo, la derivada
+del vector \(F_i\) es paralela al
+propio \(F_i\).
+Las operaciones lineales posteriores
+de Alicia conservan esta propiedad en
+las ramas de peso positivo. Por tanto,
+el soporte de su métrica en todas
+ellas está contenido en \(S_i\).
+En una hoja de éxito, saturar el
+borde exige que las dos direcciones
+proyectivas coincidan como funciones
+de \(e\) y que sus métricas coincidan.
+La métrica del qubit fijado por
+Bob en un resultado que pueda
+tener éxito está entonces soportada
+en \(S_i\). Las correcciones unitarias
+fijas por resultado conservan la
+métrica. Antes de actuar, Bob
+tenía la métrica \(t\Id\), por lo
+que \eqref{eq:fisher} da que
+la suma ponderada de las trazas
+de sus resultados soportados en
+\(S_i\) es a lo sumo \(t\dim S_i\).
+El éxito posterior de Alicia sólo
+puede reducir esos pesos.
+Ahora se aplica \eqref{eq:positive}.
+\end{proof}
+
+La escala de este corolario tiene una
+realización local si se da la dirección como
+dato auxiliar. Para ver qué estructura
+debe reproducir un instrumento, sea
+\(d-1=h^2\) y divídanse las direcciones
+tangentes en \(h\) grupos de \(h\).
+Alicia mide un grupo. Su Kraus
+retiene isométricamente las excitaciones
+de ese grupo y atenúa el condensado
+por \(1/\sqrt h\).
+Bob elige y comunica una dirección
+del grupo con la misma regla,
+reteniendo esa excitación y atenuando
+su condensado por \(1/\sqrt h\).
+Finalmente Alicia retiene el
+condensado y la excitación indicada.
+Los operadores se completan en el
+resto del espacio con ramas de fallo.
+Para cada uno de los \(h^2\) resultados,
+\(P_e\) se transforma en \(\ket{00}/h\)
+y \(T_e\) en \(\ket{11}/h\).
+La operación conserva coherentemente
+ambas componentes en ese punto y
+da el elemento de matriz uno.
+Sus bases iniciales dependen de \(e\).
+En el sector original, la dirección
+se promedia.
+\cite{observados}
+
+\begin{cor}\label{cor:anchor}
+Supongamos que Alicia comunica primero una
+estimación clásica \(\hat e\), obtenida por
+cualquier instrumento que actúe en su
+sector de \(t\) fotones. Si Bob acepta
+sólo cuando el número de sus fotones
+perpendiculares a \(\hat e\) es \(o(d)\),
+el éxito de todo protocolo posterior
+está acotado por \(e^{-c d}\) en
+\(t\asymp d\), \(0\le u\sqrt d\le U\).
+\end{cor}
+
+\begin{proof}
+En el estado de borde, dado \(e\), la
+medición de Alicia deja el condensado
+de Bob intacto. La probabilidad de
+que su estimación tenga infidelidad
+a lo sumo \(\eta\) está acotada por
+\(\binom{d+t-1}{t}\eta^{d-1}\), aun con
+fracaso anunciado. Se aplica la
+prueba por tapas esféricas de
+\cite{observados} al espacio de Alicia
+solo. Si \(t\le b d\), se elige
+\(\eta>0\) fijo con
+\(2^{1+b}\eta<1\), para que esa
+probabilidad sea exponencialmente pequeña.
+En el complemento, el conteo de Bob
+es binomial de \(t\) ensayos con
+parámetro al menos \(\eta\).
+Chernoff da probabilidad exponencialmente
+pequeña de aceptar un conteo
+\(o(d)\). Así el efecto de éxito
+completo tiene esperanza
+\(P(0)\le e^{-c_0 d}\) en el borde.
+
+Sea \(a(h)\in[0,1]\) la esperanza del
+efecto en cada bloque espectral
+normalizado. La razón sectorial
+\(L\) tiene \(\E_\pi L^2=O(1)\)
+uniformemente en la ventana crítica.
+Por tanto
+\[
+ P(u)=\E_\pi[L(h)a(h)]
+     \le (\E_\pi L^2)^{1/2}P(0)^{1/2}.
+\]
+El exponente sigue siendo positivo.
+\cite{descarte}
+\end{proof}
+
+El criterio cuadrático pide realizar
+una selección de direcciones
+funcionalmente similar con operaciones
+fijas por historial en el sector sin
+esa información auxiliar. Las cotas
+de grado y de rango controlan
+la respuesta lineal. La conjetura
+general y la posible contribución
+de órdenes superiores siguen abiertas.
+
+\tit{Comprobaciones reproducibles}
+
+El cálculo adjunto contrasta
+\eqref{eq:deficit} y \eqref{eq:exact} con
+matrices racionales de Fock en nueve
+casos. Incluye factores primitivos
+de grados distintos, saturación
+exacta y déficit positivo.
+También verifica la desigualdad de
+Fischer en ejemplos y la identidad
+\eqref{eq:fisher} para una medición
+racional no proyectiva.
+Lean comprueba las identidades
+escalares de determinantes y de
+varianza que entran en los cálculos.
+
+\begin{center}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Sector & Rama & \(\epsilon\) & \(t\sqrt{d-1}\,\beta\) \\
+\midrule
+\(d=2,t=2\) & Borde saturado & 0 & 0,444444 \\
+\(d=2,t=2\) & Déficit positivo & 0,001587 & 0,424717 \\
+\(d=2,t=3\) & Grados distintos & 0,017491 & 0,471835 \\
+\(d=4,t=3\) & Grados distintos & 0,001458 & 0,046806 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Los ejemplos de la tabla prueban
+identidades por rama antes de
+redimensionar el Kraus para
+completar un instrumento.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bp} M. Barber y S. Pirandola,
+\emph{PPT-assisted capacities of bosonic Gaussian channels},
+\href{https://arxiv.org/html/2610.26783v2}{arXiv:2610.26783v2} (2026).
+\bibitem{sectores} M. A. Ponce Martínez,
+\emph{Sectores fotónicos iguales en la ventana crítica},
+cuaderno de investigación (2026).
+\bibitem{observados} M. A. Ponce Martínez,
+\emph{Fotones observados y dirección del condensado},
+cuaderno de investigación (2026).
+\bibitem{descarte} M. A. Ponce Martínez,
+\emph{Descarte de fotones y simulación adaptativa},
+cuaderno de investigación (2026).
+\end{thebibliography}
+\end{document}

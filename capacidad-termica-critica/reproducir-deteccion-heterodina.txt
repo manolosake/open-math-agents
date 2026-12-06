@@ -1,0 +1,28 @@
+Detección heterodina y destilación en el sector óptico crítico
+2 de diciembre de 2026
+
+En una instalación de Lean 4.20.0 con Mathlib del cuaderno, ejecute
+lake env lean DeteccionHeterodina.lean
+Las declaraciones formales cubren cuatro lemas auxiliares. Las pruebas de las cotas de entrelazamiento están en el manuscrito.
+
+Con Python 3 y la biblioteca estándar, ejecute
+python3 verificar-deteccion-heterodina.py
+
+Para generar el PDF con Tectonic, ejecute
+tectonic deteccion-heterodina.tex
+
+Verificación efectuada
+
+560 sectores de Fock y transmisiones
+1625 normalizaciones y medias de la ley angular beta
+2850 combinaciones de transmisiones
+320 sectores y parámetros para la cota de verosimilitud
+
+'CapacidadOptica.DeteccionHeterodina.error_raiz_le_error_cuadratico' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CapacidadOptica.DeteccionHeterodina.probabilidad_no_vacio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapacidadOptica.DeteccionHeterodina.cota_serie_finita' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapacidadOptica.DeteccionHeterodina.conservacion_del_puerto_reservado' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

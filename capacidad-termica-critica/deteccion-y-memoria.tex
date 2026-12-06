@@ -1,0 +1,365 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.73in,bottom=.77in,left=.89in,right=.89in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Detección destructiva y memoria óptica},pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar} Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{teo}{Teorema}
+\newtheorem{cor}[teo]{Corolario}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Es}{E_{\mathrm{sq}}}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\rise}[2]{(#1)_{\overline{#2}}}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\proofname}{Demostración}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Detección destructiva y memoria óptica}\\[7pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[2pt]
+30 de noviembre de 2026
+\end{center}
+
+El sector crítico de \(d\) fotones en cada laboratorio admite una
+extensión exacta a \(k=\Theta(\sqrt d)\) receptores. Los fotones de
+todos los receptores pueden ser conjuntamente simétricos. Con esta
+propiedad, Bob puede elegir interferómetros pasivos, detectar fotones
+en los modos descartados y comunicar resultados por etapas. La simetría
+que queda da una cota de memoria para Alicia incluso después de esos
+mensajes y antes de una etapa LOCC arbitraria. La cota también controla
+la destilación colectiva de bloques preparados por separado.
+
+\tit{Extensión exacta del sector}
+
+Sea \(d\ge2\), \(1\le m\le r\), \(A=d+m+r-1\), y sea
+\(\sigma_{d,m,r}\) el promedio uniforme de los condensados
+\(\lvert\bar e^{\otimes m}\rangle\lvert e^{\otimes r}\rangle\).
+En el sector \(\Sym^m\mathbb C^d\otimes\Sym^r\mathbb C^d\)
+escribimos \(C_j=(C_-^{\,j})^\dagger C_-^{\,j}\), con
+\(C_-=\sum_i a_i b_i\). Estas contracciones conmutan con el
+comparador. El estado óptico y su normalización son
+\[
+ \rho_{d,m,r}(u)=\frac{\sigma_{d,m,r}}{Z}
+   \sum_{j=0}^{m}\frac{u^j C_j}{j!\fall Aj},
+ \qquad
+ Z=\sum_{j=0}^{m}\frac{u^j\fall mj\fall rj}{j!\fall Aj}.
+\]
+Se escribe \(W=P(2F-1)\) para el contraste de Bell ponderado
+de una operación con probabilidad de éxito \(P\) y fidelidad
+\(F\) condicionada al éxito. \cite{bp,descarte}
+
+\begin{teo}\label{th:extension}
+Supóngase \(0\le u\le1\). Para un entero \(s\ge0\) con
+\(su\le d+r\), existe un estado de Alicia y \(R=r+s\)
+fotones de Bob, soportado en
+\(\Sym^m\mathbb C^d\otimes\Sym^R\mathbb C^d\),
+cuya marginal sobre \(r\) fotones de Bob es
+\(\rho_{d,m,r}(u)\).
+\end{teo}
+
+\begin{proof}
+Sean \(C_j^{(t)}\) las contracciones cuando Bob tiene \(t\) fotones
+y \(D\) el operador sobre sus coordenadas polinómicas dado por
+\(DC_j=j(m-j+1)C_{j-1}\), con \(DC_0=0\). Al trazar un fotón
+de Bob de \(\sigma_{d,m,t} C_j^{(t)}\), la razón de salida
+respecto a \(\sigma_{d,m,t-1}\) es
+\[
+ C_j^{(t-1)}+j(m-j+1)C_{j-1}^{(t-1)} .
+\]
+La fórmula se obtiene por el descarte exacto del sector.
+Equivalentemente, la mezcla normalizada
+\(\sigma C_j/(\fall mj\fall tj)\) conserva \(j\) con
+probabilidad \(1-j/t\) y pasa a \(j-1\) con probabilidad \(j/t\).
+Se permite \(t-1\ge m\) en todos los pasos aquí. \cite{descarte}
+
+El mapa en \(s\) pasos es \((1+D)^s\).
+Como \(D^{m+1}=0\), su inverso tiene una serie binomial finita.
+Al aplicarlo al numerador de la razón deseada, el nuevo
+coeficiente de \(C_i^{(R)}\) es
+\begin{align}
+ b_i
+ &=\frac{u^i}{i!\fall Ai}
+   \sum_{a=0}^{m-i}\binom{m-i}{a}
+   \frac{\rise sa(-u)^a}{\fall{(A-i)}a}  \label{eq:inverse}\\
+ &=\frac{u^i\,\Gamma(d+r)}{i!\,\Gamma(d+m+r)}
+   \E[(Y-uG)^{m-i}], \label{eq:gamma}
+\end{align}
+donde \(Y\) y \(G\) son gammas independientes de formas
+\(d+r\) y \(s\), ambas con escala uno. Para \(s=0\)
+se toma \(G=0\).
+La segunda igualdad sigue al desarrollar la potencia y usar
+\(\E G^a=\rise sa\) y
+\(\E Y^{m-i-a}=\Gamma(d+m+r-i-a)/\Gamma(d+r)\).
+
+Cerca de cero, el logaritmo de la función generadora de
+momentos de \(Y-uG\) es
+\[
+ -(d+r)\log(1-z)-s\log(1+uz)
+   =\sum_{a\ge1}\frac{d+r+s(-u)^a}{a}\,z^a .
+\]
+Cada coeficiente es no negativo, puesto que
+\(s u^a\le su\le d+r\). Su exponencial tiene coeficientes
+no negativos y, por tanto, \(b_i\ge0\).
+Así, \(\sigma_{d,m,R}\sum_i b_i C_i^{(R)}/Z\) es positivo.
+Su traza es uno porque la traza parcial recupera exactamente
+la marginal normalizada.
+\end{proof}
+
+Para \(R=kr\) se agrupan los \(R\) fotones en \(k\) bloques de
+\(r\) fotones por la inclusión canónica del espacio simétrico.
+Cada bloque sirve como receptor. Si \(u>0\) y \(su>d+r\), el
+coeficiente \(b_{m-1}\) de \eqref{eq:gamma} es negativo.
+Esto delimita el certificado con coeficientes no negativos.
+La positividad general de una extensión exige un análisis
+espectral adicional.
+
+\tit{Una cota para cualquier número de receptores}
+
+\begin{teo}\label{th:upper}
+Si \(u>0\) y \(\rho_{d,m,r}(u)\) admite una extensión de
+\(k\) receptores, sea \(J\) el entero con pesos
+\[
+ w_j=\frac{1}{Z}\frac{u^j\fall mj\fall rj}{j!\fall Aj},\qquad
+ \mu=\E J=\sum_j j w_j .
+\]
+Entonces
+\begin{equation}\label{eq:kupper}
+ k\mu\le m,\qquad
+ \frac{u m r}{A+u(m+r)}\le\mu\le\frac{u m r}{A}.
+\end{equation}
+La conclusión admite extensiones sobre los \(k\) bloques
+sin simetría de todos sus fotones individuales.
+\end{teo}
+
+\begin{proof}
+El autovalor de \(\sigma\) en el bloque invariante \(h\) es
+\(m!r!(d-1)!/[h!(A-h)!]\). El de \(C_j\) allí es
+\(\fall hj\fall{(A-h)}j\). Si se condiciona en el
+componente normalizado \(\sigma C_j/(\fall mj\fall rj)\),
+las probabilidades por bloque coinciden con las de
+\(\sigma_{d,m-j,r-j}\) desplazando la etiqueta \(h\) en \(j\).
+En efecto, los autovalores coinciden con los del comparador
+pequeño y ambos bloques son la misma representación de
+\(U(d)\), realizada por la inclusión polar de
+\((C_-^j)^\dagger\). Por tanto, con \(h'=h-j\),
+\[
+ \E[h(A-h)\mid J=j]
+ =\E[h'(A-2j-h')]+j(A-j)=mr+j(d-1).
+\]
+Se usó que \(\Tr(\sigma_{d,p,q}C_1)=pq\), al evaluar
+\(C_1\) en un condensado. \cite{bp,descarte}
+
+Sea \(\Phi_{a,b}\) la proyección sobre un par máximo de
+dimensión \(d\) entre el fotón \(a\) de Alicia y el
+fotón \(b\) de cualquier receptor. La compresión de
+\(d\sum_{a,b}\Phi_{a,b}\) para un solo bloque \(B_j\)
+es \(C_1\). Para cada \(a\), vale
+\(\|\sum_{b=1}^{kr}\Phi_{a,b}\|_\infty\le1+(kr-1)/d\).
+Para comprobarlo, se usan las isometrías que insertan
+el par en \(a,b\). Sus productos cruzados tienen norma
+\(1/d\) por contracción de dos pares máximos. En la
+matriz de Gram, se acota cada término cruzado por
+\(1/d\) veces el producto de las dos normas y se aplica
+Cauchy--Schwarz a esas normas.
+En todo estado extendido, al sumar sobre \(a\) y los
+\(k\) bloques se obtiene
+\[
+  k[mr+(d-1)\mu]\le m(kr+d-1),
+\]
+que da la primera cota de \eqref{eq:kupper}.
+
+El cociente \(w_{j+1}/w_j\) da
+\(\mu=u\E[(m-J)(r-J)/(A-J)]\). La razón dentro
+de la esperanza es a lo sumo \(mr/A\),
+porque \(A(m+r-j)\ge mr\) para \(0\le j\le m\).
+Para la cota inferior se sustituye el denominador por
+\(A\) y se usa \(\E[(m-J)(r-J)]\ge mr-(m+r)\mu\).
+\end{proof}
+
+En el sector \(m=r=d\) con \(u=v/\sqrt d\), \(v>0\)
+fijo, el Teorema~\ref{th:extension} da
+\(k=1+\lfloor 2/u\rfloor\) receptores para todo \(d\)
+suficientemente grande. El Teorema~\ref{th:upper} da el límite
+superior \((3+o(1))/u\) para cualquier extensión.
+
+\tit{Detección adaptativa con descarte}
+
+Consideremos un bloque inicialmente como en el
+Teorema~\ref{th:extension}, con \(R=kr\). Hasta un
+corte fijado por la historia, Alicia puede realizar
+operaciones locales arbitrarias. Bob puede usar las
+siguientes operaciones sobre sus fotones, con decisiones
+adaptativas y mensajes clásicos en ambos sentidos.
+
+\begin{itemize}
+\item[1.] Una isometría en el espacio de un fotón aplicada a
+todos los fotones que quedan. Incluye óptica lineal pasiva
+y la introducción de modos en vacío.
+\item[2.] Dividir los modos en los que conserva y los que
+descarta. Una medición del total se realiza en el
+complemento descartado, aunque el dato pueda ser privado.
+Sobre ese complemento se admite cualquier instrumento
+que deje sólo un resultado clásico.
+\item[3.] Separar un conjunto de fotones etiquetados en la
+representación de primera cuantización, medirlos y
+conservar de ellos sólo resultados clásicos.
+\end{itemize}
+
+El número total de fotones que Bob retiene es conocido
+en la historia local que incluye sus conteos.
+Una detección coherente entre diferentes números
+del complemento queda fuera de estas hipótesis.
+Después del corte se admiten operaciones LOCC arbitrarias.
+
+\begin{teo}\label{th:tap}
+Sea \(M\) la entropía media, en bits, de la
+memoria cuántica de Alicia en el corte, condicionada en
+sus datos clásicos allí. Cualquier contraste de un par
+anunciado cumple
+\begin{equation}\label{eq:w}
+ W\le\sqrt{72\ln 2\,M/k}.
+\end{equation}
+Si en cada rama el registro de Alicia tiene rango a lo sumo
+\(2^{M_0}\), entonces el entrelazamiento \emph{squashed}
+del estado en el corte, con banderas, es a lo sumo
+\(2M_0/k\).
+\end{teo}
+
+\begin{proof}
+En el registro virtual mantendremos \(L\) fotones
+conjuntamente simétricos, de los cuales Bob posee \(q\).
+La parte virtual incluye los demás \(L-q\) fotones.
+La marginal real es la de Alicia con los \(q\) fotones
+y los datos clásicos reales de ambos laboratorios.
+Al principio \((L,q)=(kr,r)\).
+Una operación de Alicia preserva el soporte simétrico.
+Para una isometría de Bob en un fotón se aplica la misma
+a los fotones virtuales. Si Bob aparta \(b\) partículas
+etiquetadas, las restantes siguen simétricas incluso
+condicionando en el resultado de la medición.
+La pareja pasa a \((L-b,q-b)\).
+
+Para una separación de modos \(V=V'\oplus V''\),
+sea \(L'\) el total de fotones en \(V'\)
+entre los \(L\) reales y virtuales, y \(q'\) el
+total de los \(q\) reales en \(V'\). Se cuenta el
+total en \(V'\) por separado en los \(q\) reales y en
+los \(L-q\) virtuales. Sólo el conteo real
+forma parte del protocolo. Dado \(L'=\ell\), la ley
+de \(q'\) viene dada por
+\begin{equation}\label{eq:hyp}
+ \Prb(q'=j\mid L'=\ell,\text{historia previa})
+   =\frac{\binom qj\binom{L-q}{\ell-j}}{\binom L\ell}.
+\end{equation}
+En el sumando \(\Sym^\ell V'\otimes\Sym^{L-\ell}V''\)
+de \(\Sym^L V\), las \(\binom L\ell\) asignaciones de
+las etiquetas a \(V'\) son ortogonales y tienen el
+mismo peso. Tras reordenar las etiquetas, cada una
+tiene el mismo vector en los espacios simétricos de
+\(V'\) y \(V''\). Esto prueba \eqref{eq:hyp}, incluso
+con sistemas de referencia. También prueba que los
+\(L'\) fotones que quedan en \(V'\) son conjuntamente
+simétricos. Los instrumentos sobre \(V''\) y sus
+mensajes actúan en el complemento de esos fotones.
+El conteo virtual es local al registro auxiliar una
+vez separado el conteo real. Ignorar los resultados
+virtuales reproduce la marginal real en cada ronda.
+
+Definamos \(X=q/L\), con valor cero si \(L=0\).
+Separar fotones etiquetados lo reduce. En
+\eqref{eq:hyp}, \(\E[q'\mid L'=\ell]=q\ell/L\).
+Por tanto, cuando \(\ell>0\), el promedio de \(q'/L'\)
+condicionado en \(\ell\) es \(q/L\). La rama \(\ell=0\)
+tiene valor cero. La medición posterior del complemento
+puede dirigir la ronda siguiente sin alterar este
+promedio. Así, \(X\) es una supermartingala acotada para
+la historia conjunta. En el corte,
+\(\E X\le1/k\). Basta la desigualdad de parada para
+un horizonte finito. Para un tiempo de parada casi
+seguramente finito se aplica primero al tiempo truncado.
+
+Condicionados en la historia completa, si \(q>0\)
+podemos agrupar los fotones en
+\(K=\lfloor L/q\rfloor\) receptores de \(q\) fotones.
+Por monogamia, \(\Es(A:B)\le S(A)/K\le2 S(A)X\).
+Si \(q=0\), Bob sólo tiene datos clásicos y esta
+cota vale con cero. En lo que sigue, \(S(A)\) es la
+entropía condicionada en la historia completa.
+Su promedio es a lo sumo \(M\) por concavidad.
+Con una cota uniforme de rango se tiene además
+\(S(A)\le M_0\) en cada refinamiento de la historia.
+La convexidad con banderas da entonces
+\(\Es\le 2M_0\,\E X\le2M_0/k\). \cite{cw}
+
+Para los dos qubits de salida, una prueba local de un
+eje de Pauli elegido al azar tiene efecto
+\((\Id+2\Phi_2)/3\). Si \(F>1/2\), la distancia
+\(\ell^1\) de ese resultado al de cualquier separable
+es al menos \(2(2F-1)/3\).
+La cota de Brandão, Christandl y Yard para una medición
+LOCC en una dirección da
+\(\Es\ge(2F-1)^2/(36\ln 2)\).
+La monotonía promedio de \(\Es\) en la etapa posterior
+y \(0\le P\le1\) acotan el contraste condicionado en
+el corte por \(\sqrt{72\ln 2\,S(A)X}\).
+Cauchy--Schwarz da \eqref{eq:w}, sin exigir independencia
+entre memoria y número de fotones. \cite{bcy,cw}
+\end{proof}
+
+\tit{Consecuencia para la tasa física}
+
+En la ventana crítica, una memoria media
+\(M=o(\sqrt d)\) en el corte implica \(W=o(1)\),
+aunque Bob haya comunicado todos sus conteos antes de
+llegar al corte. Una memoria de rango polinómico en
+\(d\) da \(W=O_v(d^{-1/4}\sqrt{\ln d})\).
+
+Si los bloques se preparan y procesan independientemente
+hasta ese corte, una cota uniforme \(M_0=o(\sqrt d)\)
+deja \(2M_0/k=o(1)\) ebits destilables por bloque
+incluso con destilación posterior conjunta.
+Se usa que \(\Es\) es aditivo en productos y acota el
+entrelazamiento destilable. Para la preparación de
+\(d=\Theta(\delta^{-2})\) modos que consume
+\(\Theta(d)\) usos por bloque, la tasa de esta clase
+es \(o(\delta^2)\). La conjetura bajo LOCC general
+sigue abierta. El siguiente instrumento a estudiar
+lee un complemento conservando coherencia entre
+distintos totales del registro óptico que se retiene.
+\cite{cw,descarte}
+
+El verificador comprueba en fracciones la inversión, la
+ley de conteos, la compatibilidad de las asignaciones por
+modo y las cotas de la media del sector. Lean comprueba
+desigualdades escalares de los coeficientes y del reagrupamiento.
+Las afirmaciones sobre instrumentos y simetría se demuestran
+en el texto.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bp} M. Barber y S. Pirandola,
+\emph{PPT-assisted capacities of bosonic Gaussian channels},
+\href{https://arxiv.org/abs/2610.26783}{arXiv:2610.26783}, apéndice K.
+\bibitem{descarte} Cuaderno de M. A. Ponce Martínez,
+\emph{Descarte de fotones y simulación adaptativa}, 2026.
+\bibitem{cw} M. Christandl y A. Winter,
+\emph{Squashed entanglement: An additive entanglement measure},
+\href{https://arxiv.org/abs/quant-ph/0308088}{arXiv:quant-ph/0308088}.
+\bibitem{bcy} F. G. S. L. Brandão, M. Christandl y J. Yard,
+\emph{Faithful Squashed Entanglement},
+\href{https://arxiv.org/abs/1010.1750v5}{arXiv:1010.1750v5}, corolario 1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,27 @@
+Verified full projected density matrices for 24 feedback sectors.
+Verified exact rational probabilities, reversals and ceilings in 720 cases.
+Verified 16 symmetric traces in the Fock basis and 1344 exact moment bounds.
+Certified three full finite examples and the 257-mode threshold with rational arithmetic.
+At noise t=.99, selected uses, photons, Bell fidelity, log10 success, log10 sector:
+ 260  8722 equal    0.90000033 -510.271 -3.336
+ 260 11802 feedback 0.90000009 -542.030 -3.176
+ 300   872 equal    0.90002553 -297.664 -11.489
+ 300   889 feedback 0.90001089 -298.837 -11.104
+ 320   639 equal    0.90005973 -277.766 -15.782
+ 320   647 feedback 0.90004938 -278.181 -15.279
+ 384   383 equal    0.90010562 -257.757 -29.884
+ 384   385 feedback 0.90010261 -256.647 -28.477
+ 500   262 equal    0.90033449 -266.586 -56.494
+ 500   262 feedback 0.90010617 -248.932 -39.022
+ 768   192 equal    0.90058719 -327.696 -121.835
+ 768   192 feedback 0.90049060 -246.981 -41.217
+1024   171 equal    0.90095364 -397.689 -187.354
+1024   171 feedback 0.90089935 -251.320 -41.052
+Critical example with B=8, c=2; finite values approach the two exponents:
+50 False 0.9104547902868787 7.804803108355279
+50 True 0.9102767476535814 5.869971267490104
+200 False 0.9089824341388956 7.887600843936275
+200 True 0.9089378287686385 5.954823919870863
+800 False 0.9086142239045385 7.90819883443027
+800 True 0.908603066940589 5.978551373935448
+limits (7.915055895705578, 5.987608325488008)

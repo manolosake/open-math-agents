@@ -1,0 +1,20 @@
+Exacto 2 1 0 A número de escaleras 1 1
+Exacto 2 0 2 B número de escaleras 1 1
+Exacto 2 1 1 A número de escaleras 2 1
+Exacto 2 1 1 B número de escaleras 2 1
+Exacto 2 3 4 A número de escaleras 4 3
+Exacto 2 3 4 B número de escaleras 4 4
+Exacto 3 2 3 A número de escaleras 3 2
+Exacto 3 2 3 B número de escaleras 3 3
+Exacto 3 3 3 A número de escaleras 4 3
+Exacto 3 3 3 B número de escaleras 4 3
+Exacto 3 4 2 A número de escaleras 3 3
+Exacto 3 4 2 B número de escaleras 3 2
+d      calibrado       mismo_u    q_sublineal_vs_sigma    sqrt_d_calibrado
+  32     0.03217642     0.14517389             0.21467840          0.18201731
+  64     0.02548221     0.15214636             0.20826484          0.20385770
+ 128     0.01980423     0.15483188             0.17749223          0.22405924
+ 256     0.01494786     0.15638636             0.15485549          0.23916574
+ 512     0.01108342     0.15823537             0.13460524          0.25078927
+1024     0.00812394     0.15948463             0.11617514          0.25996595
+2048     0.00589697     0.16041143             0.09909044          0.26686651

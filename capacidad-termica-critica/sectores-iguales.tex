@@ -1,0 +1,707 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.72in,bottom=.75in,left=.88in,right=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Sectores fotónicos iguales en la ventana crítica},
+ pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar} Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{4.4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{teo}{Teorema}
+\newtheorem{cor}[teo]{Corolario}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ncdf}{\mathop{\mathrm{\Phi}}\nolimits_{\rm G}}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\proofname}{Demostración}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Sectores fotónicos iguales\\
+en la ventana crítica}\\[7pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[2pt]
+30 de noviembre de 2026
+\end{center}
+
+En un bloque de orden \(\delta^{-2}\) usos del canal
+gaussiano cerca del umbral que rompe el entrelazamiento,
+medir los dos números totales de fotones deja registros
+de dimensiones variables. Probamos que se puede preparar
+un único sector de números iguales con error de traza que
+tiende a cero. Mediante una aproximación normal de su
+espectro calculamos cuánta información de entrelazamiento
+retiene ese sector. Todo decodificador posterior recibe
+el estado cuántico completo. También obtenemos su espectro
+bajo transposición parcial y cotas para dos clases de
+decodificadores.
+
+\tit{Los estados de sector}
+
+El parámetro físico \(s\) se refiere a la fuente gaussiana
+simétrica \(\omega_{s,M}\), con covarianza
+\[
+ (1-s)
+ \begin{pmatrix}(M+1/2)I&MZ\\MZ&(M+1/2)I\end{pmatrix},
+ \qquad Z=\operatorname{diag}(1,-1).
+\]
+El vacío tiene varianza \(1/2\). Cada marginal tiene
+\(N=(1-s)M-s/2\) fotones promedio y la correlación es
+\(C=(1-s)M\). La teleportación de ganancia uno simula
+\(\mathcal Z_{1-s}\) con esta fuente. Una copia se puede
+preparar por LOCC y un solo uso de un canal con margen
+\(\gamma(s,M)=(N+1)[1-(N/C)^2]\). Para \(M\) en cualquier
+compacto positivo, \(s\le\gamma(s,M)\le K s\) cerca de cero
+\cite{reduccion,sim}. Alicia envía un modo de un vacío
+comprimido de media \(N\) y Bob aplica una pérdida de
+transmisividad \(C^2/[N(N+1)]\). Esto fija a la vez la
+correlación \(C\) y la media recibida \(N\).
+
+En \(d\) copias se miden localmente los totales \(m,r\).
+Escribimos \(\rho_{d,m,r}(u)\) para el estado condicionado
+en \(\sym^m\mathbb C^d\otimes\sym^r\mathbb C^d\). Póngase
+\[
+ T=(N+1)^2-C^2,\quad
+ H=1-(N+1)/T,\quad J=C/T,\quad
+ u=(J/H)^2-1=(2+1/M)s+O(s^2).
+\]
+El estado condicionado depende de la fuente sólo a través
+de \(u\). Para verlo, el núcleo de coherentes no normalizados
+por copia es \(T^{-1}\exp[H(\bar z z'+\bar w w')+
+J(\bar z\bar w+z'w')]\). En el sector de \(d\) modos,
+cada término con \(j\) creaciones y \(j\) contracciones
+conjuntas lleva el mismo factor común \(T^{-d}H^{m+r}\)
+y un factor \((1+u)^j/(j!)^2\). Esta expansión sigue del
+núcleo gaussiano y coincide con la representación
+por sectores de \cite{bp}.
+
+Sea \(A=d+m+r-1\), \(q=\min(m,r)\) y \(D_j=\binom{d+j-1}{j}\)
+para \(j\ge0\), con \(D_{-1}=0\). Definamos \(C_j=(C_-^j)^\dagger
+C_-^j\) con \(C_-=\sum_i a_i b_i\). Los proyectores
+ortogonales \(\Pi_h\), \(0\le h\le q\), tienen dimensión
+\(D_{m-h}D_{r-h}-D_{m-h-1}D_{r-h-1}\) y
+\(C_j\Pi_h=\fall hj\fall{(A-h)}j\Pi_h\).
+El índice \(h\) cuenta la altura en la escalera de
+creación de pares, medida desde el núcleo de \(C_-\).
+El operador \(C_1\) tiene autovalor \(c(h)=h(A-h)\).
+
+El estado separable de borde \(\sigma=\rho_{d,m,r}(0)\)
+es la mezcla de condensados alineados
+\(\int|\bar e;m\rangle\langle\bar e;m|\otimes
+|e;r\rangle\langle e;r|\,de\), con \(e\) uniforme en la
+esfera compleja. Su autovalor en \(\Pi_h\) es
+\(\mu_h=m!r!(d-1)!/[h!(A-h)!]\).
+De la fórmula espectral y de Vandermonde
+\cite[ecs.\ K4--K14]{bp}, la razón de verosimilitudes
+\(L(h)\) de \(\rho_{d,m,r}(u)\) respecto a \(\sigma\) es
+\begin{equation}\label{eq:ratio}
+ L(h)=
+ \frac{\displaystyle\sum_{j=0}^h
+      \frac{u^j}{j!}\frac{\fall hj\fall{(A-h)}j}{\fall Aj}}
+ {\displaystyle\sum_{j=0}^q
+      \frac{u^j}{j!}\frac{\fall mj\fall rj}{\fall Aj}} .
+\end{equation}
+Las probabilidades de \(h\) en \(\sigma\) se denotan
+\(\pi_h=\mu_h\Tr\Pi_h\). Las escalas \(m,r\) que siguen
+satisfacen \(ad\le m,r\le bd\) para \(0<a<b<\infty\).
+
+\tit{La razón de verosimilitudes en el bloque crítico}
+
+Pongamos \(V=mr(d-1)\), \(X(h)=(c(h)-mr)/\sqrt V\)
+y \(\tau=u\sqrt V/A\).
+\begin{teo}\label{th:lan}
+Uniformemente para \(0\le u\sqrt d\le U<\infty\),
+\begin{equation}\label{eq:lan}
+ \E_{\pi}|L(h)-\exp(\tau X(h)-\tau^2/2)|=O_{a,b,U}(d^{-1/4}).
+\end{equation}
+Bajo \(\sigma\), \(X\) converge en ley a una normal
+estándar. Si \(\tau\to\tau_0\), bajo \(\rho_{d,m,r}(u)\)
+converge a la normal de media \(\tau_0\) y varianza uno.
+Se tiene
+\[
+ D(\rho_{d,m,r}(u)\Vert\sigma)\ \longrightarrow\
+       \frac{\tau_0^2}{2\ln 2},
+ \qquad
+ \tfrac12\|\rho_{d,m,r}(u)-\sigma\|_1\ \longrightarrow\
+       2\ncdf(\tau_0/2)-1 .
+\]
+La divergencia se expresa en bits y \(\ncdf\)
+denota la función de distribución normal estándar.
+\end{teo}
+
+\begin{proof}
+En el condensado, \(C_-^j\) deja el condensado de
+\(m-j,r-j\) fotones con norma cuadrada
+\(\fall mj\fall rj\). Por promedio, esta cantidad es
+\(\E_\pi C_j\). De \(C_1^2=C_2+(A-1)C_1\) se deducen
+\(\E_\pi c(h)=mr\) y \(\Var_\pi c(h)=V\).
+
+Sea \(h_*\) la raíz menor de \(h_*(A-h_*)=mr\).
+Está a distancia \(\Omega(d)\) tanto de cero como de
+\(q\). En efecto, \(c(0)=0\), \(c(q)=mr+q(d-1)\)
+y \(0<c'(h)\le A=O(d)\) en \([0,q]\).
+Con una constante común, \(\pi_h\) es proporcional a
+\[
+ a_h(1-\theta_h),\qquad
+ a_h=\frac{D_{m-h}D_{r-h}}{h!(A-h)!},
+ \qquad
+ \theta_h=\frac{(m-h)(r-h)}
+ {(A-r-h)(A-m-h)} .
+\]
+El factor \(1-\theta_h\) está acotado inferiormente
+por una constante positiva. El cociente entre
+términos consecutivos de \(a_h\) es
+\begin{equation}\label{eq:stair}
+ \frac{a_{h+1}}{a_h}
+   =\frac{(m-h)(r-h)(A-h)}
+    {(h+1)(A-r-h)(A-m-h)} .
+\end{equation}
+La derivada del logaritmo del lado derecho, extendido
+a \(h\in[0,q)\), es a lo sumo \(-c/d\). En efecto, las
+derivadas de \((m-h)/(A-r-h)\) y
+\((r-h)/(A-m-h)\) en logaritmos son negativas, y
+\(-1/(A-h)-1/(h+1)\le-1/A\).
+En \(h_*\) el logaritmo es \(O(1/d)\), pues al
+sustituir \(h+1\) por \(h\) el cociente vale uno.
+Sumar los logaritmos de \eqref{eq:stair} a partir del
+entero más cercano a \(h_*\) acota \(a_h\) por el valor
+central multiplicado por \(C\exp[-c'(h-h_*)^2/d]\).
+En un intervalo de longitud de orden \(\sqrt d\)
+alrededor del centro, la misma suma está acotada
+también por abajo, ya que allí la derivada es
+\(O(1/d)\). Normalizando se obtiene
+\begin{equation}\label{eq:tail}
+   \pi_h\le C d^{-1/2}\exp[-c'(h-h_*)^2/d].
+\end{equation}
+En particular, \(\E_\pi e^{t|X|}\) se acota para
+cada \(t\) fijo uniformemente, por
+\(|c(h)-mr|\le A|h-h_*|\).
+
+Para el límite normal, sea \(\sigma_h=\sqrt V/(A-2h_*)\),
+de orden \(\sqrt d\). La derivada en \(h_*\) del
+logaritmo del cociente con \(h\) en lugar de \(h+1\)
+es \(-1/\sigma_h^2\). Se obtiene de la identidad
+\[
+ (m-h)(r-h)(A-h)-h(A-r-h)(A-m-h)
+        =(A-2h)(mr-h(A-h))
+\]
+y de \(h_*(A-r-h_*)(A-m-h_*)=V\).
+La segunda derivada es \(O(d^{-2})\) en un entorno
+de anchura proporcional a \(d\) alrededor del centro.
+La sustitución de \(h+1\) añade \(O(d^{-1})\) al
+logaritmo en ese entorno. Al sumar \eqref{eq:stair}
+se obtiene \(a_h/a_{\lfloor h_*\rfloor}
+=\exp[-z^2/2+o(1)]\) para
+\(h=h_*+\sigma_h z\), uniformemente para \(z\)
+acotado y con el redondeo entero correspondiente.
+El factor \(1-\theta_h\) relativo al valor del centro
+tiende a uno en esos intervalos. Una suma de Riemann
+y \eqref{eq:tail} dan el límite normal de
+\((h-h_*)/\sigma_h\). La identidad
+\(c(h)-mr=(A-2h_*)(h-h_*)-(h-h_*)^2\) da el de \(X\).
+
+Resta aproximar el cociente \eqref{eq:ratio}.
+Consideremos una de sus series con dos factores
+superiores \(v,w\) de orden \(d\),
+\(\lambda=u v w/A\) y
+\(\kappa=1/v+1/w-1/A\).
+La serie dividida por \(e^\lambda\) es
+\(\E r_K\), donde \(K\) es de Poisson de media
+\(\lambda\) y
+\[
+ r_j=\prod_{\ell=0}^{j-1}
+       \frac{(1-\ell/v)(1-\ell/w)}{1-\ell/A}
+ \quad(0\le j\le\min(v,w)),
+\]
+con valor cero después. Se tiene \(0\le r_j\le1\).
+Para \(j\le C_1\sqrt d\), con \(C_1\) fijo,
+\(\log r_j=-\kappa j(j-1)/2+O(j^3/d^2)\).
+Puesto que \(\lambda=O(\sqrt d)\), se toma \(C_1\)
+suficientemente grande para que la cola de Poisson
+fuera de ese intervalo sea \(O(e^{-c\sqrt d})\).
+Además \(\E K(K-1)=\lambda^2\) y
+\(\Var(K(K-1))=4\lambda^3+2\lambda^2\).
+La función \(e^{-y}\) es 1-Lipschitz para \(y\ge0\).
+El promedio queda, por tanto, a distancia \(O(d^{-1/4})\)
+de \(e^{-\kappa\lambda^2/2}\). Éste está separado de
+cero, así que el logaritmo de la serie es
+\(\lambda-\kappa\lambda^2/2+O(d^{-1/4})\).
+
+Aplicamos esto a \((v,w)=(h,A-h)\) en un intervalo
+central \(|h-h_*|\le c_1 d\), y a \((v,w)=(m,r)\) en el
+denominador. La diferencia de los términos lineales
+es \(\tau X\). La diferencia de correcciones
+\(\kappa\lambda^2\) es
+\[
+ u^2\left[\frac{c(h)}{A}-\frac{c(h)^2}{A^3}
+                   -\frac{(m+r)mr}{A^2}+\frac{(mr)^2}{A^3}\right]
+ =\tau^2+O(|X|/\sqrt d).
+\]
+Así \(\log L=\tau X-\tau^2/2+O(d^{-1/4}+|X|/\sqrt d)\)
+en el intervalo central. En todo el soporte, la cota
+\(r_j\le1\) para el numerador y el cálculo del denominador
+dan \(0<L\le C e^{\tau X}\).
+La cota exponencial de \eqref{eq:tail} controla el
+complemento del intervalo. Allí y dentro del intervalo,
+los momentos exponenciales de \(X\) y la desigualdad
+\(|e^x-e^y|\le |x-y|(e^x+e^y)\) demuestran \eqref{eq:lan}.
+
+La inclinación \(e^{\tau_0 X-\tau_0^2/2}\) de la normal
+estándar da la normal con media \(\tau_0\).
+La cota exponencial da integrabilidad uniforme de
+\(L\log L\) en su parte positiva. La parte negativa
+está acotada y converge en el mismo cálculo. Integrar
+el logaritmo de la inclinación da \(\tau_0^2/2\) en
+nats. Integrar su diferencia absoluta con uno y
+dividir entre dos da \(2\ncdf(\tau_0/2)-1\).
+\end{proof}
+
+Por el resultado sectorial de Barber y Pirandola
+\cite[teorema K.2]{bp}, la divergencia aquí coincide
+con el valor de Rains y con el entrelazamiento relativo
+del estado. En \(m=r=d\), \(u=v/\sqrt d\), el límite
+es \(v^2/(18\ln 2)\). En particular, si \(s\sqrt d\)
+tiende a \(c>0\) para la fuente con \(M=1\) y se toma
+\(u=(3+o(1))s\), el límite es \(c^2/(2\ln 2)\).
+Éste es el coeficiente que predice el techo cuadrático
+del canal simulado, multiplicado por \(d s^2\)
+\cite{plob}.
+
+\tit{Descartar fotones y fijar un único sector}
+
+Sea \(\mathcal T_{m,r}^{p,q}\) la inclusión local
+de cada espacio simétrico en un producto de qudits
+seguida de trazar \(m-p,r-q\) factores, respectivamente.
+Los sobrevivientes están en los espacios simétricos
+de \(p,q\) fotones. Es una operación local determinista.
+
+\begin{teo}\label{th:thin}
+Cuando \(ad\le p\le m\le bd\), \(ad\le q\le r\le bd\)
+y \(0\le u\sqrt d\le U\), se cumple
+\[
+ \big\|\mathcal T_{m,r}^{p,q}(\rho_{d,m,r}(u))
+          -\rho_{d,p,q}(u)\big\|_1
+ \ \le C_{a,b,U}\left[d^{-1/4}
+               +\sqrt{\frac{m-p+r-q}{d}}\right].
+\]
+\end{teo}
+
+\begin{proof}
+La mezcla de condensados muestra que \(\mathcal T\)
+envía exactamente el comparador \(\sigma_{m,r}\)
+a \(\sigma_{p,q}\). La operación es covariante ante
+rotaciones conjuntas en marcos conjugados.
+El álgebra invariante en un sector es conmutativa.
+En efecto, las escaleras \(\Pi_h\) corresponden a los
+tensores simétricos mixtos sin traza, con pesos
+máximos distintos \((r-h,0,\ldots,0,-(m-h))\)
+\cite{bp,goodman}. Equivalentemente, los núcleos
+invariantes con dos argumentos vector y dos covector
+son combinaciones de productos de sus cuatro
+contracciones. Los grados fijados dejan los
+\(1+\min(m,r)\) núcleos de los \(C_j\), independientes
+por sus autovalores triangulares. Por tanto el
+operador invariante de salida se determina por sus
+masas en las escaleras.
+
+Esto da un acoplamiento clásico de \((h,h')\):
+se muestrea \(h\) bajo \(\sigma_{m,r}\) y se aplica
+\(\mathcal T\) al proyector normalizado de ese \(h\).
+La medición matemática de \(h'\) en la salida tiene
+ley marginal de \(\sigma_{p,q}\).
+El operador \(C_1/d\) es la suma de proyectores de
+Bell entre cada par de partículas de ambos lados,
+comprimida a los espacios simétricos. Por simetría,
+\(\E[c'(h')\mid h]=(pq/mr)c(h)\), donde
+\(c'(h')=h'(d+p+q-1-h')\).
+Sean \(X,X'\) las versiones centradas y de varianza
+uno del Teorema~\ref{th:lan}. Entonces
+\[
+ \E(XX')=\sqrt{pq/(mr)},\qquad
+ \E|X-X'|^2=2[1-\sqrt{pq/(mr)}] .
+\]
+Bajo la fuente real, la ley de salida de \(h'\)
+se inclina por \(\E[L(h)\mid h']\), mientras la
+fuente objetivo se inclina por \(L'(h')\).
+La distancia de traza de las dos salidas queda
+acotada por \(\E|L(h)-L'(h')|\).
+Los errores de \eqref{eq:lan} aportan \(O(d^{-1/4})\).
+Para el término restante, la desigualdad
+entre exponenciales, Cauchy--Schwarz y los
+momentos exponenciales acotan esa distancia por
+\(C\big((\E|X-X'|^2)^{1/2}+|\tau-\tau'|\big)\).
+Comparar las fórmulas de las dos \(\tau\) da
+\(|\tau-\tau'|\le C(m-p+r-q)/d\), que se absorbe en
+la cota enunciada.
+\end{proof}
+
+\begin{cor}\label{cor:make}
+Sea \(t_d/d\) un cociente acotado lejos de cero e
+infinito, con \(t_d\) entero. Para \(u_d\sqrt d\)
+acotado, \(\rho_{d,t_d,t_d}(u_d)\) se puede preparar
+por operaciones locales y \(d\) usos de un canal
+de margen a lo sumo \(K u_d\), con error en norma
+de traza \(O(d^{-1/4}\sqrt{\ln d})\). La operación
+local posterior a la preparación de las copias
+es determinista.
+\end{cor}
+
+\begin{proof}
+Póngase \(B_d=\lceil\sqrt d\ln d\rceil\) y
+\(M_d=(t_d+3B_d)/d\). Se elige \(s_d\) con
+\(u(s_d,M_d)=u_d\). La derivada en \(s=0\) es
+\(2+1/M_d\), separada de cero, y las expresiones
+son analíticas cerca de cero. Por tanto \(s_d=O(u_d)\).
+Se preparan \(d\) copias de \(\omega_{s_d,M_d}\).
+El total marginal de cualquiera de los laboratorios
+es suma de \(d\) geométricas independientes de
+media \(N_d\), con \(dN_d=t_d+3B_d+O(\sqrt d)\).
+La función generadora de una geométrica es analítica
+en un entorno uniforme de cero para estas medias.
+Chernoff da probabilidad \(O(e^{-c\ln^2d})\) de
+que el total se aleje de su media por más de \(B_d\).
+Así, con la misma cota de error, ambos totales
+quedan en \([t_d,t_d+5B_d]\).
+
+Cada laboratorio mide su total. Si tiene al menos
+\(t_d\), descarta la diferencia localmente. Si tiene
+menos, prepara un estado fijo de sector \(t_d\).
+Sobre el evento típico se aplica el
+Teorema~\ref{th:thin}. En el complemento se carga
+hasta dos veces su probabilidad en norma de traza.
+Los totales pueden olvidarse. El margen para
+preparar las copias queda acotado por \(K u_d\).
+\end{proof}
+
+El paso inverso, para el experimento que \emph{ya mide}
+ambos totales, también es útil. Con \(M=1\), escojamos
+\(t_d^+=d+2B_d\). Desde \(\rho_{d,t_d^+,t_d^+}(u)\)
+se sortean los totales \((m,r)\) con su ley conjunta
+conocida a ese ruido. En la región típica están
+debajo de \(t_d^+\) y a distancia \(O(B_d)\). Se
+descartan de forma local las diferencias y se
+adjuntan las banderas. Para valores fuera de la
+región se pueden preparar estados fijos con las
+mismas banderas. El Teorema~\ref{th:thin} y la
+concentración muestran que se simula todo el
+estado con banderas a error \(o(1)\), incluso
+para un decodificador que las use de forma
+arbitraria. La preparación del
+Corolario~\ref{cor:make} también admite este
+\(t_d^+\). La simulación supone conocido el
+margen que fija el decodificador.
+
+En particular, un decodificador por LOCC que
+anuncie un par con probabilidad uniforme positiva
+y fidelidad al menos \(1/2+\eta\), desde el sector
+\(\rho_{d,d,d}(v/\sqrt d)\) para todo \(d\) diádico
+grande y un \(v,\eta>0\) fijos, demuestra la
+conjetura óptica. Para cada \(\delta\) pequeño,
+se toma el menor \(d\) diádico que permite
+\(K v/\sqrt d\le\delta\). Se añade ruido local
+si hace falta para ajustar el canal de preparación.
+Se obtiene \(d=\Theta(\delta^{-2})\).
+La distancia de traza altera el contraste y la
+probabilidad sólo en \(o(1)\). A \(\delta\) fijo,
+se repiten los bloques y se destilan las ramas
+buenas con tasa positiva uniforme por par
+\cite{bdsw}. Esta condición suficiente se refiere
+a la ventana crítica de bloques. La conjetura
+general permite cualquier longitud de código y
+cualquier número de pares de salida.
+
+\tit{Qué exige un decodificador posterior}
+
+El sector igual también hereda una extensión
+simétrica aproximada. Para construirla desde
+\(\omega_{s,M}\), comencemos con un vacío de dos
+modos comprimido de media \(kN\) por lado y
+repartamos cada modo uniformemente en \(k\) salidas.
+Cada par de salidas opuestas tiene media \(N\) y
+correlación \(\sqrt{N(N+1/k)}\).
+Si esta última es al menos \(N+s/2\), la podemos
+reducir hasta \(N+s/2\) mediante pérdidas locales
+con entornos térmicos de media \(N\), que conservan
+las medias. Se obtiene una extensión gaussiana
+simétrica en cada lado cuyo marginal es
+\(\omega_{s,M}\). Basta
+\(1/k\ge s+s^2/(4N)\). En el corolario se puede
+tomar \(k\ge c/u_d\) para \(u_d>0\), y construir
+las \(d\) copias de la extensión. Cada receptor
+virtual ejecuta la misma operación local
+determinista de conteo y descarte. El marginal
+resultante aproxima \(\rho_{d,t_d,t_d}(u_d)\) a
+error \(O(d^{-1/4}\sqrt{\ln d})\), con esa extensión.
+
+\begin{cor}\label{cor:bits}
+Para un decodificador que entrega a lo sumo un par
+de qubits y recibe en Alicia a lo sumo \(b_0\) bits de
+Bob antes de terminar, el exceso ponderado por éxito
+para el sector igual satisface
+\[
+ p(2F-1)
+ \ \le\ C\,2^{b_0}u_d+O(d^{-1/4}\sqrt{\ln d}).
+\]
+Se admite cualquier comunicación de Alicia a Bob.
+El recuento incluye las decisiones de parada que
+comunica Bob. Aquí \(p\) es la probabilidad de
+entrega y \(F\) su fidelidad media condicionada.
+En particular, para \(u_d=v/\sqrt d\), un exceso
+ponderado separado de cero requiere
+\(b_0\ge\tfrac12\log_2 d-O(1)\).
+\end{cor}
+
+\begin{proof}
+Sobre un estado con \(k\) extensiones de Bob, un
+instrumento unilateral de Alicia se usa en común
+para todos los receptores. Cada uno puede escoger
+por separado sus éxitos y correcciones. Condicionada
+la colección de resultados exitosos, se conserva
+un solo qubit de Alicia y un qubit en cada uno
+de los receptores exitosos.
+Para una colección no vacía de \(j\) receptores,
+la norma de la suma de sus \(j\) proyectores de Bell
+con el mismo qubit es a lo sumo \((j+1)/2\)
+\cite{jv}. Por ejemplo, las isometrías que insertan
+cada vector de Bell tienen matrices de Gram por
+bloques con identidad en la diagonal y bloques
+cruzados de norma \(1/2\).
+La suma de los contrastes \(2F-1\) en los éxitos
+queda acotada por uno. Promediar y dividir entre
+\(k\) da \(p(2F-1)\le1/k\) para el instrumento
+unilateral. Se pueden adaptar los marcos de Bell
+en Bob según la bandera.
+
+Con \(b_0\) bits de vuelta se simula por separado
+cada cadena de respuestas de Bob. Alicia usa la
+cadena prefijada como si la hubiera recibido.
+Bob conserva sólo las historias compatibles con
+esa cadena. Cada una de las simulaciones tiene
+el mismo mapa en las historias que conserva.
+Hay a lo sumo \(2^{b_0+1}\) cadenas, contando
+longitudes por separado. La estimación unilateral
+se suma sobre ellas. La diferencia de traza entre
+el sector y el estado extensible se paga una sola
+vez, al aplicar el protocolo original completo,
+porque el test final de contraste con bandera
+tiene norma de operador uno.
+\end{proof}
+
+\tit{El espectro transpuesto y los filtros conjugados}
+
+Para dar una primera restricción a los filtros del
+sector, ponemos \(z=1+u\). Denótese por
+\(Z_{d,m,r}(z)\) la traza de su operador sin normalizar
+tras extraer \(T^{-d}H^{m+r}\). Es una suma de
+polinomios de coeficientes no negativos. La
+transposición parcial se diagonaliza en otro
+conjunto de representaciones, esta vez bajo la
+misma rotación de modos en ambos lados.
+
+\begin{teo}\label{th:pt}
+En la representación de dos filas \((m+r-k,k)\),
+\(0\le k\le\min(m,r)\), el autovalor de
+\(\rho_{d,m,r}(u)^\Gamma\) es
+\begin{equation}\label{eq:pt}
+ \lambda_k=\frac{(-u)^k}{Z_{d,m,r}(1+u)}
+       \sum_{j=0}^{\min(m-k,r-k)}
+         \binom{m-k}{j}\binom{r-k}{j}(1+u)^j .
+\end{equation}
+Su multiplicidad es
+\(D_{m+r-k}D_k-D_{m+r-k+1}D_{k-1}\).
+En particular, el signo es alternante para \(u>0\)
+y \(|\lambda_{k+1}|\le u|\lambda_k|\).
+\end{teo}
+
+\begin{proof}
+En el núcleo gaussiano, transponer a Bob cambia los
+dos términos de creación y contracción conjunta a
+\(J(\bar z_A z'_B+\bar z_B z'_A)\).
+El núcleo resultante en el número total \(m+r\)
+es la acción simétrica de la matriz de dos puertos
+\[
+     G=\begin{pmatrix}1&\sqrt{1+u}\\
+                       \sqrt{1+u}&1\end{pmatrix}
+\]
+sobre las variables de ambos laboratorios, antes
+de restringir el grado en cada uno. Los factores
+extraídos son los mismos que antes de transponer.
+La descomposición de Cauchy de
+\(\sym^{m+r}(\mathbb C^d\otimes\mathbb C^2)\)
+da un tipo \((m+r-k,k)\) en los modos y el mismo
+tipo en los puertos \cite{goodman}. La multiplicidad
+del peso \((m,r)\) en los puertos es uno. Sobre esa
+componente, la representación en los puertos es
+\((\det G)^k\) por la potencia simétrica de grado
+\(m+r-2k\). El elemento diagonal de peso
+\((m-k,r-k)\) en esa potencia es la suma de
+\eqref{eq:pt}, obtenida al sustituir
+\(x\mapsto x+\sqrt{1+u}\,y\) y
+\(y\mapsto\sqrt{1+u}\,x+y\) en un monomio.
+Se puede ver el mismo cálculo en el vector de
+peso máximo
+\(x_1^{m-k}y_1^{r-k}(x_1y_2-x_2y_1)^k\).
+El determinante es \(-u\). La fórmula de dos
+filas para el carácter evaluado en \(d\) unos
+da la multiplicidad indicada. Reducir
+\(m-k,r-k\) en uno reduce cada término de la
+suma, por lo que se obtiene la cota entre
+autovalores consecutivos.
+\end{proof}
+
+\begin{cor}\label{cor:match}
+Sea \(m=r=t\), \(ad\le t\le bd\) y \(0<u\sqrt d\le U\).
+Considérense ramas de un instrumento separable
+con salida de dos qubits. Retengamos los Kraus
+producto en que los dos filtros, tras las
+correcciones, son \(K_i\) y \(\xi_i\bar K_i\).
+El exceso ponderado total de dichas ramas es
+a lo sumo \(u e^{-c d}\) para \(d\) suficientemente
+grande, con \(c>0\) uniforme. Todo filtro de este
+tipo de rango dos da exceso estricto en \(u>0\).
+\end{cor}
+
+\begin{proof}
+En números iguales, intercambiar los laboratorios
+es la matriz de puertos de determinante \(-1\)
+que intercambia \(x,y\).
+Fija el monomio de peso \((t-k,t-k)\) y actúa con
+signo \((-1)^k\) en el tipo \(k\).
+Por \eqref{eq:pt}, el operador transpuesto es
+negativo definido en la parte antisimétrica.
+Su autovalor negativo de mayor módulo es
+\(\lambda_1\) para \(0<u<1\).
+En \(u=0\) sólo queda el tipo completamente
+simétrico, con autovalor \(1/D_{2t}\), como
+también se ve al transponer la mezcla de
+condensados alineados. Para \(u>0\),
+\(Z_{d,t,t}(1+u)\ge Z_{d,t,t}(1)\). El numerador
+de \(\lambda_0\) es como máximo \((1+u)^t\)
+veces su valor de borde. Así
+\(|\lambda_1|\le u(1+u)^t/D_{2t}\).
+
+El test de Bell \(2\Phi_2-I\) se transpone a
+\(-2|\psi_-\rangle\langle\psi_-|\).
+Con el filtro conjugado su vector elevado
+es antisimétrico, y tiene norma cuadrada
+\(|\xi_i|^2\det(K_iK_i^\dagger)\).
+Es no nulo a rango dos. Por completitud,
+al aplicar la misma suma de Kraus de éxito
+al Bell ideal de dimensión \(D_t\), se obtiene
+\[
+ \sum_i |\xi_i|^2\Tr[(K_iK_i^\dagger)^2]\le D_t .
+\]
+Cada determinante es a lo sumo la mitad de
+la traza del cuadrado. La suma del contraste
+queda entonces acotada por \(D_t|\lambda_1|\).
+Finalmente
+\[
+ \frac{D_t}{D_{2t}}=\prod_{j=t+1}^{2t}
+ \frac{j}{d+j-1}\ \le\ e^{-c_1d},
+ \qquad
+ (1+u)^t\le e^{O(\sqrt d)} .
+\]
+Esto concluye la estimación de todos los éxitos
+con filtros conjugados.
+\end{proof}
+
+\clearpage
+\tit{Qué queda por aprovechar en el sector}
+
+La saturación exacta del borde se puede expresar
+directamente en los filtros de rango dos. Para un
+Kraus producto, evaluemos las dos filas conjugadas
+de Alicia y las filas de Bob en el condensado.
+Son dos vectores de formas homogéneas de grado
+\(t\) en la misma dirección \(e\). En el
+comparador de borde, el contraste de cada producto
+es el negativo del módulo al cuadrado de su
+determinante. La saturación al promediar exige que
+el determinante se anule en toda la esfera y, por
+homogeneidad, sea un polinomio idénticamente nulo.
+Separar el máximo común divisor en un vector
+da por factorización única
+\[
+      (p k_0,p k_1),\qquad(q k_0,q k_1),
+\]
+con \(k_0,k_1\) coprimos y de un mismo grado
+\(1\le \ell\le t\). Los factores \(p,q\) tienen
+grado \(t-\ell\). A rango dos, \(k_0,k_1\) son linealmente
+independientes.
+Si \(\ell=t\) los factores son escalares y se
+aplica el Corolario~\ref{cor:match}.
+
+La combinación de los teoremas muestra dónde
+buscar un decodificador. Se puede trabajar en un
+solo registro de \(d\) fotones por laboratorio,
+con un recurso relativo de orden uno en la escala
+crítica. Hace falta una operación LOCC que aproveche
+este recurso y cuente el éxito de todos sus resultados.
+Las ramas saturadas con factores escalares de
+grado positivo permiten estudiar cómo el mensaje
+cambia el registro que se conserva. También quedan
+disponibles las ramas con déficit pequeño en el
+borde. La conjetura cuadrática general sigue abierta.
+
+El programa adjunto comprueba con fracciones el
+acoplamiento por descarte de partículas y la
+covarianza exacta del operador \(C_1\).
+Contrasta el espectro transpuesto con potencias
+de matrices de Fock. Con \(m=r=d\) y \(u=3/\sqrt d\), los resultados
+numéricos muestran la aproximación al límite
+\(1/(2\ln 2)\) bits.
+
+\begin{center}
+\begin{tabular}{rcc}
+\(d\) & Divergencia en bits & Error absoluto medio de \eqref{eq:lan} \\
+\hline
+128 & \(0{,}56486\) & \(0{,}06765\) \\
+512 & \(0{,}63528\) & \(0{,}03734\) \\
+8192 & \(0{,}69809\) & \(0{,}01011\)
+\end{tabular}
+\end{center}
+ Lean comprueba
+las identidades escalares de la varianza, la
+curvatura y el signo. Las estimaciones uniformes
+quedan demostradas en el texto.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{0pt}
+\bibitem{bp}
+M. Barber y S. Pirandola, \emph{PPT-assisted capacities
+of bosonic Gaussian channels}, 2026, apéndices K y M.
+\href{https://arxiv.org/html/2610.26783v2}{arXiv:2610.26783v2}.
+\bibitem{reduccion}
+Cuaderno del proyecto, \emph{Reducción finita para la
+conjetura general de capacidad cuadrática}, 2026.
+\bibitem{sim}
+R. Laurenza, S. L. Braunstein y S. Pirandola,
+\emph{Finite-resource teleportation stretching for
+continuous-variable systems}, 2018.
+\href{https://doi.org/10.1038/s41598-018-33332-y}{DOI}.
+\bibitem{plob}
+S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi,
+\emph{Fundamental limits of repeaterless quantum communications},
+2017. \href{https://arxiv.org/abs/1510.08863}{arXiv:1510.08863}.
+\bibitem{goodman}
+R. Goodman, \emph{Multiplicity-free spaces and
+Schur--Weyl--Howe duality}.
+\href{https://sites.math.rutgers.edu/~goodman/pub/nuslect.pdf}{Notas}.
+\bibitem{bdsw}
+C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters,
+\emph{Mixed-state entanglement and quantum error correction},
+1996. \href{https://arxiv.org/abs/quant-ph/9604024}{arXiv:quant-ph/9604024}.
+\bibitem{jv}
+P. D. Johnson y L. Viola, \emph{Compatible quantum correlations},
+2013. \href{https://arxiv.org/abs/1305.1342}{arXiv:1305.1342}.
+\end{thebibliography}
+\end{document}

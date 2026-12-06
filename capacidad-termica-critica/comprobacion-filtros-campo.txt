@@ -1,0 +1,10 @@
+d=2, t=2, saturado, D=0.000000000, t sqrt(d-1) beta=0.444444444
+d=2, t=2, déficit, D=0.001587302, t sqrt(d-1) beta=0.424716553
+d=2, t=3, grados distintos, D=0.017490927, t sqrt(d-1) beta=0.471835235
+d=3, t=2, saturado, D=0.000000000, t sqrt(d-1) beta=0.177777778
+d=3, t=2, déficit, D=0.000529101, t sqrt(d-1) beta=0.169463341
+d=3, t=3, grados distintos, D=0.004372732, t sqrt(d-1) beta=0.129187984
+d=4, t=2, saturado, D=0.000000000, t sqrt(d-1) beta=0.088888889
+d=4, t=2, déficit, D=0.000226757, t sqrt(d-1) beta=0.084580499
+d=4, t=3, grados distintos, D=0.001457577, t sqrt(d-1) beta=0.046805720
+Identidad matricial de una medición: exacta

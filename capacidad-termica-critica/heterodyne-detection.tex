@@ -1,0 +1,279 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.73in,bottom=.77in,left=.89in,right=.89in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\definecolor{deepteal}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=deepteal,citecolor=deepteal,urlcolor=deepteal]{hyperref}
+\hypersetup{pdftitle={Heterodyne detection and distillation in the critical optical sector},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{deepteal}Two-way quantum capacity}
+\rhead{\small Research notebook}
+\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\researchsection}[1]{\section[#1]{\color{deepteal}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\renewcommand{\refname}{References}
+\renewcommand{\proofname}{Proof}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Heterodyne detection and distillation\\[3pt]
+in the critical optical sector}\\[7pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]
+December 2, 2026
+\end{center}
+
+Consider an optical sector of \(d\) modes and \(t\asymp d\) photons per laboratory. Bob retains a fraction \(\eta\) of the power in every mode and heterodynes the reflected light. Even with the full record, the success-weighted Bell excess of any subsequent LOCC protocol is \(O(u\sqrt{1+\eta d})\). At \(u=v/\sqrt d\), \(t=d\), and \(\eta\le1/2\), jointly distilling independently processed blocks yields at most \(O_v((\log d)/d+\eta\log(ed/\eta))\) ebits per block. At \(\eta\asymp1/\log d\) a constant yield is available if the latent condensate direction is revealed. Reading Alice's occupation in the mode conjugate to the heterodyne direction leaves only \(O_v(\eta)\) ebits, even if Bob preserves coherence in his total number. The companion stability result covers all number coherences for vanishing \(\eta\).
+
+\researchsection{The conditioned sector and a single-mode measurement}
+Assume \(ad\le t\le bd\), \(0\le u\sqrt d\le U\), with fixed \(a,b,U\), \(a>0\). The sector \(\rho_{d,t,t}(u)\) is a mixture of pure vectors
+\begin{equation}\label{eq:source}
+ \ket{\psi_{x,e}}=
+ \sum_{k=0}^t c_k(x)\,
+ \ket{t-k}_{A,\bar e}\ket{t-k}_{B,e}
+ \ket{\Phi_{d-1,k}}_{A_\perp B_\perp}.
+\end{equation}
+The unit direction \(e\) is uniform in \(\mathbb C^d\), \(x\) is a latent intensity, and \(\Phi_{d-1,k}\) is maximally entangled between the symmetric \(k\)-photon subspaces of the \(d-1\) perpendicular modes. The labels \(x,e\) are unavailable to the laboratories. Let \(f_d(k)=\E_x|c_k(x)|^2\) be the distribution of \(K\) in this mixture. At \(t=d\), \(u=v/\sqrt d\), it converges to a Poisson law with mean \(v^2/36\). \cite{observed}
+
+We use the uniform moment bounds
+\begin{equation}\label{eq:moments}
+ \E K\le Cdu^2,\qquad
+ \E\frac{K^2}{t-K+1}\le C u^2.
+\end{equation}
+For the second, the proof of the Poisson limit bounds the ratio of the conditioned law to its prior \(p_d\) by \(O(1)\) for \(k\le t/2\) and \(O(d)\) elsewhere. The negative-binomial prior satisfies \(\E_{p_d}[K e^{cK}]\le C_c d u^2\) for every fixed \(c>0\). On the first range use \(1/(t-k+1)\le2/t\) and \(k^2\le C_c k e^{ck}\). On the second, \(k^2\mathbf1_{k>t/2}\le C_c e^{-ct/4}k e^{ck}\) and \(1/(t-k+1)\le1\). The exponential tail absorbs the factor \(d\). The same bounds give the first moment. \cite{observed}
+
+The beam splitters have auxiliary vacuum inputs. Heterodyne detection has density \(\ket z\bra z\,d^2z/\pi\). For a parallel-mode input \(\ket n\), the unnormalized retained vector is
+\begin{equation}\label{eq:chi}
+ \chi_n(z)=e^{-|z|^2/2}\sum_{q=0}^n
+ \sqrt{\binom n q}\,
+ \eta^{q/2}(1-\eta)^{(n-q)/2}
+ \frac{\bar z^{\,n-q}}{\sqrt{(n-q)!}}\ket q .
+\end{equation}
+Its squared norm integrates to one. Uniform beam splitting and heterodyne detection are covariant under passive mode rotations. In the proof we resolve the full outcome into the parallel coordinate \(z\) and the perpendicular coordinates \(w\) in the frame of \(e\). \cite{heterodyne}
+
+\begin{theorem}\label{th:gamma}
+For \(n\ge1\), \(0\le\eta<1\), and \(z=|z|e^{i\theta}\),
+\begin{align}
+ \int \|\chi_n(z)-e^{-i\theta}\chi_{n-1}(z)\|^2\,
+                 \frac{d^2z}{\pi}
+ &=2\left(1-\E\sqrt{\frac{X}{n(1-\eta)}}\right)
+ \le \frac{1+\eta}{n(1-\eta)}, \label{eq:gamma}\\
+ \int \|\chi_{t-k}(z)-e^{ik\theta}\chi_t(z)\|^2\,
+                 \frac{d^2z}{\pi}
+ &\le\frac{(1+\eta)k^2}{(t-k+1)(1-\eta)},
+                       \qquad 0\le k\le t . \label{eq:tel}
+\end{align}
+In \eqref{eq:gamma}, \(L\sim\operatorname{Bin}(n,1-\eta)\) and \(X\mid L=\ell\sim\operatorname{Gamma}(\ell,1)\) for \(\ell>0\), with \(X=0\) when \(L=0\).
+\end{theorem}
+\begin{proof}
+For \(q\) retained photons and \(\ell=n-q\ge1\), the phases in the inner product agree. Write \(p_n(q)=\binom n q\eta^q(1-\eta)^{n-q}\). The radial integral is \(\Gamma(\ell+\frac12)/\sqrt{\ell!(\ell-1)!}\). Multiply by \(\sqrt{p_n(q)p_{n-1}(q)}\) and use \(p_{n-1}(q)=p_n(q)\ell/[n(1-\eta)]\). The contribution is \(p_n(q)\E[\sqrt{X/[n(1-\eta)]}\mid L=\ell]\), and \(\ell=0\) contributes zero. The mean and variance of \(X\) are \(m=n(1-\eta)\) and \(m(1+\eta)\). For \(Y=X/m\),
+\[
+ 2(1-\E\sqrt Y)=\E(\sqrt Y-1)^2
+ \le\E(Y-1)^2=\frac{1+\eta}{n(1-\eta)} .
+\]
+This uses \(|Y-1|=(\sqrt Y+1)|\sqrt Y-1|\). Telescoping the \(k\) phase-corrected adjacent differences by the triangle inequality in \(L^2(d^2z/\pi)\) yields \eqref{eq:tel}.
+\end{proof}
+
+\researchsection{One-pair Bell excess and the first-order signal}
+For a heralded two-qubit output with success probability \(P\) and Bell fidelity \(F\), let \(W=P(2F-1)\). Its observable is \(2\ket{\Phi_2}\bra{\Phi_2}-I\) on success and zero on failure. Its norm is at most one and its expectation is nonpositive on all separable states including their flags.
+
+\begin{theorem}\label{th:bell}
+After uniform beam splitting at Bob with power transmission \(\eta\) and complete reflected heterodyne detection, every two-qubit LOCC output satisfies
+\begin{align}
+ W &\le 2\sqrt{\mathcal E_\eta},\label{eq:W}\\
+ \mathcal E_\eta &=
+ \E\left[1-(1-\eta)^K+
+   \frac{(1+\eta)K^2(1-\eta)^{K-1}}{t-K+1}
+         \mathbf 1_{K\ge1}\right]
+ \le C u^2(1+\eta d). \label{eq:error}
+\end{align}
+Sum the last term only over \(K\ge1\), with \(0^0=1\) at the endpoints.
+\end{theorem}
+\begin{proof}
+The perpendicular component of term \(k\) in \eqref{eq:source}, conditional on \(w\), is an unnormalized vector \(\zeta_k(w)\). Its projection \(\zeta_k^0(w)\) onto vacuum in \(B_\perp\) has integrated squared norm \((1-\eta)^k\), since all \(k\) perpendicular photons at Bob must be reflected. The orthogonal component has integrated squared norm \(1-(1-\eta)^k\). Uniform transmission gives these identities for every \(x,e\).
+
+Call the entire conditional vector \(a\). Construct \(b\) by projecting term \(k\) onto \(\zeta_k^0(w)\) and replacing Bob's parallel \(\chi_{t-k}(z)\) by \(e^{ik\theta}\chi_t(z)\). Bob's factor of \(b\) is now common to all terms. Averaging \(\ket b\bra b\) with the records gives a subnormalized separable operator. Vacuum and nonvacuum errors at Bob are orthogonal. Terms of distinct \(k\) are orthogonal at Alice. Equation~\eqref{eq:tel} therefore bounds the integral of \(\|a-b\|^2\) by \(\mathcal E_\eta\). At \(\eta=1\), retaining only \(k=0\) gives squared error \(\Prb(K\ge1)\).
+
+The integrated squared norms of \(a,b\) are respectively one and at most one. Apply Cauchy--Schwarz to \(\ket a\bra a-\ket b\bra b=\ket{a-b}\bra a+\ket b\bra{a-b}\) to bound the trace norm by \(2\sqrt{\mathcal E_\eta}\). Subsequent LOCC preserves separability of the comparator, proving \eqref{eq:W}. Finally use \(1-(1-\eta)^k\le k\eta\) and \eqref{eq:moments} in \eqref{eq:error}.
+\end{proof}
+
+Write \(P_e,T_{e,1}\) for the normalized \(k=0,1\) vectors in \eqref{eq:source}. If \(M\) is the effective Bell observable including the entire protocol, define
+\[
+ \epsilon=-\E_e\bra{P_e}M\ket{P_e},\qquad
+ \beta=\operatorname{Re}\E_e\bra{P_e}M\ket{T_{e,1}}.
+\]
+The boundary deficit \(\epsilon\) is nonnegative. At \(t=d\), \(u=v/\sqrt d\), the total excess expands as \(-\epsilon+(v/3)\beta+O(v^2)+o_d(1)\) for small fixed \(v\). \cite{observed}
+
+\begin{cor}\label{co:beta}
+Every instrument in Theorem~\ref{th:bell} obeys
+\[
+ |\beta|\le\sqrt\epsilon+\sqrt{\eta+(1+\eta)/t}.
+\]
+\end{cor}
+\begin{proof}
+Apply the construction of \(b\) only to \(T_{e,1}\). At every outcome it has the same Bob factor as the output of \(P_e\). Its integrated squared norm is \(1-\eta\), and its integrated squared error relative to the true output is at most \(\eta+(1+\eta)/t\). Conditional on the outcome, the negative effective observable compresses to a positive form on the fixed Bob ray, since every vector there is product. Cauchy--Schwarz for that form and for the outcome integral bounds the comparator term by \(\sqrt\epsilon\). The observable norm and a final Cauchy--Schwarz bound the error term.
+\end{proof}
+
+\researchsection{Beam splitters chosen from earlier outcomes}
+Before a cut let Bob apply passive rotations and uniform splitters, heterodyning every reflected port. Choices may depend on the public history and Alice may act between stages. Write \(\tau\) for cumulative power transmission. For \(0<\eta_0\le1\), the truncated protocol declaring failure when the cut has \(\tau>\eta_0\) can be simulated from one fixed splitter of transmission \(\eta_0\) and its full heterodyne record.
+
+Call its transmitted and reflected ports \(U,E\). While \(\tau\ge\eta_0\), reserve \(U\) and maintain a virtual port of input-signal power weight \(\tau-\eta_0\). A step \(\tau\to\tau'\ge\eta_0\), with \(\tau>\eta_0\), uses the fraction \((\tau-\tau')/(\tau-\eta_0)\) of the virtual power. The two virtual outputs then have the required weights. A step \(\tau=\tau'=\eta_0\) uses only vacuum for its reflection. Apply passive rotations to both ports. With ancillary vacuum, specifying the signal columns of a passive network fixes its isometry on the input, including inputs entangled with Alice. This follows by applying it to products of creation operators on vacuum. Recombining the virtual port and \(U\) therefore reproduces the original isometry.
+
+One may measure \(E\) from the outset. Heterodyning both outputs of a passive splitter amounts to heterodyning its inputs and rotating the outcome vector by the same matrix. A vacuum outcome is an independent standard complex Gaussian. Each virtual split thus uses the hidden remainder of the saved record and a fresh vacuum draw. Reveal only the component observable at that stage. Conditional on a revealed prefix, choices of unitaries and Alice's instruments depend only on that prefix. Covariance and commutation with Alice give the same law and subnormalized quantum state at the next prefix when the hidden record is integrated out.
+
+At the first step crossing below \(\eta_0\), split the attenuation into a virtual stage ending at \(\eta_0\) and a stage on \(U\) ending at \(\tau'\). Rotating the two readings concentrates the signal in the original reflected record and gives a separate vacuum component to discard. Use the remaining quantum port normally thereafter. At a cut prior to crossing, with \(\tau>\eta_0\), declare failure. Finite prefixes extend the construction to almost surely terminating protocols by truncation. In particular the original weighted excess is at most \(2\sqrt{\mathcal E_{\eta_0}}+\Prb(\tau>\eta_0)\).
+
+\researchsection{Collective distillation and logarithmic transmission}
+Let \(g(s)=(s+1)\log_2(s+1)-s\log_2s\), \(g(0)=0\), and write \(h_2\) for binary entropy. Independent blocks retain all classical flags for joint distillation.
+
+\begin{theorem}\label{th:rate}
+For \(\eta\le1/2\), the two-way distillable entanglement per flagged block after a fixed splitter is at most
+\begin{equation}\label{eq:entropy}
+ h_2(\bar\varepsilon)+\bar\varepsilon\log_2 t
+ +(d-1)g\left(\frac{\eta\,\E K}{d-1}\right),
+ \qquad
+ \bar\varepsilon\le
+ \frac{1+\eta}{1-\eta}\E\frac{K^2}{t-K+1}.
+\end{equation}
+Here \(\bar\varepsilon\) is the mean conditional weight of \(B_\parallel\) outside the ray of \(\chi_t(z)\), conditioning first on \(x,e,z,w\). At \(t=d\), \(u=v/\sqrt d\) the bound is
+\[
+ O_v\!\left(\frac{\log d}{d}+\eta\log(ed/\eta)\right),
+\]
+with the second term zero at \(\eta=0\). Thus \(\eta=o(1/\log d)\) gives \(o(1)\) ebits per block. The same limit holds under adaptive truncation at \(\eta_0=o(1/\log d)\), including truncation failures.
+\end{theorem}
+\begin{proof}
+At fixed labels and outcomes the conditional state is pure. Its \(B_\parallel\) marginal is a mixture of the rays of \(\chi_{t-k}(z)\), by orthogonality of Alice's parallel number sectors. Projecting away from the ray of \(\chi_t(z)\) annihilates \(e^{ik\theta}\chi_t(z)\). Apply \eqref{eq:tel} and integrate over \(w\) for the bound on \(\bar\varepsilon\). Choose any ray on the null set where it is undefined.
+
+Dephasing relative to the ray can only increase entropy. The complementary dimension is \(t\), so for conditional weight \(\varepsilon\), \(S(B_\parallel)\le h_2(\varepsilon)+\varepsilon\log_2t\). Average by concavity. The mean total occupation of \(B_\perp\) is \(\eta\,\E K\). Subadditivity and the thermal entropy bound at given mean occupation give \((d-1)g(\eta\,\E K/(d-1))\). The sum bounds the average pure-state entanglement. Giving the pure-state labels to the parties bounds the physical rate from above. Over independent blocks the mean conditional entropy adds and bounds distillation by LOCC monotonicity and asymptotic continuity at the finite output. Equivalently use the classical extension of the pure ensemble in the squashed entanglement bound. \cite{cw}
+\end{proof}
+
+For exact independent sectors costing \(\Theta(d)\) optical uses each with \(d=\Theta(\delta^{-2})\), the stated transmission regime contributes \(o(\delta^2)\) per use, counting every preparation attempt. Transferring this bound to an approximate input needs control of its rate. The companion stability bound handles critical-budget optical preparations. The general conjecture allows unrestricted preprocessing. \cite{thinning,bp}
+
+\emph{Yield if the orientation is revealed.}
+Given \(e\), Alice measures her perpendicular number and accepts \(K=1\). Bob checks that his perpendicular photon was retained. On both successes, the perpendicular pair is exactly \(\Phi_{d-1,1}\) since the reflected perpendicular port was vacuum. This occurs with probability \(\eta f_d(1)\) and yields \(\log_2(d-1)\) ebits per success. At fixed \(v,c>0\), \(\eta=c/\ln d\), the yield tends to \(c\mu e^{-\mu}/\ln2>0\), \(\mu=v^2/36\). At the same scale the success-weighted excess of a single two-qubit output tends to zero even when \(e\) is supplied as an additional flag in Theorem~\ref{th:bell}.
+
+\researchsection{The direction contained in Bob's record}
+Write the multimode result as \(\sqrt R\,h\), \(R=\|z_{\rm full}\|^2\), with unit \(h\). Bob may measure his retained total \(q\sim\operatorname{Bin}(t,\eta)\). Put \(\ell=t-q\). If \(j\) perpendicular photons entered the reflected port, its classical marginal at fixed \(k,q\) obeys
+\[
+ \Prb(j\mid k,q)=
+ \frac{\binom{k}{j}\binom{t-k}{\ell-j}}{\binom{t}{\ell}} .
+\]
+Tracing Alice cancels off-diagonal terms between different \(k\), and tracing the retained part of Bob cancels those between different \(j\). Each reflected component contains \(\ell-j\) photons parallel to \(e\) and a uniform mixture of \(j\) perpendicular photons. Its overlap with the coherent vector of amplitude \(\sqrt R\,h\) gives a density with respect to \(dR\) and uniform angular measure proportional to
+\[
+ e^{-R}R^{d+\ell-1}
+ |\langle e,h\rangle|^{2(\ell-j)}
+ \big(1-|\langle e,h\rangle|^2\big)^j.
+\]
+For the uniform prior on \(e\) this implies
+\begin{equation}\label{eq:beta}
+ R\mid q\sim\operatorname{Gamma}(d+\ell,1),
+ \qquad
+ |\langle e,h\rangle|^2\mid h,q,k,j
+ \sim\operatorname{Beta}(\ell-j+1,d+j-1).
+\end{equation}
+The radius is independent of the angular variables given \(q\). The latent \(j\) resolves probabilities in the proof. Bob observes \(h\) and can measure \(q\).
+
+At fixed \(q\) the posterior mean of \(\ket e\bra e\) has eigenvalue \(m_q=(\ell+1-\ell\,\E K/t)/(d+\ell)\) along \(h\), and \((1-m_q)/(d-1)\) on its complement. Indeed \(q\) is independent of \(k\) and \(\E[j\mid k,q]=\ell k/t\). For \(\ell\ge1\) and large \(d\), \(m_q\) is the largest since \(\E K/t=O(1/d)\). With \(t=d,\eta=o(1)\), the optimal estimator given \((h,R,q)\) has mean squared overlap \(1/2+o(1)\). Providing \(q\) also upper-bounds estimators using only \((h,R)\).
+
+Conditional on \(q,h\), the local operation is proportional to \((\sum_i\bar h_i b_i)^\ell\) on the original \(t\)-photon sector. Contracting the reflected port with the \(\ell\)-photon sector of the coherent vector gives this formula. The transmission, reflection, and radial factors \(\eta^{q/2},(1-\eta)^{\ell/2},R^{\ell/2},e^{-R/2}\) are common to the state. Rotate \(h\) to the first mode to obtain a conditional matrix invariant under rotations of the remaining modes.
+
+\researchsection{Measuring the occupation of the indicated mode}
+\begin{theorem}\label{th:asym}
+For \(D\) modes, \(0\le m,r\le bD\), and \(0\le u\sqrt D\le U\), the sector satisfies, in bits,
+\[
+ E_R\big(\rho_{D,m,r}(u)\big)
+ \le D_{\mathrm{rel}}\big(\rho_{D,m,r}(u)\,\Vert\,
+                         \sigma_{D,m,r}\big)
+ \le C\,\frac{u^2mr}{D}.
+\]
+The bound is uniform down to sublinear or zero occupations.
+\end{theorem}
+\begin{proof}
+Let \(\pi\) be the spectral law of the separable comparator \(\sigma\), \(A=D+m+r-1\), \(C(i)=i(A-i)\), \(Y=C(i)-mr\), for \(i\le\min(m,r)\). Define
+\[
+ S(i;u)=\sum_{j\ge0}
+ \frac{u^j}{j!}\,
+ \frac{(i)_{\underline j}(A-i)_{\underline j}}{(A)_{\underline j}}.
+\]
+The sum stops at \(j=i\), subscripts denote falling factorials, and the spectral likelihood is \(S(i;u)/\E_\pi S\). \cite{thinning,bp} Each coefficient increases with \(i\) on the support since its numerator is a product of \(C(i)-a(A-a)\), \(0\le a<j\). Using \((i+1)_{\underline j}-(i)_{\underline j}=j(i)_{\underline{j-1}}\) and \((A-i-1)_{\underline j}\le(A-i)_{\underline j}\) yields
+\[
+ S(i;u)\ \le\ S(i+1;u)\ \le\ (1+u)S(i;u).
+\]
+The extra factor after extracting term \(j-1\) is \((A-i-j+1)/(A-j+1)\le1\). Since \(C(i+1)-C(i)\ge D-1\), interpolate \(\log S\) linearly in \(Y\) with Lipschitz constant \(s=u/(D-1)\). If \(m,r\), or \(u\) is zero, the sector is separable.
+
+Otherwise couple the comparator laws of \((m,0),\ldots,(m,r)\) by the reverse photon-removal transition. The centered scores \(Y_l\) form a martingale starting at zero. Their jumps are \(O(D)\) with conditional second moment \(m(D-1)-Y_l=O(Dm)\), since \(Y_l\ge-ml\). Expanding the exponential at each jump and iterating gives, for \(|z|\le c_b/D\),
+\[
+ \E_\pi e^{zY}\le \exp(C z^2 Dmr).
+\]
+For large \(D\), \(z=\pm4s\) lie in that interval. From \(x^2e^{2|x|}\le C(\cosh(4x)-1)\) we obtain
+\[
+ \E_\pi\!\left[s^2Y^2e^{2s|Y|}\right]
+ \le C\big(\exp(C s^2 Dmr)-1\big)
+ \le C' s^2Dmr.
+\]
+The last inequality uses \(s^2Dmr=O_{b,U}(1)\). Let \(G=\exp(\log S(Y)-\log S(0))\) with the interpolated value at zero. Then \(\E_\pi(G-1)^2\le C s^2Dmr\), and \(\E_\pi G\ge\exp(-s\,\E_\pi|Y|)\) is bounded away from zero since \(\Var_\pi Y=mr(D-1)\). The normalized \(L=G/\E_\pi G\) satisfies \(\E_\pi(L-1)^2\le C u^2mr/D\). Commutation gives \(D_{\rm rel}(\rho\Vert\sigma)\le \E_\pi(L-1)^2/\ln2\). For the finitely many smaller \(D\ge2\), expand the finite polynomial near \(u=0\) and use continuity on the remaining compact interval to enlarge the constant. Every \(D=1\) sector is product.
+\end{proof}
+
+\begin{cor}\label{co:read}
+For a fixed splitter and record \(\sqrt R\,h\), if Alice reads the photon number in \(\bar h\) before distillation, at most \(Cu^2 d\eta\) ebits remain per block, including when Bob preserves coherence in his total \(q\). The same bound holds if Bob reads \(q\) and his occupation of \(h\). All records and joint distillation are allowed.
+\end{cor}
+\begin{proof}
+Only the parallel reflected mode has nonzero heterodyne amplitude in the recorded basis. The perpendicular Kraus factor is \(\eta^{N_{B_\perp}/2}\), from contraction with vacuum. The parallel factor sends \(\ket n\) to \(\chi_n(\sqrt R)\). In these public conjugate bases the Gaussian source before the \((t,t)\) projections factors as \(\omega_h\otimes\omega_\perp^{\otimes(d-1)}\).
+
+When Alice measures occupation \(a\), her perpendicular total is \(m=t-a\). Opposite-phase invariance generated by \(N_{B_\perp}-N_{A_\perp}\) makes Bob's perpendicular total \(r\) diagonal once \(m\) is fixed. The vacuum contraction is scalar on \(r\) and preserves it. In component \(r\), the original \(h\) mode at Bob contained \(t-r\) photons. Its pure output \(\chi_{t-r}(\sqrt R)\) factors from \(\rho_{d-1,m,r}(u)\), retaining its complete number coherence.
+
+When Bob measures \(q\) and occupation \(b\), the subtraction fixes \(\ell=t-q\). Its operator changes only by a scalar phase under opposite parallel rotations. Hence a matrix element between \((a,b)\) and \((a',b')\) requires \(b-a=b'-a'\). At fixed \(b\) Alice can read \(a\) without disturbance. Bob's parallel mode originally contained \(b+\ell\) photons, and the perpendicular sector is again \(\rho_{d-1,m,r}(u)\), now with \(r=q-b\). Both constructions retain the same source parameter \(u\). Theorem~\ref{th:asym} bounds the mean relative entropy of entanglement by
+\[
+ \frac{C u^2}{d-1}\E[mr]
+ \le \frac{C u^2t}{d-1}\E r
+ \le \frac{C u^2t^2\eta}{d-1}.
+\]
+Here the perpendicular count never exceeds the total retained count, of mean \(t\eta\) before conditioning. The separable comparator may carry the same flags. Subadditivity and the distillable-entanglement upper bound extend the estimate to joint distillation. \cite{vedral}
+\end{proof}
+
+At \(t=d\), \(u=v/\sqrt d\), and \(\eta=c/\ln d\), giving the parties \(e\) yields positive mean entanglement, while Alice's local occupation measurement leaves vanishing yield. To retain the occupation coherences, the exact matrix block between \((a,b)\) and \((a',b')\) at fixed \(q\) is proportional to
+\begin{equation}\label{eq:blocks}
+ \begin{aligned}
+ &\sqrt{\frac{(b+\ell)!\,(b'+\ell)!}{b!\,b'!}}\,
+ \langle a,b+\ell|\omega_h|a',b'+\ell\rangle\\
+ &\hspace{10mm}\times
+ \Pi_{t-a,q-b}\,\omega_\perp^{\otimes(d-1)}
+ \,\Pi_{t-a',q-b'} .
+ \end{aligned}
+\end{equation}
+Here \(\Pi_{m,r}\) projects onto the two perpendicular totals. Equation~\eqref{eq:blocks} follows from Gaussian factorization and application of \(b_h^\ell\) at Bob. The companion paper \emph{Entanglement stability at the critical optical budget} bounds the full coherent state for all \(\eta\to0\) and gives constructive protocols at fixed \(\eta>0\).
+
+\emph{Reproducibility.}
+The Python verifier checks moment identities, Fock overlaps, beta laws, splitter weights, and sector-sum inequalities by rational arithmetic on finite examples. Four auxiliary scalar and finite-sum lemmas are formalized in \texttt{HeterodyneDetection.lean}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{observed} M. A. Ponce Martínez, research notebook,
+\emph{Observed photons and the condensate direction},
+November 30, 2026.
+\bibitem{heterodyne} M. Sabuncu, R. Filip, G. Leuchs and U. L. Andersen,
+\emph{Environmental Assisted Quantum Information Correction for Continuous Variables},
+\href{https://arxiv.org/abs/0909.3546}{arXiv:0909.3546}.
+\bibitem{cw} M. Christandl and A. Winter,
+\emph{Squashed entanglement: An additive entanglement measure},
+\href{https://arxiv.org/abs/quant-ph/0308088}{arXiv:quant-ph/0308088}.
+\bibitem{vedral} V. Vedral and M. B. Plenio,
+\emph{Entanglement measures and purification procedures},
+\href{https://arxiv.org/abs/quant-ph/9707035}{arXiv:quant-ph/9707035}.
+\bibitem{thinning} M. A. Ponce Martínez, research notebook,
+\emph{Photon removal and adaptive simulation}, 2026.
+\bibitem{bp} M. Barber and S. Pirandola,
+\emph{PPT-assisted capacities of bosonic Gaussian channels},
+\href{https://arxiv.org/abs/2610.26783}{arXiv:2610.26783}.
+\end{thebibliography}
+\end{document}
