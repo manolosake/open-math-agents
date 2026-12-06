@@ -1,0 +1,241 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.77in,bottom=.77in,left=.93in,right=.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{174B58}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={How much Bell fidelity survives suppressing one error?},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Two-way optical quantum capacity}\rhead{\small Research notebook}\cfoot{\small\thepage}
+\setlength{\headheight}{15pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{1.5em}\raggedbottom
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\ket}[1]{\lvert#1\rangle}\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\Z}{\mathcal Z}\newcommand{\W}{\mathcal W}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\PP}{\mathbb P}\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbb I}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries How much Bell fidelity survives\\[2pt]suppressing one error?}\\[8pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+\textbf{Abstract.}
+For the additive Gaussian channel just below its entanglement-breaking threshold, we determine the leading Bell fidelity obtainable when one specified error has very small probability. A single optical transmission attains the bound using two position packets and local filters. The converse allows unlimited input energy, feedback, heralding and any block of sublogarithmic length in the inverse error. A finite-block comparison requires at least 259 transmissions at noise $0.99$ to deliver a deterministic pair of Bell fidelity $0.505$ with one error of probability at most $10^{-4}$. Every bounded-size optical preparation that returns one Bell-diagonal pair and its classical record has distillable rate at most a constant times that of the weak isotropic qubit pair. A one-mode preparation attains this rate comparison up to constants. The unrestricted two-way capacity conjecture remains open.
+
+\sect{A tradeoff for an ordinary optical link}
+In vacuum-variance $1/2$ units, $\Z_t$ displaces one mode by a circular complex Gaussian $z$ of mean power $t=1-\delta$. Alice and Bob start separable. They can store quantum systems, select any input energy and exchange classical messages in either direction. On a successful record $\omega$ they output a qubit pair and specify two distinct states in a local Bell basis, a target and one error. Write $F_\omega$ and $b_\omega$ for the respective conditional probabilities. With $P_t$ the physical law of the record, set
+\[
+ W_t=\int_{\rm success}(2F_\omega-1)\,dP_t,\qquad
+ E_t=\int_{\rm success} b_\omega\,dP_t .
+\]
+Let $\W_n(t,e)$ be the supremum of $W_t$ over protocols using at most $n$ transmissions and satisfying $E_t\le e$. A local change of frame can give all successes the same two labels. On failures a freely prepared Bell-diagonal mixture has target weight $1/2$ and zero designated error. With a bilateral Pauli twirl one can therefore give a deterministic Bell-diagonal output with the same $W_t,E_t$.
+
+\begin{thm}\label{th:front}
+Put $L=\ln(1/e)$. If $L\to\infty$, $\delta L\to0$ and $1\le n=o(L)$, then
+\[
+                 \W_n(1-\delta,e)=(4+o(1))\,\delta e\,L .
+\]
+\end{thm}
+The capacity target is $Q_2(\Z_{1-\delta})\ge c\delta^2$ at every sufficiently small $\delta$. Pointwise positivity and a quadratic upper bound are known~\cite{mele,plob}. Operations preserving the positive partial transpose attain the upper bound with stronger assistance~\cite{ppt}. Under ordinary local operations and classical communication (LOCC), a positive density of independent weak pairs of advantage proportional to $\delta$ and one error of order $\delta$ would suffice by recurrence~\cite{two,book}. The theorem quantifies how much advantage a short optical preparation can retain.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Noise $t$ & Error budget $e$ & Achieved $W$ & Upper bound on $W$\\
+\midrule
+$0.99$ & $10^{-4}$ & $2.951\times10^{-5}$ & $4.352\times10^{-5}$\\
+$0.999$ & $10^{-5}$ & $3.669\times10^{-7}$ & $4.882\times10^{-7}$\\
+$0.9999$ & $10^{-8}$ & $6.309\times10^{-11}$ & $7.591\times10^{-11}$\\
+\bottomrule
+\end{tabular}\\[3pt]
+One transmission. Values from \eqref{eq:ref} and \eqref{eq:pack} rounded to four significant digits.
+\end{center}
+
+\newpage
+\sect{A comparison that keeps one specified error}
+Unit-gain continuous-variable teleportation with the pure resource $\ket{\psi_\lambda}=\sqrt{1-\lambda^2}\sum_{j\ge0}\lambda^j\ket{j,j}$ exactly simulates $\Z_t$ at $\lambda=(1-t)/(1+t)$. Indeed the two commuting EPR quadrature errors have variance $(1-\lambda)/(1+\lambda)=t$ and are independent Gaussians. The same circuit with independent thermal inputs of weights $(1-q)q^j$ at the two laboratories simulates $\Z_T$, where $T=(1+q)/(1-q)$~\cite{tele}. Hide the simulator's private outcomes after the corrections. Replacing all $n$ calls, with unused calls padded, leaves a single LOCC map independent of the replacement resource.
+
+For a pure input $\sum_j s_j\ket{j,j}$ and a diagonal positive comparison $D=\sum_j d_j\ket j\bra j$, each refined product Kraus operator $A\otimes B$ of this map obeys
+\begin{equation}
+ W_{\rm pure} \ \le\
+ 2\sup_{i\ne j}\frac{s_i s_j}{d_i d_j}\,
+ E_{D\otimes D}.                                                    \label{eq:det}
+\end{equation}
+Here $D$ can be unnormalized and the errors may use different Bell frames on different records. To see this, the output amplitude matrix is $M=A\,\mathrm{diag}(s)B^{\mathsf T}$. Its Bell advantage is at most $2|\det M|$, by the two singular values~\cite{woot}. Cauchy--Binet gives $\det M=\sum_{i<j}s_i s_j\det A_{ij}\det B_{ij}$. Cauchy--Schwarz and the same identity on the two local Gram determinants give
+\[
+ |\det M|\le\sup_{i\ne j}\frac{s_i s_j}{d_i d_j}
+ \sqrt{\det(ADA^\dagger)\det(BDB^\dagger)} .
+\]
+The probability of any maximally entangled qubit projector on a positive product $H\otimes K$ is at least $\sqrt{\det H\det K}$, by the trace--determinant inequality in two dimensions. Summing proves \eqref{eq:det}. Local purifications and discarded outputs are absorbed into the refinements. Finite Fock truncations converge in trace norm for both resources, proving the countable-basis claim. Finite-round protocols and their operational limits satisfy the inequality.
+
+With product thermal $D$ on $n$ modes and $q\ge\lambda>0$, the largest ratio uses the vacuum and one excitation. Thus
+\begin{equation}
+ W_t\le K_n(q) E_T,\qquad
+ K_n(q)=\frac{2\lambda}{q}\left(\frac{1-\lambda^2}{(1-q)^2}\right)^n .
+                                                                    \label{eq:therm}
+\end{equation}
+Let $G_n(u)=e^{-u}\sum_{j=0}^{n-1}u^j/j!$. Predraw all displacement vectors. Conditional on them, the error probability is a common function $0\le h(z)\le1$ for every noise variance, also with feedback. The ratio of the hotter to the physical density grows with $S=\sum_i|z_i|^2$. The upper tail therefore maximizes $E_T$ under $E_t\le e$,
+\begin{equation}
+ E_T\le G_n\!\left(\tfrac{t}{T}G_n^{-1}(e)\right).                 \label{eq:gamma}
+\end{equation}
+At $q=\lambda$ this yields $W_t\le 2t^{-n}G_n(t^2G_n^{-1}(e))$. At $t=.99$, $e=10^{-4}$, $G_{258}(322.05418)>e$ and $2t^{-258}G_{258}(t^2\,322.05418)<0.0099716$. Padding shows that every protocol with $W_t\ge0.01$ requires at least 259 uses.
+
+\newpage
+\sect{A comparison with adjustable vacuum weight}
+The sharp constant comes from allowing an independent weight on the vacuum in each laboratory's $n$-mode comparison. Set $d_{\mathbf0}=1$ and $d_{\mathbf j}=a\lambda^{|\mathbf j|}$ elsewhere, with $a\ge1$. The coefficient in \eqref{eq:det} becomes $2(1-\lambda^2)^n/a$. For $\tau_\lambda$ the normalized thermal state, the diagonal array is
+\[
+ D=(1-a)\ket{\mathbf0}\bra{\mathbf0}+a(1-\lambda)^{-n}\tau_\lambda^{\otimes n}.
+\]
+Expanding $D\otimes D$ gives three Gaussian noise laws of variances $1,1/(1-\lambda),1/t$. Linearity applies to the entire adaptive experiment. With $\alpha=(1-\lambda^2)^{-n}$, the resulting inequality is $W_t\le2\alpha^{-1}\int h\,B_a(S)\,dP_1^{\,z}$, where $P_1^{\,z}$ is the unit-variance displacement law and
+\[
+ B_a(s)=a^{-1}+2(e^{\lambda s}-1)
+                +a\big[1-2e^{\lambda s}+\alpha e^{\delta s}\big].
+\]
+The square bracket is a density ratio for the product of the two positive excitation-only arrays. If $1\le a\le(1+\lambda)/\lambda$, $B_a(s)$ is nonnegative and nondecreasing. In fact its derivative has sign given by $2(1-a)\lambda+a\alpha\delta e^{(\delta-\lambda)s}$, which is nonnegative at zero for this range. The unit-to-physical density ratio is also increasing. Maximization over $h$ thus uses the same upper tail as in \eqref{eq:gamma}.
+
+Write $r=tG_n^{-1}(e)$ and define the tail integrals
+\[
+ I_0=G_n(r),\quad I_1=(1-\lambda)^{-n}G_n((1-\lambda)r),\quad
+ J=(1-\lambda)^{-2n}G_n(tr),\quad V=J-2I_1+I_0.
+\]
+For every admissible $a$,
+\begin{equation}
+ \W_n(t,e)\le2(1-\lambda^2)^n
+       \big[I_0/a+2(I_1-I_0)+aV\big].                              \label{eq:ref}
+\end{equation}
+The minimizing $a$ is $\sqrt{I_0/V}$ clipped to the stated interval, with the upper endpoint used at $V=0$.
+
+For the upper bound of Theorem~\ref{th:front}, put $u=G_n^{-1}(e)$. Since $n=o(L)$, $u\sim L$. Indeed $G_n(u)\ge e^{-u}$ and $G_n(u)\le b^{-n}e^{-(1-b)u}$ for each fixed $0<b<1$. Thus $r\sim L$ and $1\le I_0/e\le e^{\delta u}\to1$. Under the unit Gaussian law conditioned on $S\ge r$, the residual $S-r$ has tail at most $e^{-s}(1+s/r)^{n-1}\le e^{-s(1-(n-1)/r)}$ at $s\ge0$. It has uniformly bounded exponential moments of every order below $1$ eventually. Consequently $(I_1-I_0)/I_0\sim\lambda r$, and
+\[
+ V/I_0=\EE\big[(e^{\lambda S}-1)^2
+       +e^{2\lambda S}(\alpha e^{-\lambda\delta S}-1)\mid S\ge r\big]
+       \sim(\lambda r)^2 .
+\]
+The first term has this equivalent by the residual-tail bound and $\lambda r\to0$. The absolute expectation of the second is $O(\lambda^2(n+r))$, using $2\lambda-\delta=\lambda\delta$. Taking $a=\sqrt{I_0/V}\sim1/(\lambda r)$ is admissible. Equation~\eqref{eq:ref} gives $(8+o(1))\lambda r e$, as required.
+
+\newpage
+\sect{Two position packets attain the upper bound}
+Alice encodes half a Bell pair in two translated packets separated by a position distance $z=\sqrt{2tk}$. Bob reads position modulo $z$. On measured residue $s\in[-z/2,z/2)$ he projects his integer register onto levels zero and one. Write $g_t(s)=e^{-s^2/(2t)}/\sqrt{2\pi t}$, $l=e^{-k}$ and $c=e^{-t^2 k}$. In the narrow-packet limit the surviving two-qubit density per unit residue is
+\[
+ \frac12
+ \begin{pmatrix}
+ g_t(s)&0&0&c g_t(s)\\
+ 0&g_t(s+z)&0&0\\
+ 0&0&g_t(s-z)&0\\
+ c g_t(s)&0&0&g_t(s)
+ \end{pmatrix}.
+\]
+Position displacement gives the three densities, and momentum displacement gives the Gaussian characteristic function at $z$. For $s\ge0$ let Alice attenuate level one and Bob level zero by amplitude $e^{-sz/(2t)}$. Reverse the labels for $s<0$. The two matched diagonal entries become equal, as do the two crossed entries. The four Bell weights per unit residue are proportional to $(1+c,1-c,l,l)$. The earlier packet protocol used this balancing step at fixed spacings~\cite{packet}.
+
+Using either of the last two Bell states as the chosen error gives
+\begin{equation}
+ E(k)=\tfrac12e^{-k}I(k),\quad W(k)=(c-l)I(k),\quad
+ \frac{W(k)}{E(k)}=2\big(e^{(1-t^2)k}-1\big),\qquad
+ I(k)=\frac1{\sqrt{\pi k}}\int_0^k e^{-v-v^2/(4k)}\,dv .           \label{eq:pack}
+\end{equation}
+The success probability is $(1+l)I(k)$. Local preparation with zero advantage and zero designated error on failures gives the stated deterministic pair. The integral tends to one before its prefactor by dominated convergence. For all sufficiently small $e$, continuity gives a large $k$ with $E(k)=e$ and $k=L-\frac12\ln L-\ln(2\sqrt\pi)+o(1)$. Equation~\eqref{eq:pack} gives $W=(4+o(1))\delta e L$. Any larger block may ignore its other transmissions. Normalized disjoint packets of shrinking width replace $g_t$ by its convolution with the packet density. Integrating the residue gives convergence at each fixed $t,k$. If the finite-width error slightly exceeds the budget, mixing with the zero-error boundary pair restores the budget with asymptotically unit weight.
+
+\begin{center}
+\includegraphics[width=.85\linewidth]{single-use-bell-error.pdf}\\[-1pt]
+\parbox{.88\linewidth}{\small Upper and achievable Bell advantage with one use along $\delta=L^{-2}$. Both curves count failures and converge to four in the displayed normalization.}
+\end{center}
+
+\newpage
+\sect{How many transmissions must interact?}
+Suppose $W_t\ge a_0\delta$ and $E_t\le C\delta^\gamma$ with fixed positive $a_0,C,\gamma$. This includes producing a pair of conditional advantage at least $a\delta$ with probability bounded below and designated conditional error of order $\delta^\gamma$. For $0<\gamma\le1$ one necessarily has $n=\Omega(\delta^{-\gamma})$. For $\gamma>1$,
+\begin{equation}
+ \liminf_{\delta\downarrow0}
+ \frac{n\delta}{\ln(1/\delta)}\ \ge\ \gamma-1 .                    \label{eq:many}
+\end{equation}
+To prove the first assertion, set $e=C\delta^\gamma$, $H=1+n+\ln(1/e)$. If $\delta H\le1/16$, choose $q=1/(8H)\ge\lambda$ in \eqref{eq:therm}. Put $d=1-t/T$. For the Gaussian likelihood $R=dP_T^{\,z}/dP_t^{\,z}$,
+\begin{equation}
+ \EE_t R^s=(1-d)^{ns}(1-sd)^{-n}\quad(sd<1).
+                                                                    \label{eq:moment}
+\end{equation}
+Now $Hd\le5/16$, so H\"older gives $E_T\le e\,\exp[\ln(1/e)/H]\,\|R\|_H$, with $\|R\|_H\le\exp(2nd)$. As $(1-q)^{-2n}\le\exp(2nq/(1-q))$, \eqref{eq:therm} gives $W_t\le128\delta H e$. This yields the first order claim. If $\delta H>1/16$ it already implies $n=\Omega(1/\delta)$ since $\ln(1/e)=O(\ln(1/\delta))$.
+
+For the second assertion take $q=\lambda$, $T=1/t$ and $s=\delta^{-1/2}$. On any subsequence with $n\delta=O(\ln(1/\delta))$, \eqref{eq:moment} gives $\ln\|R\|_s=O(ns\delta^2)=o(1)$. Also $\ln(1/e)/s\to0$ for the stated error budget. Thus $W_t\le(2+o(1))t^{-n} C\delta^\gamma$. Taking logarithms gives \eqref{eq:many}.
+
+\textbf{Choosing one result from independent trials.}
+Suppose the parties run $N$ one-use preparations, keep only public outcome data between preparations, and use the records to select one stored output pair. They may choose later preparations from earlier public records and apply a final local protocol to the selected pair. Then $\W_1(t,e/N)$ bounds $W_t/N$ whenever $E_t\le e$. To see this, choose a uniform slot in advance. Run its preparation with the actual channel and sample the public histories of the other, independent preparations from their known conditional laws. Return the pair only when the chosen slot would have been selected. This gives exactly $W_t/N$ and $E_t/N$. The simulation can sample using the known operating noise $t$.
+
+Hence if $L'=\ln(N/e)\to\infty$ and $\delta L'\to0$, then $W_t\le(4+o(1))\delta eL'$. For any polynomial number of such trials and $e=O(\delta^\gamma)$ with $\gamma>0$, the bound excludes $W_t\ge a_0\delta$. One may use the upper budget $C\delta^\gamma$ even if the measured error is smaller. Coherent processing across different preparations requires the full collective comparison.
+
+\sect{The rate certified by processing separate weak pairs}
+The error comparison also controls all public outcomes at once. Retain records with $x=2F-1>0$ and let $b$ be the conditional error chosen for each. With $K=K_n(q)$, every $s>1$ with $s(1-t/T)<1$ obeys
+\begin{equation}
+       \int \frac{x^s}{b^{s-1}}\,dP_t\ \le\ K^s\,\EE_t R^s .        \label{eq:strong}
+\end{equation}
+Indeed \eqref{eq:therm} applied to every subset gives $x\,dP_t\le K\,d\nu_T$, where $\nu_v$ is the joint measure of the chosen error and the public record at noise $v$. The derivative $d\nu_T/d\nu_t$ is the conditional expectation of $R$ given that error and record. Jensen's inequality with $\nu_t=b\,dP_t$ proves \eqref{eq:strong}. A zero-error set also has zero advantage by absolute continuity. The choice of the smallest error at the physical noise is fixed when evaluating the hotter experiment.
+
+For each fixed $n,s$ one may fix a sufficiently small $q>0$ independently of $\delta$, so that the right side is $O_{n,s}(\delta^s)$. A recurrence estimate in the notebook followed by distillation of weak isotropic pairs guarantees a rate proportional to the following score for independent output pairs~\cite{packet},
+\[
+       \int x^2\left(\frac{x}{x+2b}\right)^{s-2}dP_t ,
+       \qquad s=118337/32768 .
+\]
+The contribution of small $x$ is the stated recurrence estimate. Fixed larger advantages can be handled with ordinary recurrence and hashing. The score itself is at most $2^{2-s}\int x^s/b^{s-1}\,dP_t$, since $0\le b\le1$. It is therefore $O_n(\delta^s)$ for every bounded number of optical transmissions per preparation. A fixed packet spacing gives $x$ proportional to $\delta$, a fixed positive success probability and $b$ tending to a positive number, so its score is $\Omega(\delta^s)$. These bounds determine the order of this particular rate estimate. A stronger distillation method on the same pairs could give a larger rate.
+
+For the actual distillable rate there is also a consequence independent of that recurrence estimate. A Bell-diagonal state of positive advantage $x$ has a separable comparator with target probability $1/2$ and the same relative proportions of the errors. Its relative entropy in nats is at most its classical $\chi^2$ divergence $x^2$. For any subset of flags the integral of this divergence bounds their jointly distillable ebits per independent block after division by $\ln2$, if the other outputs are discarded. In particular, if the retained useful pairs all have $b\le\epsilon$, applying \eqref{eq:strong} at $s=2$ bounds their actual rate by $O_n(\epsilon\delta^2)$. More generally, if their integrated error tends to zero, H\"older and \eqref{eq:strong} at $s=4$ bound their rate by $O_n(\delta^2\sqrt{E_t})$. This applies even with every public flag retained.
+
+The next section compares the full flagged output to a qubit source. Section~8 treats protocols returning a collection of correlated quantum pairs. The strongest constructive lower exponent in the notebook remains $118337/32768$.
+
+\sect{A bounded optical preparation reduces to one weak-qubit family}
+Write $U_y$ for the isotropic qubit pair with target mass $(1+y)/2$ and each wrong Bell mass $(1-y)/6$. A source runs an ordinary optical protocol from a separable start, returns one Bell-diagonal pair and gives its classical record to both parties. Write $\Omega$ for the flagged state, assigning a separable output on failures. Let $D$ denote ordinary two-way distillable entanglement of independent source repetitions, allowing arbitrary collective processing of their flags and pairs.
+
+\begin{thm}\label{th:rate}
+For each fixed $n_0\ge1$, the supremum of $D(\Omega)/n$ over these sources using $1\le n\le n_0$ optical transmissions is bounded above and below by positive constant multiples of $D(U_\delta)$ for all sufficiently small $\delta$. The constants are independent of the input energy and source. More quantitatively, whenever $(n+1)\delta\le1/32$, $D(\Omega)\le C(n+1)^8D(U_\delta)$ with an absolute $C$.
+\end{thm}
+The upper bound simulates the entire classical-quantum ensemble. This matters because joint decoding can exploit outcomes that would have small individual rates.
+
+\begin{proof}
+Use \eqref{eq:strong} with $s=8$ and $q=1/[32(n+1)]$. Then $q\ge\lambda$, $d=1-t/T\le\delta+2q\le3/[32(n+1)]$, and \eqref{eq:moment} is bounded by an absolute constant. Also $K_n(q)\le C_0(n+1)\delta$. In the Bell frame of the largest outcome let $x>0$ be its excess, $b$ its smallest error and $r=x/b$. All useful records have $b>0$ up to zero probability. Thus
+\begin{equation}
+             \int_{\{x>0\}} b r^8\,dP_t \le C_1[(n+1)\delta]^8 .     \label{eq:eighth}
+\end{equation}
+
+For $\delta\le y\le1/4$ one can prepare $U_y$ using at most $C_2(y/\delta)^8$ copies of $U_\delta$ in expectation. The twirled bilateral recurrence has success $p(x)=(5+2x+2x^2)/9$ and maps $x$ to $3x(2+x)/(5+2x+2x^2)$. For $0<x\le1/4$, the gain is at least $6/5$ and the expected input multiplier at most $18/5$. Pairing two independent successes from the preceding level and retrying on failure gives the stated expectation since $(6/5)^8\ge18/5$. Dilute the final surplus advantage to $y$ by mixing with $U_0$. At fixed $\delta$, ideal ebits can be supplied asymptotically at cost at most $C_3\delta^{-8}$ raw pairs per ebit, via $U_{1/4}$ and its fixed positive recurrence-and-hashing rate~\cite{two}.
+
+Draw the real source record by shared classical randomness. Separable records can be prepared locally. If $0<r\le1/4$, set $y=\max(\delta,r)$ and use $U_y$ with probability $\theta=x/y$. Use a separable Bell-diagonal state otherwise. The normalized residual target probability is $1/2$. Every residual error is nonnegative because $\theta\le b$ and the smallest original error is $b$. For $r\le\delta$ this costs at most one raw pair. For $\delta<r\le1/4$ its expected cost, integrated over the flags, is bounded by $C_2\delta^{-8}\int b r^8\,dP_t$.
+
+On $r>1/4$, prepare an ideal ebit with probability $x$ and otherwise a boundary Bell-diagonal state. The three residual error weights sum to one half after normalization. The mean ebit demand here is $\int b r\,dP_t\le4^7\int b r^8\,dP_t$. Together the costs are at most $C(n+1)^8$ raw pairs per ensemble draw. For independent draws at each fixed $\delta$, the law of large numbers bounds both the recovery attempts and the bank of ideal ebits needed, with an arbitrarily small fractional overhead or additive slack. Hashing supplies that bank with joint infidelity tending to zero. Truncating on atypical overuse gives a deterministic resource budget and vanishing trace error. Monotonicity under this conversion proves the upper bound.
+
+For the lower bound, Alice sends one half of a Bell pair encoded in occupations zero and one. Bob keeps those same levels. At $t\uparrow1$ the success probability tends to $5/8$ and the unnormalized excess is $(1-t)/(1+t)^2$. The successful twirled pair therefore has excess asymptotic to $2\delta/5$. A constant number of the recurrence rounds just analyzed reaches $\delta$, with a constant raw cost. Repetition gives the claimed positive multiple of $D(U_\delta)$ per optical use.
+\end{proof}
+
+Consequently, a quadratic-rate construction in this bounded preparation class exists exactly when $D(U_\delta)=\Omega(\delta^2)$. If the widths grow more slowly than every power of $1/\delta$, the factor $(n+1)^8$ can change a subpower loss but cannot close a fixed gap between power-law exponents. A decoder retaining several genuinely joint quantum registers is outside this reduction.
+
+\sect{Two sums suffice even when the output pairs are correlated}
+Suppose a physical block of $n$ transmissions produces $m$ labeled qubit pairs with $m/n\ge c_0>0$. On rejected slots the parties may insert the zero-error boundary pair. Align the designated target and error by known local frames. Denote their projectors on slot $i$ by $\Phi_i,\Psi_i$. It suffices to produce joint outputs $\omega$ satisfying, for constants $a,C>0$,
+\begin{equation}
+  \sum_{i=1}^m\Tr[(2\Phi_i-\one)\omega]\ge a m\delta,\qquad
+  \sum_{i=1}^m\Tr(\Psi_i\omega)\le C m\delta .                       \label{eq:bank}
+\end{equation}
+This is a sufficient criterion for the unrestricted quadratic capacity conjecture. It demands only two expectation values of the complete output, including all failures.
+
+\begin{proof}
+Apply a shared uniform permutation to the slots and twirl in their Bell bases. Every marginal now has the same advantage $x\ge a\delta$ and a nominated Bell error $b\le C\delta\le(C/a)x$. The two-qubit recurrence for a smallest error $O(x)$ gives a uniform rate at least $c_1x^2$ from independent copies of this marginal~\cite{book,two}. One way to see the quadratic cost is to pair the target with that error in every bilateral parity check. When $x$ is small, after rounding $1/x$ up to a power of two these regrouped rounds retain a fraction at least $x^2/2$ with advantage bounded below in terms of $C/a$. Larger initial advantages admit a fixed final recurrence and hashing procedure.
+
+Repeat the whole block $k$ times independently at fixed $\delta$. For each slot, its $k$ inputs have exactly the tensor power of the common marginal. Run the same trace-preserving distiller separately on each column, with a fixed output count and a failure replacement. Each column has fidelity tending to one at every strictly smaller rate. Operations on the other columns preserve its unconditional marginal. The ideal output projectors on distinct columns commute, and their joint infidelity is at most the sum of the marginal infidelities. There are finitely many columns at fixed $\delta$ even when $m$ grows as $\delta\downarrow0$. Sending $k$ to infinity first gives at least $(m/n)c_1x^2$ ebits per physical use.
+\end{proof}
+The criterion permits a block of order $1/\delta$ to distribute an order-one total advantage among order $1/\delta$ registers with order-one total designated error. The lower bounds in Section~5 apply by choosing one uniformly random output slot.
+
+For an explicit comparison, if the pure simulating resources were supplied to the laboratories, each could project its total photon number onto the span of vacuum and the one-photon space while retaining their coherence. With $m$ resources the joint surviving state is proportional to $\ket{0,0}+\lambda\sum_{i=1}^m\ket{i,i}$, where $i$ denotes a single excitation in mode $i$. Its probability is $(1-\lambda^2)^m(1+m\lambda^2)$. At every slot the designated crossed Bell error vanishes and $x=2\lambda/(1+m\lambda^2)$ on success. For $m\delta^2\to A<\infty$, replacing failures locally gives aggregate mean advantage asymptotic to $\delta e^{-A/4}$. Access to the actual channel supplies a different operational task.
+
+A direct attempt to retain this small space on Bob's raw optical outputs has exponentially small probability. For any parallel $m$-mode input, a fixed rank-$d$ receiver projection has probability at most $d(1+t)^{-m}$. Factor the channel into pure attenuation followed by quantum-limited amplification of gain $g=1+t$~\cite{ivan}. The state after attenuation is bounded above by the identity. The amplifier sends the identity to $\one/g$ on one mode since its $k$th diagonal equals $\sum_{j=0}^k\binom{k}{j}(g-1)^{k-j}/g^{k+1}=1/g$. Tensoring proves the claim. The vacuum-plus-one-photon projection has $d=m+1$. One remaining route is to use Bob's measurement records to select and coherently combine many different received occupation patterns while satisfying \eqref{eq:bank}.
+
+\textbf{Checks.} The accompanying program tests the filter comparison on 675 complex examples and 27 saturating projections of the simulator. It reproduces 45 replacement noise densities from Fock displacement matrices, 48 packet filters, 12 Gaussian integrals and 24 two-use adaptive comparisons. It verifies 3,036 flagged-state decompositions and 250 recurrence steps with rational arithmetic. It also checks 51 correlated output marginals and 1,020 optical projections with rational probabilities. Directed thermal-tail bounds verify the 259-use example. Lean 4 checks the finite weighted-minor inequality, the joint-failure inequality, two Gaussian identities and the recurrence gain. The optical and asymptotic theorems use the analytic proofs above.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{mele} F. A. Mele, L. Lami and V. Giovannetti, \href{https://arxiv.org/abs/2303.12867}{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}.
+\bibitem{plob} S. Pirandola et al., \href{https://arxiv.org/abs/1510.08863}{Fundamental limits of repeaterless quantum communications}.
+\bibitem{ppt} M. Barber and S. Pirandola, \href{https://arxiv.org/abs/2610.26783}{PPT-assisted capacities of bosonic Gaussian channels}.
+\bibitem{tele} P. Liuzzo-Scorpo et al., \href{https://arxiv.org/abs/1705.03017}{Optimal continuous variable quantum teleportation with limited resources}.
+\bibitem{ivan} J. S. Ivan, K. K. Sabapathy and R. Simon, \href{https://arxiv.org/abs/1012.4266}{Operator-sum representation for bosonic Gaussian channels}.
+\bibitem{woot} W. K. Wootters, \href{https://arxiv.org/abs/quant-ph/9709029}{Entanglement of formation of an arbitrary state of two qubits}.
+\bibitem{two} C. H. Bennett et al., \href{https://arxiv.org/abs/quant-ph/9604024}{Mixed-state entanglement and quantum error correction}.
+\bibitem{book} M. A. Ponce Mart\'inez, \emph{The general quadratic capacity conjecture}, private notebook, November 2026, Section 8.
+\bibitem{packet} M. A. Ponce Mart\'inez, \emph{Decoding parity records near the optical noise threshold}, Sections 2 and 8, and \emph{Pooling unequal Bell fidelities in optical distillation}, private notebook, December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

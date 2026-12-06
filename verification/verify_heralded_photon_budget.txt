@@ -1,0 +1,16 @@
+Checked 96 loss operators, coherent sectors, and 18 CP inequalities.
+Checked 12 optical source matrices from separate loss and amplifier operators.
+Checked all branches of 24 two-level subset measurements.
+Checked 30 complete isotropic subset instruments, 120 intermediate targets, and 540 rectangular filters.
+Checked 8 qubit instruments on a reference and the comparison's PPT boundary.
+At t = 0.99 and target 0.90, the hard floor and large-width construction are 110 and 128 photons.
+d=   2  photons=383  modes=   766  F=0.90010046  log10(p)=-391.4449
+d=   3  photons=256  modes=   768  F=0.90068024  log10(p)=-351.0404
+d=   8  photons=165  modes=  1320  F=0.90125879  log10(p)=-484.7647
+d=  32  photons=136  modes=  4352  F=0.90026435  log10(p)=-1380.0528
+d=1024  photons=128  modes=131072  F=0.90025245  log10(p)=-39247.6617
+Two-mode asymptotic use constant 7.69484807, Gaussian upper exponent 0.07167879, decoder rarity exponent 9.10732829.
+B= 8  universal=0.06917  two modes=8.49101  three modes=7.73313
+B=16  universal=0.03607  two modes=4.43021  three modes=4.82831
+B=32  universal=0.01844  two modes=2.80485  three modes=3.34950
+B=48  universal=0.01238  two modes=2.66683  three modes=2.90263

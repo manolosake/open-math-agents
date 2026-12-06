@@ -1,0 +1,186 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.79in,bottom=.82in,left=.92in,right=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{174B58}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Coherent two-qubit outputs near the optical noise threshold},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Two-way optical quantum capacity}\rhead{\small Research notebook}\cfoot{\small\thepage}
+\setlength{\headheight}{15pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}\setlength{\emergencystretch}{1.7em}\raggedbottom
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\Z}{\mathcal Z}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\mathbb I}\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\Cc}{\mathsf C}\newcommand{\ef}{E_{\mathrm F}}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Coherent two-qubit outputs\\[2pt]near the optical noise threshold}\\[8pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+\textbf{Abstract.}
+Consider an optical preparation using a bounded number of transmissions and returning one arbitrary two-qubit state with a public classical record. At the entanglement-breaking threshold, its best two-way distillation rate has the same upper and lower power-law exponents as a single weak isotropic qubit family. The comparison keeps all output coherence, allows unlimited input energy, and charges every local filtering attempt. A second bound limits a possible advantage in a quadratic-rate regime to a power of a double logarithm. An entangled qubit pair obtained with positive probability at strictly positive noise must have full rank. A determinant comparison also bounds full Schmidt dimensionality in larger outputs. The unrestricted optical conjecture remains open.
+
+\sect{What a two-qubit preparation can contribute}
+The channel $\Z_t$ adds a circular complex Gaussian displacement of mean power $t=1-\delta$, in units with vacuum quadrature variance $1/2$. Alice and Bob start separable and may use quantum memories, feedback, and arbitrary local operations and classical communication (LOCC). An $n$-use preparation returns a classical record $\omega$ to both parties and two qubits in state $\rho_\omega$. Its flagged output is $\Omega$. Failures may return a separable pair. Let $D$ be the ordinary two-way distillable entanglement in ebits of independent repetitions, with collective processing of all flags and qubits.
+
+Write $U_y$ for a qubit pair with Bell probabilities $( (1+y)/2,(1-y)/6,(1-y)/6,(1-y)/6 )$. Write $A_N(\delta)$ for the supremum of $D(\Omega)/n$ over $1\le n\le N$. All logarithms in rate factors are natural. The optical target is $Q_2(\Z_{1-\delta})\ge c\delta^2$ for every sufficiently small $\delta$~\cite{mele,plob}.
+\begin{thm}\label{thm:main}
+There are absolute $c,C,\delta_0>0$ such that, for $0<\delta<\delta_0$ and $N\delta\le1/32$,
+\[
+ cD(U_\delta)\ \le\ A_N(\delta)\ \le\
+ C D(U_\delta)\max_{1\le n\le N}\frac{(n+\ln(1/\delta))^8}{n}.
+\]
+For fixed $N$, with $L=\ln(1/\delta)$, there is also the bound
+\[
+ A_N(\delta)\le C_N(1+\ln L)^8 D(U_\delta)+C_N\delta^2/L .
+\]
+\end{thm}
+In particular, if fixed-size preparations of coherent pairs achieve a uniform quadratic rate, then $D(U_\delta)\ge c_N\delta^2/(1+\ln L)^8$. If $N$ grows more slowly than every power of $1/\delta$, the liminf and limsup of $\ln A_N(\delta)/\ln\delta$ each equal the corresponding exponent for $D(U_\delta)$. The independent repetitions defining $D$ are taken at fixed $\delta$. A decoder retaining larger joint quantum registers is outside the one-pair hypothesis.
+
+\newpage
+\sect{Two comparisons for arbitrary qubit probes}
+For a pure two-qubit amplitude matrix $M$, the unnormalized concurrence is $2|\det M|$. For mixed states $\Cc$ denotes its convex roof, with $\Cc(p\rho)=p\Cc(\rho)$~\cite{woot}. Unit-gain teleportation with the resource $\sqrt{1-\lambda^2}\sum_{k\ge0}\lambda^k\ket{k,k}$, $\lambda=\delta/(2-\delta)$, simulates $\Z_t$. The same device with two independent thermal inputs of weights $(1-q)q^k$ simulates $\Z_T$ with $T=(1+q)/(1-q)$~\cite{tele,trade}. Replace all $n$ channels by this device, pad unused calls, and hide private simulation outcomes.
+
+On each fine product Kraus leaf write $M=A\,\mathrm{diag}(s_i)B^{\mathsf T}$ for the pure output. The thermal output is $H\otimes G$ with $H=ADA^\dagger$, $G=BDB^\dagger$, and $D$ the local $n$-mode thermal density. Cauchy--Binet expands $\det M$ in products of two-column minors. Taking out $\sup_{i\ne j}s_i s_j/(d_i d_j)$ and applying Cauchy--Schwarz to the minors gives
+\[
+  2|\det M|\le K\sqrt{\det H\det G},\qquad
+  K=\frac{2\lambda}{q}\left(\frac{1-\lambda^2}{(1-q)^2}\right)^n,\quad q\ge\lambda.
+\]
+Here $s_i=(1-\lambda^2)^{n/2}\lambda^{|i|}$ and $d_i=(1-q)^nq^{|i|}$ for an occupation word $i$. Vacuum and a single excitation attain the supremum. Finite Fock truncations converge in trace norm for both inputs.
+
+For any normalized probe $v$ with amplitude matrix $V$, set $e=\langle v|H\otimes G|v\rangle$. The two squared singular values of $\sqrt H V(\sqrt G)^{\mathsf T}$ sum to $e$. Also the product of the largest and smallest eigenvalues of $H\otimes G$ equals $\det H\det G$. Hence
+\[
+ \Cc(v)\sqrt{\det H\det G}\le e,\qquad
+ \det H\det G\le e\,\Tr(H\otimes G).
+\]
+Let $P_u$ be the flag law at noise $u$. Choose a public-record-dependent unit probe $v$ at the physical noise and use the same probe at both noises. Write $h_u=\langle v|\rho_{\omega,u}|v\rangle$ and $d\nu_u=h_u\,dP_u$. Convexity of concurrence, followed by Cauchy--Schwarz on the refined leaves for the second inequality, yields the following density inequalities. Take all densities relative to any common dominating measure.
+\begin{equation}
+ \Cc(\rho_\omega)\Cc(v)\,dP_t\le K\,d\nu_T,\qquad
+ \Cc(\rho_\omega)\,dP_t\le K\sqrt{d\nu_T\,dP_T}.                    \label{eq:probes}
+\end{equation}
+Discarded systems are included in the Kraus refinement. A global probe only defines a probability for the comparison. The preparation and eventual distillation use ordinary LOCC.
+
+In particular, every rank-deficient conditional two-qubit state is separable almost surely for every $0<t<1$ and finite $n$. Choose a kernel vector on the rank-deficient records. The product Gaussian displacement laws at $t,T$ are equivalent and therefore $\nu_t$ and $\nu_T$ have the same null sets. The second inequality of \eqref{eq:probes} forces concurrence to vanish there. For limits of preparations the same argument is uniform: a test with probability tending to zero at $t$ also has probability tending to zero at $T$ by H\"older, since the likelihood ratio has some moment of order greater than one.
+
+Kent proved that a single mixed two-qubit input cannot yield a pure singlet by local filtering~\cite{kent}. The optical statement above covers finite channel blocks and mixed entangled output targets of ranks two and three.
+
+\newpage
+\sect{Gaussian moments and nearly singular outputs}
+Let $R$ be the ratio of the two joint densities of the $n$ independent displacements, hotter divided by physical. All other experiment kernels given these displacements are common, including for adaptive preparations. For $d=1-t/T$ and $sd<1$, direct Gaussian integration gives
+\[
+ \E_t R^s=(1-d)^{ns}(1-sd)^{-n}.
+\]
+Put $h=h_t$, $a=dP_T/dP_t$, $b'=d\nu_T/d\nu_t$. The last two derivatives are conditional expectations of $R$ given, respectively, the record and the record with the test passed. In particular $\int a^s\,dP_t$ and $\int h(b')^s\,dP_t$ are each at most $\E_tR^s$ for $s\ge1$. Combining this observation with \eqref{eq:probes} yields
+\begin{align}
+ \int h\left(\frac{\Cc(\rho_\omega)\Cc(v)}{h}\right)^s dP_t
+       &\le K^s\E_t R^s,                                           \label{eq:entprobe}\\
+ \int \frac{\Cc(\rho_\omega)^s}{h^{(s-1)/2}}\,dP_t
+       &\le K^s\E_t R^s.                                           \label{eq:anyprobe}
+\end{align}
+Indeed the second integrand is at most $K^s a^{s/2}h^{1/2}(b')^{s/2}$, and Cauchy--Schwarz gives the bound. Terms with $h=0$ can be assigned zero by \eqref{eq:probes}.
+
+For $s\ge2$ and $\delta(n+s)\le1/16$, take $q=1/[16(n+s)]\ge\lambda$. Then $d\le3/[16(n+s)]$, $K\le32(n+s)\delta\,e^{2/15}$ and $\|R\|_s\le e^{3/13}$. In particular
+\begin{equation}
+                         K\|R\|_s\le64(n+s)\delta .                \label{eq:scale}
+\end{equation}
+Let $\mu_\omega$ be the smallest eigenvalue of the physical output. Testing its eigenvector in \eqref{eq:anyprobe} and applying H\"older gives, for $0<\tau\le1/4$,
+\begin{equation}
+ \int_{\mu_\omega\le\tau}\Cc(\rho_\omega)^2\,dP_t
+ \le [64(n+s)\delta]^2\tau^{\,1-1/s}.                             \label{eq:tail}
+\end{equation}
+Choose $s=\max(8,\ln(1/\tau))$, so that $\tau^{-1/s}\le e$. Write $H_2$ for binary entropy in bits. Wootters' formula gives $\ef(\rho)\le H_2(\Cc(\rho)^2/2)$. Concavity of $H_2$ then bounds the ebits per record sufficient to prepare the entire small-eigenvalue part by
+\begin{equation}
+ e_{\rm tail}\le H_2\!\left(\min\left\{\tfrac12,\tfrac e2[64(n+s)\delta]^2\tau\right\}\right).
+                                                                    \label{eq:dil}
+\end{equation}
+Here the concurrence is set to zero outside that part. For preparation, sample the record and a pure optimal decomposition locally using shared randomness. Across independent draws their mean pure-state entropy is the required entanglement dilution rate~\cite{dil}. For continuous flags, condition on the sampled labels. The conditional Schmidt strings of probability at least $2^{-k(\bar E+\epsilon)}$ number at most $2^{k(\bar E+\epsilon)}$. Their average probability tends to one by the law of large numbers for the conditional information. This gives vanishing average trace error from that many Schmidt levels.
+
+The power of $\tau$ in the resulting bound $O(\delta^2(n+s)^2\tau)$ is sharp up to logarithms at fixed $n$. In the one-mode vacuum and one-photon preparation on page~\pageref{sec:rates}, also filter Alice by $\mathrm{diag}(1,\epsilon)$. Before this filter the subnormalized state is uniformly positive definite near $t=1$: at $t=1$ the two crossed diagonal entries equal $1/8$ and the other block has diagonal $(1/4,1/8)$ and coherence $1/8$. The joint success probability $p$ tends to $3/8$ as $(t,\epsilon)\to(1,0)$. The smallest conditional eigenvalue is $\Theta(\epsilon^2)$ while concurrence is $\epsilon\delta/[p(1+t)^2]$. Thus this branch contributes $\Theta(\delta^2\mu_\omega)$ to the mean squared concurrence.
+
+\newpage
+\sect{Simulating the states with a spectral lower bound}
+For $\mu_\omega>\tau$ write the normalized state in its local filtering normal form~\cite{filter},
+\[
+ \rho_\omega=F\sigma F^\dagger/P,\quad F=A\otimes B,\quad
+ |\det A|=|\det B|=1,\quad P=\Tr(F\sigma F^\dagger).
+\]
+The two-qubit state $\sigma$ is Bell diagonal after local unitary changes. One can obtain the form by minimizing the trace of the locally filtered full-rank state over positive local filters of determinant one. Full rank makes bounded sublevel sets compact. Varying the filters by traceless Hermitian generators at a minimizer makes each marginal scalar. Local rotations diagonalize the real correlation matrix, yielding a Bell-diagonal state. The filters and eigenvectors may be chosen measurably, for instance by fixed coordinate tie-breaking on compact sets of minimizers.
+
+Only entangled records need resources. Write $p_0$ for the largest Bell weight, $x=2p_0-1>0$, and $b=\min_{j\ne0}p_j>0$. Choose an attaining Bell vector $\beta$ and set $v=F^{-\dagger}\beta/\sqrt{\ell}$ with $\ell=\|F^{-\dagger}\beta\|^2$. The determinant rule for concurrence applies to every pure decomposition in both directions under an invertible filter. Thus
+\[
+ \Cc(\rho_\omega)=x/P,\qquad
+ \Cc(v)=1/\ell,\qquad h=b/(P\ell),\qquad
+ \frac{\Cc(\rho_\omega)\Cc(v)}{h}=r:=x/b .
+\]
+Since $h\ge\tau$, equations \eqref{eq:entprobe} and \eqref{eq:scale} give the following bound on the original physical records, using $s\ge8$ and $\tau^{-1/s}\le e$.
+\begin{equation}
+ \int_{\{\mu_\omega>\tau,\ x>0\}} r^8\,dP_t
+       \le [64 e(n+s)\delta]^8.                                   \label{eq:r}
+\end{equation}
+
+For $r\le1/4$, take $y=\max(\delta,r)$ and $\theta=x/y\le b$. The residual $\sigma-\theta U_y$ is separable after normalization. Its target probability is $1/2$ after normalization and every remaining error is nonnegative. Transform this decomposition by $F$ and sample the two terms with their transformed trace weights. The separable term stays separable. To prepare the other term, filter $U_y$ by the product contraction $F/\|F\|$. Its success probability obeys
+\[
+ \frac{\Tr(F U_y F^\dagger)}{\|F\|^2}
+ \ \ge\ \frac{\Tr(F^\dagger F)}{8\|F\|^2}\ \ge\ \tfrac18.
+\]
+This lower bound is uniform even for arbitrarily ill-conditioned local filters.
+
+The twirled bilateral recurrence on $U_z$ succeeds with probability $(5+2z+2z^2)/9$ and changes $z$ to $3z(2+z)/(5+2z+2z^2)$~\cite{bb,trade}. Up to $z=1/4$ the gain is at least $6/5$ and the mean input multiplier at most $18/5\le(6/5)^8$. Repeating, then diluting the excess by mixing with $U_0$, obtains $U_y$ at expected raw cost at most $C\max(1,(r/\delta)^8)$. Fixed-fidelity recurrence and hashing also give $D(U_\delta)\ge c_0\delta^8$. On the remaining full-rank records with $r>1/4$, teleporting a locally prepared qubit costs one ebit. Their probability is at most $4^8$ times \eqref{eq:r}.
+
+\newpage
+\sect{Rate accounting and the unrestricted question}\label{sec:rates}
+Draw the entire physical record publicly. The preceding construction uses in expectation at most $a=C(n+s)^8$ raw $U_\delta$ pairs, and a bank of perfect ebits at mean rate at most $e_{\rm tail}+[C'(n+s)\delta]^8$ per optical preparation. Independent draws concentrate the raw demand and the high-$r$ ebit demand at each fixed noise, and entanglement dilution prepares the small-eigenvalue records with vanishing joint trace error. By distilling additional raw pairs arbitrarily close to $D(U_\delta)>0$, a simulation with $a$ raw pairs and $e_*$ ebits per preparation gives $D(\Omega)\le aD(U_\delta)+e_*$. Hence for every eligible $\tau$,
+\begin{equation}
+ D(\Omega)\le C_1(n+s)^8D(U_\delta)+
+ H_2\!\left(\min\left\{\tfrac12,C_2(n+s)^2\delta^2\tau\right\}\right),
+ \quad s=\max(8,\ln(1/\tau)).                                     \label{eq:hybrid}
+\end{equation}
+This converts the full flagged ensemble, including joint distillation across different types of records.
+
+Take $\tau=\delta^{12}$. If $n\delta\le1/32$, then $\delta(n+s)\le1/16$ for all sufficiently small $\delta$, uniformly in $n$. The entropy term is $O(\delta^{12}\ln(1/\delta))$, and $D(U_\delta)\ge c_0\delta^8$ absorbs it. Dividing by $n$ gives the first upper bound of Theorem~\ref{thm:main}. For fixed $N$, take $\tau=L^{-3}$, $L=\ln(1/\delta)$. The entropy term is $O_N(\delta^2(1+\ln L)^2/L^2)=O_N(\delta^2/L)$. This proves the second upper bound.
+
+For the lower bound send half a Bell pair encoded in the vacuum and one-photon levels, and filter Bob to those levels. The success probability tends to $5/8$ and its unnormalized target excess is $\delta/(1+t)^2$. Twirling the output thus gives $U_{(2/5+o(1))\delta}$ on successes. A bounded number of the recurrence rounds just described reaches $\delta$ at bounded raw cost~\cite{trade}. This proves the claimed optical lower comparison.
+
+An immediate conditional consequence concerns the necessary block width. If $D(U_\delta)=O(\delta^{2+\eta})$ for some $\eta>0$, a one-pair source attaining $D(\Omega)/n\ge a\delta^2$ must use $n=\Omega(\delta^{-\eta/7})$. Indeed $n\le \ln(1/\delta)$ would already contradict the first upper estimate for the individual source. For larger $n$ its multiplier per use is $O(n^7)$. The regime $n\delta>1/32$ also meets the claim, since $\eta\le6$ follows from the elementary lower bound on $D(U_\delta)$.
+
+The unresolved step is a critical-rate LOCC construction or a stronger converse. Removing the double-logarithmic factor would settle whether a bounded two-qubit preparation can supply a constant quadratic coefficient when the weak isotropic source has a vanishing one. A direct construction with a growing optical block and many joint quantum outputs would address the broader conjecture.
+
+For a proposed bank of labeled qubit pairs, a marginal with an exactly forbidden Bell error is rank deficient and hence separable. Reaching the sufficient bank criterion in the earlier note~\cite{trade} requires retaining entangled marginals with positive errors that shrink toward the threshold.
+
+\textbf{Verification.} The numerical program checks both optical moments on locally filtered Fock outputs, the small-eigenvalue example, the coherent simulation on filtered Bell-diagonal inputs and the higher-dimensional comparisons. Four Lean lemmas check the finite sum over leaves, the product eigenvalue bound, the qubit normal-form ratio and the forward filtering probability. The asymptotic comparisons have the analytic proofs above.
+
+\newpage
+\sect{What survives for larger quantum outputs}
+Suppose each party returns one $k$-level system, $k\ge2$. For a pure amplitude matrix define $G_k(M)=k|\det M|^{2/k}$ and use its homogeneous convex roof on mixed states, the $G$-concurrence~\cite{gour}. Let $w_{n,k}$ be the sum of the $k$ smallest total occupations among $n$-mode Fock words, counted with multiplicity, and put
+\[
+ K_{n,k}=k\left(\frac{1-\lambda^2}{(1-q)^2}\right)^n
+              (\lambda/q)^{2w_{n,k}/k}.
+\]
+For each normalized record-dependent probe $v$ the same comparison yields
+\[
+ G_k(\rho_\omega)G_k(v)\,dP_t\le K_{n,k}\,d\nu_T,\qquad
+ G_k(\rho_\omega)\,dP_t\le K_{n,k}(d\nu_T)^{1/k}(dP_T)^{1-1/k}.
+\]
+Indeed use the $k$-column minors in Cauchy--Binet. The largest product of the $k$ distinct ratios $s_i/d_i$ occurs at the $k$ lightest Fock words. After taking the power $2/k$, the determinant factor is $(\det H\det G)^{1/k}$. The arithmetic--geometric mean bound on the $k$ squared singular values of $\sqrt H V(\sqrt G)^{\mathsf T}$ gives the first comparison. For the second, the product of all $k$ eigenvalues of each local matrix is bounded by its least eigenvalue times the $(k-1)$st power of its largest. Hence $\det H\det G\le e\,\Tr(H\otimes G)^{k-1}$. H\"older combines the leaves.
+
+Any rank-deficient conditional output on $k$-by-$k$ systems therefore has Schmidt number at most $k-1$ almost surely at every $0<t<1$ and finite $n$. A kernel probe again has zero probability under the thermal comparison. The zero set of the convex roof consists of mixtures of pure states of Schmidt rank at most $k-1$, since a minimizing ensemble exists in finite dimension. Taking any fixed $0<q<1$ as $\delta\to0$ and integrating the second comparison gives
+\[
+ \int G_k(\rho_\omega)\,dP_t=O_{n,k}(\delta^{\,2w_{n,k}/k}).
+\]
+In one mode $w_{1,k}=k(k-1)/2$. For a four-level pair the exponents are $3$ from one use, $2$ from two uses, and $3/2$ for each fixed $n\ge3$. This controls full Schmidt dimensionality. A positive distillable rate can still be carried by two-dimensional subspaces in larger registers.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{mele} F. A. Mele, L. Lami, V. Giovannetti, \href{https://arxiv.org/abs/2303.12867}{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}.
+\bibitem{plob} S. Pirandola et al., \href{https://arxiv.org/abs/1510.08863}{Fundamental limits of repeaterless quantum communications}.
+\bibitem{woot} W. K. Wootters, \href{https://arxiv.org/abs/quant-ph/9709029}{Entanglement of formation of an arbitrary state of two qubits}.
+\bibitem{tele} P. Liuzzo-Scorpo et al., \href{https://arxiv.org/abs/1705.03017}{Optimal continuous variable quantum teleportation with limited resources}.
+\bibitem{trade} M. A. Ponce Mart\'inez, \emph{How much Bell fidelity survives suppressing one error?}, private research notebook, December 2, 2026, Sections 2, 6 and 7.
+\bibitem{filter} F. Verstraete, J. Dehaene, B. De Moor, \href{https://arxiv.org/abs/quant-ph/0011111}{Local filtering operations on two qubits}.
+\bibitem{dil} C. H. Bennett et al., \href{https://arxiv.org/abs/quant-ph/9511030}{Concentrating partial entanglement by local operations}.
+\bibitem{bb} C. H. Bennett et al., \href{https://arxiv.org/abs/quant-ph/9604024}{Mixed-state entanglement and quantum error correction}.
+\bibitem{kent} A. Kent, \href{https://arxiv.org/abs/quant-ph/9805088}{Entangled mixed states and local purification}.
+\bibitem{gour} G. Gour, \href{https://arxiv.org/abs/quant-ph/0410148}{Family of concurrence monotones and its applications}.
+\end{thebibliography}
+\endgroup
+\end{document}
