@@ -1,0 +1,37 @@
+Estabilidad del entrelazamiento en el presupuesto óptico crítico
+Cuaderno de investigación de Manuel Alejandro Ponce Martínez · 2 de diciembre de 2026
+
+Reproducción
+
+Python 3 con NumPy
+python3 verificar-estabilidad-del-entrelazamiento.py
+
+Lean 4.20.0 con Mathlib de la instalación del cuaderno
+lake env lean EstabilidadEntrelazamiento.lean
+
+LaTeX
+tectonic estabilidad-del-entrelazamiento.tex
+
+El cálculo de la urna, del conteo esperado y del núcleo de Fock usa
+aritmética racional. La cuadratura del logaritmo matricial usa precisión
+de punto flotante. Las seis declaraciones de Lean cubren los lemas
+auxiliares que se indican en el manuscrito. Las afirmaciones ópticas y
+asintóticas llevan demostraciones analíticas.
+
+Resultado de los verificadores
+
+324 probabilidades de uno o dos grupos contra una urna secuencial exacta
+d=    100, E_0[S]/d=0.0411519716, desviación de S/d=0.01932034
+d=   1000, E_0[S]/d=0.0416156867, desviación de S/d=0.00614500
+d=  10000, E_0[S]/d=0.0416615735, desviación de S/d=0.00194432
+d= 100000, E_0[S]/d=0.0416661574, desviación de S/d=0.00061488
+d=1000000, E_0[S]/d=0.0416666157, desviación de S/d=0.00019444
+8 matrices de dos qubits reconstruidas del núcleo gaussiano
+24 pares no conmutativos, error máximo de cuadratura 7.9e-16
+
+'CapacidadOptica.Estabilidad.comparacion_de_efectos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapacidadOptica.Estabilidad.envolvente_de_prueba' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapacidadOptica.Estabilidad.denominador_gaussiano' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapacidadOptica.Estabilidad.margen_reconstruido' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapacidadOptica.Estabilidad.maximo_de_pares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapacidadOptica.Estabilidad.pares_a_media_potencia' depends on axioms: [propext, Classical.choice, Quot.sound]

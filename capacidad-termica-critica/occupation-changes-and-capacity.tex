@@ -1,0 +1,204 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.73in,bottom=.74in,left=.9in,right=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,graphicx,xcolor}
+\definecolor{ink}{HTML}{174B58}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Optical information in changes of photon occupation},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Two-way optical quantum capacity}\rhead{\small Research notebook}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4.25pt}\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\secx}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\ket}[1]{\lvert#1\rangle}\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\Z}{\mathcal Z}\newcommand{\N}{\mathcal N}\newcommand{\M}{\mathcal M}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\id}{\mathbb I}\newcommand{\PP}{\mathbb P}\newcommand{\EE}{\mathbb E}
+\newcommand{\ppt}{\mathrm{PPT}}\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\newtheorem{thm}{Theorem}\newtheorem{prop}[thm]{Proposition}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Optical information in changes\\[3pt] of photon occupation}\\[7pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+\textbf{Abstract.}
+Consider the additive Gaussian channel at noise $t=1-\delta$. Encoding a qubit into two photon-occupation patterns gives conditional Bell fidelity at most $1/2+O(\delta)$ in one attempt, uniformly over energy, number of modes, and two-way decoding. For a larger family of codes, mode $i$ may carry either $n_i$ or $n_i+1$ photons, in arbitrary coherent superposition. We bound the reliable entanglement yield by the expected number of photons above the known background. At $t=0.99$ any chance of 90\% Bell fidelity requires a hard budget of at least 105 such photons. A complementary, one-mode construction uses occupations zero and two and improves the explicit prefactor of a known achievable rate.
+
+\secx{Which photons carry the information?}
+A Fock word is a list of the photon counts in the transmitted modes. A background of $n_i$ photons in mode $i$ can be arbitrarily bright. A binary change of that mode is the use of level $n_i+1$ in the space spanned by $\ket{n_i},\ket{n_i+1}$. The change count is a number operator. An upper bound on its support allows superpositions. Its mean is evaluated without conditioning on success. Alice and Bob may keep arbitrary memories and exchange classical messages.
+
+Put $\lambda=t^2$, $\xi=(1-\lambda)/\lambda^2$ and $\ell=-\ln(1-\xi)$ for $\xi<1$. We prove the following bounds for these binary changes, allowing classical adaptation of background counts and passive choices of mode basis.
+\[
+ \begin{aligned}
+ H_{\rm hard}&\ \ge\ \ln[f/(1-f)]/\ell
+       &&\text{for any success of qubit Bell fidelity }f>1/2,\\
+ \text{reliable ebits}&\ \le\ \frac{\ell^2}{8\ln2}\,\EE H
+       &&\text{per execution in the asymptotic yield.}
+ \end{aligned}                                                      \tag{1}
+\]
+The first bound charges the sum of the specified support cutoffs on a history. The second charges actual mean populations and counts all attempted transmissions. Since $\ell=2\delta+O(\delta^2)$, a code using $o(d)$ changes on average in $d$ physical uses gives $o(\delta^2)$ ebits per use. A 90\% pair with probability bounded below requires mean change count $\Omega(\delta^{-2})$, since successful pairs of fixed fidelity above $1/2$ distill at a fixed positive rate~\cite{bdsw}.
+
+For an achievable example, a one-mode link and two photon-count outcomes give a leading coefficient $2.8111$ times that of the earlier two-mode, one-count source using the same distiller. Its exponent is $118337/32768$~\cite{notebook}. The unrestricted quadratic lower bound remains open.
+
+\newpage
+\secx{Optical coherences as weighted subset probabilities}
+The channel adds an independent circular complex displacement with $\EE|z|^2=t$ per mode. Write $g=1+t$. A single mode has classical transition probabilities
+\[
+ p(m|n)=\frac{t^{n+m}}{g^{1+n+m}}G_{n,m}(t^{-2}),\qquad
+ G_{n,m}(a)=\sum_j\binom nj\binom mj a^j .
+\]
+A loss channel of transmissivity $1/g$ followed by an amplifier of gain $g$ gives this formula~\cite{ivan}. Two coherent transitions can interfere only with identical changes in occupation. For $n,m\ge0$, $s\ge1$ denote the coherence for $(n+s,n)\mapsto(m+s,m)$ by $E>0$. Put $A=p(m|n)$, $D=p(m+s|n+s)$, $B=p(m+s|n)$ and $C=p(m|n+s)$. Define
+\[
+ N=n+m+s,\quad r=E/\sqrt{AD},\quad h=\sqrt{BC/(AD)},\quad L=\ln(r/h).
+\]
+Every multimode matched coherence gives products of the single-mode coefficients, accounting for either sign of the word difference. Coordinates with zero difference cancel in the ratios.
+
+\begin{prop}\label{p:curvature}
+With $S=s^2/N$ one has
+\[
+ \tfrac12\lambda(1-\lambda)S\ \le L\le\tfrac12\xi S,\qquad
+ h\le R=\frac{N!}{\sqrt{(N-s)!(N+s)!}}\le e^{-(\ln2)S/2}.           \tag{2}
+\]
+For many modes the bounds hold with $S=\sum_i s_i^2/N_i$ and the product of the corresponding $R_i$. In particular $L/(\delta S)\to1$ uniformly over all nonzero word differences.
+\end{prop}
+For subsets of an $N$-element set put $H_{p,q}=\EE\lambda^{|U\cap V|}$ for independent uniform subsets of sizes $p,q$. In the partial transpose of the unnormalized Choi matrix, the entries on the sector $\{\ket{p,N-p}\}$ are
+\[
+ g^{-N-1}\sqrt{\binom Np\binom Nq}\,t^{N-p-q}H_{p,q}.
+\]
+Indeed the coherent-vector kernel after partial transpose is $g^{-1}$ times the kernel of the symmetric tensor powers of $g^{-1}\left(\begin{smallmatrix}t&1\\1&t\end{smallmatrix}\right)$. This follows by expanding the loss and amplifier operators, or by Gaussian integration over the displacement. In the $N$th power, $N-p-q+2|U\cap V|$ is the number of equal binary labels. In particular $L=\ln[H_{p,q}/\sqrt{H_{p,p}H_{q,q}}]$ with $p-q=s$ up to order.
+
+Changing $p$ to $p+1$ replaces one unit weight by $\lambda$. Therefore $H_{p+1,q}/H_{p,q}=1-(1-\lambda)\pi_q$, where $\pi_q$ is the inclusion probability of that item in a $q$-subset sampled with probability proportional to its product of weights. For any item $i$ of weight $w_i$, the increment in its inclusion probability from $q$ to $q+1$ is
+\[
+ \frac{w_i(e_q^2-e_{q-1}e_{q+1})(w_{\ne i})}{e_q(w)e_{q+1}(w)}.
+\]
+Here $e_j$ is the elementary symmetric polynomial, with out-of-range values zero. The numerator polynomial in parentheses has nonnegative coefficients. A monomial with $a$ doubled indices has coefficient $\binom{2q-2a}{q-a}-\binom{2q-2a}{q-a-1}$. Each variable has degree at most two. Exchanging omitted items thus changes the entire increment by a factor between $\lambda$ and $1/\lambda$. The increments sum to one, so each lies in $[\lambda/N,1/(\lambda N)]$.
+
+\newpage
+\secx{A comparison for an entire two-word transmission}
+It follows that $-\Delta_p\Delta_q\ln H_{p,q}$ lies between $\lambda(1-\lambda)/N$ and $\xi/N$. Telescope over the square of side $s$ and divide by two to obtain the two bounds on $L$. For side one we also have the finite bound
+\[
+ e^{2L}-1
+ =\frac{(1-\lambda)(\pi_{q+1}-\pi_q)}{1-(1-\lambda)\pi_{q+1}}
+ \le \frac{\xi}{N}.                                                  \tag{3}
+\]
+To prove the bound on $h$, the table $T_{n,m}=G_{n,m}(1+u)/\binom{n+m}{n}$ has nonnegative adjacent minors when $u\ge0$. Expand the hypergeometric factorial moments to write it as a sum over $j$ of $u^j\fall n j\fall m j/[j!\fall{(n+m)}j]$. The summand is log-supermodular in $(n,m,j)$ on its lattice support. For $n,m$ this follows from concavity of $\ln\fall{(n+m)}j$. For $n,j$ and $m,j$ it follows from monotonicity of $(n-j)(m-j)/(n+m-j)$ in each argument where the next term exists. Marginalizing over $j$ preserves the minors. For an elementary verification, write $a_i,b_i,c_i,d_i$ for the four entries of a table square at index $i$. For $i<j$, $U=a_i d_j$ dominates $b_i c_j,b_j c_i$ by log-supermodularity, and $U a_jd_i\ge(b_i c_j)(b_j c_i)$ from the same-index minors. Hence $U+a_jd_i\ge b_i c_j+b_j c_i$, including zero entries. Sum over index pairs. The square of side $s$ therefore has $T_{n+s,m}T_{n,m+s}\le T_{n,m}T_{n+s,m+s}$. The factors at $u=0$ give $h\le R$. Finally $-2\ln R=\sum_{j=1}^s\ln[1+s/(N-s+j)]\ge s\ln(1+s/N)\ge(\ln2)S$.
+
+\begin{thm}\label{th:word}
+A qubit encoded in any two distinct Fock words, with unlimited energy and modes, obeys $2f-1\le\beta=\xi/\ln2$ on every ordinary LOCC success whenever $\beta<1$. Bob may keep the entire output and choose an arbitrary local instrument. An adaptive sequence of $M$ such qubit transmissions supplies at most $M[1-h_2((1+\beta)/2)]$ reliable ebits, even if the word pair and its passive mode basis change with feedback.
+\end{thm}
+The physical two-word Choi state is an orthogonal sum of matched two-dimensional blocks and any unmatched diagonals. Preserve its diagonals and replace every coherence $E$ by $\sqrt{BC}$. The resulting state is positive since $h\le r\le1$. Its partial transpose is also positive since each crossed block then has determinant zero. Denote this comparison by $J_0$. After scaling the matched diagonals to one, the two block matrices have off-diagonals $r$ and $h$. By (2), $r\le h^{1-\beta}\le (1-\beta)h+\beta$. Diagonalizing the two matrices gives $(1-\beta)J_0\preceq J\preceq(1+\beta)J_0$. The reference marginal is the same, hence $J_0$ is the Choi state of a trace-preserving, completely copositive channel. A positive-partial-transpose (PPT) qubit output has Bell weight at most $1/2$ on success. Apply the upper comparison to a Bell pass and the lower comparison to its complement to obtain the fidelity bound.
+
+At the channel level both maps can be realized by choosing between the same two trace-preserving maps with Choi states $J_0\pm(J-J_0)/\beta$. The reference chooses a fair bit and the physical channel chooses a bit with bias $\beta$. The reference circuit preserves PPT across the laboratories. Data processing bounds the full relative entropy by that of $M$ classical bits. The reliable-ebit claim follows by testing a target of Schmidt rank $D$ against the PPT overlap bound $1/D$.
+
+\newpage
+\secx{The sharp slope when both sides retain two words}
+If Bob also selects just two output words before any final two-qubit processing, the best success-conditional excess $2f-1$ over all such experiments is
+\[
+                        \frac45\,\delta+O(\delta^2).                 \tag{4}
+\]
+Indeed an output word difference must match the input difference up to sign to preserve coherence. Conditional diagonal filters can balance the two matched probabilities and separately balance the two crossed ones. The resulting state is Bell diagonal with excess $w=(r-h)/(1+h)$. Both filters are physically implementable after rescaling on each side.
+
+This is the optimal conditional fidelity even under further arbitrary local operations on the selected pair. A Bell-diagonal state of excess $w>0$ equals $w\Phi_2+(1-w)\sigma$ with $\sigma$ separable, as its residual Bell probabilities have maximum $1/2$. For any product filter $A\otimes B$, the unnormalized excess on $\Phi_2$ is at most $|\det A\det B|$ by the two singular values of the filtered pure state. The branch probability on every Bell component is at least $|\det A\det B|$ by the arithmetic--geometric mean inequality. The separable component has nonpositive excess. Refinement and averaging give the claim. Invertible balancing filters preserve the set of reachable conditional states, and singular filters can be treated by continuity.
+
+Equation (2) bounds $w$ by $R(e^{\xi S/2}-1)/(1+R)$. The first-order upper coefficient is $SR/(1+R)$ with a uniform $O(\delta^2)$ remainder since $R\le e^{-(\ln2)S/2}$. We now maximize this coefficient. For $N=s=1$ the cost $-2\ln R$ equals $(\ln2)S$. For every other nonconstant coordinate it is at least $cS$, where $c=2\ln(3/2)$. For $s=1,N\ge2$ this follows from $N\ln(1+1/N)\ge c$. For $s\ge2$ apply Jensen to the convex function $y\mapsto\ln(1+s/y)$ in the sum for $-2\ln R$. The mean denominator is $N-(s-1)/2\le N-s/4$. At $x=s/N\le1$ the resulting cost divided by $S$ is at least $\ln[(1+3x/4)/(1-x/4)]/x\ge\ln(7/3)>c$, by concavity of the numerator.
+
+With at least four $(1,1)$ coordinates, $S\ge4$ and $S/(1+2^{S/2})$ decreases on that interval, giving $4/5$. With at most three, the upper bound is $S/[1+\exp((cS-3(c-\ln2))/2)]$. Its maximum is $2W(\exp[-1+3(c-\ln2)/2])/c<0.79$, with $W$ the positive inverse of $u\mapsto u e^u$. The four-mode logical words $\ket{1100},\ket{0011}$ attain (4). For their matching output projection and a maximally entangled logical input,
+\[
+ w=\frac{1-t^4}{(1+t^2)^2+t^4},\qquad
+ p=\frac{(1+t^2)^2+t^4}{(1+t)^8}.
+\]
+Here $p\to5/256$. This example gives a large slope conditional on a relatively rare event. Section 8 evaluates a source by its total yield per use.
+
+\newpage
+\secx{Coherent codes over many possible occupations}
+We now allow \emph{all} words in a binary occupation box and arbitrary superpositions of them. At one site the input levels are $\ket n,\ket{n+1}$. Denote their output populations by $P_j=p(j|n)$ and $Q_j=p(j|n+1)$. The cross operator $T$ maps $\ket j$ to $E_j\ket{j+1}$, with $E_j$ as on page 2 at $s=1,m=j$. All $P_j,Q_j$ are positive. Define, with the missing term at $j=0$ taken as zero,
+\[
+ B_j=Q_j-E_{j-1}^2/P_{j-1},\qquad
+ \Delta_j=E_j^2/P_{j+1}-Q_j .
+\]
+The physical Choi block gives $B_j\ge0$. The crossed comparison gives $\Delta_j\ge0$. We claim the uniform estimate
+\begin{equation}
+ 0\le\Delta_j\le \frac{\xi Q_j}{n+j+1},\qquad
+ 0\le \Delta_j\le\epsilon B_j,\qquad \epsilon=\xi/(1-\xi).           \tag{4a}\label{eq:local}
+\end{equation}
+The first bound is (3) on the crossed edge with $N=n+j+1$. For $j\ge1$, on the matched edge with $N=n+j$, $h^2\le N/(N+1)$ and $r^2=h^2e^{2L}\le(N+\xi)/(N+1)$. Thus $B_j/Q_j\ge(1-\xi)/(n+j+1)$. At $j=0$ the same inequality follows from $B_0=Q_0$.
+
+Write $\N_i$ for the physical map on the site. For a nonnegative diagonal array $b$ write $\mathcal L_b(X)=\bra1 X\ket1\sum_j b_j\ket j\bra j$, with $\ket1$ the upper logical level. Then $\N_i-\mathcal L_B$ is completely positive (CP), by the Schur complement on every matched block. The comparison $\M_i=\N_i+\mathcal L_\Delta$ is CP and completely copositive, since its crossed Schur complements vanish on all paired blocks and its remaining diagonals are positive. These sums give well-defined bounded maps on the finite logical input by \eqref{eq:local}.
+
+Across modes, restrict to any signal with at most $h$ upper occupations on every word in its support. On that input space,
+\[
+ \bigotimes_i\N_i\ \preceq_{\rm CP}\ \bigotimes_i\M_i\
+        \preceq_{\rm CP}\ (1+\epsilon)^h\,\bigotimes_i\N_i .         \tag{5}
+\]
+Expand both products using the positive summands $\N_i-\mathcal L_B$ and $\mathcal L_B$, with $\mathcal L_\Delta$ as an additional term in the comparison. More than $h$ factors of $\mathcal L_B$ or $\mathcal L_\Delta$ annihilate the whole input space. On each surviving term, \eqref{eq:local} bounds the increase by at most $(1+\epsilon)^h$.
+
+The comparison can be used unnormalized for a heralding bound. Compose it with the actual operations on a fixed classical history. It sends any PPT input across the new laboratory cut to a PPT output, since output transposition composed with transmission is CP. The physical branch lies between this comparison branch and its multiple $e^{-\ell H_{\rm hard}}$ in operator order. For a Bell projector of rank parameter $D$ the comparison's pass-to-fail ratio is at most $1/(D-1)$. Therefore $(D-1)f/(1-f)\le e^{\ell H_{\rm hard}}$. Summing over accepted branches with the same stated cap gives the first bound of (1). An arbitrary number of classical background photons and receiver outcomes are included.
+
+\newpage
+\secx{Paying for mean occupations in an adaptive protocol}
+For background $n$ set $\mathcal C_n=\mathcal L_\Delta/\epsilon$ and $p_n=\Tr(\Delta)/\epsilon$. By \eqref{eq:local}, $\N_n-\mathcal C_n$ is CP and $0\le p_n\le1$. The two positive contributions have the following weights in the physical and comparison maps,
+\[
+ \N_n=(\N_n-\mathcal C_n)+\mathcal C_n,\qquad
+ \M_n=(\N_n-\mathcal C_n)+(1+\epsilon)\mathcal C_n.
+\]
+The input effect of $\mathcal C_n$ is $p_n\ket1\bra1$. Suppose first the transmitted register has exactly $k_n$ upper occupations among the slots of each background $n$. This is a quantum type subspace. After summing over all locations of the chosen $\mathcal C_n$ summands, their counts $J_n$ have independent $\operatorname{Bin}(k_n,p_n)$ laws in the physical channel for \emph{every} input on this subspace. Indeed their joint generating effect is the product of $\id+(z_n-1)p_n\ket1\bra1$ over slots, scalar on the type. The grouped maps divided by their nonzero probabilities are channels. Multiplying each weight by $(1+\epsilon)^{\sum_nJ_n}$ and normalizing gives a PPT comparison channel on the type, with parameters $p_n'=(1+\epsilon)p_n/(1+\epsilon p_n)$ and the same conditional channels. The classical relative entropy in nats is
+\begin{equation}
+ \sum_n k_n b_n,\qquad b_n=\ln(1+\epsilon p_n)-p_n\ell
+              \ \le\ \ell^2/8 .                                    \tag{6}\label{eq:bias}
+\end{equation}
+The inequality follows by twice integrating the variance, at most $1/4$, of a tilted Bernoulli variable. For an input already shared across the laboratories the increase of PPT-relative entropy of entanglement on this type is at most \eqref{eq:bias}. Send an input PPT comparison through the normalized PPT channel. Data processing on the joint classical laws and input states gives the bound, then minimize over input comparisons.
+
+Here are the details needed for variable types and feedback. Run $K$ independent copies of a fixed finite protocol side by side. At each transmission stage condition on the previous classical histories, undo chosen passive basis changes by channel covariance, and group the signals by integer background. Alice coherently copies the vector of upper population counts into a local tag before transmission. If there are $L$ possible tags, dephasing the tag changes the PPT-relative entropy upper bound by at most $\ln L$. To see this, use a block diagonal PPT comparison with the same tag probabilities. The relative entropy to it increases from the pinched to the coherent state by precisely the entropy increase of pinching, at most $\ln L$. Locally reading the tag before the channel also bounds the weighted input entanglement of the types by the initial entanglement.
+
+The original, untagged channel output is obtainable deterministically from the tagged quantum output. Alice measures the tag in a product Fourier basis of the count ranges and sends the result. The introduced phase is linear in the counts. Bob undoes the physical number rotations on the corresponding mode groups. These commute through the Gaussian channel, and background-dependent scalar phases cancel. Thus coherence across types costs at most $\ln L$ in the upper bound, while the mean $\EE k_n$ is exactly that of the original input.
+
+At each of the finitely many stages, $\ln L=O(\ln K)$ for a fixed finite set of admissible backgrounds and a bounded number of modes per execution. Sum the increases, including histories, and divide by $K$. The overhead vanishes as $K\to\infty$. Unbounded classical background choices in a finite experiment can first be truncated on an event of arbitrarily small probability, ending the trial there. This preserves convergence on any finite target and only decreases the charged mean occupation on omitted histories. PPT-relative entropy upper bounds reliable ebits after division by $\ln2$~\cite{rains}. This proves (1) and the stronger upper bound $\sum_n b_n\EE k_n/\ln2$ across all stages.
+
+\newpage
+\secx{A bright background reduces the usable coefficient}
+The per-photon bound has a uniform critical limit over \emph{all} backgrounds $n\ge0$,
+\[
+ \frac{b_n}{\ln2}=(1+o(1))\,\frac{2n+1}{2(n+1)^2\ln2}\,\delta^2 .
+                                                                    \tag{7}
+\]
+For any sequence of binary occupation codes approaching the threshold, the expected sum of these coefficients over the actual upper-level populations controls the achievable rate. If every background tends to infinity, the yield per physical use is $o(\delta^2)$ even with dense coherent inputs and unrestricted classical feedback. A quadratic rate within the family requires a positive density of upper-level population on modes of bounded background.
+
+For the calculation, (2)--(3) on the adjacent crossed block give $\Delta_j/Q_j=(1+O(\delta))\,2\delta/(n+j+1)$ uniformly. Indeed $\lambda(1-\lambda)/(n+j+1)\le 2L\le \xi/(n+j+1)$, and $\exp(2L)-1=2L(1+O(\delta))$. It follows that
+\[
+ (n+1)p_n=(1+O(\delta))\,\EE_{J\sim Q}\frac{n+1}{n+J+1}.
+\]
+At $t=1$, $Q_j=2^{-n-j-2}\binom{n+j+1}{n+1}$ and the expectation is exactly $1/2$. For each fixed $n$ it is continuous at $t=1$. For $n\to\infty$ the output count $J$ has mean $n+1+t$ and variance $2t(n+1)+t(1+t)$, obtained by conditioning on loss and amplification. Thus $J/(n+1)\to1$ in probability uniformly for $t$ near one, and the integrand is bounded. These facts yield $(n+1)p_n=1/2+o(1)$ uniformly. Twice integrating the tilted variance gives $b_n=\ell^2p_n(1-p_n)(1+O(\ell))/2$ uniformly in $p_n$. Formula (7) follows.
+
+\begin{center}
+\includegraphics[width=.89\linewidth]{binary-occupation-capacity-bound.pdf}\\[2pt]
+\parbox{.91\linewidth}{\small The per-photon upper bound in \eqref{eq:bias}, divided by $\delta^2$, for a signal which can change each mode from $n$ to $n+1$. The finite-noise calculation sums received counts below 170. The omitted mass in $p_n$ is at most $\xi\,\PP[J\ge170]/[\epsilon(n+1)]$. At the plotted backgrounds the bound from the output generating function at $3/2$ is below $10^{-22}$.}
+\end{center}
+At background zero there is a sharper exact local comparison. In this case $B_j=P_{j+1}$ and $\Delta_j=(t^{-2}-1)B_j$. Taking $\epsilon=t^{-2}-1$ gives $p_0=t/(1+t)$. The exact cost in \eqref{eq:bias} for this choice is $[(1-t)/(1+t)]\ln(1/t)$ nats per upper occupation. Formula (7) has the same leading coefficient.
+
+\newpage
+\secx{An achievable one-mode rate and the general conjecture}
+Prepare $(\sqrt8\,\ket0_R\ket0_S+3\ket1_R\ket2_S)/\sqrt{17}$ and send $S$. This uses one physical mode and $18/17$ mean signal photons. Bob projects onto the disjoint count pairs $\{0,2\}$ and $\{1,3\}$, preserving coherence inside the reported pair. He discards all other counts. For lower level $m=0,1$ let $A,B,C,D$ be the probabilities on page 2 with $n=0,s=2$. Set $X_0=9/8$, $X_1=3/4$ and $Y=X_m C/B\ge1$. Alice attenuates the upper logical level by amplitude $\sqrt{X_m/(9/8)}$. Bob attenuates the lower reported level by $Y^{-1/2}$. Let $a=(8/17)/Y$. The probability and Bell excess $w_m$ of the accepted flag obey
+\[
+ p_m=a(A+2X_m C+X_mYD),\qquad p_m w_m=2aX_mC(e^L-1).
+\]
+Here $L/\delta\to4/(m+2)$. The two limits, including the physical filters, are
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Bob's count pair & $\lim p_m$ & $\lim w_m/\delta$\\\midrule
+$0,2$ & $1043/2448$ & $576/1043$\\
+$1,3$ & $407/2448$ & $192/407$\\\bottomrule
+\end{tabular}
+\end{center}
+Twirling each surviving qubit pair preserves its Bell fidelity. If a weak-pair distiller supplies $Cw^\nu$ usable pairs per input for all sufficiently small $w>0$, pooling each flag across independent trials supplies at least $(0.0609422666\ldots+o(1))C\delta^\nu$ per optical use at $\nu=118337/32768$. The two-mode one-photon input keeping only its one-photon return gives $(3/32)(2/3)^\nu C\delta^\nu=(0.0216791668\ldots)C\delta^\nu$~\cite{notebook}. The comparison concerns these two lower-bound coefficients with the same distillation constant. At exactly one mean photon per use, equal source weights with $X_0=1,X_1=3/4$ give coefficient $0.06013644\ldots$.
+
+The unrestricted channel has positive two-way capacity for every fixed $t<1$~\cite{mele} and a quadratic upper bound $[-\delta-\ln(1-\delta)]/\ln2$~\cite{plob}. Equations (1) and (7) leave dense superpositions on bounded occupations available. To settle the lower bound via that family, it suffices to obtain a pair of fixed fidelity above $1/2$ with probability bounded below from $O(\delta^{-2})$ uses. The explicit decoder above still hands its distiller weak pairs. A remaining question is whether the full occupation register on a dense code allows extraction before these locations are discarded.
+
+\textbf{Checks.} The companion program rebuilds 126 optical coherences and 15 two-word matrices from independent Fock Kraus operators. It verifies 3,045 subset increments, 675 photon-table minors, 504 rational single-mode comparisons and nine many-word Choi matrices, as well as both achievable flags. The analytic arguments control arbitrarily large occupations and the asymptotic limits.
+
+\begingroup\footnotesize\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{ivan} J. S. Ivan, K. K. Sabapathy and R. Simon, \emph{Operator-sum representation for bosonic Gaussian channels}. \href{https://arxiv.org/abs/1012.4266}{Phys. Rev. A 84, 042311}.
+\bibitem{rains} E. M. Rains, \emph{An improved bound on distillable entanglement}. \href{https://arxiv.org/abs/quant-ph/9809082}{arXiv:quant-ph/9809082}.
+\bibitem{bdsw} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin and W. K. Wootters, \emph{Mixed-state entanglement and quantum error correction}. \href{https://arxiv.org/abs/quant-ph/9604024}{Phys. Rev. A 54, 3824}.
+\bibitem{mele} F. A. Mele, L. Lami and V. Giovannetti, \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. \href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani and L. Banchi, \emph{Fundamental limits of repeaterless quantum communications}. \href{https://doi.org/10.1038/ncomms15043}{Nature Communications 8, 15043}.
+\bibitem{notebook} M. A. Ponce Martínez, \emph{Pooling unequal Bell fidelities in optical distillation}, its joint-fidelity rate certificate, and \emph{Photon counts and collective optical decoding}, private notebook, December 2026.
+\end{thebibliography}\endgroup
+\end{document}

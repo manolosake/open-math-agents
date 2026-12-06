@@ -1,0 +1,204 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.78in,bottom=.78in,left=.91in,right=.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,booktabs,xcolor}
+\definecolor{teal}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Preparing optical states with many entangled modes},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{teal}Two-way optical quantum capacity}
+\rhead{\small Research notebook}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{thm}{Theorem}\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\sect}[1]{\section[#1]{\color{teal}#1}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\EF}{E_{\rm F}}\newcommand{\ER}{E_{\rm R}}\newcommand{\one}{\mathbb I}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Preparing optical states with many entangled modes}\\[8pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+A proposed optical decoder can extract a qubit Bell pair of limiting fidelity \(7/10\) with probability \(5/32\). Its input has one Alice particle, \(K\) Bob photons, and rescaled Bell fidelity \(m\to3/2\) as the number of modes \(K\) grows~\cite{decoder}. We determine the Schmidt-spectrum constraints on preparing this input. Its entanglement of formation grows as \((2-\sqrt3)\log_2 K/4\), while its distillable entanglement stays bounded. An optical protocol obtaining this overlap frequently must retain mixed states even conditional on its classical records. We give a finite-block bound and an exact preparation probability when the pure resource that simulates the noisy channel is supplied directly.
+
+\sect{How many Schmidt levels must a preparation use?}
+Alice's space is \(\mathbb C^K\) and Bob's is \(\Sym^b\mathbb C^K\), \(K\ge2,\ b\ge1\). Write \(b_i\) for the mode annihilators and set \(T=\sum_i\bra i\otimes b_i\), \(C=T^\dagger T\), \(R=(K+b-1)/b\), and \(P=C/(bR)\). The identity \(TT^\dagger=(K+b-1)\one\) makes \(P\) a projector. For any state \(\rho\) let \(m=\Tr(C\rho)/b\), so \(0\le m\le R\). A shared random rotation \(\bar U\otimes\Sym^b U\) followed by forgetting \(U\) gives the unique invariant state \(H(m)\) with this value, since the representation has two inequivalent irreducible sectors~\cite{decoder}. For \(m\le1\), mixtures of twirled orthogonal and aligned product condensates realize every \(H(m)\).
+
+For \(1\le L<K\), the Schmidt tail \(V_L\) of a normalized pure state is the sum of its squared Schmidt coefficients after its \(L\) largest. On mixed states use its convex roof, the infimum of the average over pure-state ensembles. These quantities cannot increase on average under local operations and classical communication (LOCC)~\cite{vidal}. Put
+\[
+ A_L=\frac{b+L-1}{b},\qquad B_L=\frac{K-L}{b},\qquad A_L+B_L=R,\qquad
+ h_L(m)=\frac{\big[\sqrt{B_Lm}-\sqrt{A_L(R-m)}\big]_+^2}{R^2}.
+\]
+\begin{thm}\label{tails}
+Every state in this sector satisfies \(V_L(\rho)\ge h_L(m)\). Equality holds for the invariant state \(H(m)\), for every \(K,b,L,m\). In particular, its Schmidt number, the least possible maximal Schmidt rank in an ensemble, is one for \(m\le1\) and is
+\[
+                         1+\lceil b(m-1)\rceil \qquad (1<m\le R).
+\]
+\end{thm}
+Geometric fidelity descriptions of convex roofs and Schmidt tails have been studied generally~\cite{geometric,multiscale}. Here the computation uses the exact rank-\(L\) overlap with the optical projector and gives an ensemble attaining each tail.
+
+\newpage
+\sect{Sharpness of all the tail bounds}
+\begin{proof}[Proof of Theorem \ref{tails}]
+A vector of Schmidt rank at most \(L\) is supported on \(L\) Alice modes. By changing conjugate mode bases we can take these to be the first \(L\). On this support \(T_L=\sum_{i\le L}\bra i\otimes b_i\) satisfies
+\[
+ T_LT_L^\dagger=L\one+\sum_{i\le L}b_i^\dagger b_i\le (L+b-1)\one
+\]
+on the residual \(b-1\)-photon space. Thus its squared projection on \(P\) is at most \(A_L/R\).
+
+For any pure \(\psi\), let \(\phi\) be its normalized truncation to the largest \(L\) Schmidt levels. Their overlap is \(\sqrt{1-V_L(\psi)}\). Apply Cauchy--Schwarz on \(P\) and its orthogonal complement to get
+\[
+ \sqrt{1-V_L(\psi)}\le\sqrt{wq}+\sqrt{(1-w)(1-q)},\qquad
+ w=m/R,\quad q=\langle\phi,P\phi\rangle\le A_L/R .
+\]
+If \(m>A_L\), the right side increases up to \(q=A_L/R\) on that interval. Squaring and subtracting from one gives \(h_L(m)\). On \([A_L,R]\) this function is affine minus a positive multiple of \(\sqrt{m(R-m)}\). Its derivative at \(A_L\) is zero, so its extension by zero below \(A_L\) is convex and nondecreasing. Jensen's inequality proves the mixed-state lower bound.
+
+For an attaining ensemble, let \(\chi\) contain \(b-1\) photons in mode one. Set \(v_i=b_i^\dagger\chi/\|b_i^\dagger\chi\|\). These vectors are orthonormal, including when \(b=1\). For \(\psi=\sum_i\sqrt{\lambda_i}\ket i\otimes v_i\),
+\[
+ \frac{\|T\psi\|^2}{b}
+   =\left(\sqrt{\lambda_1}+\frac1{\sqrt b}\sum_{i=2}^K\sqrt{\lambda_i}\right)^2 .
+\]
+At \(m>A_L\), choose \(t=h_L(m)\) and
+\[
+ \lambda_1=\frac{b(1-t)}{b+L-1},\qquad
+ \lambda_i=\frac{1-t}{b+L-1}\ (2\le i\le L),\qquad
+ \lambda_i=\frac{t}{K-L}\ (i>L).
+\]
+Since \(t\le B_L/R\), these are in descending order. Substitution gives precisely \((\sqrt{A_L(1-t)}+\sqrt{B_Lt})^2=m\). Twirling this vector produces \(H(m)\) with a pure-state ensemble of common tail \(t\). At \(t=0\) it reaches \(m=A_L\) with rank at most \(L\). Mixing its twirl with \(H(1)\) covers \([1,A_L]\); values below one are separable. This also proves the Schmidt-number formula at integer thresholds.
+\end{proof}
+For the invariant state the trace distance to the set of Schmidt number at most \(L\) is \((m-A_L)_+/R\). Indeed twirling a comparator contracts trace distance, and the invariant distance is the difference of the two projector probabilities in absolute value. The same projector lower bound applies to an arbitrary state of the given overlap.
+
+Starting from standard Bell pairs, the exact number needed for a single deterministic preparation is the ceiling of the base-two logarithm of the Schmidt number. Even heralded LOCC cannot increase Schmidt number. Conversely the parties can sample a rank-bounded pure-state ensemble and teleport one Schmidt register. With \(K=b=100\) and \(m=3/2\), the Schmidt number is 51 and six Bell pairs are necessary and sufficient.
+
+\newpage
+\sect{Formation entanglement and the classical record}
+Write \(\EF\) for the convex roof of the entropy of the local reduced state, in bits. Earlier exact results include isotropic states (\(b=1\))~\cite{tv} and rotationally invariant spin-\(1/2\) versus spin-\(j\) states (\(K=2\))~\cite{mc}. For every state of overlap \(m\), each ordered Schmidt weight after index \(L\) is at most \(1/(L+1)\). Theorem~\ref{tails} therefore gives
+\[
+ \EF(\rho)\ge h_L(m)\log_2(L+1).
+\]
+The attaining vector for \(L=1\) also gives, for invariant \(H(m)\) with \(m\ge1\),
+\[
+ \EF(H(m))\le h_{\mathrm{bin}}(h_1(m))+h_1(m)\log_2(K-1),
+\]
+where \(h_{\mathrm{bin}}\) denotes the binary entropy in bits.
+\begin{cor}\label{formation}
+Suppose \(K\to\infty\), \((K-1)/b\to r\in(0,\infty)\), and \(m\to M\in[1,1+r]\). Then
+\[
+ \lim\frac{\EF(H(m))}{\log_2 K}
+ =\tau(M,r)=\frac{\big(\sqrt{rM}-\sqrt{1+r-M}\big)^2}{(1+r)^2}.
+\]
+\end{cor}
+\begin{proof}
+Take \(L=\lfloor K/\ln K\rfloor\) for sufficiently large \(K\). Then \(A_L\to1,\ B_L\to r\) and \(\log(L+1)/\log K\to1\). Both bounds give the displayed limit. At \(M=1\), any separable terms in the sequence also have zero formation entanglement.
+\end{proof}
+For \(b=K,\ M=3/2\), this coefficient is \(\tau_*=(2-\sqrt3)/4=0.066987\ldots\). At exactly \(m=3/2\) every ensemble contains a vector of Schmidt rank at least \(1+\lceil K/2\rceil\). The relative entropy of entanglement approaches \(1-h_{\mathrm{bin}}(3/4)\) bits, by the two-sector formula~\cite{decoder}. The positive decoder yield and this constant upper bound give distillable entanglement of order one per register. The formation limit concerns the single-state convex roof.
+
+\paragraph{Mixedness on a successful record.}
+Let any adaptive protocol use \(N\) channels \(\mathcal Z_{1-\delta}\) from a separable start and retain output states \(\sigma_f\) on its classical records. Then
+\[
+ \mathbb E_f\ER(\sigma_f)\le N U(\delta),\qquad
+ U(\delta)=\frac{-\delta-\ln(1-\delta)}{\ln2}.
+\]
+Indeed the two displacement lists at noise \(1-\delta\) and \(1\) have relative entropy \(N U(\delta)\). Applying the same protocol and retaining the flag contracts this divergence. At noise one each conditional state is separable; the classical flag contribution is nonnegative~\cite{plob}. Reverse one-way hashing gives \(\ER(\sigma_f)\ge S(A)_f-S(AB)_f\), and \(S(A)_f\ge\EF(\sigma_f)\)~\cite{dw}. Consequently at \(N\delta^2\le A<\infty\), for \(K=b\to\infty\) and success criterion \(m_f\ge3/2-o(1)\) with a uniform error, the probability of a success having \(S(AB)_f\le\alpha\log_2 K\) is \(O_{A,\alpha}(1/\log K)\) for each \(\alpha<\tau_*\). If successes occur with probability bounded below, their conditional fraction of such low-entropy records tends to zero. This applies before the final twirl, including any retained rotation information.
+
+\newpage
+\sect{A finite optical use budget limits the number of modes}
+Unit-gain continuous-variable teleportation with a pure two-mode squeezed vacuum of squeezing \(r_\delta=-\tfrac12\ln(1-\delta)\) exactly simulates \(\mathcal Z_{1-\delta}\)~\cite{simulation}. In vacuum-variance \(1/2\) units the commuting quadrature errors \(q_B-q_A,\ p_B+p_A\) are independent centered Gaussians of variance \(e^{-2r_\delta}=1-\delta\). The characteristic function thus acquires precisely this channel's Gaussian multiplier for every input. The simulation supplies a resource upper bound for every adaptive protocol. One copy has squared Schmidt weights \((1-s)s^j\), where \(s=\tanh^2 r_\delta=[\delta/(2-\delta)]^2\).
+
+\begin{thm}\label{budget}
+Suppose a protocol using at most \(N\) channels produces, with probability \(p\), a register of fixed \(K,b\) with conditional mean overlap at least \(m_*\ge1\). For any nonnegative integer \(j\) such that \(L_j=\binom{N+j}{j}<K\),
+\[
+ p\,h_{L_j}(m_*)\ \le\ \Pr(G>j),\qquad
+ \Pr(G=k)=\binom{N+k-1}{k}(1-s)^Ns^k .
+\]
+\end{thm}
+\begin{proof}
+Replace all channel uses by local teleportation, padding early stops. The \(N\) pure resources have one Schmidt weight for every photon list, in decreasing order by total occupation. The first \(L_j\) lists have total at most \(j\), so the input Schmidt tail is \(\Pr(G>j)\). Average monotonicity under LOCC, nonnegativity on failures, and the convex lower bound of Theorem~\ref{tails} on successes give the inequality. For the infinite input one can truncate at total occupation \(J\) and take \(J\to\infty\) at each fixed experiment. Trace norm convergence controls the success probability and the bounded, subnormalized overlap.
+\end{proof}
+If \(N\delta^2\to A\in(0,\infty)\), then \(G\) converges to a Poisson random variable of mean \(A/4\), by its probability generating function \([(1-s)/(1-sz)]^N\). For \(K=b\to\infty,\ m_*\to3/2\), and fixed \(j\) with \(N^j=o(K)\), this gives
+\[
+ \tau_*\,\limsup p\le\Pr\{\operatorname{Poisson}(A/4)>j\}.
+\]
+In particular, \(K\) growing faster than every power of \(N\) forces \(p\to0\). More quantitatively, positive \(\liminf p\) forces \(K=O(N^j)\) for some fixed \(j\): choose \(j\) with Poisson tail below \(\tau_*\liminf p\) and exclude a subsequence \(K/N^j\to\infty\). Under the bound \(N\delta^2\le A\) the same conclusion follows along subsequences, including a zero limiting mean. A trace error tending to zero on success changes the normalized overlap by \(o(1)\) here since \(C/b\) has bounded norm.
+
+\paragraph{The encoder still needed.}
+A direct optical instrument producing the mixed sector at \(K=b\) with \(m\) bounded above one on a fixed fraction of \(O(\delta^{-2})\)-use blocks would prove the quadratic capacity conjecture. Linear choices such as \(K=N\) obey this mode-count restriction. The entropy bound rules out preparing and identifying a nearly pure high-overlap vector on most successful records.
+
+\newpage
+\sect{Reducing the mode count by a one-way local operation}
+The input scale of the 70\%-fidelity decoder can be chosen far below the size of an initially prepared register. In this section the input is \(H(m)\) with \(b=K,\ m\ge1\). Write \(\lambda\in[0,1]\) for the coefficient for which the state is proportional to \((1-\lambda)\one+C\). Then \(m=1+(1-1/K)\lambda/(2-\lambda)\).
+\begin{thm}\label{shrink}
+For \(2\le L\le K\), a deterministic LOCC channel with one message from Alice to Bob outputs an invariant state with exactly \(L\) modes and \(L\) Bob photons. Its overlap \(m'\) satisfies
+\[
+                  |m'-m|\le 5\sqrt{2/L}+11/L.
+\]
+In particular any prescribed diverging \(L\le K\) preserves the limiting overlap, even for arbitrarily large \(K/L\).
+\end{thm}
+\begin{proof}
+If \(K=L\) use the identity. Otherwise take the \(K\) cyclic windows \(W\) of \(L\) consecutive modes. Alice uses Kraus operators \(P_W/\sqrt L\) for the coordinate projections \(P_W\). They have unit total effect because each mode belongs to \(L\) windows. Alice announces the window, and both relabel it. Bob counts its photons \(j\) and discards the other modes. Set \(d_a(k)=\binom{k+a-1}{a}\) and
+\[
+ T_j=\frac{d_j(L)d_{K-j}(K-L)}{d_K(K)},\qquad
+ p_j=T_j\,\frac{1-\lambda+j/L}{2-\lambda}.
+\]
+Here \(T_j\) is the window count of a maximally mixed symmetric state. Compressing \((1-\lambda)\one+C\) and tracing the spectator gives the true count law \(p_j\). For \(j>0\) the conditional overlap in the window is
+\[
+                 m_j=1+\frac{(1-1/L)\lambda}{1-\lambda+j/L}.
+\]
+This is the same two-sector state in \(L\) modes with \(j\) Bob photons~\cite{decoder}. When \(j\ge L\), retaining \(L\) random particles preserves \(m_j\). When \(0<j<L\), add photons one at a time by the channel \(\rho\mapsto\sum_i b_i^\dagger\rho b_i/(j+L)\), updating \(j\) each time. In the adjoint calculation \(\sum_i b_i(b_k^\dagger b_h)b_i^\dagger=(j+L+1)b_k^\dagger b_h+\delta_{kh}\one\). Iterating gives the final overlap \(1/L+[2j/(j+L)](m_j-1/L)\). For \(j=0\), Bob locally prepares a maximally mixed \(L\)-photon state, giving overlap \(1/L\). All outputs are invariant in the relabeled modes; Bob may discard his count.
+
+Under \(T\), \(X=j/L\) has mean one and variance \(2(K-L)/[L(K+1)]\). These moments follow from the beta-binomial law obtained by integrating a binomial distribution of size \(K\) against \(\operatorname{Beta}(L,K-L)\); its mass is \(T_j\). The linear tilt gives \(\mathbb E_p|X-1|\le\sqrt{2/L}+2/L\). For \(1/2\le X\le3/2\), \(|m_j-m|\le1/L+2|X-1|\), and photon addition changes \(m_j\) by at most \(3|X-1|\). Outside this interval both final and initial overlaps lie in \([0,2]\). Averaging these inequalities proves the bound.
+\end{proof}
+Thus an encoder with a fixed probability of preparing \(K=b\to\infty,\ m\to3/2\) can be followed by this channel, retaining the same probability and limit with, for example, \(L=\min(K,\lceil\log_2(N+1)\rceil)\). The operation reduces the number of modes while preserving the overlap needed for subsequent qubit distillation.
+
+\newpage
+\sect{What direct access to the simulation resource would permit}
+\begin{prop}\label{pure}
+Supply the \(N\) pure two-mode squeezed resources themselves. For \(2\le K\le N+1,\ b\ge1\), the supremal LOCC probability of preparing \(H(m)\) exactly at \(1<m\le R\) is
+\[
+                     \min\!\left(1,\frac{1-(1-s)^N}{h_1(m)}\right).
+\]
+\end{prop}
+\begin{proof}
+The upper bound is Theorem~\ref{tails} and the first Schmidt tail of the resource. For achievability set \(q_0=(1-s)^N,\ t=h_1(m)\) and prepare the pure attaining vector from Theorem~\ref{tails} at \(L=1\). Its squared Schmidt coefficients are \(1-t,t/(K-1),\ldots,t/(K-1)\). The input's first weight is \(q_0\); its next \(N\) are \(q_0s\). For \(1\le L<K\) the ratio of input to target tails is
+\[
+     \frac{(K-1)[1-q_0-(L-1)q_0s]}{t(K-L)} .
+\]
+This ratio is smallest at \(L=1\), since \(1-q_0-(K-1)q_0s\ge0\). Vidal's pure-state conversion formula~\cite{vidal} gives the displayed probability, also bounded by the unit total mass. A finite-dimensional implementation first projects onto total occupation at most \(J\). For \(J\ge1\) the same ordering and ratio argument applies to the normalized retained weights, with \(q_0\) rescaled by the truncation mass. Multiplying its conversion probability by that mass and sending \(J\) to infinity proves the supremum for exact target successes. Finally discard the shared rotation used to twirl the vector.
+\end{proof}
+For \(K=b=N\to\infty,\ N\delta^2\to A>0,\ m\to3/2\), the supremum with direct access tends to \(\min(1,(1-e^{-A/4})/\tau_*)\). For the physical channel, keeping the pure precursor and its known direction with fixed probability would violate the conditional entropy bound on page 3. The pure resource implements the channel. A physical encoder has access to the noisy channel output.
+
+\sect{A comparison using the observed channel output}
+At \(K=b=N\), the physical channel and its pure simulation resource give different guarantees even in the same critical scaling. Let \(p\) be the physical success probability and \(w=m/R\) the mean projector overlap on success. Write \(G_N\) for the unit-scale gamma cumulative distribution of shape \(N\) and let \(J_N(v)=G_N((1-\delta)G_N^{-1}(v))\), extended to its endpoints.
+\begin{prop}
+For any adaptive optical preparation from a separable start, with fixed \(K,b\) on success,
+\[
+                  (R-1)J_N(pw)+J_N(1-p(1-w))\le1 .
+\]
+In particular at \(K=b=N\to\infty,\ N\delta^2\to1/3,\ m\to3/2\), the limiting upper bound on physical success is less than \(0.855\). With direct access to the pure resource, the optimal probability tends to one.
+\end{prop}
+\begin{proof}
+Let \(D_+\) and \(D_-\) denote success followed by the two outcomes of the mathematical test \(P\). At physical noise their probabilities are \(pw,\ p(1-w)\). At threshold the conditional state is separable, so \((R-1)\Pr_0(D_+)\le\Pr_0(D_-)\). The likelihood ratio of the entire physical displacement list to the threshold list decreases with its total energy. Thus, among tests of fixed physical probability \(v\), the least threshold probability is obtained on the lowest energies and equals \(J_N(v)\). This applies also to the randomized test produced by an adaptive protocol conditional on the list, padding early stops. Use it on \(D_+\) and on the complement of \(D_-\) to obtain the bound. Finite-block quantum converses based on statistical tests are studied in~\cite{wtb}.
+
+Let \(\Phi\) be the standard normal cumulative distribution. Gamma quantile convergence gives \(J_N(v)\to\Phi(\Phi^{-1}(v)-\sqrt A)\) at \(N\delta^2\to A>0\) for \(0<v<1\), also along converging interior arguments. Indeed the centered gamma quantile divided by \(\sqrt N\) converges to the corresponding normal quantile. With \(R\to2,\ w\to3/4\), any positive subsequential limit \(p_0\) therefore satisfies
+\[
+     \Phi^{-1}(3p_0/4)-\Phi^{-1}(p_0/4)\le 2\sqrt A .
+\]
+The left side increases in \(p_0\), since \(\Phi(z)/\Phi'(z)=\int_0^\infty e^{zt-t^2/2}\,dt\) increases in \(z\). At \(A=1/3\) its equality root is \(0.8544962\ldots\). Proposition~\ref{pure} gives limiting probability one since \(1-e^{-1/12}>\tau_*\).
+\end{proof}
+This upper bound still permits the fixed positive success probability required by the optical conjecture. The outstanding construction must operate on the physical outputs and can target a slowly growing number of modes by Theorem~\ref{shrink}.
+
+\paragraph{Verification.}
+The companion program tests the compressed projector in the occupation basis, the sharp Schmidt tails of explicit vectors, inequalities on ensembles, and the resource conversion probability by exact rational tail ratios. The checks also evaluate the deterministic change in mode count and the statistical bound. Lean verifies five auxiliary scalar lemmas. The theorems are analytic.
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{decoder} M. A. Ponce Martínez, \emph{Collective optical distillation and mode counts}, research notebook, December 2, 2026, Sections 1--7.
+\bibitem{vidal} G. Vidal, \href{https://arxiv.org/abs/quant-ph/9902033}{Entanglement of pure states for a single copy}.
+\bibitem{geometric} A. Streltsov, H. Kampermann and D. Bruß, \href{https://arxiv.org/abs/1006.3077}{Linking a distance measure of entanglement to its convex roof}.
+\bibitem{multiscale} L. Xiong et al., \href{https://arxiv.org/abs/2609.21209}{Multiscale Schmidt-spectrum bounds for high-dimensional entanglement}.
+\bibitem{tv} B. M. Terhal and K. G. H. Vollbrecht, \href{https://arxiv.org/abs/quant-ph/0005062}{Entanglement of formation for isotropic states}.
+\bibitem{mc} K. K. Manne and C. M. Caves, \href{https://arxiv.org/abs/quant-ph/0506151}{Entanglement of formation of rotationally symmetric states}.
+\bibitem{simulation} P. Liuzzo-Scorpo et al., \href{https://arxiv.org/abs/1705.03017}{Optimal continuous variable quantum teleportation with limited resources}.
+\bibitem{plob} S. Pirandola et al., \href{https://arxiv.org/abs/1510.08863}{Fundamental limits of repeaterless quantum communications}.
+\bibitem{wtb} M. M. Wilde, M. Tomamichel and M. Berta, \href{https://arxiv.org/abs/1602.08898}{Converse bounds for private communication over quantum channels}.
+\bibitem{dw} I. Devetak and A. Winter, \href{https://arxiv.org/abs/quant-ph/0306078}{Distillation of secret key and entanglement from quantum states}.
+\end{thebibliography}
+\end{document}

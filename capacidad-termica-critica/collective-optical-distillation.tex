@@ -1,0 +1,321 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.78in,bottom=.78in,left=.9in,right=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\definecolor{teal}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Collective optical distillation and mode counts},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{teal}Two-way optical quantum capacity}
+\rhead{\small Research notebook}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4.3pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{thm}{Theorem}\newtheorem{prop}[thm]{Proposition}\newtheorem{cor}[thm]{Corollary}
+\newcommand{\sect}[1]{\section[#1]{\color{teal}#1}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Dtwo}{D_{\leftrightarrow}}\newcommand{\ER}{E_{\mathrm R}}
+\newcommand{\one}{\mathbb I}\newcommand{\E}{\mathbb E}\newcommand{\Z}{\mathcal Z}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Collective optical distillation and mode counts}\\[8pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+Alice holds one particle across \(K\) modes and Bob holds \(b\) symmetric particles. We give local decoders for their rotation-invariant states. A uniform comparison to relative entropy across this entire family is equivalent to the quadratic weak-qubit distillation problem. One decoder attains the leading relative entropy of entanglement throughout the regime of growing rescaled Bell fidelity. Applied to a collective rotation of many two-photon states, it determines the entanglement surviving at the critical optical budget. For arbitrary optical preprocessing at that budget, we characterize when a single invariant output register and its flags can retain a positive yield. Constructing preprocessing that achieves this condition remains open.
+
+\sect{The two parameters that determine the rate bounds}
+Let \(K\ge2,\ b\ge1\), \(d_b(K)=\binom{K+b-1}{b}\), and
+\[
+ C=\sum_{i,j}\ket i\bra j\otimes b_i^\dagger b_j,\qquad
+ P=\frac{C}{K+b-1},\qquad R=\frac{K+b-1}{b}.
+\]
+Here \(b_i\) annihilates one of Bob's photons in mode \(i\). On \(\mathbb C^K\otimes\Sym^b\mathbb C^K\), \(C=C_-^\dagger C_-\) for \(C_-=\sum_i a_i b_i\). On the residual space with zero Alice photons and \(b-1\) Bob photons, \(C_-C_-^\dagger=(K+b-1)\one\). Thus \(P\) is an orthogonal projector. Define
+\[
+ w=\Tr(P\rho),\qquad m=Rw=\frac{\Tr C\rho}{b}.
+\]
+In operational terms \(m=K F\), where \(F\) is the Bell fidelity after keeping one of Bob's particles. This follows by summing the \(b\) identical one-particle maximally entangled tests. Shared random rotations \(\bar U\otimes\Sym^b U\), followed by forgetting \(U\), preserve \(m\). The averaged state is determined by \(w\), since the representation has two inequivalent sectors of multiplicity one~\cite{bp,extra}.
+
+For a separable state \(\Tr C\rho\le b\), by bounding occupation along Alice's conjugate direction for every product input. The twirls of orthogonal and aligned condensates give \(m=0,1\), respectively. Consequently all invariant states with \(m\le1\) are separable. For \(1<m\le R\), averaging the separable comparator in relative entropy and minimizing its binary divergence gives
+\begin{equation}
+ \ER(\rho)=D_{\rm bin,2}(w\Vert 1/R)
+ = w\log_2 m+(1-w)\log_2\frac{1-w}{1-1/R}. \label{binary}
+\end{equation}
+The minimizing separable comparator has \(m=1\). The second term lies between \(-w/\ln2\) and zero, including the endpoint \(w=1\). We use \(\Dtwo\le\ER\) in bits~\cite{vedral}. For \(m\ge1\) the state can be written
+\begin{equation}
+ H_{K,b}(v)=\frac{\one+(1+v)C}{d_b(K)(K+b+bv)},\qquad
+ m-1=\frac{(K-1)v}{K+b+bv},\quad 0\le v\le\infty. \label{sector}
+\end{equation}
+The endpoint \(v=\infty\) is understood by continuity. These number-sector and symmetric cloning states have been studied previously~\cite{werner,bp}.
+
+\newpage
+\sect{Decoding a group with exactly one Bob photon}
+Subspace projection for isotropic pairs has an early treatment by Rains~\cite{rains}. Choose \(2\le L<K\). Alice projects onto one of \(J=\lfloor K/L\rfloor\) disjoint \(L\)-mode groups and announces it. The remainder is discarded. Bob counts the photons in the announced group without learning their occupied modes. They keep the trial when the count is one. All other Bob photons can be discarded.
+
+\begin{prop}\label{match}
+The success probability \(p_L\) and the conditional Bell fidelity \(F_L\) are
+\begin{align}
+ p_L&=JL\,\frac{d_{b-1}(K-L)}{d_b(K)}
+                 \frac{L+1+v}{K+b+bv},&
+ F_L&=\frac{1+L(1+v)}{L(L+1+v)}. \label{local}
+\end{align}
+The surviving pair is exactly the \(L\)-dimensional isotropic state with fidelity \(F_L\).
+\end{prop}
+\begin{proof}
+On a successful group, \(\Sym^b\mathbb C^K\) compresses to \(\mathbb C^L\otimes\Sym^{b-1}\mathbb C^{K-L}\). Both indices in \(C\) must lie in the selected group because Alice is supported there. On this subspace \(C=L\Phi_L\otimes\one\), where \(\Phi_L\) projects on the normalized Bell vector. Taking the trace of \(\one+(1+v)C\) gives \(L(L+1+v)d_{b-1}(K-L)\) per group and its Bell overlap gives \eqref{local}.
+\end{proof}
+The following form keeps the probability finite even at \(v=\infty\). Write
+\[
+ G=\frac{d_{b-1}(K-L)}{d_{b-1}(K)}
+   =\prod_{j=0}^{b-2}\left(1-\frac{L}{K+j}\right).
+\]
+Then
+\begin{equation}
+ p_L=\frac{JL}{K-1}\frac{G}{R}
+  \left[m-1+(L+1)\frac{K-1-b(m-1)}{K+b}\right]. \label{stable}
+\end{equation}
+
+\begin{thm}\label{tight}
+Along any sequence of these states with \(m\to\infty\), allowing \(K,b,w\) to vary,
+\[
+                 \Dtwo(\rho)\sim\ER(\rho)\sim w\log_2 m .
+\]
+The parties can use the group measurement and one-way hashing on its successes.
+\end{thm}
+\begin{proof}
+Choose \(L=\lfloor m/\ln m\rfloor\) for sufficiently large \(m\). Since \(m\le R\le K\) and \(b(m-1)\le K-1\), we have \(JL/(K-1)\to1\) and \(G\ge1-(b-1)L/K\to1\). The brackets in \eqref{stable}, divided by \(m\), tend uniformly to one because \(L=o(m)\). Thus \(p_L\sim w\), even when \(w\to0\). Equation~\eqref{sector} gives \(v\ge m-1\), so \(1-F_L\le L/v=o(1)\).
+
+At fixed \(K,b,m\), independent trials supply a fraction \(p_L\) of successful pairs. Hashing gives at least \(\log_2 L-h_2(F_L)-(1-F_L)\log_2(L^2-1)\) ebits per success~\cite{dw}. Divide by \(\log_2 m\) and then take the parameter limit. This gives the lower bound with unit leading coefficient. Equation~\eqref{binary} supplies the matching upper bound.
+\end{proof}
+
+The direct coherent information \(I(A\rangle B)=S(B)-S(AB)\) also has a simple expression. Bob's marginal is maximally mixed. The spectral multiplicities are \(d_{b-1}(K)\) and \(K d_b(K)-d_{b-1}(K)\), with \(d_{b-1}(K)/d_b(K)=1/R\). Thus, throughout \(m\ge1\),
+\[
+ \ER(\rho)-I(A\rangle B)=(1-w)\log_2(K+b).
+\]
+At the pure cloning endpoint \(w=1\), hashing alone gives the exact value \(\Dtwo=\log_2 R\) at every dimension. Quantum capacities of cloning channels have also been studied by Brádler et al.~\cite{cloning}.
+
+\newpage
+\sect{Using every photon count in Alice's group}
+Alice can choose groups of two modes and Bob can keep every positive count \(j\) in the group she announces. The conditional state there is \(H_{2,j}(v)\). This also covers \(K=2\) by taking the whole space, so \(j=b\) with certainty. Define \(\lambda=v/(1+v)\), with \(\lambda=1\) at the pure cloning endpoint. This parameter is shared by the original and the selected sectors.
+
+\begin{thm}\label{allcounts}
+For all \(K,b\) and \(0<\lambda\le1\), an ordinary LOCC protocol converts \(H_{K,b}(v)\) to an isotropic qubit pair of common excess at least \(\lambda/(5-2\lambda)\) with probability at least
+\begin{equation}
+                    \frac{m-1}{3R\lambda}. \label{universal}
+\end{equation}
+The probability includes all discarded groups, photon counts and filter failures.
+\end{thm}
+\begin{proof}
+Let \(J=\lfloor K/2\rfloor\). For \(K>2\) put \(T_j=(j+1)d_{b-j}(K-2)/d_b(K)\), the probability of \(j\) particles in a fixed two-mode bin of a maximally mixed \(b\)-particle state. For \(K=2\) let \(T_b=1\). The trace calculation in Proposition~\ref{match} extends to every \(j\): the overall probability of a valid Alice group and count \(j\) is \(JT_j[2+j(1+v)]/[K+b(1+v)]\). The other modes factor as a maximally mixed spectator. On \(j\ge1\) use the covariant one-pair filter from~\cite{extra} with squared Alice-filter ratio \(t=j\). Its probability and conditional excess are
+\[
+ p_j=\frac{5j+1+(3j-1)v}{2j[2+j(1+v)]},\qquad
+ x_j=\frac{(j+1)v}{5j+1+(3j-1)v}\ge\frac{v}{5+3v}.
+\]
+For clarity, take Alice's filter as \(\operatorname{diag}(1,\sqrt j)/\sqrt j\). Bob's two rows prior to normalization are \(\bra{j,0},\bra{j-1,1}\). He rotates them covariantly in his input space, multiplies by \(\sqrt{(j+1)/2}\) against normalized Haar measure, and communicates the rotation to Alice, who undoes its conjugate. Schur's lemma gives unit total Bob effect. Multiplication into \eqref{sector} gives the displayed probability and excess. Here \(\iota_x\) denotes the isotropic qubit state of Bell fidelity \((1+x)/2\). Shared twirling and mixing with \(\iota_0\) equalize all successful fidelities.
+
+Multiplying the count and filter probabilities gives, for \(j\ge1\),
+\[
+ \frac{JT_j}{2[K+b(1+v)]}
+ \left[5+3v+\frac{1-v}{j}\right]
+ \ \ge\ \frac{JT_j(1+v)}{K+b(1+v)} .
+\]
+For \(K>2\), \(T_0=(K-1)(K-2)/[(K+b-1)(K+b-2)]\le1-1/R\); the bound also holds at \(K=2\). Sum over \(j\ge1\) and use \(J\ge K/3\) and \(m-1=(K-1)v/[K+b(1+v)]\). This gives \eqref{universal} including \(v=\infty\) by continuity.
+\end{proof}
+This conversion keeps the conditional pair strength uniform even when Bob's photon count or the number of modes is arbitrarily large. The prefactor in \eqref{universal} accounts for how often such a pair is obtainable.
+
+\newpage
+\sect{A uniform reduction to weak isotropic qubits}
+\begin{cor}\label{equivalence}
+The following two mathematical assertions are equivalent.
+\begin{enumerate}
+\item Some \(c>0\) satisfies \(\Dtwo(\iota_x)\ge c x^2\) for all sufficiently small \(x>0\), where \(\iota_x\) has Bell fidelity \((1+x)/2\).
+\item Some \(c'>0\), independent of the dimensions and photon counts, satisfies \(\Dtwo(\rho)\ge c'\ER(\rho)\) for every invariant one-particle versus \(b\)-particle state in Section~1.
+\end{enumerate}
+Furthermore, on each subfamily \(\lambda\ge\lambda_*>0\), assertion 2 holds unconditionally with a constant depending only on \(\lambda_*\).
+\end{cor}
+\begin{proof}
+Write \(e=m-1>0\). The classical chi-square upper bound on binary relative entropy gives
+\[
+ \ER(\rho)\le\frac{e^2}{(R-1)\ln 2}
+ \le\frac{m e\lambda}{R\ln2}.
+\]
+Indeed \(e=(K-1)\lambda/[K(1-\lambda)+b]\), and
+\[
+ \frac{eR}{(R-1)\lambda}
+     =\frac{K+b-1}{K(1-\lambda)+b}\le m
+     =\frac{K+b-\lambda}{K(1-\lambda)+b}.
+\]
+Combining this with Theorem~\ref{allcounts} yields the explicit comparison
+\begin{equation}
+ \frac{\Dtwo(\rho)}{\ER(\rho)}
+ \ge \frac{\ln2}{3m}
+       \frac{\Dtwo(\iota_{\lambda/(5-2\lambda)})}{\lambda^2}.
+                                                        \label{comparison}
+\end{equation}
+If assertion 1 holds then the final ratio is bounded away from zero uniformly for \(0<\lambda\le1\), by \(\lambda/(5-2\lambda)\ge\lambda/5\) near zero and local dilution at larger \(\lambda\). When \(\lambda\ge\lambda_*>0\), positivity of the ordinary two-way qubit rate alone gives this conclusion. Equation~\eqref{comparison} handles bounded \(m\). The uniform asymptotic in Theorem~\ref{tight} handles all \(m\) above an absolute cutoff, for instance with rate ratio at least \(1/2\). The separable states have zero relative entropy. Conversely take \(K=2,\ b=1\). Then \(m=1+x\) and \(\ER=1-h_2((1+x)/2)\sim x^2/(2\ln2)\), proving assertion 1 from assertion 2.
+\end{proof}
+An example approaches the separable boundary through increasing photon count. Fix \(0<\lambda\le1\) and let \(r=(K-1)/b\to0\). Then \(R=1+r,\ e\sim\lambda r\). Expanding \eqref{binary} gives
+\[
+ \ER(\rho)\sim \frac{r}{\ln2}\big[\lambda+(1-\lambda)\ln(1-\lambda)\big],
+ \qquad \Dtwo(\rho)=\Theta_\lambda(r).
+\]
+At \(\lambda=1\) we use \(0\ln0=0\). The rate order follows unconditionally from the corollary. Here the small rescaled Bell excess comes from the number of photons; \(\lambda\) remains fixed. For the two-mode single-photon optical transmitter at physical noise \(t=1-\delta\), \(v=t^{-2}-1\) and \(\lambda=1-t^2\to0\)~\cite{extra}. Proving assertion 1 would also give the quadratic optical lower bound. The unrestricted optical conjecture could admit encodings outside the reduction.
+
+\newpage
+\sect{How much entanglement survives a collective rotation?}
+Start with \(n\) independent \(H_{2,2}(u)\) states. Bob encodes each pair of photons in two symmetric qubits. Regard each of the three layers of \(n\) qubits as a \(K=2^n\) dimensional register. Bob's layers remain symmetric under their simultaneous block swap. Alice draws a Haar unitary \(U\) on \(\mathbb C^K\) and the parties apply \(\bar U,U,U\) on the respective layers. In this experiment they discard the rotation record. Write \(T_n\) for the output.
+
+Tracing one Bob layer commutes with this rotation. Before the rotation the reduced input is a product of isotropic qubit pairs of fidelity \((1+x)/2\), \(x=u/(4+2u)\)~\cite{extra}. Since \(\Phi_K=\Phi_2^{\otimes n}\), the output's invariant coordinates are exactly
+\begin{equation}
+ m_n=(1+x)^n=\left(\frac{4+3u}{4+2u}\right)^n,\qquad
+ w_n=\frac{2m_n}{2^n+1}. \label{collect}
+\end{equation}
+
+\begin{cor}\label{critical}
+For fixed \(a>0\) and \(u=a/\sqrt n\), the ordinary two-way distillable entanglement of \(T_n\), in ebits per independently repeated block, satisfies
+\begin{equation}
+ \Dtwo(T_n)\sim
+  \frac{a\sqrt n}{2\ln2}
+       \exp\left[-n\ln2+\frac{a\sqrt n}{4}-\frac{5a^2}{32}\right]. \label{exactcrit}
+\end{equation}
+\end{cor}
+\begin{proof}
+Equation~\eqref{collect} gives
+\(\ln m_n=nu/4-5nu^2/32+O(nu^3)\). In particular \(m_n\to\infty\). Substitute this expansion in Theorem~\ref{tight}.
+\end{proof}
+
+A shorter block illustrates conditional fidelity versus success probability. If \(nu\to c>0\), \(m_n\to M=e^{c/4}>1\). Trace one Bob layer, choose disjoint two-level bins, and keep matching bins at Alice and Bob. On \(I_K(m_n-1)\), writing \(y=m_n-1\), this has exact probability and output qubit excess \(x'=2F'-1\)
+\begin{equation}
+ p=\frac{3(K-1)+(K-2)y}{K^2-1},\qquad
+ x'=\frac{(K+1)y}{3(K-1)+(K-2)y}. \label{short}
+\end{equation}
+Indeed, the input has identity coefficient \((K-1-y)/[K(K^2-1)]\) and Bell-projector coefficient \((K-1+Ky)/(K^2-1)\); sum the \(K/2\) common projections. Thus \(2^n p\to M+2\) and \(F'\to(M+1/2)/(M+2)>1/2\). A qubit fidelity bounded away from \(1/2\) has a positive uniform two-way distillation lower bound by local dilution to a fixed isotropic state and recurrence followed by hashing~\cite{bdsw}. Equation~\eqref{binary} gives an upper bound of order \(2^{-n}\). Hence \(\Dtwo(T_n)=\Theta_c(2^{-n})\) also on this shorter scale. At \(c>4\ln13\) the limiting conditional fidelity exceeds \(90\%\).
+
+The asymptotics in \eqref{exactcrit} refer to the state after the rotation record has been discarded. Keeping the record permits exact inversion of this local step.
+
+\newpage
+\sect{A bound for arbitrary optical preprocessing}
+The additive Gaussian displacement channel \(\Z_t\) adds \(t\) photons to vacuum. Consider any adaptive LOCC protocol starting with a separable state and using at most \(N\) copies of \(\Z_{1-\delta}\), where \(0<\delta\le1/2\) and \(N\delta^2\le A\) for fixed \(A>0\). On each public flag \(f\) it leaves one invariant register with parameters \(K_f,b_f,m_f,w_f,R_f\); failure can be assigned a separable register. The parties can choose these dimensions after observing their records. The classical flag and this register are the output under analysis.
+
+\begin{thm}\label{budget}
+For \(B\ge\max(2,e^{2A})\), the average relative entropy of entanglement carried by branches with \(R_f\ge B\) satisfies
+\begin{equation}
+ \E\!\left[\mathbf1_{\{R_f\ge B\}}\ER(\rho_f)\right]\le
+ \frac{(\ln B+2)\exp(\sqrt{2A\ln B})}{B\ln2}. \label{tail}
+\end{equation}
+This bound tends to zero uniformly over the preprocessing protocol and bounds the yield from retaining these branches and their flags across independent blocks.
+\end{thm}
+\begin{proof}
+For analysis, perform the final spectral test \(P_f\). At threshold \(t=1\) all flagged branches are separable since \(\Z_1\) breaks entanglement~\cite{holevo}. Even if the state or the flag distribution changes, the probability \(q_s\) of \(R_f\ge s\) and a positive test is at most \(1/s\), by the separable bound in Section~1. This test may act jointly on the two laboratories for the comparison.
+
+Draw all \(N\) random displacements in advance, padding an early stop. Any event is produced by the same conditional test of these displacements under the physical and threshold laws. For one use their likelihood ratio \(L\) satisfies
+\[
+  \E_0 L^\alpha=\frac{(1-\delta)^{1-\alpha}}{1+(\alpha-1)\delta}
+       \quad(\alpha>1).
+\]
+Using \(-\ln(1-\delta)\le\delta+\delta^2\) and
+\(\ln(1+h)\ge h-h^2/2\) for \(h\ge0\), the log moment for \(N\) uses is at most \(A(\alpha^2-1)/2\). Hölder's inequality bounds the physical event probability \(p_s\) by \(e^{A\alpha/2}s^{-1+1/\alpha}\). With \(\alpha=\sqrt{2\ln s/A}\), this is at most \(s^{-1}e^{\sqrt{2A\ln s}}\) for \(s\ge B\).
+
+Equation~\eqref{binary} bounds entanglement by \(w_f\log_2 R_f\), including separable branches. Integration by parts in tail form gives the upper bound \([(\ln B)p_B+\int_{\ln B}^\infty p_{e^t}\,dt]/\ln2\). The slope of \(-t+\sqrt{2At}\) is at most \(-1/2\) for \(t\ge\ln B\), giving \eqref{tail}. A flagged separable comparator with the physical flag probabilities bounds the relative entropy by its branch average. Subadditivity on independent blocks completes the operational statement.
+\end{proof}
+
+\newpage
+\sect{A criterion with a uniform local decoder}
+\begin{thm}\label{criterion}
+For a sequence of the flagged protocols of Theorem~\ref{budget}, the distillable rate per independently prepared output block has positive lower limit if and only if there are constants \(B<\infty,\ \epsilon>0,\ p_*>0\) such that, eventually,
+\begin{equation}
+      \Pr(R_f\le B,\ m_f\ge1+\epsilon)\ \ge\ p_* .       \label{criterionformula}
+\end{equation}
+One may take \(0<\epsilon\le1\). A common qubit pair of excess at least \(\epsilon/(5+3\epsilon)\) can be obtained on a uniformly positive fraction of the qualifying flags.
+\end{thm}
+\begin{proof}
+For necessity, choose \(B\) large so the tail in \eqref{tail} is less than one quarter of the positive lower rate. Then choose \(\epsilon\) small so that \(\log_2(1+\epsilon)\) is also less than one quarter. Equation~\eqref{binary} bounds the contribution of \(m_f<1+\epsilon\) by that number. The remaining flags each carry at most \(\log_2 B\) ebits, proving \eqref{criterionformula}.
+
+For sufficiency, \(v\ge m-1\ge\epsilon\) implies \(\lambda\ge\epsilon/(1+\epsilon)\). Theorem~\ref{allcounts} gives conditional success at least \(\epsilon/(3B)\) and a common qubit excess at least \(\epsilon/(5+3\epsilon)\). Pool the successes, locally dilute to the common fidelity, and use ordinary qubit distillation. This gives a uniform positive rate.
+\end{proof}
+For example, \(K=b\to\infty\) and \(m\to3/2\) give \(v\to2\). For \(L=2\), the identity \(G=(K-1)(K-2)/[(K+b-2)(K+b-3)]\) gives \(p_2\to5/32\). The surviving qubit fidelity tends to \(7/10\). A protocol producing these parameters with fixed positive probability from \(O(\delta^{-2})\) transmissions would prove the optical lower bound. It suffices to produce the overlap \(\Tr C/b\) before applying the final shared rotation.
+
+There is a constraint on obtaining this overlap directly from the equal-photon critical sector. For \(d\) modes and \(d\) photons in each laboratory, the separable aligned-condensate comparator has \(\E_0 C=d^2\) and \(\operatorname{Var}_0 C=d^2(d-1)\). Acting on a condensate, \(C-d^2\) has \(d-1\) orthogonal one-excitation components, each of amplitude \(d\). The commuting sector likelihood at \(u=a/\sqrt d\) has bounded second moment~\cite{stability}. Thus \(\Tr(C\rho)/d^2=1+O_a(d^{-1/2})\) by Cauchy--Schwarz. Any mode-covariant local channel from a symmetric power to a single particle acts on a condensate as \(\gamma|e\rangle\langle e|+(1-\gamma)\one/d\), with \(-1/(d-1)\le\gamma\le1\). This follows from its stabilizer, and the coherent projectors span the operator space by polynomial polarization. Apply this fact to the Alice output and to the one-particle marginal of Bob's output. The new \(m\) is \(1/d+\gamma_A\gamma_B(m_{\rm in}-1/d)\), with \(m_{\rm in}=\Tr(C\rho)/d^2\). Hence it is at most \(1+O_a(d^{-1/2})\). The conclusion also holds for products of covariant trace-decreasing branches, whose effects on each irreducible input are scalar. Protocols choosing directions based on communicated measurements are outside this covariant-branch argument.
+
+\newpage
+\sect{Communication for filters that saturate the Bell bound}
+Return to arbitrary collective processing of \(n\) intact \(H_{2,2}(u)\) copies. A success is \emph{boundary-saturating} if the same fixed instrument, including its announced corrections, has Bell fidelity \(1/2\) on that success at \(u=0\). Instruments may depend on the intended \(u\). A mixture saturating at zero saturates in each nonzero refined product Kraus branch, by separability. This section concerns protocols with all retained successes saturating.
+
+\begin{prop}\label{support}
+Let \(k\) be the number of sites on which the successful logical qubit depends, as specified below. On every refined success its excess satisfies
+\[
+  2F-1\le\tanh\!\left(\tfrac k2\ln(1+3u/4)\right).
+\]
+If Alice finishes her quantum operations before receiving any reply, all saturating successes with \(k\ge h\) together have probability at most
+\[
+  \sqrt2\,z(u)^h,\quad
+  z(u)=\sqrt{2\left[\tfrac13+\frac{2(1+u)^2}{9(2+u)^2}\right]},
+\]
+for \(u\) sufficiently small that \(z(u)<1\). In the reversed order the bound is \(2[(3+2u)/(4+2u)]^h\).
+\end{prop}
+\begin{proof}
+At the threshold the joint input is a mixture of \(\ket{\bar e_i}\ket{e_i}^{\otimes2}\) independently at each site, with Haar directions. In a product Kraus branch the conjugated Alice amplitude \(a(z)\) is a pair of polynomials of multidegree \((1,\dots,1)\); Bob's pair \(b(z)\) has degree two in each site's two variables. Saturation requires the vectors to be collinear on every product input, by integration of their nonnegative squared determinant and continuity. Divide the entries of \(a\) by their polynomial gcd to obtain a coprime pair \(f\). Unique factorization gives \(a=g f,\ b=h' f\). All factors are multihomogeneous, since the entries are, and degrees are nonnegative. Thus \(f\) has degree one on an active subset \(T\), of size \(k\), and zero elsewhere. Alice's factor \(g\) depends only on the complement. Bob's scalar has degree one on \(T\), two elsewhere. A fixed pure output direction corresponds to \(k=0\). If Bob's Kraus operator is specified first, its own coprime pair agrees with the same \(f\) whenever a saturating continuation exists.
+
+Condition the spectator inputs on Alice's scalar and absorb their Bob state into his map. For any spectator vector the resulting map on active coherent products has the same \(f\), because the spectator coherent products span their space. Every resulting map therefore saturates on the active threshold input. On one site the maximum-to-minimum likelihood ratio of \(H_{2,2}(u)\) relative to \(H_{2,2}(0)\) is \(1+3u/4\), from its two commuting eigenvalues. The odds of the Bell test on \(k\) active sites are at most \((1+3u/4)^k\) times their threshold value one. This proves the first bound even when the spectator state changes with \(u\).
+
+If Alice is specified first, \(T,f\) are fixed. After inserting any spectator vector, Bob's possible successful maps are of the form \(h'f\) on active coherent products with \(h'\) multilinear. This space of maps has dimension at most \(2^k\). The span of their rows has dimension at most \(2^{k+1}\). The total effective Bob success effect is a contraction supported there, even after mixing spectator vectors. His normalized state on \(T\), conditioned on Alice's Kraus outcome, is \(\mathcal N_u^{\otimes k}(\tau)\) for some input density \(\tau\), where \(\mathcal N_u\) has Choi state \(H_{2,2}(u)\). Its purity is at most \([z(u)^2/2]^k\), as shown next. Cauchy--Schwarz gives the stated success bound.
+\end{proof}
+
+\newpage
+\sect{Steering bounds and the cost of a reply}
+\begin{proof}[Completion of the proof of Proposition \ref{support}]
+Let \(s=(1+u)/[3(2+u)]\). On any pure qubit input the covariant channel \(\mathcal N_u\) has eigenvalues \(1/3+s,1/3,1/3-s\), by \eqref{sector}. Its Hilbert--Schmidt Gram form, fixed by rotations of the qubit, implies \(\mathcal N_u^\dagger\mathcal N_u(X)=a(\Tr X)\one+c X\), where \(a=1/3-2s^2,\ c=4s^2\). Both are nonnegative. Taking tensor powers gives
+\[
+ \Tr[\mathcal N_u^{\otimes k}(\tau)^2]
+ =\sum_{S\subseteq[k]}a^{k-|S|}c^{|S|}\Tr(\tau_S^2)
+ \le (a+c)^k .
+\]
+Pure product inputs attain equality. Multiplicativity at the separable endpoint is consistent with King's entanglement-breaking channel theorem~\cite{king}.
+
+If Bob is specified first, Alice's successful row space lies in a fixed two-dimensional subspace on \(T\) tensored with the full spectator space. Her marginal on \(T\) results from the normalized reverse steering channel on a reduced density operator. This follows from the product Choi state and its maximally mixed Bob marginal. Its largest eigenvalue is bounded by \([3\|H_{2,2}(u)^\Gamma\|_\infty]^k\): evaluating on arbitrary unit vectors at the two ends amounts to testing the tensor power of the partially transposed Choi matrix on a product, with the input scaled by \(3^k\). Here \(\Gamma\) transposes Alice. The two eigenvalues are \((3+2u)/[3(4+2u)]\) and \(-u/[3(4+2u)]\). A rank-two success support gives the reversed-order assertion.
+\end{proof}
+
+A binary protocol may have both directions of communication. Guess up to \(B\) replies from one side with independent fair bits. The other party can perform its entire resulting instrument first, then the replying party checks consistency. Every retained transcript with at most \(B\) reply bits is reproduced with probability at least \(2^{-B}\). Stops and scheduling that convey information must be included in the transcript. Proposition~\ref{support} therefore bounds the probability of active size at least \(h\) and at most \(B\) Bob-to-Alice bits by \(2^B\sqrt2\,z(u)^h\). For Alice-to-Bob bits the bound is \(2^{B+1}[(3+2u)/(4+2u)]^h\).
+
+Suppose the mean fidelity on success is at least \(f>1/2\) and its probability is bounded below as \(u\downarrow0\). For any \(1/2<f'<f\), a fixed positive fraction of successes has refined fidelity at least \(f'\). On those successes \(k\ge\ln(f'/(1-f'))/\ln(1+3u/4)\). With deterministic directed bit budgets \(B_{\leftarrow}, B_{\rightarrow}\), substitute this lower bound and let \(f'\uparrow f\) to obtain
+\begin{align}
+ \liminf u B_{\leftarrow}&\ge
+ \frac{2\ln(9/7)}{3\ln2}\ln\frac{f}{1-f},&
+ \liminf u B_{\rightarrow}&\ge
+ \frac{4\ln(4/3)}{3\ln2}\ln\frac{f}{1-f}. \label{bits}
+\end{align}
+For variable-length histories, truncating at any strictly smaller coefficient for fixed \(f'\) shows that a positive fraction of all trials must exceed that many bits. Thus the expected traffic in each direction is \(\Omega_f(1/u)\) when the success probability has a fixed positive lower bound. The calculation allows arbitrarily many input copies. It is specific to exact boundary saturation; arbitrary optical preprocessing in Theorem~\ref{budget} has no such hypothesis.
+
+\sect{Preparing a weak two-photon state from raw pairs}
+Write \(\iota_x\) for the raw isotropic qubit pair of fidelity \((1+x)/2\).
+Let \(N(x,u)\) be the smallest input count from which an ordinary LOCC success branch of nonzero probability can output exactly \(H_{2,2}(u)\). The previous note gave a necessary bound \( \liminf N(x,u)x/\sqrt u\ge1/3\), also for separable operations and trace-norm error \(o(u)\)~\cite{extra}. The following construction establishes the order of the minimum.
+
+\begin{prop}
+If \(u\downarrow0\) and \(x=o(\sqrt u)\) is positive, then
+\[
+ \frac13\ \le\ \liminf\frac{xN(x,u)}{\sqrt u}
+ \ \le\ \limsup\frac{xN(x,u)}{\sqrt u}\ \le\ 1.
+\]
+In particular \(N(u,u)=\Theta(u^{-1/2})\).
+\end{prop}
+\begin{proof}
+For fixed \(\gamma>0\) take \(n=\lceil(1+\gamma)\sqrt u/x\rceil\). Twirl the raw product into an isotropic state in dimension \(K=2^n\). Its excess is \(y=(1+x)^n-1\sim(1+\gamma)\sqrt u\). Use the matched two-level projections \eqref{short}. The surviving qubit has \(x'\sim(1+\gamma)\sqrt u/3\), and the probability is asymptotic to \(3\cdot2^{-n}\). The one-copy preparation from \(\iota_{x'}\) in~\cite{extra} achieves parameter \(9(x')^2+O((x')^3)>u\) on a branch of probability tending to \(1/3\). Twirl and mix with the separable \(H_{2,2}(0)\) to reach \(u\) exactly. Let \(\gamma\downarrow0\). This construction pays a total probability asymptotic to \(2^{-n}\); the proposition makes no optimality claim for that success probability.
+\end{proof}
+
+\paragraph{The remaining optical question.}
+A pair of fixed fidelity above \(1/2\) with fixed success probability in \(O(\delta^{-2})\) uses would prove \(Q_2(\Z_{1-\delta})\ge c\delta^2\) by pooling successes and ordinary distillation. Theorem~\ref{criterion} gives an equivalent test for positive yield when a block is compressed to one invariant one-particle versus \(b\)-particle output and classical flags. A concrete construction would increase \(\Tr C/b\) by a fixed amount with \(K\) comparable to \(b\), using directional information communicated before the final rotation. The current calculation does not establish such an encoder.
+
+\paragraph{Verification.} The companion Python checker projects occupation-basis density operators directly, evaluates tensor-power steering purities, and checks the collective rotation's sector weight and the finite probability identities. The Lean file checks auxiliary scalar bounds and constants. The rate theorems and the communication argument are analytic proofs.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{bp} M. Barber and S. Pirandola, \emph{PPT-assisted capacities of bosonic Gaussian channels}, Appendix K, \href{https://arxiv.org/html/2610.26783v2}{arXiv:2610.26783v2}.
+\bibitem{extra} M. A. Ponce Martínez, \emph{Distilling optical states with an extra photon}, private research notebook, December 2, 2026, Theorems 3 and 5 and Proposition 4.
+\bibitem{werner} R. F. Werner, \emph{Optimal cloning of pure states}, \href{https://arxiv.org/abs/quant-ph/9804001}{arXiv:quant-ph/9804001}.
+\bibitem{cloning} K. Brádler, N. Dutil, P. Hayden and A. Muhammad, \emph{Conjugate degradability and the quantum capacity of cloning channels}, \href{https://arxiv.org/abs/0909.3297}{arXiv:0909.3297}.
+\bibitem{vedral} V. Vedral and M. B. Plenio, \emph{Entanglement measures and purification procedures}, \href{https://arxiv.org/abs/quant-ph/9707035}{arXiv:quant-ph/9707035}.
+\bibitem{dw} I. Devetak and A. Winter, \emph{Distillation of secret key and entanglement from quantum states}, \href{https://arxiv.org/abs/quant-ph/0306078}{arXiv:quant-ph/0306078}.
+\bibitem{rains} E. M. Rains, \emph{A rigorous treatment of distillable entanglement}, section on basic protocols, \href{https://arxiv.org/abs/quant-ph/9809078}{arXiv:quant-ph/9809078}.
+\bibitem{bdsw} C. H. Bennett et al., \emph{Mixed state entanglement and quantum error correction}, \href{https://arxiv.org/abs/quant-ph/9604024}{arXiv:quant-ph/9604024}.
+\bibitem{holevo} A. S. Holevo, \emph{Entanglement-breaking channels in infinite dimensions}, \href{https://arxiv.org/abs/0802.0235}{arXiv:0802.0235}.
+\bibitem{stability} M. A. Ponce Martínez, \emph{Entanglement stability at the critical optical budget}, private research notebook, December 2, 2026, Sections 2--3.
+\bibitem{king} C. King, \emph{Maximal \(p\)-norms of entanglement breaking channels}, \href{https://arxiv.org/abs/quant-ph/0212057}{arXiv:quant-ph/0212057}.
+\end{thebibliography}
+\end{document}

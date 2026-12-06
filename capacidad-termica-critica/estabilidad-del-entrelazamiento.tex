@@ -1,0 +1,664 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.73in,bottom=.77in,left=.89in,right=.89in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Estabilidad del entrelazamiento en el presupuesto óptico crítico},pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar}Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}
+\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{teo}{Teorema}
+\newtheorem{cor}[teo]{Corolario}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\ER}{E_{\mathrm R}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Zed}{\mathcal Z}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\proofname}{Demostración}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Estabilidad del entrelazamiento\\[3pt]
+en el presupuesto óptico crítico}\\[7pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[2pt]
+2 de diciembre de 2026
+\end{center}
+
+Con a lo sumo \(N\) usos del canal aditivo de margen
+\(\delta\), si \(N\delta^2\) está acotado, una salida
+que se aproxime en distancia de traza a los estados
+separables tiene entrelazamiento relativo \(o(1)\),
+uniformemente en su dimensión. La comparación del
+canal con el umbral y una representación integral
+de la entropía relativa dan un módulo explícito.
+En el sector fotónico crítico, una detección
+heterodina de Bob que conserve una fracción
+\(\eta\to0\) de la luz deja \(o(1)\) ebits por
+bloque, aun si se conservan todas las coherencias
+y se destilan conjuntamente muchos bloques.
+Para cada \(\eta>0\) fija damos también una
+construcción con LOCC que simula \(d-o(d)\) usos
+ópticos con margen asintótico \(\eta v/(3\sqrt d)\).
+Un segundo protocolo extrae qubits isotrópicos de
+exceso exacto \(u/(3+u)\). A transmisión \(1/2\)
+produce asintóticamente un par por cada 24 modos.
+
+\tit{Distancia a separables sin factor de dimensión}
+
+Sea \(T(\rho,\sigma)=\|\rho-\sigma\|_1/2\).
+Medimos en bits el entrelazamiento relativo
+\(\ER(\rho)=\inf_{\omega\in\Sep}D(\rho\Vert\omega)/\ln2\),
+donde \(D\) usa logaritmos naturales.
+Consideramos dos comparadores separables. Uno se
+elige por cercanía a \(\rho\), y el otro controla
+la probabilidad de todos los resultados de una prueba.
+
+\begin{teo}\label{th:modulus}
+Supóngase que existe un estado separable \(\tau\) y una
+constante \(C\) tales que todo efecto \(0\le M\le I\)
+satisface
+\begin{equation}\label{eq:test}
+              (\Tr M\rho)^2\le C\,\Tr M\tau .
+\end{equation}
+Si \(0<\epsilon=\inf_{\sigma\in\Sep}T(\rho,\sigma)\le1/2\),
+entonces
+\begin{equation}\label{eq:mod}
+ \frac{2\epsilon^2}{\ln2}\le \ER(\rho)
+ \le f_C(\epsilon),\qquad
+ f_C(x)=\frac{2x}{\ln2}
+     \left[2+\ln_+\left(\frac{C}{8x^2}\right)\right],
+ \quad \ln_+(a)=\max(0,\ln a).
+\end{equation}
+En \(x=0\), \(f_C(0)=0\). La constante \(C\) se conserva
+bajo canales que envían \(\tau\) a otro separable,
+por aplicación del canal adjunto a \(M\).
+\end{teo}
+
+\begin{proof}
+En dimensión finita tomamos \(\sigma\) que alcanza el
+ínfimo. Para \(0<\lambda\le1\), sea
+\(\omega=(1-\lambda)\sigma+\lambda\tau\).
+Es separable y \(T(\rho,\omega)\le\epsilon+\lambda\).
+Escribamos \(E_z(\rho\Vert\omega)=\Tr(\rho-z\omega)_+\),
+el máximo de \(\Tr M(\rho-z\omega)\) sobre efectos.
+Para todo \(z\ge1\), los dos órdenes de \(E_z\) están
+acotados por \(b=\epsilon+\lambda\).
+Además, si \(a=\Tr M\omega\), \eqref{eq:test} da
+\[
+  \Tr M(\rho-z\omega)\le\sqrt{Ca/\lambda}-za
+                         \le \frac{C}{4\lambda z}.
+\]
+La representación de Frenkel, en la forma siguiente de
+Hirche y Tomamichel, incorpora la falta de conmutatividad
+de los comparadores. \cite{frenkel,ht}
+\[
+ D(\rho\Vert\omega)=
+ \int_1^\infty\!\left[
+   \frac{E_z(\rho\Vert\omega)}z+
+   \frac{E_z(\omega\Vert\rho)}{z^2}
+ \right]dz .
+\]
+La segunda integral es a lo sumo \(b\). Para la primera
+integramos \(\min(b,C/(4\lambda z))/z\), dividiendo en
+\(z=\max(1,C/(4\lambda b))\). Se obtiene a lo sumo
+\(b[1+\ln_+(C/(4\lambda b))]\).
+Tomar \(\lambda=\epsilon\) prueba la cota superior.
+Pinsker aplicada a cada comparador da la inferior.
+Una sucesión de comparadores permite usar el ínfimo.
+
+Para sistemas separables de Hilbert se comprimen los
+registros cuánticos por proyecciones locales de rango
+creciente, con una bandera de desbordamiento. La
+desigualdad \eqref{eq:test} y la distancia se contraen.
+Para los mismos tres estados \(\rho,\sigma,\tau\), las
+compresiones reinsertadas convergen en traza. La
+semicontinuidad inferior de \(D\) da la cota para
+\(\rho,\omega\). Con banderas clásicas continuas se
+aproximan sus densidades matriciales por promedios en
+particiones finitas crecientes respecto de una ley que
+domine a las tres. La aproximación converge en \(L^1\)
+para registros clásicos estándar. Refinar los registros
+y los cortes cuánticos da la misma cota.
+\end{proof}
+
+\emph{Orden del módulo.}
+En banderas locales ortogonales, sea
+\(\rho=(1-p)\ket{00}\bra{00}\oplus p\Phi_m\),
+donde \(\Phi_m\) es el proyector sobre el estado
+máximamente entrelazado de dimensión \(m\), y
+\(p=1/\sqrt m\). El comparador
+\(\tau=\tfrac12\ket{00}\bra{00}\oplus\tfrac12\gamma_m\)
+lleva \(\gamma_m=m^{-1}\sum_i\ket{ii}\bra{ii}\).
+Conmuta con \(\rho\), y el segundo momento del
+cociente es \(2(1-p)^2+2p^2m\le4\).
+Cauchy--Schwarz da \eqref{eq:test}.
+La distancia a separables es \(p(1-1/m)\).
+La cota superior se consigue con \(\gamma_m\) y
+las banderas reales. Para la inferior, el observable
+\(\Phi_m-I/m\) en éxito y cero en fallo tiene recorrido
+uno y esperanza no positiva en todo separable. Por
+otra parte, \(\ER(\rho)=p\log_2m\), por el comparador
+anterior con las banderas reales y por la destilación
+de los éxitos en muchas repeticiones. Así se alcanza
+el orden \(\epsilon\ln(1/\epsilon)\) bajo
+\eqref{eq:test} con \(C\) fijo. Este ejemplo usa
+estados abstractos.
+
+\tit{El canal y las ramas de éxito}
+
+Cada uso de \(\Zed_{1-\delta}\) aplica un desplazamiento
+complejo con densidad \(e^{-|z|^2/(1-\delta)}/[\pi(1-\delta)]\).
+El umbral \(\delta=0\) rompe el entrelazamiento. \cite{holevo}
+Los protocolos aquí empiezan sin entrelazamiento
+compartido, admiten energía libre, memorias, comunicación
+clásica en ambos sentidos y un máximo prefijado de \(N\)
+usos. El diseño elegido para cada \(\delta\) se mantiene
+al comparar ambos canales.
+
+\begin{cor}\label{co:physical}
+Toda salida completa \(\rho\), incluidas sus banderas,
+satisface \eqref{eq:test} con
+\(C=(1-\delta^2)^{-N}\) y con la salida \(\tau\) del
+mismo protocolo en el umbral. Si \(N\delta^2\le A\)
+y \(\delta\le1/2\), puede usarse \(C=e^{2A}\).
+\end{cor}
+\begin{proof}
+Se sortean los \(N\) desplazamientos de antemano, aun
+cuando el protocolo pueda parar antes. Condicionada
+en la lista, la probabilidad \(m\in[0,1]\) de cualquier
+efecto final es la misma función en ambos experimentos.
+Sean \(\mu,\nu\) las dos leyes de la lista y
+\(L=d\mu/d\nu\). La integral gaussiana por uso da
+\(\E_\nu L^2=(1-\delta^2)^{-N}\).
+Cauchy--Schwarz y \(m^2\le m\) prueban \eqref{eq:test}.
+La salida en el umbral es separable por inducción en
+los usos, también después de los pasos locales
+condicionados en el historial. \cite{bloques}
+\end{proof}
+
+Supongamos que \(S\) es un evento de los resultados
+clásicos del protocolo, con probabilidad real \(p>0\).
+Denotemos por \(\rho_S\) la salida condicionada con
+todos sus restantes registros. Además de la continuidad
+se obtiene una estimación que conserva el factor
+\(N\delta^2\) aun si tiende a cero.
+\begin{equation}\label{eq:rare}
+          p\,\ER(\rho_S)\le C_A N\delta^2\sqrt p,
+          \qquad N\delta^2\le A,\quad 0<\delta\le1/8 .
+\end{equation}
+El costo de preparar cada bloque se contabiliza
+independientemente de que ocurra \(S\).
+
+Para probarlo, sea \(R=d\nu/d\mu\). Se pueden
+ampliar las leyes con la información de si ocurre
+el evento, muestreada con la misma probabilidad a
+desplazamientos fijos. Escribamos \(q=\Prb_\nu(S)\).
+El estado \(\tau_S\) del umbral condicionado en la
+misma bandera es separable. La preparación de las
+salidas desde las leyes condicionadas y
+\(\ln(q/p)\le q/p-1\) dan
+\begin{align*}
+ p D(\rho_S\Vert\tau_S)
+ &\le \E_\mu[\mathbf1_S(-\ln R)]+p\ln(q/p)\\
+ &\le\E_\mu[\mathbf1_S(R-1-\ln R)].
+\end{align*}
+Bajo \(\mu\), \(H=\ln R=N\ln(1-\delta)+\delta G\),
+con \(G\sim\operatorname{Gamma}(N,1)\).
+Para \(B=N\delta^2\le A\) se tiene
+\(\E_\mu H^8\le C_A B^4\). En efecto, el octavo
+momento centrado de \(G\) es \(O(N^4)\), expandiendo
+la suma de \(N\) exponenciales centradas, y
+\(|\E_\mu H|=O(B)\). Además
+\(\E_\mu R^4=[(1-\delta)^4/(1-4\delta)]^N\le C_A\).
+El resto de Taylor \(0\le e^H-1-H\le H^2(1+e^H)/2\)
+y Cauchy--Schwarz dos veces prueban \eqref{eq:rare},
+tras convertir a bits. Las cotas de cribado del
+cuaderno usan un condicionamiento relacionado. \cite{cribado}
+
+\tit{Conservar una fracción decreciente de la luz}
+
+En el sector exacto \(\rho_{d,d,d}(v/\sqrt d)\), con
+\(v>0\) fijo, Bob conserva una fracción de potencia
+\(\eta\) igual en todos los modos y mide por heterodino
+todo el puerto reflejado. Denotemos la salida íntegra
+con la medición por \(H_{d,\eta}\). Alicia y Bob pueden
+conservar todas sus coherencias de número, comunicar
+los resultados y destilar bloques independientes
+colectivamente.
+
+La razón espectral \(L\) del sector inicial respecto
+del separable \(\sigma_{d,d,d}\) tiene
+\(\E_\sigma L^2\le C_v\), por la cota en \(L^2\)
+de la reducción sectorial. Como los estados conmutan,
+la prueba del corolario \ref{co:physical} da
+\eqref{eq:test} para el sector y sus salidas locales.
+La descomposición del heterodino en el cuaderno da,
+en la salida con la bandera física, un operador
+separable subnormalizado \(B_\eta\) con
+\begin{align*}
+ \|H_{d,\eta}-B_\eta\|_1
+ &\le C_v\sqrt{\eta+1/d},\\
+ 1-\Tr B_\eta &= \E[1-(1-\eta)^K]\le \eta\,\E K
+ \le C_v\eta.
+\end{align*}
+Aquí \(K\) es el número de excitaciones ortogonales
+en la descomposición pura. Las etiquetas latentes
+se integran al construir \(B_\eta\).
+Añadiendo un producto con la masa faltante se
+obtiene un estado separable normalizado a distancia
+de traza \(x_d\le C'_v\sqrt{\eta+1/d}\).
+\cite{descarte,heterodino}
+
+\begin{teo}\label{th:vanish}
+Para \(\eta_d\to0\), en particular para
+\(\eta_d=c/\ln d\), se tiene
+\[
+ D_{\leftrightarrow}(H_{d,\eta_d})
+ \le \ER(H_{d,\eta_d})
+ \le f_{C_v}(x_d)=o(1)
+ \quad\text{ebits por bloque.}
+\]
+Si una preparación óptica con \(N\delta^2\le A\)
+produce el sector a error de traza \(o(1)\)
+en su registro completo, la misma conclusión vale
+para su salida física tras el heterodino.
+Para \(N=\Theta(\delta^{-2})\) el rendimiento por uso
+de esos bloques seguidos de destilación es \(o(\delta^2)\).
+\end{teo}
+\begin{proof}
+La primera desigualdad es la cota de la destilación
+por el entrelazamiento relativo, que también es
+subaditivo en bloques independientes. \cite{vedral,plob}
+Para la segunda se aplica el teorema \ref{th:modulus}.
+En la preparación aproximada, la contractividad
+sólo aumenta la distancia al separable en \(o(1)\),
+y ahora el corolario \ref{co:physical} proporciona
+un segundo comparador para la salida física.
+\end{proof}
+
+La conclusión se extiende a una sucesión adaptativa
+de divisores uniformes y rotaciones pasivas con
+heterodino completo del reflejo, mensajes y operaciones
+de Alicia antes del corte, y LOCC arbitraria después.
+Sea \(\tau_d\) el producto de las transmisiones en la
+rama real. Si \(\tau_d\to0\) en probabilidad, se toma
+\(a_d\downarrow0\) con \(\Prb(\tau_d>a_d)\to0\).
+El instrumento truncado que descarta esas últimas
+ramas se simula desde el divisor fijo \(a_d\).
+Restituir las ramas cambia la distancia en a lo sumo
+\(\Prb(\tau_d>a_d)\). El instrumento original sigue
+heredando \eqref{eq:test} del sector. Por tanto su
+salida completa también tiene \(\ER=o(1)\).
+La simulación por divisores pasivos figura en la
+sección~3 de \cite{heterodino}.
+
+Hay otra aplicación al reparto fijo de partículas.
+Si Bob conserva \(q=o(d)\) de los \(d\) fotones,
+la mezcla pura del sector está a distancia a lo
+sumo \(C_v\sqrt{q/d}\) de un separable en el corte
+entre los \(q\) y el resto, incluso al entregar los
+fotones retirados al laboratorio de Alicia. El
+comparador original \(\sigma_{d,d,d}\) sigue siendo
+separable en ese corte, ya que cada condensado
+de la mezcla se factoriza entre los dos grupos de
+partículas. La inclusión isométrica conserva
+\eqref{eq:test}. Por el teorema \ref{th:modulus}
+se obtienen \(o(1)\) ebits por bloque para todo
+\(q=o(d)\), con operaciones conjuntas de Alicia
+sobre su sistema y las partículas retiradas.
+\cite{observados}
+
+\tit{Recuperar usos ópticos cuando la fracción es fija}
+
+\begin{teo}\label{th:sim}
+Para toda fracción fija \(0<\eta\le1\), la salida
+\(H_{d,\eta}\) simula, sólo con LOCC, hasta
+\(d-\lceil d/\ln d\rceil\) usos adaptativos de
+\(\Zed_{1-s_d}\), con
+\begin{equation}\label{eq:margin}
+  s_d\sqrt d\longrightarrow \frac{\eta v}{3}.
+\end{equation}
+El error de traza del registro completo es
+\(O_{\eta,v}(\ln d/\sqrt d)\), uniforme en la energía
+y el protocolo receptor. El simulador puede olvidar
+todo el registro heterodino de Bob.
+Además
+\begin{equation}\label{eq:positive}
+ \liminf_{d\to\infty}\ER(H_{d,\eta})
+         \ge \frac{\eta v^2}{18\ln2}.
+\end{equation}
+\end{teo}
+
+\begin{proof}
+Sea \(B_d=\lceil\sqrt d\ln d\rceil\),
+\(p=\lfloor\eta d-3B_d\rfloor\). Al olvidar la
+medición, el puerto conservado de Bob sufre pérdida
+pura. El total \(q\) tras la pérdida tiene ley
+\(\operatorname{Bin}(d,\eta)\) para toda entrada
+del sector. Condicionado en \(q\), su transformación
+es la traza de \(d-q\) partículas en la inclusión
+simétrica. En efecto, el divisor envía cada creador
+al mismo reparto de dos puertos y, a \(q\) fijo,
+la isometría es la inclusión simétrica con norma
+\(\binom dq^{1/2}\eta^{q/2}(1-\eta)^{(d-q)/2}\).
+En \(q\ge p\) se puede descartar hasta \(p\)
+en Bob y en Alicia. El estado condicionado resultante
+es siempre \(\mathcal T_{d,d}^{p,p}\rho_{d,d,d}(u)\),
+con \(u=v/\sqrt d\). El evento \(q<p\) tiene
+probabilidad \(O(e^{-c\ln^2d})\) y se incluye
+en el error.
+
+La calibración del descarte, válida uniformemente
+cuando ambos números finales son proporcionales
+a \(d\), aproxima en norma de traza el nuevo
+sector \(\rho_{d,p,p}(u')\) a error \(O_{\eta,v}(d^{-1/2})\),
+con \(u'=u(d+2p-1)/(3d-1)\). \cite{descarte}
+Póngase \(M=p/d-3B_d/d\). En la fuente gaussiana
+simétrica con ocupación \(n=(1-s)M-s/2\) y correlación
+\(c=(1-s)M\), el parámetro sectorial es
+\(u(s,M)=(2+1/M)s+O(s^2)\), uniformemente para
+\(M\) cerca de \(\eta>0\). La solución \(s_d\) de
+\(u(s_d,M)=u'\) satisface \eqref{eq:margin}, pues
+\((1+2\eta)/(3(2+1/\eta))=\eta/3\).
+
+Para reconstruir la fuente con ambos totales desfasados,
+se sortean sus totales conjuntos en \(d\) copias
+independientes con esos parámetros. Sus marginales
+son sumas de \(d\) geométricas con media total
+\(p-3B_d+O(\sqrt d)\). Con probabilidad
+\(1-O(e^{-c_\eta\ln^2d})\), los dos totales sorteados
+son menores que \(p\) y a distancia \(O(B_d)\) de él.
+Se descarta el sector hasta esos totales, con error
+\(O_{\eta,v}(d^{-1/2}+B_d/d)\) a parámetro \(u'\)
+fijo, y se olvidan las banderas. La fase opuesta de
+la fuente implica que el doble desfasado equivale al
+promedio de una única fase uniforme aplicada a los
+modos de Alicia. \cite{descarte}
+
+En \(\lceil d/\ln d\rceil\) copias se estiman esa fase
+y su corrección mediante los productos de resultados
+heterodinos de Alicia y Bob. Su media condicional es
+\(c e^{i\theta}\), con \(c\to\eta>0\), y sus segundos
+momentos son uniformemente acotados. De ahí
+\(\E(1-\cos\varphi)=O_\eta(\ln d/d)\) para el error
+angular residual \(\varphi\). La teleportación de
+ganancia uno con cada modo restante añade varianza
+\(1-s_d+2c(1-\cos\varphi)\).
+La distancia en \(L^1\) de las listas de a lo sumo
+\(d\) desplazamientos respecto a la varianza ideal
+es \(O_\eta(\sqrt d\,\E(1-\cos\varphi))\), por
+la divergencia gaussiana y Pinsker. La contractividad
+da el error anunciado para todo código, incluso
+con memoria y realimentación. \cite{descarte}
+
+Para \eqref{eq:positive} se conservan todos los
+fotones de Alicia y en Bob se descarta hasta \(p\)
+en las ramas \(q\ge p\). En éstas el estado es
+\(\mathcal T_{d,d}^{d,p}\rho_{d,d,d}(u)\).
+La fórmula de entropía relativa tras descarte
+ciego da límite \(\eta v^2/(18\ln2)\) para ese
+estado, pues \(p/d\to\eta\). El estado con bandera
+tiene entrelazamiento relativo al menos igual a
+su probabilidad de éxito por el de la rama buena,
+por la propiedad de banderas locales. La probabilidad
+tiende a uno y la transformación fue LOCC.
+\cite{descarte}
+\end{proof}
+
+\emph{Relación con la conjetura.}
+Fijar, por ejemplo, \(\eta=1/2\) conserva el criterio
+de un par de Bell con probabilidad y ventaja de
+fidelidad uniformes en un bloque de tamaño crítico,
+al poder escoger \(v\). Si dicho par se obtiene con
+\(N\le A s^{-2}\) usos ópticos, basta tomar
+\(v>3\sqrt A/\eta\) en el teorema \ref{th:sim}.
+En el otro sentido, el sector inicial se prepara
+con \(d\) usos a margen
+\((2v/3+o(1))/\sqrt d\) y error que tiende a cero.
+Una salida de un par con ese contraste sobre los
+sectores de tamaños diádicos implicaría la cota
+cuadrática por recurrencia y destilación de los
+éxitos. \cite{descarte}
+La cota \eqref{eq:positive} corresponde al
+entrelazamiento relativo. Construir el decodificador
+LOCC, o una destilación colectiva de rendimiento
+suficiente que evite ese criterio de un par,
+sigue siendo el paso abierto.
+
+\tit{Extracción exacta de pares de qubits}
+
+Escribamos \(\iota_x\) para el par isotrópico de dos
+qubits con fidelidad de Bell \((1+x)/2\). Hay una
+lectura local que entrega copias exactas de este estado.
+Bob comunica la dirección \(h\) del resultado
+heterodino. Ambos laboratorios pasan a bases conjugadas
+con primer modo \(h\) en Bob. Dividen los otros \(d-1\)
+modos en \(J_d=\lfloor(d-1)/2\rfloor\) grupos disjuntos
+de dos modos. Cada laboratorio mide el total local
+de cada grupo. Cuando ambos totales valen uno, cada
+lado tiene un qubit codificado en qué modo ocupa
+el único fotón. Se conservan esos dos qubits y
+la lista de éxitos, y se descarta el resto.
+La codificación fotónica en varios modos tiene
+antecedentes en los protocolos de Mele, Lami y
+Giovannetti. Aquí los grupos se seleccionan en
+el complemento de la dirección heterodina de un
+sector condicionado. \cite{mele}
+
+\begin{teo}\label{th:qubits}
+En cada historial del instrumento, los \(S_d\) grupos
+aceptados contienen exactamente
+\(\iota_{x_d}^{\otimes S_d}\), con
+\[
+ x_d=\frac{v/\sqrt d}{3+v/\sqrt d}.
+\]
+Si \(v>0\) es fijo y \(d\eta_d\to\infty\),
+\begin{equation}\label{eq:count}
+ \frac{S_d}{d\,c(\eta_d)}\longrightarrow1
+ \quad\text{en probabilidad y en }L^1,\qquad
+ c(\eta)=\frac{\eta(2-\eta)^2}{27}.
+\end{equation}
+Para cada \(d\), la tasa destilable de la salida de
+este instrumento, con sus banderas, es exactamente
+\(\E S_d\, D_{\leftrightarrow}(\iota_{x_d})\) ebits
+por bloque independiente.
+\end{teo}
+
+\begin{proof}
+Fijado el resultado \(\sqrt R\,h\), el operador
+condicional del divisor en los modos perpendiculares
+es \(\eta^{N_{B_\perp}/2}\). En cada grupo de dos
+modos restringido a un número local fijo actúa por un
+escalar. La fuente gaussiana antes de seleccionar los
+totales \((d,d)\) factoriza entre grupos de modos en
+cualquier base conjugada. Tras fijar sus números
+locales, los dos proyectores globales sólo exigen los
+totales restantes en el complemento. Por ello cada
+grupo aceptado factoriza del resto en el estado
+sectorial \(\rho_{2,1,1}(u)\) con el mismo \(u\).
+Esto vale conjuntamente para todos los aceptados
+y para cada valor de las banderas.
+
+El comparador del grupo es \(\sigma=(I+2\Phi_2)/6\).
+La contracción fotónica del sector es \(C_1=2\Phi_2\),
+y su parámetro combinatorio es \(2+1+1-1=3\).
+Así \(\rho_{2,1,1}(u)=\sigma(I+2u\Phi_2/3)/(1+u/3)\).
+La fidelidad es \((3+2u)/(2(3+u))\), lo que prueba
+el exceso indicado. \cite{descarte}
+
+Calculamos la frecuencia primero en \(\sigma_{d,d,d}\).
+Podemos registrar el total \(q\) retenido en Bob
+para este cálculo. Conmuta con los conteos de los
+grupos y su lectura tampoco cambia las salidas
+aceptadas tras descartar el resto.
+Se tiene \(q\sim\operatorname{Bin}(d,\eta)\).
+Dados \(q,h\) y la dirección latente \(e\) del condensado
+separable, quedan condensados de \(d\) y \(q\) fotones
+en los dos laboratorios. La ley posterior de \(e\)
+es la uniforme ponderada por
+\(|\langle h,e\rangle|^{2(d-q)}\). El factor proviene
+de aplicar \(b_h^{d-q}\) al condensado.
+En consecuencia, las intensidades de \(e\) en la
+base de \(h\) tienen ley de Dirichlet con parámetros
+\((d-q+1,1,\ldots,1)\). \cite{heterodino}
+
+Para \(j=1,2\), sean \(r_1,\ldots,r_j\) las
+intensidades de \(j\) grupos distintos de dos modos,
+y sea \(\ell=d-q\). La masa de cada grupo corresponde
+a un parámetro de Dirichlet igual a dos. Las asignaciones
+de fotones de Alicia y Bob son multinomiales independientes
+condicionadas en \(e,q,h\). La probabilidad de que
+pasen los \(j\) grupos es entonces, a \(q\) fijo,
+\begin{align}
+ F_j(d,q)
+ &= (d)_{\underline j}(q)_{\underline j}\,
+    \E\left[\prod_{i=1}^j r_i^2
+                (1-\textstyle\sum_i r_i)^{d+q-2j}\right]\nonumber\\
+ &=6^j (d)_{\underline j}(q)_{\underline j}
+       \frac{(2d-q-1)_{\underline{2j}}}
+            {(3d-1)_{\underline{4j}}}.                 \label{eq:dir}
+\end{align}
+Aquí los factoriales son descendentes, \(d\ge2j+1\)
+y \(F_j=0\) para \(q<j\). Para la segunda línea,
+el resto de la intensidad tiene parámetro
+\(d+\ell-2j\). En el momento de Dirichlet el
+parámetro total es \(d+\ell\), y los exponentes
+sumados son \(d+q\). Esto da el denominador
+final independiente de \(q\).
+
+Si \(d\eta\to\infty\), con probabilidad tendiente
+a uno \(q/(d\eta)\to1\). En esa región, por
+\eqref{eq:dir},
+\(F_1/(2c(\eta))\to1\) y \(F_2/F_1^2\to1\),
+también si \(\eta\to0\). Por intercambiabilidad,
+la media condicional del conteo es \(J_d F_1\),
+y su segundo momento factorial es
+\(J_d(J_d-1)F_2\). Como \(J_dF_1\to\infty\),
+Chebyshev prueba \eqref{eq:count} en probabilidad
+para el comparador. Aplicando \eqref{eq:test} a
+la bandera de cualquier desviación, la misma
+concentración vale para el sector real a \(v\) fijo.
+Además \(S_d\le q\), y la ley de \(q\) es binomial
+también en el sector real. Los segundos momentos
+de \(q/(d\eta)\) están acotados, y
+\(c(\eta)\ge\eta/27\). La integrabilidad uniforme
+da la afirmación en \(L^1\).
+
+Para el rendimiento, a \(d\) fijo se agrupan los
+pares de muchos bloques independientes. Los éxitos
+entregan copias idénticas con las que se puede
+destilar a su tasa ordinaria. Para la cota inversa,
+con \(\lceil n(\E S_d+\varepsilon)\rceil\) pares
+se simulan \(n\) bloques sorteando conjuntamente
+sus banderas con las probabilidades físicas.
+El desbordamiento tiene probabilidad tendiente a
+cero. Componer con cualquier destilador y luego
+hacer \(\varepsilon\downarrow0\) da la igualdad,
+incluido el caso de tasa nula.
+\end{proof}
+
+A \(\eta=1/2\), \(c(\eta)=1/24\). Para \(\eta\)
+variable, el máximo de \(c\) en \([0,1]\) es
+\(32/729\) en \(\eta=2/3\). La fracción de pares
+débiles es sólo el primer factor del rendimiento.
+El protocolo de pares crudos del cuaderno garantiza
+\(D_{\leftrightarrow}(\iota_x)\ge c_0 x^s\) para
+\(s=60993429/16777216\). \cite{sondas}
+Para \(\eta\) fija se obtienen así
+\(\Omega_{\eta,v}(d^{1-s/2})\) ebits por sector
+con este instrumento. Un teorema uniforme
+\(D_{\leftrightarrow}(\iota_x)\ge c_1x^2\)
+daría un rendimiento medio positivo por sector
+y, por la preparación óptica directa de pares
+isotrópicos a exceso \(\Theta(\delta)\) y coste
+medio constante, resolvería la conjetura.
+La desigualdad de destilación binaria sigue abierta
+en este argumento.
+
+Para este instrumento concreto se puede caracterizar
+exactamente el paso pendiente. Sea \(Y_d\) la tasa
+de su salida con banderas a \(\eta>0\) fija. Entonces
+\begin{equation}\label{eq:equiv}
+ \liminf_{d\to\infty}Y_d
+ =\frac{c(\eta)v^2}{9}\,
+     \liminf_{x\downarrow0}\frac{D_{\leftrightarrow}(\iota_x)}{x^2},
+\end{equation}
+y vale la misma igualdad para los límites superiores.
+En efecto, \(d x_d^2\to v^2/9\). Entre \(x_{d+1}\)
+y \(x_d\) se interpola por monotonía de
+\(D_{\leftrightarrow}(\iota_x)\), pues se reduce
+el exceso mezclando localmente con \(\iota_0\),
+y \(x_d/x_{d+1}\to1\). El comparador separable
+\(\iota_0\) da la cota superior
+\[
+  D_{\leftrightarrow}(\iota_x)
+  \le 1-h_2((1+x)/2)=x^2/(2\ln2)+O(x^4).
+\]
+Las dos fórmulas fijan la escala del problema de
+destilar los qubits efectivamente obtenidos. El
+canal general también admite otros instrumentos.
+
+\emph{Verificación.}
+Una urna con refuerzo reproduce \eqref{eq:dir}
+mediante extracciones sucesivas de los dos laboratorios.
+El verificador contrasta los cuatro coeficientes
+de la base fotónica de cada qubit con el núcleo
+gaussiano, e integra la fórmula de entropía en
+pares de matrices que no conmutan. Los resultados
+exactos y los de cuadratura están identificados
+en el registro de reproducción. Lean comprueba
+la comparación de efectos en un espacio discreto,
+la desigualdad puntual del integrando, el segundo
+momento escalar y tres identidades del protocolo.
+Las afirmaciones uniformes y de destilación se
+demuestran en el texto.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{frenkel} P. E. Frenkel,
+\emph{Integral formula for quantum relative entropy implies data processing inequality},
+Quantum 7, 1102 (2023).
+\href{https://doi.org/10.22331/q-2023-09-07-1102}{DOI}.
+\bibitem{ht} C. Hirche y M. Tomamichel,
+\emph{Quantum Rényi and \(f\)-divergences from integral representations},
+corolario 2.3.
+\href{https://arxiv.org/abs/2306.12343}{arXiv:2306.12343}.
+\bibitem{holevo} A. S. Holevo, \emph{Entanglement-breaking channels in infinite
+ dimensions}, \href{https://arxiv.org/abs/0802.0235}{arXiv:0802.0235}.
+\bibitem{bloques} Cuaderno de M. A. Ponce Martínez,
+\emph{Destilación cerca del umbral con bloques de varios pares}, 2026.
+\bibitem{cribado} Cuaderno de M. A. Ponce Martínez,
+\emph{Flujos de pares de Bell y señal óptica en el umbral}, 2026.
+\bibitem{descarte} Cuaderno de M. A. Ponce Martínez,
+\emph{Descarte de fotones y simulación adaptativa}, 2026.
+\bibitem{heterodino} Cuaderno de M. A. Ponce Martínez,
+\emph{Detección heterodina y destilación en el sector óptico crítico}, 2026.
+\bibitem{observados} Cuaderno de M. A. Ponce Martínez,
+\emph{Fotones observados y dirección del condensado}, 2026.
+\bibitem{vedral} V. Vedral y M. B. Plenio,
+\emph{Entanglement Measures and Purification Procedures},
+\href{https://arxiv.org/abs/quant-ph/9707035}{arXiv:quant-ph/9707035}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti,
+\emph{Maximum tolerable excess noise in continuous-variable quantum
+key distribution and improved lower bound on two-way capacities},
+sección IV del suplemento.
+\href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\bibitem{sondas} Cuaderno de M. A. Ponce Martínez,
+\emph{Destilación con entradas elegidas después del síndrome}, 2026.
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani y L. Banchi,
+\emph{Fundamental limits of repeaterless quantum communications},
+\href{https://doi.org/10.1038/ncomms15043}{Nat. Commun. 8, 15043 (2017)}.
+\end{thebibliography}
+\end{document}

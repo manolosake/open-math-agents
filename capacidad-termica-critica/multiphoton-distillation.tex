@@ -1,0 +1,260 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.78in,bottom=.78in,left=.9in,right=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\definecolor{teal}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Distilling optical states with an extra photon},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{teal}Two-way optical quantum capacity}
+\rhead{\small Research notebook}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{thm}{Theorem}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\sect}[1]{\section[#1]{\color{teal}#1}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Dtwo}{D_{\leftrightarrow}}\newcommand{\Z}{\mathcal Z}
+\newcommand{\one}{\mathbb I}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Distilling optical states with an extra photon}\\[8pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+A single photon sent across two optical modes can leave Alice with a qubit and Bob with two photons in a three-dimensional space. This note gives a quadratic distillation target for this state, the sharp weak-qubit cost of preparing one copy on a heralded branch, and the optimal first-order Bell fidelity attainable by extracting a qubit pair from one copy. Accepting photon counts one through eight improves the coefficient of a fixed two-mode achievable rate bound by more than 75\%. A collective local filter amplifies the original state with an explicitly computed probability. The quadratic two-way capacity lower bound remains open.
+
+\sect{A finite-dimensional target for optical capacity}
+Write \(t=1-\delta\) for the number of noise photons added to vacuum by the Gaussian displacement channel \(\Z_t\). Alice prepares a maximally entangled state between a \(D\)-level reference and a single photon occupying \(D\) signal modes. She sends the modes through independent uses of \(\Z_t\). Bob measures the total number of photons. Conditional on \(b\ge1\), his space is \(\Sym^b\mathbb C^D\), of dimension \(d_b=\binom{D+b-1}{b}\). Write \(b_i\) for its mode annihilators and define
+\begin{equation}
+ C=\sum_{ij}\ket{i}\bra{j}\otimes b_i^\dagger b_j,\qquad
+ H_{D,b}(u)=\frac{\one+(1+u)C}{d_b(D+b+bu)},\qquad u=t^{-2}-1. \label{eq:state}
+\end{equation}
+
+\begin{prop}\label{p:direct}
+Bob obtains \(H_{D,b}(u)\) with probability
+\begin{equation}
+ p_{D,b}(t)=\frac{d_b\,t^{b-1}(Dt^2+b)}{D(1+t)^{D+b+1}}.
+ \qquad
+ Q_2(\Z_t)\ \ge\ \frac{p_{D,b}(t)}{D}\,\Dtwo(H_{D,b}(u)). \label{eq:direct}
+\end{equation}
+In particular \(p_{2,2}(1)=3/16\). A lower bound \(\Dtwo(H_{2,2}(u))\ge c u^2\) at all sufficiently small \(u>0\) implies \(\liminf_{\delta\downarrow0}Q_2(\Z_{1-\delta})/\delta^2\ge3c/8\).
+\end{prop}
+\begin{proof}
+Pure loss of transmissivity \(1/(1+t)\) followed by a quantum-limited amplifier of gain \(1+t\) realizes \(\Z_t\) on each mode~\cite{mele}. The photon survives the loss with probability \(1/(1+t)\). Given loss, the amplifier's \(b\)-photon probability is \(d_b t^b/(1+t)^{D+b}\) and its conditional output is maximally mixed. Given survival, the probability is \((b/D)d_b t^{b-1}/(1+t)^{D+b}\). The conditional channel maps \(\ket{i}\bra{j}\) to \(D b_i^\dagger b_j/(b d_b)\), by adding the same vector of amplifier excitations on both sides of each number-basis matrix element. Its normalized Choi state is \(C/(b d_b)\), the symmetric cloning channel of Werner~\cite{werner}. The posterior survival weight is \(b/(Dt^2+b)\). Mixing the two states gives \eqref{eq:state} and \eqref{eq:direct}. Pool successes over independent trials at fixed \(t\), and then let \(\delta\downarrow0\), using \(u/\delta\to2\).
+\end{proof}
+
+\newpage
+\sect{How often an extra photon occurs in a critical sector}
+The same states occur within the optical sector with \(d\) photons in each laboratory and \(d\) modes per side. Here the parameter is \(u=v/\sqrt d\) for fixed \(v>0\). Bob retains a fraction \(\eta\in(0,1)\) of the light, heterodynes the rest, and communicates the measured direction \(h\). Both parties partition the \(d-1\) perpendicular modes into disjoint groups of \(D\) in conjugate bases, ignoring the remainder. They measure each group's two local totals \((a,b)\). Conditional on the full record, different groups factor. For \((1,b)\) the state is exactly \eqref{eq:state} with the sector parameter \(u\). Indeed, the unprojected Gaussian state is a product over groups, and both global projections now constrain only the complement of each fixed group. The perpendicular heterodyne operator \(\eta^{N_B/2}\) is scalar on its Bob total. For \(a=1\) only the identity and single-contraction terms of the Gaussian kernel survive, with relative coefficient \(1+u\)~\cite{bp,stability}.
+
+\begin{prop}\label{p:counts}
+For fixed \(D,a,b,\eta,v\) with \(D\ge2\), the number of \((a,b)\) groups divided by \(d\) converges in probability and in mean to
+\begin{equation}
+ \frac{1}{D}\,\frac{D^{\overline{a+b}}}{a!\,b!}\,
+       \frac{\eta^b(2-\eta)^D}{3^{D+a+b}}. \label{eq:counts}
+\end{equation}
+A bar above the exponent denotes a rising factorial.
+\end{prop}
+\begin{proof}
+At the separable threshold Bob's retained total \(q\) is binomial with parameters \(d,\eta\). Conditional on \(q,h\), Alice and Bob have condensates in conjugate latent directions. The directional intensities are Dirichlet with parameters \(d-q+1\) along \(h\) and one on each perpendicular mode. This follows by weighting the uniform direction by \(|\langle h,e\rangle|^{2(d-q)}\). Given these intensities, the two allocations are independent multinomials of sizes \(d,q\). The Dirichlet moment for \(j=1,2\) specified disjoint groups to have counts \((a,b)\) in each is
+\[
+ \left(\frac{D^{\overline{a+b}}}{a!\,b!}\right)^{\!j}
+ (d)_{\underline{ja}}\,(q)_{\underline{jb}}\,
+ \frac{(2d-q-1)_{\underline{jD}}}{(3d-1)_{\underline{j(D+a+b)}}}.
+\]
+Infeasible counts have probability zero. Since \(q/d\to\eta\), these probabilities converge to the first and second powers of the one-group limit in \eqref{eq:counts} before division by \(D\). The first two factorial moments give concentration. The critical-sector likelihood bound \(\Pr_u(E)^2\le C_v\Pr_0(E)\), uniform in \(d\) for any measurement event~\cite{stability}, transfers concentration. The normalized counts are bounded, giving convergence in mean.
+\end{proof}
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Photon totals & Mean count per mode at \(\eta=1/2,\ D=2\) & Excess after thinning\\
+\midrule
+\((1,1)\) & \(1/24\) & \(u/(3+u)\)\\
+\((1,2)\) & \(1/72\) & \(u/(4+2u)\)\\
+\((2,1)\) & \(1/36\) & \(u/(4+2u)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three rows yield \(d/12+o(d)\) weak pairs in mean if each side keeps one particle per accepted group. Half come from the two asymmetric rows, at the lower fidelity shown. The flags distinguish the two fidelities. The number of high-fidelity pairs ultimately distilled depends on the subsequent protocol.
+
+\newpage
+\sect{Preparing the whole optical state from a qubit pair}
+Let \(\iota_x\) be the two-qubit isotropic state with Bell fidelity \((1+x)/2\). Its partial transpose on Alice is \(\iota_x^\Gamma=\alpha\one+\beta S\), with \(S\) the swap,
+\[
+ \alpha=(1-x)/6,\qquad \beta=(1+2x)/6,\qquad h=\alpha+\beta=(2+x)/6.
+\]
+Let \(P\) be the projector onto the fully symmetric \((b+1)\)-particle space in \(\mathbb C^D\otimes\Sym^b\mathbb C^D\), \(Q=\one-P\), and \(V(\rho)=-\Tr Q\rho^\Gamma\). The identity \(C^\Gamma=(b+1)P-\one\) follows by summing the swaps of Alice's particle with Bob's particles. In particular,
+\begin{equation}
+ V(H_{D,b}(u))=\frac{b(D-1)u}{(b+1)(D+b+bu)}. \label{eq:witness}
+\end{equation}
+Averaging over \(\bar U\otimes\Sym^b U\) is a shared-randomness operation. Trace and \(V\) determine its output because, after partial transpose, the two summands of \(\mathbb C^D\otimes\Sym^b\mathbb C^D\) have Young diagrams \((b+1)\) and \((b,1)\), each with multiplicity one. At \(u=0\), \(H_{D,b}(0)\) is the uniform mixture of \(\ket{\bar e}\otimes\ket{e}^{\otimes b}\). Tracing out all but one of Bob's particles gives a \(D\)-dimensional isotropic state with rescaled excess \(D F-1=(b+1)V/b\). Indeed, the expectation of the partial-transpose swap on one retained particle is \(\Tr(C^\Gamma\rho^\Gamma)/b\).
+
+\begin{thm}\label{t:cost}
+Fix \(D,b\ge2\). On any nonzero-probability branch from one \(\iota_x\), let \(M_b(x)\) be the supremum of \(V\) over all separable operations into these registers. The same optimum holds for stochastic LOCC. As \(x\downarrow0\),
+\begin{equation}
+ M_b(x)=\frac{9b}{4(b^2-1)}x^2+O_b(x^3),\qquad
+ u_{\max}(x)=\frac{9(D+b)}{4(b-1)(D-1)}x^2+O_{D,b}(x^3). \label{eq:cost}
+\end{equation}
+Here \(u_{\max}\) is the largest exactly preparable \(H_{D,b}(u)\). In particular \(u_{\max}(x)=9x^2+O(x^3)\) for the qubit and two-photon target.
+\end{thm}
+\begin{proof}[Proof of the two-mode reduction]
+The conditional witness of a sum of product Kraus operations is a probability-weighted average. A single product Kraus operator can be implemented on a local success branch after rescaling. By rotations of the input and output bases, take Alice's conjugated Kraus matrix to be diagonal into modes 0 and 1, with squared singular values \(s,t\). A rank-one Alice filter gives a separable output. Set \(r=t/s>0\) for a rank-two filter and write \(v_0,v_1\in\Sym^b\mathbb C^D\) for Bob's columns. After dividing by \(s\), the success norm has weights \(h+\alpha r,\alpha+hr\) on these two vectors.
+
+The quadratic form of \((b+1)\Tr Q\rho^\Gamma\) before normalization couples only occupations \((n,k)\) of modes 0 and 1 in \(v_0\) with \((n-1,k+1)\) in \(v_1\), at fixed spectator occupations. The two diagonals are \(h(b-n)+\alpha r(b-k)\) and \(\alpha(b-n+1)+hr(b-k-1)\). The off-diagonal is \(-\beta\sqrt{rn(k+1)}\). Isolated entries are nonnegative. For the smallest quotient one can take nonnegative real amplitudes. Transferring spectators to mode 0 decreases the two diagonals and increases the magnitude of the negative off-diagonal. Hence a two-mode block attains the optimum in every dimension.
+\end{proof}
+\vspace{-3pt}\emph{The optimization and the remainder estimate follow on the next page.}
+
+\newpage
+\sect{The edge of the occupation spectrum}
+\begin{proof}[Completion of the proof of Theorem \ref{t:cost}]
+For \(0\le k<b\) the numerator matrix and the diagonal norm matrix are
+\[
+ L_k=\begin{pmatrix}
+ hk+\alpha r(b-k)&-\beta\sqrt{r(b-k)(k+1)}\\
+ -\beta\sqrt{r(b-k)(k+1)}&\alpha(k+1)+hr(b-k-1)
+ \end{pmatrix},\quad
+ N_r=\operatorname{diag}(h+\alpha r,\alpha+hr).
+\]
+The optimal positive witness is the maximum of zero and the negative smallest generalized eigenvalue divided by \(b+1\), optimized over the blocks and \(r\). Expanding with \(h=\alpha+\beta\) gives
+\begin{align*}
+ \det L_k/h={}&\alpha k(k+1)+\alpha r^2(b-k)(b-k-1)\\
+ &+r\{hk(b-k-1)-(x/2)(b-k)(k+1)\}.
+\end{align*}
+Every interior block is positive semidefinite for \(0<x\le2/11\), since \(k/(k+1)\) and \((b-k-1)/(b-k)\) are at least \(1/2\) and \(h/4\ge x/2\). Exchanging modes and input columns interchanges the two edge blocks. For \(k=0\), a negative eigenvalue requires
+\[
+ \det L_0=h b r\,\{\alpha(b-1)r-x/2\}<0,\qquad
+ 0<r<\frac{x}{2\alpha(b-1)} .
+\]
+Uniformly over this interval, \(r=O_b(x)\). The larger eigenvalue of \(N_r^{-1/2}L_0N_r^{-1/2}\) is \(1+O_b(x)\) by its trace and determinant. Dividing the normalized determinant by that eigenvalue gives the smaller one as
+\[
+ b\{(b-1)r^2-3xr\}+O_b(x^3).
+\]
+Completing the square and taking \(r=3x/[2(b-1)]\) give the first formula in \eqref{eq:cost}. One may take \(s=1\), \(\|v_0\|=1\), and \(\|v_1\|=O_b(\sqrt{x})\) from the minimizing eigenvector. Their occupations are orthogonal, so the Kraus matrices are contractions. This branch has success probability tending to \(1/3\). Twirling preserves \(V\), and mixing with \(H_{D,b}(0)\) realizes every smaller nonnegative witness. Inverting \eqref{eq:witness} gives the second formula.
+\end{proof}
+
+\begin{prop}\label{p:n}
+Suppose a separable success branch from \(n\) copies of \(\iota_x\) produces \(H_{2,2}(u)\) with trace-norm error \(o(u)\), where \(x,u\downarrow0\). Then
+\[
+                         \liminf\frac{n x}{\sqrt u}\ \ge\ \frac13 .
+\]
+This also holds when the branch probability tends to zero.
+\end{prop}
+\begin{proof}
+Here is a direct dilution sufficient for this limit. On subsequences with \(nx\to0\), put \(y=nx/[1-(n-1)x]\). In the product expansion of \(\iota_x=(1+x)\iota_0-x\iota_{-1}\), each signed subset of size \(j\) has coefficient \((-1)^j a_j\), \(a_j=x^j(1+x)^{n-j}\). Both \(\iota_{-1}\) and \(\iota_0\) are separable. At an odd subset, split \(a_j/y\) equally among its \(j\) even parents. In each branch replace the one differing site by \(\iota_y=(1+y)\iota_0-y\iota_{-1}\). For an even parent of size \(k\), this uses \((1+y)(n-k)a_{k+1}/[(k+1)y]\le a_k\), by the choice of \(y\). Prepare the remaining even weights locally. All weights sum to one by taking traces. Thus one \(\iota_y\) prepares exactly \(n\) independent input pairs. By boundedness of \(Q^\Gamma\), the output witness is \(u/6+o(u)\). Theorem~\ref{t:cost} bounds it by \(3y^2/2+O(y^3)\), with \(y\sim nx\). On subsequences where \(nx\) is bounded away from zero, the ratio diverges.
+\end{proof}
+
+\newpage
+\sect{Optimal extraction of one pair in two modes}
+What can the intact two-photon state deliver in the reverse direction? With \(D=2\), optimize the Bell excess \(2F-1\) of a single heralded qubit pair from \(H_{2,b}(u)\), allowing arbitrary local filters and output twirling. A shared label identifies the successful branch.
+
+\begin{thm}\label{t:extraction}
+For each fixed \(b\ge1\), the optimal conditional excess under separable operations and stochastic LOCC is
+\begin{equation}
+ x_{\mathrm{out}}(u)=g_b u+o_b(u),\qquad
+ g_b=\frac{b+1}{2b+2\sqrt{2b(b+1)}} . \label{eq:reverse}
+\end{equation}
+For \(b=2\), the protocol attaining this slope has limiting success probability \(\sqrt3-1\). Its slope is \(3/[4(1+\sqrt3)]\), compared with \(1/4\) when Bob simply discards a photon.
+\end{thm}
+\begin{proof}
+As in Theorem~\ref{t:cost}, it suffices to optimize one product filter with Alice diagonal. Pulling the unit output singlet back through the partially transposed filter gives \(\chi=(\ket0\otimes\sqrt{s}\,v_1-\ket1\otimes\sqrt{t}\,v_0)/\sqrt2\), where \(v_i=B^\dagger\ket i\). The subnormalized Bell excess is \(-2\langle\chi,H^\Gamma\chi\rangle\). Since \(H(0)\) is strictly positive, filters normalized separately to Hilbert--Schmidt norm one have success bounded below at \(u=0\), uniformly on their compact parameter space. Their conditional excess thus has a uniform first-order expansion. It is nonpositive at zero. Any limiting filter with a positive maximizing slope must saturate there and have \(\chi\ne0\). Indeed, along a convergent subsequence the nonpositive constant term can be dropped to bound the limiting slope by the derivative at the limit. A zero \(\chi\) gives zero derivative.
+
+Saturation requires \(P\chi=0\). In the symmetric-polynomial representation this says \(a_0^\dagger\sqrt{s}\,v_1=a_1^\dagger\sqrt{t}\,v_0\), with \(a_i^\dagger\) creation in mode \(i\). The two linear factors are relatively prime. Rescale to \(s=1\) and write \(v_1=a_1^\dagger w,\ \sqrt t\,v_0=a_0^\dagger w\), with \(\|w\|=1\) in degree \(b-1\). A nonzero product vector cannot satisfy the polynomial identity \(P\chi=0\), so the rank-one boundary cases contribute zero. Now \(2\|\chi\|^2=b+1\). Write \(Z_b(u)=(b+1)(b+2+bu)\). The success norm at zero times \(Z_b(0)\) is the occupation average over \(w\) of
+\[
+ L_{n,m}(t)=\frac{(n+1)(n+2)}{t}+2(n+1)(m+1)+t(m+1)(m+2),
+ \qquad n+m=b-1 .
+\]
+This follows by tracing \(\one+C\) against the diagonal Alice effect and \(B^\dagger B\). Minimizing first over \(t\) leaves \(2(n+1)(m+1)+2\sqrt{(n+1)(n+2)(m+1)(m+2)}\), smallest at \(nm=0\). The numerator slope multiplied by \(Z_b(0)\) is \(b+1\). Their quotient gives \eqref{eq:reverse}.
+
+For an explicit instrument choose \(n=b-1\), \(t=\sqrt{b(b+1)/2}\). Take \(A=\operatorname{diag}(1,\sqrt t)/\sqrt t\) and provisional Bob rows \(v_0=\sqrt{b/t}\ket{b,0},\ v_1=\ket{b-1,1}\). Bob averages his filter over input rotations with Kraus density \(\sqrt{(b+1)/(b/t+1)}\,B(\Sym^b U)^\dagger\) against normalized Haar measure. Schur's lemma gives completeness. He announces \(U\), Alice undoes its conjugate before her filter, and they twirl the surviving pair. With \(L=L_{b-1,0}(t)\), \(J=L-(1+t)(1+b/t)\), the success probability and excess are
+\[
+ p=\frac{L+uJ}{(b+t)(b+2+bu)},\qquad x=\frac{(b+1)u}{L+uJ}.
+\]
+At \(b=2,\ t=\sqrt3\) this gives the stated numbers.
+\end{proof}
+
+\newpage
+\sect{What the additional counts contribute per channel use}
+Consider the same single-photon transmitter of Proposition~\ref{p:direct} for \(D=2\) and the same qubit distiller in every branch. Suppose the distiller certifies \(\Dtwo(\iota_x)\ge c_0 x^s\) for all sufficiently small \(x>0\), with the project's exponent \(s=60993429/16777216\)~\cite{probes}. Keeping only \(b=1\) gives the explicit coefficient \(B_1=(3/32)c_0(2/3)^s\) in a lower bound on \(\liminf_{\delta\downarrow0}Q_2(\Z_{1-\delta})/\delta^s\). Higher counts improve the guarantee while retaining this exponent.
+
+\begin{prop}\label{p:gain}
+Accepting \(1\le b\le8\) gives a lower-bound coefficient greater than \(7B_1/4\). The comparison accounts for each optical channel use, each heralding probability, and Alice's filter failures.
+\end{prop}
+\begin{proof}
+Use the covariant instrument in Theorem~\ref{t:extraction} with \(t_b=(b+2)/3\) as its squared Alice-filter ratio. In this section \(t_b\) refers only to the filter. In the direct optical experiment, write \(q_b=(b+1)(b+2)/2^{b+4}\) for the probability of the photon count at the noise threshold. With \(A_b=17b^2+29b+8\), the limiting filter success \(p_b\) and the slope \(g_b^\ast\) of its conditional excess are
+\[
+ p_b=\frac{A_b}{(b+2)^2(4b+2)},\qquad
+ g_b^\ast=\frac{3(b+1)(b+2)}{A_b}.
+\]
+These follow by substituting \(t_b\) into \(L_{b-1,0}(t_b)\) and the two exact output formulas. At \(b=1\) the filter succeeds with certainty and \(g_1^\ast=1/3\). At each fixed positive margin, pool the successes separately for each \(b\) over independent trials. The limiting certified coefficient divided by \(B_1\) is at least
+\[
+ R_8=\sum_{b=1}^8 w_b z_b^s,\qquad
+ w_b=\frac{q_b p_b}{q_1},\qquad z_b=3g_b^\ast.
+\]
+The common factor of two channel uses per trial cancels. Every \(z_b\) lies in \((0,1]\) and \(s<11/3\). The table gives integers \(k_b\) with \((k_b/10^4)^3\le z_b^{11}\), so \(z_b^s\ge k_b/10^4\).
+
+\begin{center}
+\begin{tabular}{crrr@{\hspace{.48in}}crrr}
+\toprule
+\(b\)&\(w_b\)&\(z_b\)&\(k_b\)&\(b\)&\(w_b\)&\(z_b\)&\(k_b\)\\
+\midrule
+1& \(1\)&\(1\)&10000&5&\(289/1232\)&\(189/289\)&2107\\
+2&\(67/80\)&\(54/67\)&4534&6&\(2779/19968\)&\(252/397\)&1889\\
+3&\(62/105\)&\(45/62\)&3087&7&\(29/360\)&\(18/29\)&1739\\
+4&\(55/144\)&\(15/22\)&2455&8&\(249/5440\)&\(405/664\)&1631\\
+\bottomrule
+\end{tabular}
+\end{center}
+Rational arithmetic now gives
+\[
+ R_8\ge\sum_{b=1}^8 w_b k_b/10^4
+ =\frac{981836644799}{560102400000}>\frac74 .
+\]
+Direct numerical evaluation gives \(R_8\simeq1.75995\). The proved comparison is between two achievable bounds using this transmitter and the same \(c_0\). The leading power of \(\delta\) in the general capacity remains undetermined.
+\end{proof}
+
+\newpage
+\sect{A collective filter that retains both photons}
+Each copy of \(H_{2,2}(u)\) comprises three qubit layers, one for Alice and two symmetric layers for Bob. Choose a real linear contraction \(A:(\mathbb C^2)^{\otimes2}\to\mathbb C^2\). Alice applies \(A\) across her two sites and Bob applies \(A\) across the sites separately on each of his two layers. Bob can first isometrically encode each three-dimensional register in two local qubits. Its two surviving layers occupy their symmetric space, since his inputs were symmetric at each site and the filters coincide. A simultaneous success is a physical LOCC branch. After a \(\bar U\otimes\Sym^2 U\) twirl, its invariant output near zero is described by the scalar \(u'\).
+
+\begin{prop}\label{p:lift}
+Use \(A=\sqrt{8/9}\ket0\bra{00}+\ket1(\bra{01}+\bra{10})/\sqrt2\).
+The simultaneous success probability tends to \(3985/23328\) and
+\[
+             u'=\frac{4032}{3985}\,u+O(u^2).
+\]
+Thus a collective ordinary LOCC filter can amplify the intact state. Repeatedly pooling this single branch has rate exponent approximately \(209.83\).
+\end{prop}
+\begin{proof}
+Let \(P_3\) be the fully symmetric projector on three qubits and \(I_8\) their identity. Put \(E=A^\dagger A\), and set \(T_{L,R}=\Tr[E^{\otimes3}(L\otimes R)]\), with inputs reordered from layers into sites. Write \(Z=T_{P_3,P_3}\), \(X=T_{I_8,P_3}\), \(Y=T_{P_3,I_8}\). The threshold input after partial transpose is \(P_3/4\) at each site. The triple filter commutes with simultaneous permutations of the layers. Thus fully symmetric inputs stay symmetric, giving threshold probability \(Z/16\).
+
+Write \(Q_3\) for the complement of \(P_3\) within the space symmetric in the last two particles. It selects one line of the two-dimensional standard permutation representation in each copy of that representation. There is no totally antisymmetric tensor of three qubits. In a trace with \(E^{\otimes3}\) and \(P_3\) on the other site, averaging \(Q_3\) over permutations therefore gives \((I_8-P_3)/2\). When exactly one input lies in \(Q_3\) and the other lies in \(P_3\), the image is in the standard representation and is symmetric in Bob's layers, hence lies in the output \(Q_3\). The coefficient of \(Q_3\) in \(H_{2,2}(u)^\Gamma\) is \(-u/12+O(u^2)\). Applying \eqref{eq:witness}, whose output slope is \(1/6\), yields \(du'/du=(X+Y)/Z-2\) at zero.
+
+For explicit arithmetic, index the three-bit words by \(z\), and write \(|z|\) for Hamming weight. Then \((P_3)_{zw}=\mathbf1_{|z|=|w|}/\binom3{|z|}\). Entries of \(E\) equal \(8/9\) at \(00,00\), \(1/2\) when both indices have weight one, and zero otherwise. The finite trace for \(T_{L,R}\) is
+\[
+ \sum_{z,w,z',w'} L_{z,z'}R_{w,w'}\prod_{i=1}^3 E_{(z_i,w_i),(z'_i,w'_i)} .
+\]
+It gives \(X=Y=6001/1458\), \(Z=3985/1458\). If \(g=4032/3985\), pooling successes at each round consumes on average \(2/p(u)\) inputs per survivor. Near zero \(p(u)=p(0)+O(u)\) and \(u'=gu+O(u^2)\). Iterate to a fixed small margin where thinning and usual two-way qubit distillation have positive rate. The number of rounds is \(\log(1/u)/\log g+O(1)\), with bounded accumulated log corrections because the intermediate margins grow geometrically. This gives exponent \(\log(2/p(0))/\log g\).
+\end{proof}
+
+\newpage
+\sect{Implication for the open problem}
+The six-dimensional target has a quadratic upper bound on its distillable entanglement. For \(D=b=2\), \(C\) has eigenvalues \(3,0\) of multiplicities \(2,4\). The mass of its upper eigenspace is \(w(u)=(4+3u)/(6+3u)\). Comparing with the separable \(H_{2,2}(0)\) gives
+\[
+ \Dtwo(H_{2,2}(u))\le D_{\mathrm{bin},2}\big(w(u)\Vert 2/3\big)
+       =\frac{u^2}{16\ln 2}+O(u^3),
+\]
+where \(D_{\mathrm{bin},2}\) denotes binary relative entropy in bits. The spin-\(\frac12\) and spin-1 family is already known. Manne and Caves computed its entanglement of formation~\cite{mc}, and rotationally invariant relative entropy has also been studied~\cite{rep}. Barber and Pirandola give fixed optical number sectors and PPT-assisted capacity formulas~\cite{bp}. These results leave an operational question about what local distillation can achieve.
+
+Returning to ordinary LOCC, tracing out a photon gives \(\iota_{u/(4+2u)}\). The project's existing multitype qubit protocol consequently gives a lower bound of order \(u^{60993429/16777216}\). The intact-state recurrence in Proposition~\ref{p:lift} confirms that amplification is possible within the optical family, at a lower yield. Theorem~\ref{t:cost} prevents reducing preparation of that family to a bounded number of equally weak qubit pairs on an individual branch. A useful next target is a protocol on \(O(u^{-2})\) intact states that produces a qubit pair of fidelity at least \(1/2+\epsilon\) with success probability at least \(p>0\), where \(p,\epsilon\) are independent of \(u\). Pooling independent successes and using the direct optical preparation in Proposition~\ref{p:direct} would give the conjectured capacity bound. A matching achievable rate for this target has yet to be proved.
+
+\paragraph{Verification.} The accompanying Python program checks the count formula against a sequential urn, contracts the finite optical matrices directly, diagonalizes occupation blocks, and recomputes the collective filter on the full two-site density matrix. Its rational trace calculation gives the collective slope exactly. The Lean file checks the rational gain certificate and scalar probability, determinant, square-completion and amplification identities. The operator and asymptotic proofs are given here.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{werner} R. F. Werner, \emph{Optimal cloning of pure states}, Phys. Rev. A 58 (1998), 1827. \href{https://arxiv.org/abs/quant-ph/9804001}{arXiv:quant-ph/9804001}.
+\bibitem{bp} M. Barber and S. Pirandola, \emph{PPT-assisted capacities of bosonic Gaussian channels}, Appendix K, \href{https://arxiv.org/html/2610.26783v2}{arXiv:2610.26783v2}.
+\bibitem{stability} M. A. Ponce Martínez, \emph{Entanglement stability at the critical optical budget}, private research notebook, December 2, 2026, Sects.~1, 5--6.
+\bibitem{mc} K. K. Manne and C. M. Caves, \emph{Entanglement of formation of rotationally symmetric states}, \href{https://arxiv.org/abs/quant-ph/0506151}{arXiv:quant-ph/0506151}.
+\bibitem{rep} Z. Wang and Z. Wang, \emph{Relative entropy of entanglement of rotationally invariant states}, \href{https://arxiv.org/abs/0812.0074}{arXiv:0812.0074}.
+\bibitem{probes} M. A. Ponce Martínez, \emph{Distillation with inputs chosen after the syndrome}, private research notebook, November 30, 2026, flow certificate and rational verifier.
+\bibitem{mele} F. A. Mele, L. Lami and V. Giovannetti, \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}, \href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\end{thebibliography}
+\end{document}

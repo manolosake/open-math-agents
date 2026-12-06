@@ -1,0 +1,298 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.81in,bottom=.83in,left=.92in,right=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\definecolor{teal}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Preparing optical correlations from weak Bell pairs},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{teal}Two-way optical quantum capacity}
+\rhead{\small Research notebook}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{thm}{Theorem}\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\sect}[1]{\section[#1]{\color{teal}#1}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\one}{\mathbb I}\newcommand{\EC}{E_{\rm C}}\newcommand{\EF}{E_{\rm F}}
+\newcommand{\SN}{\operatorname{SN}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Z}{\mathcal Z}\newcommand{\lam}{\lambda_{\max}}
+\newcommand{\notebook}{https://github.com/manolosake/open-math-agents/tree/research/critical-optical-capacity}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Preparing optical correlations from weak Bell pairs}\\[8pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+
+Alice and Bob share qubit pairs of Bell fidelity \((1+x)/2\), a little above the separable limit. How many suffice to prepare one optical state that an existing decoder can use? With \(K\) optical modes and \(K\) photons at Bob, the minimum number of pairs for success with any positive probability is asymptotic to \(\ln K/\ln(1+x)\). The lower bound covers every collective local protocol. We give a protocol meeting it to leading order, count its success probability, and derive the exact fidelity threshold for the noisy high-dimensional pair it uses. At a quadratic transmission budget, a protocol that keeps only a product of isotropic pairs needs at least a positive power of \(K\) entangled pairs for success with probability bounded below. The collective formation cost of the optical target from ideal Bell pairs is of order \(\log K\) per copy.
+
+\sect{The target and the capacity question}
+Alice holds \(\mathbb C^K\), and Bob holds \(\Sym^b\mathbb C^K\), the states of \(b\) identical photons in \(K\) modes. Write \(b_i\) for annihilation in mode \(i\) and define
+\[
+ T=\sum_i \bra i\otimes b_i,\qquad C=T^\dagger T,\qquad
+ m(\rho)=\Tr(C\rho)/b,\qquad R=(K+b-1)/b .
+\]
+The number \(m\) equals \(K\) times the Bell fidelity between Alice and one randomly retained Bob photon. Its largest possible value is \(R\), because \(TT^\dagger=bR\one\). The maximum for a separable state is 1. Averaging the local rotations \(\bar U\otimes\Sym^b U\) yields the unique invariant state \(H_{K,b}(m)\) with this overlap~\cite{decoder}. We focus on \(H_{K,K}(3/2)\). Its decoder produces a qubit of limiting Bell fidelity \(7/10\) with probability \(5/32\) as \(K\to\infty\)~\cite{decoder}.
+
+The channel \(\Z_{1-\delta}\) adds Gaussian displacement noise with mean \(1-\delta\) photons on vacuum. The conjecture asks whether its two-way quantum capacity is at least \(c\delta^2\) for some \(c>0\) and all small \(\delta>0\). Local operations and classical communication (LOCC) permit ideal memories and arbitrary classical messages in both directions. No prior entanglement is supplied. Preparing the decoder input with probability bounded below in \(O(\delta^{-2})\) transmissions would suffice, since a fixed excess above qubit Bell fidelity \(1/2\) gives positive two-way distillable entanglement. The record of failures therefore enters the rate.
+
+A useful resource between the raw qubits and the optical output is a single noisy \(D\)-level pair with isotropic symmetry. Sections 2--4 optimize its conversion, Sections 5--6 count raw inputs and physical transmissions, Section 7 bounds preparations through independent isotropic pairs, and Section 8 examines formation from ideal pairs. All logarithms written \(\ln\) are natural. Entanglement rates are in bits.
+
+\newpage
+\sect{Optimizing a single noisy input pair}
+Put \(\ket{\Omega_D}=\sum_{i=1}^{D}\ket{i,i}\), \(\Phi_D=\ket{\Omega_D}\bra{\Omega_D}/D\), and
+\[
+ I_{D,M}=\frac{\one+M\ket{\Omega_D}\bra{\Omega_D}}{D(D+M)},\qquad
+ F=\Tr(\Phi_D I_{D,M})=\frac{1+DM}{D(D+M)},\qquad M\ge1 .
+\]
+At \(M=1\) the state is separable, as follows by twirling an aligned product state. We use \(M<\infty\) unless stated otherwise. A successful separable operation is a trace-nonincreasing map admitting product Kraus operators. This class contains every LOCC branch. Single-copy fidelity bounds for qubit Werner states are an earlier special setting~\cite{lmp}.
+
+\begin{thm}\label{finite}
+Let \(D,K\ge2,\ b\ge1\), and \(k=\min(D,K)\). The maximum conditional output overlap from \(I_{D,M}\), allowing every separable operation of positive success probability, equals
+\[
+ {\cal M}_{k,b}(M)=\max_{1/k\le h\le1}
+   \lam\begin{pmatrix}A&B\\B&G\end{pmatrix},\qquad
+ \ell=(1-h)/(k-1),
+\]
+where
+\[
+ A=\frac{h(1+M)}{1+Mh},\qquad
+ B=\frac{M\sqrt{h(1-h)/b}}{\sqrt{(1+Mh)(1+M\ell)}},\qquad
+ G=\frac{(b-1)h+\ell+M(1-h)}{b(1+M\ell)} .
+\]
+Ordinary local filtering and classical communication attain the maximum. Shared randomness and a separable output give any desired \(m\in[1,{\cal M}_{k,b}(M)]\).
+\end{thm}
+\noindent\emph{Proof.} The conditional overlap of a successful map is a convex average over its refined Kraus records. It suffices to optimize one product operator. The correlated input unitaries preserve \(I_{D,M}\), and the correlated output rotations preserve \(C\). They put Alice's filter into singular-value form with entries \(\sqrt{p_i}\). Its overall scale cancels, so order \(p_1\ge\cdots\ge p_k\ge0\) and set \(\sum p_i=1\). Write \(v_i\) for Bob's output columns and \(N_p=\sum_i p_i b_i^\dagger b_i\). With \(p_i=0\) for extra input columns, direct evaluation yields
+\[
+ b\,m=\frac{\sum_{i=1}^D\langle v_i,N_p v_i\rangle+
+ M\left\|\sum_{i=1}^k\sqrt{p_i}\,b_i v_i\right\|^2}
+ {\sum_{i=1}^D(1+Mp_i)\|v_i\|^2}.
+\]
+Since \(\|N_p\|\le b\), extra columns cannot improve a candidate strictly above \(1\) and can be set to zero. A product output reaches 1.
+
+In the occupation basis, a term of \(v_i\) with a photon in mode \(i\) belongs to a block \(v_i\propto\ket{\mathbf r+e_i}\), with \(\sum_{j=1}^K r_j=b-1\). Annihilation maps it to \(\sqrt{r_i+1}\ket{\mathbf r}\). Terms without that photon contribute only to the first numerator sum and have quotient at most \(b\). The quotient over all blocks is bounded by the largest block quotient. For a test overlap \(\mu>1\), the diagonal of the difference before the rank-one term has strictly negative entries \(-[b\mu(1+Mp_i)-\mathbf r\cdot p-p_i]\). Adding the positive rank-one term gives an eigenvalue at least zero exactly when
+\begin{equation}\label{secular}
+ M\sum_{i=1}^k\frac{p_i(r_i+1)}{b\mu-\mathbf r\cdot p+(b\mu M-1)p_i}\ge1 .
+\end{equation}
+Here output modes outside the first \(k\) have weight zero. The criterion follows by congruence with the inverse square root of the positive diagonal.
+
+\newpage
+\sect{The optimal photon occupation and the weak-input limit}
+\noindent\emph{Completion of the proof of Theorem~\ref{finite}.}
+Moving all \(b-1\) residual photons to mode one increases \(\mathbf r\cdot p\), which decreases every denominator in \eqref{secular}. At its new value, the weight \(p/(a+dp)\) of each residual photon is largest at \(p=p_1\), since \(a=b\mu-\mathbf r\cdot p>0\) and \(d=b\mu M-1>0\). Thus the replacement increases or preserves the entire sum. Fixing \(h=p_1\), the remaining contribution has a common denominator function \(a+dp_i\). Concavity of \(p/(a+dp)\) shows that it is largest at \(p_2=\cdots=p_k=\ell\). This choice satisfies \(\ell\le h\).
+
+The resulting block couples mode one to the uniform tail. Divide the block matrix by \(b\) and conjugate by \(\diag((1+Mp_i)^{-1/2})\) to obtain the two-dimensional matrix in Theorem~\ref{finite}. Every vector orthogonal to the uniform tail within the tail subspace sees only a diagonal quotient at most \(1\). At \(h=1\) the largest eigenvalue is 1. A top vector in the two-dimensional block specifies a Bob filter. Multiplying each local filter by a scalar makes it a contraction, and \(I_{D,M}\) has full rank, so the chosen outcome has positive probability. Twirling and mixing with \(H_{K,b}(1)\) realizes the stated interval. For the pure input \(\Phi_D\), the maximum is \(1+(k-1)/b\), by the Schmidt-rank bound and its attaining vector~\cite{prep}. \hfill\(\square\)
+
+\begin{cor}\label{weak}
+Uniformly in \(k,b\ge2\), as \(\epsilon=M-1\downarrow0\),
+\[
+ {\cal M}_{k,b}(1+\epsilon)-1
+   =\frac{k-1}{2k(b-1)}\,\epsilon^2\big(1+O(\epsilon)\big).
+\]
+\end{cor}
+\begin{proof}
+Put \(t=1-h\), \(\lambda_\pm\) for the ordered eigenvalues with \(\lambda_+\) the larger, and
+\[
+ J=M^2+b-1-M+(bM-1)/(k-1)
+   =(b-1)\frac{k}{k-1}+\epsilon(1+b/(k-1))+\epsilon^2 .
+\]
+Direct expansion gives the exact identity
+\[
+ (\lambda_+-1)(1-\lambda_-)=B^2-(1-A)(1-G)
+ =\frac{t[M^2-1-Jt]}{b(1+Mh)(1+M\ell)} .
+\]
+At \(t>0\), \(A<1\), so \(\lambda_-<1\). Positive excess requires \(0<t<(M^2-1)/J=O(\epsilon/b)\). On this interval \(1-A=O(\epsilon/b)\), \(1-G=(1+O(\epsilon))/b\), and \(B^2=O(\epsilon/b^2)\), uniformly. For small \(\epsilon\) the diagonal gap \(A-G\) is at least \(1/(2b)\). The eigenvalue formula gives \(0\le G-\lambda_-\le B^2/(A-G)\). Hence \(1-\lambda_-=(1+O(\epsilon))/b\) and \(1+Mh=2+O(\epsilon)\), \(1+M\ell=1+O(\epsilon)\). The numerator parabola attains \((M^2-1)^2/(4J)\) at \(t=(M^2-1)/(2J)\), inside the allowed range. Substitution proves the uniform equivalent.
+\end{proof}
+Sending one photon entangled over \(D\) independent noisy modes and conditioning on one received photon gives \(I_{D,M}\) with \(M=(1-\delta)^{-2}\)~\cite{multi}. Even arbitrarily rare filtering of that one pair therefore yields excess only \(2(k-1)\delta^2/[k(b-1)]\,(1+O(\delta))\) for \(b\ge2\).
+
+\newpage
+\sect{A sharp input threshold and its success probability}
+\begin{thm}\label{phase}
+Suppose \(k\to\infty,\ (k-1)/b\to r\in(0,\infty)\), and \(M/k\to c\in[0,\infty]\). Then
+\[
+                  {\cal M}_{k,b}(M)\longrightarrow 1+\frac{rc}{1+c}
+\]
+with the endpoint interpreted by continuity. In particular, for \(D=K=b\to\infty\) and input Bell fidelity \(F\to f\), the limiting maximum is \(1+f\). A fixed excess strictly below \(f\) is attainable with probability bounded away from zero.
+\end{thm}
+\begin{proof}
+First \(0<c<\infty\). Take a subsequence along which \(h\to h_0\). If \(h_0>0\), put \(u=c(1-h_0)/(1+c(1-h_0))\). The limiting matrix has entries \(1,\sqrt{ru},1+(r-1-1/c)u\), in upper triangular order. The larger eigenvalue excess \(e\) satisfies \(e^2-(r-1-1/c)ue-ru=0\). For \(u>0\) it is increasing, since implicit differentiation gives a positive denominator and numerator \(e^2/u\). Its maximum on \(0\le u\le c/(1+c)\) is \(rc/(1+c)\), by substitution. If \(h_0=0\), pass to \(Mh\to v\in[c,\infty]\). The limiting matrix has diagonal entries \(v/(1+v)\) and \(rc/(1+c)\), and its off-diagonal is their geometric mean. Its top eigenvalue is their sum. Taking \(h=k^{-1/2}\) attains the asserted supremum in the limit.
+
+Larger \(M\) can be degraded to smaller \(M\) by mixing with the maximally mixed product state. Comparison with fixed \(c>0\) and the Schmidt-rank ceiling \(1+(k-1)/b\) give the endpoints. For \(D=k\), \(F-(M/(k+M))=1/[k(k+M)]\). The probability assertion for \(f=1\) follows as well by initially degrading to some fixed smaller \(f\) above the target.
+\end{proof}
+\textbf{The local instrument.} For \(D\ge k=K\), divide the input basis into \(\lfloor D/k\rfloor\) equal groups and a possible remainder. Keep a shared full group when Alice's and Bob's labels agree. Its conditional state is \(I_{k,M}\), with total probability
+\[
+ p_{\rm match}=\frac{\lfloor D/k\rfloor k}{D}\frac{k+M}{D+M}.
+\]
+Alice next measures the \(k\) diagonal filters with \(\sqrt h\) in one position and \(\sqrt\ell\) elsewhere. Their squared effects sum to the identity. Both parties move the announced position to mode one. For a unit nonnegative top eigenvector \((z_1,z_2)\) of Theorem~\ref{finite}, Bob maps his first basis vector to the condensate \(\ket{b,0,\ldots}\) with amplitude \(Lz_1/\sqrt{1+Mh}\). He maps each other basis vector \(i\) to \(\ket{(b-1)e_1+e_i}\) with amplitude \(Lz_2/\sqrt{(k-1)(1+M\ell)}\). The largest allowed \(L\) and the ensuing success probability are
+\[
+ L^2=\min\left\{\frac{1+Mh}{z_1^2},\frac{(k-1)(1+M\ell)}{z_2^2}\right\},
+ \qquad p_{\rm dir}=\frac{L^2}{k+M}.
+\]
+Omit a term with zero denominator. The probability follows from the trace on each of Alice's \(k\) equal records. For \(M/k\to c\in(0,\infty)\), every fixed \(0<h<1\) has \(p_{\rm dir}\) bounded below. Taking \(h\) sufficiently small reaches every fixed excess below \(rc/(1+c)\).
+
+\newpage
+\sect{The minimum number of weak qubit pairs}
+For \(x\in(0,1)\), write \(W_x\) for the isotropic qubit pair of Bell fidelity \((1+x)/2\). Let \(n_*(x,K)\) be the fewest copies of \(W_x\) from which an LOCC protocol can prepare exactly \(H_{K,K}(3/2)\) with positive probability. Arbitrary local ancillas may be initialized in product states.
+\begin{thm}\label{raw}
+In the joint limit \(x\downarrow0,\ K\to\infty\), with no restriction on their relative speeds,
+\[
+             \frac{n_*(x,K)\,\ln(1+x)}{\ln K}\longrightarrow1 .
+\]
+The same asymptotic holds when separable operations are allowed. The lower bound also holds for an output approaching the target in trace distance.
+\end{thm}
+\begin{proof}
+Let \(g=\lfloor\ln2/\ln(1+x)\rfloor\). A single ideal Bell pair suffices to make \(j\le g\) independent \(W_x\). To see this, first make the maximally correlated state on \(j\) binary sites whose entries on \(\ket{u,u}\bra{v,v}\) are \(2^{-j}x^{d(u,v)}\), where \(d\) is Hamming distance. For each unordered pair \(u\ne v\) give the state \((\ket{u,u}+\ket{v,v})/\sqrt2\) weight \(2^{1-j}x^{d(u,v)}\). For each \(u\) give \(\ket{u,u}\) the residual weight \(2^{-j}[2-(1+x)^j]\). These are nonnegative, reproduce every entry, and sum to one. Alice and Bob sample this ensemble locally with shared randomness. Each vector costs at most one Bell pair. The resulting state factors into \(j\) identical two-qubit states whose Bell fidelity is \((1+x)/2\). Independent isotropic twirls produce \(W_x^{\otimes j}\).
+
+Grouping the \(n\) inputs into groups of size at most \(g\) bounds their Schmidt number by \(2^{\lceil n/g\rceil}\). Each product Kraus operator preserves a bound on pure Schmidt rank, so the same Schmidt-number ceiling holds after arbitrary successful separable operations. A state of Schmidt number at most \(L\) has \(m\le1+(L-1)/b\)~\cite{prep,th}. Indeed projection of Alice onto an \(L\)-dimensional space compresses \(T\) to an operator whose squared norm is at most \(b+L-1\), by rotating to the first \(L\) modes and using \(\sum_{i\le L} b_i b_i^\dagger\le b-1+L\) on \(b-1\) photons. Hence
+\[
+ n_*(x,K)\ge g\left[\log_2(1+\lceil K/2\rceil)-1\right].
+\]
+Trace distance \(o(1)\) changes \(m\) by \(o(1)\), since \(0\le C/b\le R\one\) and \(R<2\) at \(K=b\). This gives the same asymptotic lower bound.
+
+For the upper bound fix \(c>1\) and take \(n=\lceil\ln(cK)/\ln(1+x)\rceil\). View the tensor product as one \(D=2^n\) level pair and apply a shared global isotropic twirl. Its Bell fidelity is \(S/D\) with \(S=(1+x)^n\). The resulting \(I_{D,M}\) has
+\[
+                       M=\frac{DS-1}{D-S}.
+\]
+Here \(S/K\to c,\ K/D\to0,\ M/K\to c\). Matched groups and the local instrument on page~\pageref{phase} attain an excess strictly above \(1/2\) for all sufficiently small \(x\) and large \(K\). Twirl and mix with \(H(1)\) to reach exactly \(3/2\). This proves the stated upper bound and limit.
+\end{proof}
+The global twirl trades the individual qubit error records for a single isotropic parameter. The following success bound quantifies the cost of that step.
+
+\newpage
+\sect{What can be prepared in a quadratic optical budget?}
+\begin{prop}\label{post}
+For any successful separable operation on \(I_{D,M}\) giving average overlap \(1+e\), \(e>0\), with probability \(p\),
+\[
+ p e\le (R-1)\frac{M-1}{D+M}.
+\]
+Thus for the globally twirled construction of Theorem~\ref{raw} the optimal probability of subsequently attaining \(m=3/2\) is \(\Theta(K/2^n)\).
+\end{prop}
+\begin{proof}
+Write \(I_{D,M}=(1-\eta)I_{D,1}+\eta\Phi_D\), with \(\eta=(M-1)/(D+M)\). Apply the successful map to both terms. On the first the unnormalized excess is nonpositive by separability. On the second it is at most \(R-1\) since the success probability is at most one. For the matching lower bound, \(p_{\rm match}\asymp K/D\) when \(M/K\to c>1,\ K/D\to0\), and a fixed sufficiently small \(h\) gives constant conditional success in the direction chosen on page~\pageref{phase}.
+\end{proof}
+At \(K=b=100,\ M=200\), the finite matrix gives \(m\simeq1.62013\) and the directional instrument succeeds with probability \(0.22626\) starting from a 100-level pair. For \(x=0.01\), \(n=533\) raw pairs and \(K=100\), the entire matched protocol yields \(m\simeq1.62139\) with probability \(2.42\times10^{-159}\). Reducing the overlap exactly to \(3/2\) keeps this probability. Both figures use the maximum-overlap choice of \(h\).
+
+The two-mode transmitter with one received photon produces \(W_x\) with \(x=(M-1)/(M+2)\sim2\delta/3,\ M=(1-\delta)^{-2}\); its success probability tends to \(3/16\)~\cite{multi}. Independent bounded trials thus supply \(N\) raw pairs in \(O(N)\) optical uses with failure at most \(e^{-\Omega(N)}\). Combining this with Theorem~\ref{raw} gives an explicit physical preparation in \(O(\delta^{-1}\ln K)\) uses. Its probability can be increased if the whole quadratic budget is available.
+
+\begin{cor}\label{budget}
+Let \(K=K(\delta)\to\infty\) satisfy \(\ln K=o(1/\delta)\). In \(O(\delta^{-2})\) channel uses, ordinary two-way LOCC prepares exactly \(H_{K,K}(3/2)\) with probability at least
+\[
+ \exp[-C\,\delta^{-\nu}(\ln K)^{1+1/(s-1)}],\qquad
+ s=61138877/16777216,\qquad \nu=(s-2)/(s-1)\simeq0.62180821 .
+\]
+\end{cor}
+\begin{proof}
+Use the project's finite-batch estimate~\cite{startup}. For \(0<x\le y\le y_0\), \(N\ge A(J+1)(y/x)^s\) raw pairs give \(J\) independent isotropic pairs of excess at least \(\gamma y\) with probability \(1-\exp[-aN(x/y)^s]\) or larger. The constants are uniform. Choose \(N\asymp x^{-2}\), \(y=a_0(x^{s-2}/\ln K)^{1/(s-1)}\), and \(J=\lceil\ln(2K)/\ln(1+\gamma y)\rceil\). Then \(y/x\to\infty,\ y\to0\); a small fixed \(a_0>0\) enforces the input condition. The optical collection and batch estimates both have success tending to one. Degrade each retained excess to \(\gamma y\) and apply the matching instrument. It succeeds with probability at least a constant times \(K2^{-J}\). Substituting \(J=O(x^{-\nu}(\ln K)^{1+1/(s-1)})\) proves the assertion.
+\end{proof}
+This bound also holds at \(K=\lceil\delta^{-2}\rceil\). It establishes a protocol whose guaranteed probability vanishes in the limit. A positive uniform probability or another route to a quadratic yield remains to be proved.
+
+\newpage
+\sect{How many independent isotropic pairs must a protocol keep?}
+The first stage may use all \(N\) channels adaptively. Suppose that on classical record \(f\) it keeps only a product of isotropic pairs, of arbitrary dimensions and fidelities depending on the record. Let \(L_f\) count only the entangled factors. Separable factors can be recreated locally from the record. The second stage may perform arbitrary joint LOCC with that record and all the pairs. Local randomness and fresh local ancillas are free. Let \(\bar L=\mathbb E L_f\) under the physical noise and let \(B=N[-\delta-\ln(1-\delta)]\), in nats.
+
+\begin{thm}\label{handoff}
+If the protocol prepares \(H_{K,K}(3/2)\) with probability \(p\), then
+\[
+ p\,\EF^{\rm nat}(H_{K,K}(3/2))\le
+              4B\,[1+\ln(1+\bar L/B)] .
+\]
+In particular, if \(N\delta^2\le A\) and \(p\ge p_0>0\), then
+\[
+ \bar L \ \ge\ A\left[\exp\left(-1+
+      \frac{p_0}{4A}\big((2-\sqrt3)/4+o(1)\big)\ln K\right)-1\right].
+\]
+Thus this architecture requires a number of retained pairs growing at least as a positive power of \(K\), even with unbounded local dimensions per pair.
+\end{thm}
+\noindent\emph{Proof.}
+For a pair of dimension \(D\ge2\) put \(q=1/D\); let \(F\) be its Bell fidelity and set \(d=d_{\rm nat}(F\|q)\) for \(F>q\), \(d=0\) otherwise. First we prove the budget \(\mathbb E_f\sum_jd_{fj}\le B\). Under threshold noise \(1\) the channel breaks entanglement~\cite{holevo}; every conditional state is separable across the two laboratories. Perform a joint Bell test \(X_j\in\{0,1\}\) on each retained pair for analysis. For any subset \(S\), all its tests pass with probability at most \(\prod_{j\in S}q_j\) under any separable state. The tensor product of the Bell projectors on \(S\) is itself a Bell projector of dimension \(\prod_{j\in S}D_j\). Expanding the product with nonnegative coefficients gives, conditional on any threshold record,
+\[
+ \mathbb E_0\exp\!\left[\sum_j u_j X_j-
+          \sum_j\ln(1-q_j+q_j e^{u_j})\right]\le1
+                   \qquad (u_j\ge0).
+\]
+The tilts may depend on the record. Draw all \(N\) complex Gaussian displacements in advance, padding unused transmissions. Running the same protocol and mathematical test on these lists is a stochastic map. The physical list and threshold list have relative entropy \(B\), since the per-use variances are \(1-\delta\) and 1. By data processing and the relative-entropy variational inequality, the physical expectation of the exponent above is at most \(B\). On each record optimize each \(u_j\) by the Bernoulli likelihood ratio, with \(u_j=0\) if \(F_j\le q_j\). This gives \(\mathbb E_f\sum_jd_{fj}\le B\). Finite truncation of pair counts and tilts followed by monotone convergence covers unbounded lists or \(F_j=1\).
+
+For one isotropic pair, set \(g(d)=d[1+\ln(1+1/d)]\), \(g(0)=0\). We claim \(\EF^{\rm nat}\le4g(d)\). At \(F\le q\) the pair is separable. Otherwise twirl a pure vector with squared Schmidt weights \((1-t,t/(D-1),\ldots,t/(D-1))\), where
+\[
+ t=\big(\sqrt{(1-q)F}-\sqrt{q(1-F)}\big)^2 .
+\]
+Its Bell fidelity is \(F\)~\cite{tv}. The binary Bhattacharyya coefficient is \(\sqrt{1-t}\), so Jensen's inequality gives \(-\ln(1-t)\le d\). Hence \(t\le d\) and also \(t\le F\). The ensemble has entropy at most \(h_{\rm nat}(t)+t\ln D\), where \(h_{\rm nat}(t)\le g(t)\le g(d)\).
+
+\newpage
+\noindent\emph{Completion of the proof of Theorem~\ref{handoff}.}
+If \(DF<e^2\), then \(d\le F\ln(DF)\le2e^2/D\). Hence \(t\ln D\le d[\ln(2e^2)+\ln(1+1/d)]\). Together with \(h_{\rm nat}(t)\le g(d)\) this is at most \(4g(d)\) in total. If \(DF\ge e^2\), then \(d\ge F[\ln(DF)-1]\ge F\), using \((1-F)\ln[(1-F)/(1-q)]\ge q-F\). Also \(F\ln D\le d+h_{\rm nat}(F)\le d+g(d)\), which proves the claim in this case.
+
+The entanglement of formation of a product is at most the sum over its factors, by taking product ensembles. LOCC cannot increase entanglement of formation on average. Sum \(4g(d)\) over the retained pairs. Concavity of \(g\) under the counting measure on all pairs and records gives \(p\EF^{\rm nat}\le4\bar L g(B/\bar L)\), with the endpoint read by continuity. The earlier formation theorem~\cite{prep} gives \(\EF^{\rm nat}(H_{K,K}(3/2))/\ln K\to(2-\sqrt3)/4\). For \(0<\delta\le1/2\), \(B\le N\delta^2\). The right side in Theorem~\ref{handoff} increases in \(B\), proving the explicit necessity. \hfill\(\square\)
+
+The count excludes free separable pairs. More precisely, factors with divergence \(d\ge K^{-a}\) contribute at most \(4B[1+\ln(1+K^a)]\) nats to the formation upper bound. If \(a<p_0(2-\sqrt3)/(16A)\), the remaining weakly entangled factors must therefore supply a term of order \(\ln K\).
+
+The same conclusion about a positive power holds if the mean trace distance at this stage from the product of the isotropically twirled marginals tends to zero. These marginals preserve each \(F_j\), so the budget still holds. Acting on the product comparison changes any success probability by \(o(1)\) and the success-weighted overlap by \(o(1)\), since \(0\le C/b\le2\one\). At \(p\ge p_0\), the comparison outputs still have average overlap \(3/2-o(1)\) or larger after success. Twirling and the formation estimate in~\cite{prep} again give the same leading lower coefficient.
+
+\begin{cor}\label{onepair}
+If every record retains at most one isotropic pair and \(N\delta^2\le A\), the success probability of preparing the target satisfies, for all sufficiently large \(K\),
+\[
+ p\le \frac{4}{s_K}\exp\big(\sqrt{2A\ln s_K}\big),\qquad
+                          s_K=1+\lceil K/4\rceil .
+\]
+In particular this probability is at most \(K^{-1+o(1)}\) at fixed \(A\).
+\end{cor}
+\begin{proof}
+For a successful output on record \(f\), write \(m_f\) for the conditional overlap and \(p_f\) for the conditional success probability. Write \(D_f\) for the size of the intermediate pair. When \(D_f<s_K\), the rank bound in Theorem~\ref{raw} gives \(m_f-1\le(D_f-1)/K<1/4\). For \(D_f\ge s_K\), Proposition~\ref{post} gives \(p_f(m_f-1)\le (R-1)F_f\), since the weight of its ideal component is at most its Bell fidelity; the same inequality holds for separable inputs. After averaging, \(p/4=\mathbb E_f p_f(m_f-1-1/4)\le (R-1)P_{\rm test}\), where the test accepts \(D_f\ge s_K\) and a Bell projection. Its threshold probability is at most \(1/s_K\).
+
+The one-use physical-to-threshold likelihood ratio \(Y\) has moment \(\mathbb E_0Y^\alpha=(1-\delta)^{1-\alpha}/[1+(\alpha-1)\delta]\). Using \(-\ln(1-\delta)\le\delta+\delta^2\) and \(\ln(1+z)\ge z-z^2/2\) for \(z\ge0\), the log moment of the full list is at most \(A(\alpha^2-1)/2\). Hölder's inequality gives \(P_{\rm test}\le e^{A\alpha/2}s_K^{-1+1/\alpha}\). Take \(\alpha=\sqrt{2\ln s_K/A}>1\) and use \(R-1<1\).
+\end{proof}
+
+\newpage
+\sect{Collective formation from ideal Bell pairs}
+The input-count theorem permits arbitrarily rare outputs. A different preparation problem asks for many independent output copies with total error tending to zero. Denote by \(\EC\) the infimum of the number of ideal Bell pairs consumed per output copy in that limit, at fixed \(K,b,m\)~\cite{hht}. The following bound allows joint local processing across all copies. For \(\alpha>1\) set
+\[
+ q=\frac{(b,1,\ldots,1)}{K+b-1},\qquad
+ v_\alpha=\left(\sum_{i=1}^K q_i^\alpha\right)^{1/\alpha},\qquad
+ w=m/R.
+\]
+Write \(d_2(a\|v)=a\log_2(a/v)+(1-a)\log_2[(1-a)/(1-v)]\).
+\begin{thm}\label{cost}
+For every \(\alpha>1\) with \(v_\alpha<w\),
+\[
+ \EC(H_{K,b}(m))\ge \frac{d_2(w\|v_\alpha)}{1-1/\alpha}.
+\]
+At the endpoint \(m=R\) the entanglement cost is exactly the Shannon entropy \(H(q)\). At \(K=b\to\infty,\ m\to3/2\),
+\[
+ 0.0372 < \liminf \frac{\EC(H_{K,K}(m))}{\log_2 K}
+ \ \le\ \limsup \frac{\EC(H_{K,K}(m))}{\log_2 K}
+ \ \le\ (2-\sqrt3)/4 \simeq 0.06699 .
+\]
+\end{thm}
+\noindent\emph{Proof.} The range of \(P=C/(bR)\) is the isometric image of \(V=T^\dagger/\sqrt{K+b-1}\). On that range Alice's marginal is the transpose of the \(K\)-dimensional depolarizing channel, with parameter \((b-1)/(K+b-1)\), applied to the one-particle marginal of the residual \(b-1\) photons. This follows entrywise from \(b_j b_i^\dagger=\delta_{ij}+b_i^\dagger b_j\). At \(b=1\) the marginal is identically \(\one/K\). The maximal output Schatten \(\alpha\)-norm of this depolarizing channel is \(v_\alpha\), as a pure input gives the spectrum \(q\). King's multiplicativity theorem~\cite{king} gives an upper bound \(v_\alpha^j\) for the marginal of any vector in the range of \(P^{\otimes j}\). The \(j\) transposes combine into a full transpose, preserving singular values.
+
+If a normalized vector has Schmidt rank at most \(L\), its squared projection onto this range is at most \(L^{1-1/\alpha}v_\alpha^j\). Indeed, maximize its squared overlap with a unit vector in the range. This overlap is bounded by the sum of the \(L\) largest marginal eigenvalues of the latter, and Hölder's inequality bounds that sum. Convexity gives the same estimate for Schmidt-number-\(L\) states. Discarding other output copies preserves this Schmidt-number bound.
+
+Test each of \(t\) output copies with \(\{P,\one-P\}\), and let \(X\) count passes. On a state of Schmidt number at most \(L\), expand \(\mathbb E e^{zX}\) in subset products, \(z>0\). The joint pass probability on each \(j\)-element subset is bounded as above, giving \(\mathbb E e^{zX}\le L^{1-1/\alpha}(1-v_\alpha+v_\alpha e^z)^t\). Chernoff's inequality gives \(\Pr(X\ge at)\le L^{1-1/\alpha}\,2^{-t d_2(a\|v_\alpha)}\) for \(v_\alpha<a<w\). On the target product this probability tends to one, as it also must on preparations converging in trace distance. From \(h\) initial Bell pairs, \(L\le2^h\). Divide by \(t\) and take \(a\uparrow w\) to get the first claim.
+
+\newpage
+\noindent\emph{Completion of the proof of Theorem~\ref{cost}.}
+At \(w=1\) the lower bound is the Rényi entropy of order \(\alpha\) of \(q\). Letting \(\alpha\downarrow1\) gives \(H(q)\). For the upper bound, take as residual state in \(V\) a condensate with \(b-1\) photons in one mode. The resulting bipartite vector has squared Schmidt coefficients \(q\). Its twirl prepares \(H_{K,b}(R)\). Standard pure-state entanglement dilution has cost \(H(q)\)~\cite{hht}.
+
+For the benchmark take \(\alpha=1+c/\ln K\), where \(c>\ln2\) is fixed. Then \(v_\alpha\to(1+e^{-c})/2\) and \(w\to3/4\). Converting bits to natural logarithms gives
+\[
+ \liminf_{K\to\infty}\frac{\EC}{\log_2K}
+ \ \ge\ \frac{d_{\rm nat}(3/4\,\|\,(1+e^{-c})/2)}{c}.
+\]
+At \(c=\ln10\) this exceeds \(0.0372\). The upper bound follows from \(\EC\le\EF\)~\cite{hht} and the explicit single-copy formation ensemble in~\cite{prep}. \hfill\(\square\)
+
+\textbf{Implication for the channel.} First forming ideal Bell pairs and then using them to make these optical states consumes a growing number of Bell pairs per copy even with optimal collective dilution. The channel's published converse bounds its Bell-pair yield by \(O(\delta^2)\) per use~\cite{plob}. Thus this two-stage route cannot produce a fixed positive rate of the growing targets per block of order \(\delta^{-2}\). Direct conversion of noisy, mixed quantum records can have a different cost. The concrete open question is whether it can retain a growing number of Schmidt levels and the required overlap with positive uniform probability.
+
+\textbf{Verification.} The companion Python script applies complex local filters directly to the full Fock-space matrices, enumerates residual occupations, checks the attaining instrument and reconstructs the dilution ensembles with exact rational arithmetic. Separate tests check the formation bounds and the exponential moment for a separable input. The Lean file checks eight scalar identities or inequalities used in the proofs. The operator reductions, asymptotic arguments, and optical capacity question are outside that formalization. These results are working notes. The references below establish specific ingredients and related results.
+
+\begin{thebibliography}{11}\footnotesize\raggedright\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{decoder} M. A. Ponce Martínez, \emph{Collective optical distillation and mode counts}, research collection, December 2026. \href{\notebook}{Manuscript and files}.
+\bibitem{prep} M. A. Ponce Martínez, \emph{Preparing optical states with many entangled modes}, research collection, December 2026. \href{\notebook}{Manuscript and files}.
+\bibitem{multi} M. A. Ponce Martínez, \emph{Distilling optical states with an extra photon}, research collection, December 2026. \href{\notebook}{Manuscript and files}.
+\bibitem{startup} M. A. Ponce Martínez, \emph{Distillation from raw pairs with a finite budget} (translated title), Theorem 1, project note and rational certificate. \href{\notebook}{Research notebook}.
+\bibitem{th} B. M. Terhal and P. Horodecki, \emph{Schmidt number for density matrices}, Phys. Rev. A 61, 040301(R) (2000). \href{https://arxiv.org/abs/quant-ph/9911117}{Preprint}.
+\bibitem{tv} B. M. Terhal and K. G. H. Vollbrecht, \emph{Entanglement of formation for isotropic states}, Phys. Rev. Lett. 85, 2625 (2000). \href{https://arxiv.org/abs/quant-ph/0005062}{Preprint}.
+\bibitem{holevo} A. S. Holevo, \emph{Entanglement-breaking channels in infinite dimensions}, Probl. Inf. Transm. 44, 171 (2008). \href{https://arxiv.org/abs/0802.0235}{Preprint}.
+\bibitem{lmp} N. Linden, S. Massar and S. Popescu, \emph{Purifying noisy entanglement requires collective measurements}, Phys. Rev. Lett. 81, 3279 (1998). \href{https://arxiv.org/abs/quant-ph/9805001}{Preprint}.
+\bibitem{hht} P. M. Hayden, M. Horodecki and B. M. Terhal, \emph{The asymptotic entanglement cost of preparing a quantum state}, J. Phys. A 34, 6891 (2001). \href{https://arxiv.org/abs/quant-ph/0008134}{Preprint}.
+\bibitem{king} C. King, \emph{The capacity of the quantum depolarizing channel}, IEEE Trans. Inf. Theory 49, 221 (2003). \href{https://arxiv.org/abs/quant-ph/0204172}{Preprint}.
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani and L. Banchi, \emph{Fundamental limits of repeaterless quantum communications}, Nat. Commun. 8, 15043 (2017). \href{https://arxiv.org/abs/1510.08863}{Preprint}.
+\end{thebibliography}
+\end{document}

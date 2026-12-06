@@ -1,0 +1,698 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.73in,bottom=.77in,left=.89in,right=.89in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Detección heterodina y destilación en el sector óptico crítico},pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar}Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}
+\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{teo}{Teorema}
+\newtheorem{cor}[teo]{Corolario}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\proofname}{Demostración}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Detección heterodina y destilación\\[3pt]
+en el sector óptico crítico}\\[7pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[2pt]
+2 de diciembre de 2026
+\end{center}
+
+Para un sector óptico de \(d\) modos con \(t\asymp d\)
+fotones por laboratorio, Bob conserva una fracción \(\eta\)
+de la potencia en todos los modos y mide por heterodino
+lo reflejado. Con el registro completo, cualquier protocolo
+LOCC que sigue al divisor tiene contraste de Bell ponderado
+de orden a lo sumo \(u\sqrt{1+\eta d}\). Para \(u=v/\sqrt d\)
+y \(t=d\), la destilación colectiva de bloques procesados
+por separado entrega a lo sumo
+\(O_v((\log d)/d+\eta\log(ed/\eta))\) ebits por bloque
+si \(\eta\le1/2\). La escala \(\eta\asymp1/\log d\)
+permite un rendimiento constante si se revela la orientación
+latente del condensado. Si Alicia lee la ocupación de su
+modo conjugado al que indica el heterodino, quedan a lo sumo
+\(O_v(\eta)\) ebits por bloque, incluso sin leer el total
+retenido en Bob.
+
+\tit{Sector condicionado y medición de un modo}
+
+Sean \(ad\le t\le bd\) y \(0\le u\sqrt d\le U\),
+con \(a,b,U\) fijos y \(a>0\).
+El sector \(\rho_{d,t,t}(u)\) se obtiene mezclando vectores
+puros de la forma
+\begin{equation}\label{eq:source}
+ \ket{\psi_{x,e}}=
+ \sum_{k=0}^t c_k(x)\,
+ \ket{t-k}_{A,\bar e}\ket{t-k}_{B,e}
+ \ket{\Phi_{d-1,k}}_{A_\perp B_\perp}.
+\end{equation}
+Aquí \(e\) es una dirección unitaria uniforme en
+\(\mathbb C^d\), \(x\) es la intensidad latente y
+\(\Phi_{d-1,k}\) es máximamente entrelazado en los sectores
+simétricos de \(k\) fotones de los \(d-1\) modos
+perpendiculares. Los laboratorios carecen de las etiquetas
+\(x,e\). Sea \(f_d(k)=\E_x|c_k(x)|^2\) la distribución de
+\(K\) en esta descomposición. Para \(t=d\) y
+\(u=v/\sqrt d\), \(f_d\) converge a una ley de Poisson de
+media \(v^2/36\). \cite{observados}
+
+Usaremos dos estimaciones uniformes
+\begin{equation}\label{eq:moments}
+ \E K\le Cdu^2,\qquad
+ \E\frac{K^2}{t-K+1}\le C u^2.
+\end{equation}
+Para la segunda, en la prueba de la ley de Poisson
+el cociente de la ley condicionada y la previa
+\(p_d\) es \(O(1)\) para \(k\le t/2\) y \(O(d)\)
+en el resto. La ley previa binomial negativa cumple
+\(\E_{p_d}[K e^{cK}]\le C_c d u^2\) para todo \(c>0\)
+fijo. La primera región se controla con
+\(1/(t-k+1)\le2/t\) y \(k^2\le C_c k e^{ck}\).
+En la segunda, \(k^2\mathbf 1_{k>t/2}
+\le C_c e^{-ct/4}k e^{ck}\) y
+\(1/(t-k+1)\le1\). El factor \(d\) del cociente
+queda absorbido en la cola exponencial. \cite{observados}
+
+Se usan divisores con vacío auxiliar y la convención
+de heterodino con densidad \(\ket z\bra z\,d^2z/\pi\).
+Para un modo paralelo al condensado y entrada
+\(\ket n\), el vector retenido, sin normalizar, es
+\begin{equation}\label{eq:chi}
+ \chi_n(z)=e^{-|z|^2/2}\sum_{q=0}^n
+ \sqrt{\binom n q}\,
+ \eta^{q/2}(1-\eta)^{(n-q)/2}
+ \frac{\bar z^{\,n-q}}{\sqrt{(n-q)!}}\ket q .
+\end{equation}
+Su norma al cuadrado se integra a uno. El divisor
+uniforme y la medición heterodina son covariantes
+bajo rotaciones pasivas de modos. Al calcular en
+el marco \(e\), separamos el resultado completo en
+\(z\) paralelo y \(w\) perpendicular. Este cambio de
+coordenadas se usa en la prueba. \cite{heterodino}
+
+\begin{teo}\label{th:gamma}
+Si \(n\ge1\), \(0\le\eta<1\) y \(z=|z|e^{i\theta}\), se tiene
+\begin{align}
+ \int \|\chi_n(z)-e^{-i\theta}\chi_{n-1}(z)\|^2\,
+                 \frac{d^2z}{\pi}
+ &=2\left(1-\E\sqrt{\frac{X}{n(1-\eta)}}\right)
+ \le \frac{1+\eta}{n(1-\eta)}, \label{eq:gamma}\\
+ \int \|\chi_{t-k}(z)-e^{ik\theta}\chi_t(z)\|^2\,
+                 \frac{d^2z}{\pi}
+ &\le\frac{(1+\eta)k^2}{(t-k+1)(1-\eta)},
+                       \qquad 0\le k\le t . \label{eq:tel}
+\end{align}
+En \eqref{eq:gamma}, \(L\sim\operatorname{Bin}(n,1-\eta)\)
+y \(X\mid L=\ell\) tiene ley gamma \((\ell,1)\),
+con \(X=0\) si \(\ell=0\).
+\end{teo}
+
+\begin{proof}
+Para la parte del producto interior con \(q\) fotones
+retenidos y \(\ell=n-q\ge1\), las fases coinciden.
+Sea \(p_n(q)=\binom n q\eta^q(1-\eta)^{n-q}\).
+La integral radial da
+\(\Gamma(\ell+\tfrac12)/\sqrt{\ell!(\ell-1)!}\).
+Multiplicamos por \(\sqrt{p_n(q)p_{n-1}(q)}\) y usamos
+\(p_{n-1}(q)=p_n(q)\ell/[n(1-\eta)]\).
+La contribución es
+\(p_n(q)\E[\sqrt{X/[n(1-\eta)]}\mid L=\ell]\).
+El término \(\ell=0\) da cero.
+La media y la varianza de \(X\) son
+\(m=n(1-\eta)\) y \(m(1+\eta)\). Para \(Y=X/m\)
+se tiene
+\[
+ 2(1-\E\sqrt Y)=\E(\sqrt Y-1)^2
+ \le\E(Y-1)^2=\frac{1+\eta}{n(1-\eta)} .
+\]
+La desigualdad sigue de
+\(|Y-1|=(\sqrt Y+1)|\sqrt Y-1|\).
+Aplicar la desigualdad triangular en \(L^2(d^2z/\pi)\)
+a los \(k\) pares consecutivos, con sus correcciones
+de fase, da \eqref{eq:tel}.
+\end{proof}
+
+\tit{Contraste de un par y señal diferencial}
+
+Para una salida heraldada con probabilidad de éxito \(P\)
+y fidelidad de Bell \(F\) en dos qubits, escribimos
+\(W=P(2F-1)\). El observable de la salida es
+\(2\ket{\Phi_2}\bra{\Phi_2}-I\) en éxito y cero en fallo.
+Tiene norma a lo sumo uno y esperanza a lo sumo cero
+en todo estado separable, incluso con registros
+clásicos y ramas de éxito.
+
+\begin{teo}\label{th:bell}
+Después de un divisor uniforme con transmisión de
+potencia \(\eta\) en Bob y heterodino de toda la luz
+reflejada, toda salida LOCC de dos qubits satisface
+\begin{align}
+ W &\le 2\sqrt{\mathcal E_\eta},\label{eq:W}\\
+ \mathcal E_\eta &=
+ \E\left[1-(1-\eta)^K+
+   \frac{(1+\eta)K^2(1-\eta)^{K-1}}{t-K+1}
+         \mathbf 1_{K\ge1}\right]
+ \le C u^2(1+\eta d). \label{eq:error}
+\end{align}
+La última contribución se suma sólo sobre \(K\ge1\),
+y \(0^0=1\) en los extremos.
+\end{teo}
+
+\begin{proof}
+En cada término de \eqref{eq:source} la parte
+perpendicular de la salida, tras recibir \(w\), es
+un vector sin normalizar \(\zeta_k(w)\).
+Su proyección \( \zeta_k^0(w)\) sobre vacío en
+\(B_\perp\) tiene norma cuadrática integrada igual
+a \((1-\eta)^k\). En efecto, todos los \(k\) fotones
+perpendiculares de Bob deben reflejarse. La parte
+complementaria tiene norma cuadrática integrada
+\(1-(1-\eta)^k\). Estas afirmaciones valen para cada
+\(x,e\), pues el divisor tiene la misma transmisión
+en todos los modos.
+
+Llámese \(a\) al vector de salida condicional completo.
+Construimos un vector \(b\) proyectando el término
+\(k\) sobre \(\zeta_k^0(w)\) y sustituyendo la parte
+paralela de Bob \(\chi_{t-k}(z)\) por
+\(e^{ik\theta}\chi_t(z)\). El factor de Bob de \(b\)
+es común a todos los términos. El promedio de
+\(\ket b\bra b\), con los registros, es separable y
+subnormalizado. Al calcular \(\|a-b\|^2\), las
+partes de vacío y de no vacío son ortogonales en
+Bob, y los términos con distinto \(k\) son ortogonales
+en Alicia. La integral de \(\|a-b\|^2\) está por ello
+acotada por \(\mathcal E_\eta\), mediante \eqref{eq:tel}.
+Para \(\eta=1\) se conserva el término \(k=0\) y se
+omiten los demás, con error cuadrático \(\Prb(K\ge1)\).
+
+La integral de \(\|a\|^2\) es uno y la de \(\|b\|^2\)
+es a lo sumo uno. La identidad
+\(\ket a\bra a-\ket b\bra b
+=\ket{a-b}\bra a+\ket b\bra{a-b}\)
+y Cauchy--Schwarz dan una distancia de traza a lo
+sumo \(2\sqrt{\mathcal E_\eta}\). El protocolo
+posterior conserva la separabilidad del comparador.
+Esto prueba \eqref{eq:W}. Finalmente
+\(1-(1-\eta)^k\le k\eta\) y \eqref{eq:moments}
+dan \eqref{eq:error}.
+\end{proof}
+
+Para relacionar la cota con la pendiente en el borde,
+denotemos por \(P_e\) y \(T_{e,1}\) los vectores
+normalizados \(k=0\) y \(k=1\) de \eqref{eq:source}.
+Sea \(M\) el observable de Bell efectivo, que incluye
+el divisor y todas las operaciones posteriores, y
+\[
+ \epsilon=-\E_e\bra{P_e}M\ket{P_e},\qquad
+ \beta=\operatorname{Re}\E_e\bra{P_e}M\ket{T_{e,1}}.
+\]
+El déficit \(\epsilon\) es no negativo. El contraste
+total en \(t=d\), \(u=v/\sqrt d\), tiene expansión
+\(-\epsilon+(v/3)\beta+O(v^2)+o_d(1)\) para \(v\)
+pequeño y fijo. \cite{observados}
+
+\begin{cor}\label{co:beta}
+Para cualquier instrumento de la clase del teorema
+\ref{th:bell},
+\[
+ |\beta|\le\sqrt\epsilon+\sqrt{\eta+(1+\eta)/t}.
+\]
+\end{cor}
+\begin{proof}
+Aplicamos el comparador sólo a \(T_{e,1}\).
+El vector resultante tiene el mismo factor de Bob
+que la salida de \(P_e\) en cada resultado.
+Su norma cuadrática integrada es \(1-\eta\), y su
+error cuadrático respecto al verdadero \(T_{e,1}\)
+es a lo sumo \(\eta+(1+\eta)/t\).
+Dado el resultado, el negativo del observable efectivo
+es positivo semidefinido cuando se comprime al factor
+fijado de Bob, porque todo vector de ese subespacio
+es producto. Cauchy--Schwarz para esta forma y en la
+integración acota el término del comparador por
+\(\sqrt{\epsilon}\). Para el error se usa la norma
+del observable y Cauchy--Schwarz.
+\end{proof}
+
+\tit{Divisores elegidos a partir de los resultados}
+
+Supongamos que, hasta un corte, Bob realiza rotaciones
+pasivas y divisores uniformes, midiendo por heterodino
+toda salida reflejada. Puede elegirlos con sus registros
+y mensajes de Alicia. Alicia puede actuar entre etapas.
+Sea \(\tau\) el producto de las transmisiones hasta
+el corte. Para cualquier \(\eta_0>0\), el protocolo
+truncado que marca como fallo los cortes con
+\(\tau>\eta_0\) se simula desde un único divisor fijo
+de transmisión \(\eta_0\), con su registro heterodino.
+
+Para verlo, llamemos \(U\) y \(E\) a los puertos
+transmitido y reflejado del divisor fijo. Mientras
+\(\tau\ge\eta_0\), el simulador mantiene \(U\) y una
+salida virtual cuyo peso de potencia del modo de
+entrada es \(\tau-\eta_0\). Una caída
+\(\tau\to\tau'\ge\eta_0\) usa la fracción
+\((\tau-\tau')/(\tau-\eta_0)\) del puerto virtual.
+Las dos salidas virtuales de ese divisor tienen así
+los pesos de potencia pedidos. Una etapa con
+\(\tau=\tau'=\eta_0\) usa sólo vacío para el reflejo.
+Las rotaciones pasivas se aplican en ambos puertos.
+En una red pasiva con entradas auxiliares de vacío,
+fijar las columnas correspondientes a los modos de
+señal determina la isometría sobre la señal, también
+cuando está entrelazada con Alicia. Esto se ve al
+actuar sobre productos de operadores de creación
+aplicados al vacío. Por tanto los puertos observados
+y el aún virtual reproducen la isometría de los
+divisores originales al recombinarlos con \(U\).
+
+En el simulador se puede medir \(E\) desde el inicio.
+El heterodino de dos puertos después de un divisor
+pasivo equivale a medir sus entradas y transformar
+el vector de resultados por la misma matriz.
+Un puerto de vacío medido crea un gaussiano complejo
+estándar independiente. Así, cada división de \(E\)
+se hace con su registro reservado y un gaussiano de
+vacío. Sólo se revela el componente que se observaría
+en esa etapa. Para justificar la adaptación se fija el
+prefijo de resultados ya revelados. Las elecciones
+unitarias y los instrumentos de Alicia de la etapa
+dependen sólo de ese prefijo. Covariancia en los
+puertos y conmutación con Alicia dan la misma ley
+del prefijo siguiente y el mismo estado subnormalizado
+en los puertos cuánticos conservados, integrando la
+parte reservada del registro.
+
+En el primer paso que cruza por debajo de \(\eta_0\),
+se divide la caída en dos, hasta \(\eta_0\) en el sistema
+virtual y de allí a \(\tau'\) en \(U\). Una rotación de
+los dos resultados heterodinos concentra las amplitudes
+de señal en el registro reflejado original y una
+componente de vacío que se ignora. A partir de ahí se
+usa el nuevo puerto de Bob como en el protocolo
+original. En un corte previo a ese cruce con
+\(\tau>\eta_0\), se declara fallo. El argumento se
+aplica a protocolos de longitud finita o que terminan
+casi seguramente, por truncación de los prefijos.
+
+En particular, el \(W\) del protocolo original está
+acotado por \(2\sqrt{\mathcal E_{\eta_0}}+
+\Prb(\tau>\eta_0)\). Si todas las ramas de interés
+pasan el corte con \(\tau\le\eta_0\), se puede usar
+directamente la cota del divisor fijo para ellas.
+
+\tit{Destilación colectiva y escala logarítmica}
+
+Sea \(g(s)=(s+1)\log_2(s+1)-s\log_2 s\), con
+\(g(0)=0\), y sea \(h_2\) la entropía binaria.
+Consideramos bloques independientes, con todas
+las banderas clásicas de la medición disponibles
+para su destilación conjunta.
+
+\begin{teo}\label{th:rate}
+Si \(\eta\le1/2\), el estado marcado después del
+divisor fijo tiene entrelazamiento destilable
+bidireccional por bloque acotado por
+\begin{equation}\label{eq:entropy}
+ h_2(\bar\varepsilon)+\bar\varepsilon\log_2 t
+ +(d-1)g\left(\frac{\eta\,\E K}{d-1}\right),
+ \qquad
+ \bar\varepsilon\le
+ \frac{1+\eta}{1-\eta}\E\frac{K^2}{t-K+1}.
+\end{equation}
+Aquí \(\bar\varepsilon\) es la masa media de \(B_\parallel\)
+fuera del rayo de \(\chi_t(z)\), condicionada en
+\(x,e,z,w\) antes de promediar. Para \(t=d\) y
+\(u=v/\sqrt d\) la cota es
+\[
+ O_v\!\left(\frac{\log d}{d}+\eta\log(ed/\eta)\right),
+\]
+con segundo término cero para \(\eta=0\).
+Por tanto, si \(\eta=o(1/\log d)\), la tasa tras esta
+etapa es \(o(1)\) ebits por bloque. El mismo límite
+vale para bloques truncados al umbral adaptativo
+\(\eta_0=o(1/\log d)\) con los fallos de ese truncamiento
+incluidos.
+\end{teo}
+
+\begin{proof}
+Para las etiquetas y registros fijos el vector
+condicional es puro. Su reducido en \(B_\parallel\)
+es una mezcla de rayos de \(\chi_{t-k}(z)\), ya
+que los sectores de número de \(A_\parallel\)
+son ortogonales. La proyección al complemento del
+rayo de \(\chi_t(z)\) anula
+\(e^{ik\theta}\chi_t(z)\). Sustituyendo en la norma
+con esa proyección, usando \eqref{eq:tel} e
+integrando \(w\), se obtiene la cota de
+\(\bar\varepsilon\). En la probabilidad nula donde
+el rayo no se define se puede elegir cualquiera.
+
+Para una masa condicional \(\varepsilon\), desfasar
+respecto al rayo puede aumentar la entropía, y el
+complemento tiene dimensión \(t\). Así
+\(S(B_\parallel)\le h_2(\varepsilon)
++\varepsilon\log_2t\). Se promedia por concavidad.
+En \(B_\perp\) el número medio total, al promediar,
+es \(\eta\,\E K\). La subaditividad y la cota térmica
+por ocupación media dan
+\((d-1)g(\eta\,\E K/(d-1))\).
+La entropía media del bloque puro queda acotada por
+la suma de las dos. Dar todas las etiquetas de la
+mezcla permite un límite superior al rendimiento
+original. Para muchos bloques de esa mezcla, la
+entropía media condicional se suma, y acota la tasa
+destilable por monotonía bajo LOCC y continuidad
+asintótica en la salida finita. Equivalentemente
+se puede aplicar la cota de entrelazamiento
+\emph{squashed} con la extensión clásica de la
+mezcla pura. \cite{cw}
+\end{proof}
+
+En un esquema independiente de sectores exactos
+de coste \(\Theta(d)\) por bloque, con
+\(d=\Theta(\delta^{-2})\), la condición del
+teorema \ref{th:rate} deja una aportación de
+\(o(\delta^2)\) por uso. El coste cuenta todas
+las ramas del preprocesamiento. Para usar esta
+cota con otro recurso de entrada se requeriría
+control de su tasa destilable. La conjetura
+permite LOCC sin restricciones de preprocesamiento. \cite{descarte,bp}
+
+\emph{Rendimiento cuando se revela \(e\).}
+Alicia selecciona \(K=1\) con una lectura de su
+número perpendicular. Bob comprueba que su
+fotón perpendicular se conservó. Si las dos
+lecturas pasan, el par perpendicular
+\(\Phi_{d-1,1}\) es exacto, pues el puerto
+reflejado perpendicular quedó en vacío.
+Esto ocurre con probabilidad \(\eta f_d(1)\) y
+da \(\log_2(d-1)\) ebits por éxito. Para \(v>0\)
+y \(\eta=c/\ln d\), \(c>0\), el rendimiento por
+bloque converge a \(c\,\mu e^{-\mu}/\ln2>0\),
+con \(\mu=v^2/36\). En la misma escala, el
+contraste ponderado de una salida de dos qubits
+tiende a cero, incluso cuando se revela \(e\)
+y se aplica la prueba del teorema \ref{th:bell}
+con esa bandera adicional.
+
+\tit{Qué dirección entrega el registro de Bob}
+
+Escribamos el resultado del heterodino multimodo
+como \(\sqrt R\,h\), con \(R=\|z_{\rm full}\|^2\) y
+\(h\) unitario. Se puede leer el número total
+retenido \(q\), que tiene ley
+\(\operatorname{Bin}(t,\eta)\), y poner
+\(\ell=t-q\). Sea \(j\) el número perpendicular
+desviado al puerto reflejado. En el cálculo del
+marginal clásico, condicionado en el término \(k\)
+y en \(q\), su ley es hipergeométrica
+\[
+ \Prb(j\mid k,q)=
+ \frac{\binom{k}{j}\binom{t-k}{\ell-j}}{\binom{t}{\ell}} .
+\]
+Las fases entre \(k\) se cancelan al trazar Alicia,
+y las que corresponderían a distintos \(j\) se
+cancelan al trazar Bob retenido. Así el estado
+reflejado de cada componente tiene \(\ell-j\)
+fotones paralelos a \(e\) y mezcla uniforme de
+\(j\) fotones perpendiculares.
+
+El producto con el vector coherente de amplitud
+\(\sqrt R\,h\) da densidad, respecto de \(dR\) y
+la medida angular uniforme, proporcional a
+\[
+ e^{-R}R^{d+\ell-1}
+ |\langle e,h\rangle|^{2(\ell-j)}
+ \big(1-|\langle e,h\rangle|^2\big)^j.
+\]
+Por la medida uniforme de \(e\), dado \(h,q,k,j\)
+se deduce
+\begin{equation}\label{eq:beta}
+ R\mid q\sim\operatorname{Gamma}(d+\ell,1),
+ \qquad
+ |\langle e,h\rangle|^2\mid h,q,k,j
+ \sim\operatorname{Beta}(\ell-j+1,d+j-1).
+\end{equation}
+La parte radial es independiente de las variables
+angulares dado \(q\). El número \(j\) se usa aquí
+para descomponer probabilidades. Bob conoce \(h\)
+y puede medir \(q\).
+
+Al promediar \(k,j\) a \(q\) fijo, la media posterior
+de \(\ket e\bra e\) tiene autovalor
+\(m_q=(\ell+1-\ell\,\E K/t)/(d+\ell)\) en
+\(h\), y \((1-m_q)/(d-1)\) en su complemento.
+En efecto, \(q\) es independiente de \(k\) y
+\(\E[j\mid k,q]=\ell k/t\). Para \(\ell\ge1\)
+y \(d\) grande, el principal es \(m_q\), pues
+\(\E K/t=O(1/d)\).
+En \(t=d,\ \eta=o(1)\), la mejor estimación
+con sólo \((h,R,q)\) tiene solapamiento cuadrático
+medio \(1/2+o(1)\). La lectura de \(q\) se puede
+dar gratuitamente para acotar también una
+estimación a partir de \((h,R)\).
+
+Esta identidad permite estudiar, con información
+físicamente accesible, la etapa posterior al corte.
+Después de leer \(q\), para un \(h\) dado el operador
+local es proporcional a
+\((\sum_i\bar h_i b_i)^\ell\) restringido al sector
+original de \(t\) fotones. Esto se obtiene
+contrayendo la salida reflejada con el sector
+\(\ell\) del vector coherente. Los factores
+\(\eta^{q/2},(1-\eta)^{\ell/2},R^{\ell/2}\)
+y \(e^{-R/2}\) son comunes a todo el estado.
+Tras rotar \(h\) al primer modo basta estudiar
+la matriz condicional invariante bajo rotaciones
+del complemento de ese modo.
+
+\tit{Leer la ocupación del modo indicado por el heterodino}
+
+\begin{teo}\label{th:asym}
+Con \(D\) modos, \(0\le m,r\le bD\) y
+\(0\le u\sqrt D\le U\), el sector
+\(\rho_{D,m,r}(u)\) satisface, en bits,
+\[
+ E_R\big(\rho_{D,m,r}(u)\big)
+ \le D_{\mathrm{rel}}\big(\rho_{D,m,r}(u)\,\Vert\,
+                         \sigma_{D,m,r}\big)
+ \le C\,\frac{u^2mr}{D}.
+\]
+Así, la cota es uniforme también cuando una de
+las ocupaciones es sublineal o se anula.
+\end{teo}
+
+\begin{proof}
+Usamos la ley espectral \(\pi\) del comparador separable
+\(\sigma\). Sea \(A=D+m+r-1\) y, para el índice
+\(i\le\min(m,r)\), escribamos \(C(i)=i(A-i)\),
+\(Y=C(i)-mr\), y
+\[
+ S(i;u)=\sum_{j\ge0}
+ \frac{u^j}{j!}\,
+ \frac{(i)_{\underline j}(A-i)_{\underline j}}{(A)_{\underline j}}.
+\]
+La suma termina en \(j=i\), el subíndice denota
+factorial descendente, y el cociente espectral es
+\(S(i;u)/\E_\pi S\). \cite{descarte,bp}
+Para \(i+1\) en el soporte, cada coeficiente crece,
+pues el numerador puede escribirse como producto
+de \(C(i)-a(A-a)\) para \(0\le a<j\).
+La identidad \((i+1)_{\underline j}-(i)_{\underline j}
+=j(i)_{\underline{j-1}}\), junto con
+\((A-i-1)_{\underline j}\le(A-i)_{\underline j}\),
+da
+\[
+ S(i;u)\ \le\ S(i+1;u)\ \le\ (1+u)S(i;u).
+\]
+En la segunda desigualdad, el cociente adicional
+después de extraer el término de índice \(j-1\)
+es \((A-i-j+1)/(A-j+1)\le1\).
+Como \(C(i+1)-C(i)\ge D-1\), se puede interpolar
+\(\log S\) linealmente en \(Y\) con constante de
+Lipschitz \(s=u/(D-1)\). Si \(m=0\), \(r=0\) o
+\(u=0\), el sector es separable y la cota se cumple.
+
+Para los otros casos, acoplamos las leyes separables
+de los sectores \((m,0),(m,1),\ldots,(m,r)\) mediante
+la transición inversa del descarte. La puntuación
+\(Y_l\) en \((m,l)\) es una martingala iniciado en cero.
+Sus saltos tienen magnitud \(O(D)\) y segundo momento
+condicional \(m(D-1)-Y_l=O(Dm)\), ya que
+\(Y_l\ge-ml\). El desarrollo de la exponencial en
+cada salto, con \(|z|\le c_b/D\), da por iteración
+\[
+ \E_\pi e^{zY}\le \exp(C z^2 Dmr).
+\]
+Los parámetros \(z=\pm4s\) están en ese intervalo
+para \(D\) grande. En particular, usando
+\(x^2e^{2|x|}\le C(\cosh(4x)-1)\),
+\[
+ \E_\pi\!\left[s^2Y^2e^{2s|Y|}\right]
+ \le C\big(\exp(C s^2 Dmr)-1\big)
+ \le C' s^2Dmr.
+\]
+La última desigualdad usa \(s^2Dmr=O_{b,U}(1)\).
+Sea \(G=\exp(\log S(Y)-\log S(0))\), donde \(0\)
+se evalúa en la interpolación. Entonces
+\(\E_\pi(G-1)^2\le C s^2 Dmr\) y
+\(\E_\pi G\ge\exp(-s\,\E_\pi|Y|)\) está
+separado de cero por \(\Var_\pi Y=mr(D-1)\).
+Así el cociente normalizado \(L=G/\E_\pi G\)
+cumple \(\E_\pi(L-1)^2\le C u^2mr/D\). Como
+los dos estados conmutan,
+\(D_{\mathrm{rel}}(\rho\Vert\sigma)
+ \le\E_\pi(L-1)^2/\ln2\).
+Los pocos valores finitos \(2\le D\) bajo el umbral
+del argumento se absorben en la constante, usando
+el desarrollo finito en \(u\) en torno a cero y
+continuidad en el intervalo compacto restante.
+Para \(D=1\) cada sector es producto.
+\end{proof}
+
+\begin{cor}\label{co:read}
+Considérese un divisor fijo con registro \(\sqrt R\,h\).
+Si, antes de procesar los modos para destilar, Alicia
+lee el número de fotones del modo \(\bar h\), quedan
+a lo sumo \(C u^2 d\eta\) ebits por bloque, incluso
+si Bob conserva la coherencia en su número total
+\(q\). La misma cota vale si Bob lee \(q\) y el
+número de fotones del modo \(h\). Se permiten
+destilación colectiva y todos los registros.
+\end{cor}
+
+\begin{proof}
+En la base de \(h\), sólo el modo reflejado paralelo
+recibe una amplitud heterodina distinta de cero. El
+operador condicional en los demás modos de Bob es
+\(\eta^{N_{B_\perp}/2}\), porque se contrajo el
+reflejo perpendicular con el vacío. En la dirección
+paralela el operador lleva \(\ket n\) al vector
+\(\chi_n(\sqrt R)\) de \eqref{eq:chi}. Los
+laboratorios pueden cambiar de base con el registro
+público. En esa base, la fuente gaussiana previa
+a seleccionar \((t,t)\) se factoriza como
+\(\omega_h\otimes\omega_\perp^{\otimes(d-1)}\).
+
+Supongamos primero que Alicia lee la ocupación
+\(a\) de \(\bar h\). El total perpendicular de
+Alicia es \(m=t-a\). La fuente perpendicular es
+invariante bajo una fase opuesta en los dos
+laboratorios, generada por \(N_{B_\perp}-N_{A_\perp}\).
+Al fijar \(m\), el número perpendicular \(r\) de
+Bob queda diagonal. La contracción con vacío
+multiplica ese sector por un escalar y preserva
+\(r\). En cada componente \(r\), el modo \(h\)
+de Bob tuvo inicialmente \(t-r\) fotones.
+Su salida pura \(\chi_{t-r}(\sqrt R)\) es producto
+con el sector perpendicular
+\(\rho_{d-1,m,r}(u)\). Bob conserva toda la
+coherencia en \(h\) de ese vector.
+
+Supongamos ahora que Bob lee \(q\) y la ocupación
+\(b\) de \(h\). Al leer \(q\), la sustracción fija
+\(\ell=t-q\) y preserva la simetría de la fase
+opuesta de los modos paralelos, porque su operador
+sólo adquiere una fase escalar. Por ello, una entrada
+de matriz entre ocupaciones paralelas \((a,b)\)
+y \((a',b')\) exige \(b-a=b'-a'\). Condicionar
+en \(b\) fija la matriz diagonal en \(a\). Se
+puede leer \(a\) sin perturbar la salida. El
+modo de Bob tuvo \(b+\ell\) fotones y el
+sector perpendicular es el mismo
+\(\rho_{d-1,m,r}(u)\), ahora con \(r=q-b\).
+En los dos casos el parámetro \(u\) pertenece a
+la fuente y es el mismo en el complemento.
+
+Por el teorema \ref{th:asym} el entrelazamiento
+relativo medio es a lo sumo
+\[
+ \frac{C u^2}{d-1}\E[mr]
+ \le \frac{C u^2t}{d-1}\E r
+ \le \frac{C u^2t^2\eta}{d-1}.
+\]
+En la última desigualdad, \(r\) nunca supera el
+número total de fotones retenido. Su media total
+antes de condicionar en el registro es \(t\eta\).
+El comparador separable puede llevar las mismas
+banderas. La cota vale para la destilación de
+bloques independientes por subaditividad del
+entrelazamiento relativo y su cota al
+entrelazamiento destilable. \cite{vedral}
+\end{proof}
+
+Con \(t=d\), \(u=v/\sqrt d\) y
+\(\eta=c/\ln d\), revelar \(e\) permite un
+rendimiento positivo. La lectura local de la
+ocupación de Alicia en \(\bar h\) lo hace
+imposible en esta escala, incluso con toda la
+coherencia retenida en Bob. Para ensayar un filtro
+que conserve esa ocupación, a \(q\) fijo y salvo
+un escalar común, el bloque de matriz entre
+\((a,b)\) y \((a',b')\) es
+\begin{equation}\label{eq:blocks}
+ \begin{aligned}
+ &\sqrt{\frac{(b+\ell)!\,(b'+\ell)!}{b!\,b'!}}\,
+ \langle a,b+\ell|\omega_h|a',b'+\ell\rangle\\
+ &\hspace{10mm}\times
+ \Pi_{t-a,q-b}\,\omega_\perp^{\otimes(d-1)}
+ \,\Pi_{t-a',q-b'} .
+ \end{aligned}
+\end{equation}
+Las \(\Pi_{m,r}\) proyectan los totales
+perpendiculares. Se obtiene \eqref{eq:blocks}
+de la factorización de la fuente y la aplicación
+de \(b_h^\ell\) en Bob. El objetivo siguiente
+es encontrar una rama LOCC que mantenga las
+entradas \(a\ne a'\) y entregue una cantidad
+media constante de ebits, sin acceso a \(e\).
+
+\emph{Comprobaciones reproducibles.}
+El archivo \texttt{verificar-deteccion-heterodina.py}
+comprueba con fracciones las identidades de
+momentos, el solapamiento de Fock, la ley beta,
+los pesos de los divisores y la desigualdad
+de las sumas sectoriales en casos finitos.
+\texttt{DeteccionHeterodina.lean} formaliza
+cuatro lemas escalares y de sumas finitas
+usados en las pruebas.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{observados} Cuaderno de M. A. Ponce Martínez,
+\emph{Fotones observados y dirección del condensado},
+30 de noviembre de 2026.
+\bibitem{heterodino} M. Sabuncu, R. Filip, G. Leuchs y U. L. Andersen,
+\emph{Environmental Assisted Quantum Information Correction for Continuous Variables},
+\href{https://arxiv.org/abs/0909.3546}{arXiv:0909.3546}.
+\bibitem{cw} M. Christandl y A. Winter,
+\emph{Squashed entanglement: An additive entanglement measure},
+\href{https://arxiv.org/abs/quant-ph/0308088}{arXiv:quant-ph/0308088}.
+\bibitem{vedral} V. Vedral y M. B. Plenio,
+\emph{Entanglement measures and purification procedures},
+\href{https://arxiv.org/abs/quant-ph/9707035}{arXiv:quant-ph/9707035}.
+\bibitem{descarte} Cuaderno de M. A. Ponce Martínez,
+\emph{Descarte de fotones y simulación adaptativa}, 2026.
+\bibitem{bp} M. Barber y S. Pirandola,
+\emph{PPT-assisted capacities of bosonic Gaussian channels},
+\href{https://arxiv.org/abs/2610.26783}{arXiv:2610.26783}.
+\end{thebibliography}
+\end{document}
