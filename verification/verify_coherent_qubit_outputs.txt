@@ -1,0 +1,6 @@
+1512 positive-product probe comparisons
+972 physical Fock output probes and 1404 optical moment comparisons
+336 filtered normal-form ratios and 224 separable mixture reconstructions
+75 Gaussian moment constants
+28 small-eigenvalue optical examples
+864 higher-dimensional probe comparisons and 36 saturating minor bounds

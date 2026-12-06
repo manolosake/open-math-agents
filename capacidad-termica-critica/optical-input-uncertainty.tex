@@ -1,0 +1,197 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.81in,bottom=.79in,left=.91in,right=.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,fancyhdr,xcolor,graphicx}
+\definecolor{ink}{HTML}{174B58}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={How much optical input uncertainty must survive near the noise threshold?},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Two-way optical quantum capacity}
+\rhead{\small Research notebook}\cfoot{\small\thepage}\setlength{\headheight}{15pt}
+\linespread{1.06}\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}\setlength{\emergencystretch}{1.3em}\raggedbottom
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\mm}{\operatorname{mmse}}\newcommand{\id}{\mathbb I}
+\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\rootf}{\mathcal F}\newcommand{\DL}{D_{\leftrightarrow}}
+\newtheorem{thm}{Theorem}\newtheorem{prop}[thm]{Proposition}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries How much optical input uncertainty must\\[3pt]survive near the noise threshold?}\\[8pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+\textbf{Abstract.} Suppose two laboratories start with no shared entanglement and try to obtain a useful Bell pair from an optical channel at noise margin \(\delta\). In a parallel block, a hypothetical Gaussian observation of the transmitted positions must leave a mean-square estimation error of order \(\delta^{-2}\) if both the success probability and Bell advantage stay positive. The result applies in every choice of conjugate quadratures. A related bound holds for arbitrary adaptive local protocols and can be evaluated on their actual inputs at a budget of \(O(\delta^{-2})\) uses. For a discrete position code this requires exponentially many configurations with appreciable total entropy. For the two-packet channel we also give a simulation, a collective bound on a single Bell error, and an ordinary local measurement with improved rate coefficients.
+
+\sect{The operating point and a finite experiment}
+The additive Gaussian channel \(\mathcal Z_t\) displaces both quadratures by independent real Gaussians of variance \(t=1-\delta\), with vacuum variance \(1/2\). Its two-way capacity is positive for each \(t<1\) and has published upper bound \((t-1-\ln t)/\ln2\) qubits per use~\cite{plob,mele}. Exact capacities are known with assistance preserving the positive partial transpose (PPT)~\cite{ppt}. The open question asks for \(Q_2(\mathcal Z_{1-\delta})\ge c_0\delta^2\) with one \(c_0>0\) for all small \(\delta\), under local operations and two-way classical communication (LOCC).
+
+A sufficient construction would deliver a pair of conditional Bell fidelity \(f>1/2\) with probability \(p>0\) in \(n\le B/\delta^2\) uses, with \(B,p,f\) fixed. Repeating finite blocks and distilling the successful pairs gives the claimed rate~\cite{bdsw}. Let \(X\) be the vector of input positions in a parallel block, drawn from its actual position probability distribution. Define
+\[
+ u=1/t,\qquad a=\frac{tu}{t+u},\qquad
+ Y=X+G,\quad G\sim\mathcal N(0,(4a)^{-1}\id),\qquad
+ M=\E\|X-\E[X\mid Y]\|^2 .
+\]
+The observation \(Y\) is a mathematical comparison. Alice and Bob keep exactly the outcome records their physical protocol gives them. At \(t=.99\), reaching \(90\%\) fidelity on half the attempts requires \(I(X;Y)\ge752.396\) bits in any parallel preparation. For ideal discrete codewords their position probabilities must have at least this Shannon entropy. The result covers unrestricted collective decoding and includes every failed attempt.
+
+\newpage
+\sect{Comparing the real channel to a separable output}
+Let \(\rootf(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1\) be root fidelity. Keep the position noise \(t\) and change the momentum variance from \(t\) to \(u=1/t\). The comparison channel is entanglement breaking (EB) by conjugating the unit-noise measure-and-prepare channel with reciprocal Gaussian squeezes~\cite{holevo}. At the two endpoints let the outputs of the same protocol be \(\omega_t,\omega_u\). Put \(\gamma(f)=1/2-\sqrt{f(1-f)}\) and use nats unless a bit unit is specified.
+\begin{thm}\label{th:block}
+For any parallel input prepared from a separable start, including its local purification and arbitrary subsequent LOCC,
+\[
+ \rootf(\omega_t,\omega_u)^2\ge e^{-d^2M}
+ \ge \exp\!\left[-\frac{(u-t)^2}{2tu} I(X;Y)\right],
+ \qquad d=\sqrt{u-a}-\sqrt{t-a}.
+ \tag{1}
+\]
+For an announced success of probability \(p\) and fidelity \(f>1/2\), its squared root fidelity to any separable output with the same flag alphabet is at most \(1-p\gamma(f)\). Hence \(I(X;Y)\ge -2tu\ln[1-p\gamma(f)]/(u-t)^2\).
+\end{thm}
+\begin{proof}
+A random momentum displacement of variance \(v\) multiplies a position matrix element \(x,x'\) by \(e^{-v\|x-x'\|^2/2}\). First use a common variance \(a\). Its channel has diagonal measurement operators \(M_y(x)=\sqrt{p(y|x)}\) for \(Y\) above, since their overlap integral gives precisely that multiplier. We may reveal \(y\) for a fidelity lower bound and then forget it. Conditional on \(y\), take a purification of the remaining input and put \(m(y)=\E[X|y]\). A dilation of the remaining dephasing at variance \(v-a\) attaches the real coherent state \(\ket{\sqrt{v-a}(x-m(y))}\) at position \(x\). Their mutual overlaps give the required multiplier, independently of the center. Comparing the two endpoint purifications gives a root overlap at least \(\E e^{-d^2\|X-m(Y)\|^2/2}\) after including the common flag. Jensen's inequality and monotonicity under the common position displacement and decoding prove the first bound. The vector I--MMSE identity and the decrease of estimation error in signal-to-noise ratio give \(I(X;Y)\ge 2a M\)~\cite{gsv}. Substitution gives the second bound. The stated choice of the common variance maximizes \(a(\sqrt{t-a}+\sqrt{u-a})^2\) on \((0,t)\) by differentiation.
+
+On a successful reference record, the Bell test on a separable state passes with probability at most \(1/2\). If the reference declares success with probability \(r\), the classical root overlap after testing is at most
+\(\sqrt{(1-p)(1-r)}+\sqrt{pr}\,(\sqrt f+\sqrt{1-f})/\sqrt2\).
+Maximizing over \(r\) gives \(\sqrt{1-p\gamma(f)}\). Fidelity increases under the test, proving the claim.
+\end{proof}
+The proof applies to vector-valued position wavefunctions with arbitrary ancillary systems. One may first impose finite energy and then approximate at each finite experiment. For heavy-tailed inputs the centered error is defined as \(-G+\E[G|Y]\), which is square integrable for every input. For a heavy-tailed input condition on growing bounded windows. The full mutual information dominates the window probability times its conditional information. The corresponding weighted estimation errors converge to the full error by conditional dominated convergence applied to the Gaussian noise and its second moment. A passive change of modes gives the same result in any rotated set of commuting quadratures, including momentum.
+
+\newpage
+\sect{What changes when later inputs depend on feedback?}
+Consider any finite protocol with at most \(n\) transmitted modes, using one mode at a time or parallel batches. Along the comparison path only the momentum variance \(v\in[t,u]\) changes. The hardware and classical control rule are fixed. Let \(M_k(v)\) be the expected Gaussian estimation error in the input of batch \(k\), conditional on its preceding public record, and let \(S_k(v)=I(X_k;Y_k\mid\text{record})\). Skipped transmissions contribute zero. Write \(A(v)=\sum_k M_k(v)\) and \(S(v)=\sum_k S_k(v)\).
+\begin{thm}\label{th:adaptive}
+With arbitrary local quantum memory and feedback, any such Bell experiment satisfies
+\[
+ \arcsin\sqrt{p\gamma(f)}
+ \ \le\ \frac12\int_t^u\sqrt{\frac{A(v)}{v-a}}\,dv
+ \ \le\ d\sqrt{\sup_v A(v)}
+ \ \le\ \frac{u-t}{\sqrt{2tu}}\sqrt{\sup_v S(v)}.                         \tag{2}
+\]
+At \(t=.99\), \(p=1/2\), \(f=.9\), the last bound requires at least \(739.277\) bits at some point on the comparison path (or as its supremum).
+\end{thm}
+\begin{proof}
+At a fixed \(v\), use for each call the dilation in Section 2, with the estimator chosen for the actual input at that \(v\) and held fixed when taking the local derivative. Include the common Gaussian readout coherently in an inaccessible register. Real coherent-state displacements along a real line have \(\langle\alpha|\dot\alpha\rangle=0\) and squared tangent norm \(\|\dot\alpha\|^2\). For the isometry \(V_v\) on this call, \(V_v^\dagger\dot V_v=0\), and the expectation of \(\dot V_v^\dagger\dot V_v\) on its input is \(M_k(v)/[4(v-a)]\). The position projectors make these identities diagonal in \(x\). Public classical controls may select the estimator on each branch. Copying the classical control register into the dilation preserves its classical semantics.
+
+Purify the interleaved operations. Differentiating the full circuit gives one vector per use or batch. Two contributions from different calls have zero inner product by contracting backward to the later differentiated call and using \(V_v^\dagger\dot V_v=0\). The squared speed of this purification is therefore \(A(v)/[4(v-a)]\). The Bures angle of the observed state has speed no greater than that of any local purification~\cite{bc,adaptive}. Integrate its length and apply the Bell test from Section 2. Finally use \(A(v)\le S(v)/(2a)\) and \(d^2/(2a)=(u-t)^2/(2tu)\). One can perform the differentiation on bounded input windows first. Each centered error has a bounded second moment, and the estimator \(Y\) itself provides the universal bound \(A(v)\le n/(4a)\). Equivalently, bounded approximations \(m(y)=y-\mathrm{clip}(\E[G|y])\) give bounded mean-square derivatives on every input and converge to the stated speed.
+\end{proof}
+The conclusion also holds when a fixed choice of quadrature for each batch has been specified before the variance comparison. Exchanging position and momentum gives a second necessary test on the physical preparation.
+
+\newpage
+\sect{A condition on the actual adaptive inputs}
+The path in (2) includes noise values other than the one the laboratories face. At a critical budget its necessary order already holds at the physical endpoint. Set \(\sigma^2=1/(4a)\), \(\bar M_v=A(v)/n\), and \(b=u/t-1\). Suppose \(b<1\), as happens near threshold. Then
+\[
+ \bar M_v \le (1-b^2)^{-n/4}(960\sigma^6)^{1/4}\bar M_t^{\,1/4}
+ \qquad(t\le v\le u).                                                       \tag{3}
+\]
+In particular, for \(n\delta^2\le B<\infty\), success bounded below at fidelity bounded away from \(1/2\) requires \(\bar M_t\) bounded away from zero. This holds for each fixed quadrature choice. It also requires \(S(t)=\Omega(\delta^{-2})\) nats.
+
+\begin{proof}
+Choose one of the \(n\) scalar mode coordinates uniformly. At its input, sample the public record and the position vector of its batch, and then the noisy observation. This mathematical experiment stops at that batch. Its scalar estimation error \(e\), using the estimator from the physical protocol, has \(\E_t e^2=\bar M_t\). For skipped coordinates take \(e=0\). At active coordinates \(e=-G_i+\E_t[G_i|Y,\text{record}]\), so \(\E_t|e|^6\le 2^6\E|G_i|^6=960\sigma^6\) by conditional Jensen and the norm triangle inequality. This construction asks for no simultaneous measurements on successive input states.
+
+Draw an independent momentum displacement for each of the at most \(n\) modes in advance. At fixed displacements the position noise, protocol and auxiliary observation give a common stochastic map to the experiment above. Padding unused random draws does not change it. The likelihood ratio \(L\) for variance \(v\) against \(t\) satisfies
+\[
+ \E_t L^2=\left[1-(v/t-1)^2\right]^{-n/2}.
+\]
+Under \(v\) one may still use the estimator from \(t\). Cauchy--Schwarz gives
+\[
+ \bar M_v\le\E_t L e^2\le(\E_t L^2)^{1/2}(\E_t e^4)^{1/2},
+ \qquad \E_t e^4\le(\E_t e^2\,\E_t e^6)^{1/2}.
+\] This proves (3). The likelihood factor remains bounded when \(n\delta^2\le B\). Equation (2) then requires positive \(\bar M_t\), since \(d^2=O(\delta^2)\). The bound \(A(v)\le n\sigma^2\) also gives \(n=\Omega(\delta^{-2})\). Using \(S(t)\ge2a A(t)\) finishes the proof.
+\end{proof}
+For a parallel input with position covariance eigenvalues \(\lambda_i\), linear estimation gives \(M\le\sum_i\lambda_i/(1+4a\lambda_i)\). For a position distribution split into clusters with label \(J\) and mean squared within-cluster radius \(V\), \(I(X;Y)\le H(J)+2aV\). Indeed the conditional Gaussian-output maximum-entropy estimate gives \(I(X;Y|J)\le\frac12\E\ln\det(\id+4a\,\mathrm{Cov}(X|J))\le2aV\). These tests apply to normalized wave packets of finite width. A parallel code supported near polynomially many centers with \(V=o(\delta^{-2})\) cannot give the specified critical-block pair.
+
+\newpage
+\sect{Which position configurations survive the test?}
+For ideal positions \(x_i\) with probabilities \(p_i\), write \(d_{ij}=\|x_i-x_j\|\). The posterior-variance identity gives
+\[
+ M=\sum_{i<j}d_{ij}^2\int\frac{p_if_i(y)p_jf_j(y)}{\sum_kp_kf_k(y)}\,dy
+ \ \le\ \frac12\sum_{i<j} d_{ij}^2\sqrt{p_ip_j}\,e^{-a d_{ij}^2/2},       \tag{4}
+\]
+where \(f_i\) is the observation density at \(x_i\). The denominator dominates \(2\sqrt{p_i f_i p_j f_j}\). For a uniform length-\(n\) binary code with packet spacing \(z\) and mean number \(A_w\) of neighbors at Hamming distance \(w\), the upper bound becomes \(z^2\sum_w w A_w e^{-az^2 w/2}/4\). Both the number of neighbors and their distances matter.
+
+There is a simple operational test. If a classical decoder guesses a binary word from \(Y\) with word-error probability \(\epsilon_n\), then \(M\le nz^2\epsilon_n\). Even a bit decoder with vanishing mean bit error gives \(M=o(n)\) at bounded spacing. Such a code fails as a critical-block Bell source under arbitrary joint quantum decoding. The Gaussian observation has variance approaching \(1/2\) per coordinate. At \(z=3/2\) the capacity of this binary-input observation at \(a=1/2\) is approximately \(0.52476105\) bits per symbol. Conversely, let \(R=H(X)/(n\ln2)\), and \(C\) be that binary-input channel's capacity at the actual \(a,z\). If \(R>C\), the posterior bit error averaged over sites satisfies \(\bar e\ge h_2^{-1}(R-C)\), with the inverse on \([0,1/2]\). This follows from \(I(X;Y)\le n C\ln2\) and the binary conditional entropy inequality. Since \(p(1-p)\ge\min(p,1-p)/2\), \(M\ge nz^2 h_2^{-1}(R-C)/2\). Passing this test still leaves the need for an entanglement decoder.
+
+\begin{center}
+\includegraphics[width=.83\linewidth]{binary-position-uncertainty.pdf}\\[-1pt]
+\parbox{.91\linewidth}{\small At observation variance \(1/2\), widely separated binary positions can be identified almost exactly. Equal prior probabilities maximize the residual error by symmetry and concavity in the prior. Gaussian covariance alone misses the decrease.}
+\end{center}
+
+A second restriction counts real position directions. For strings of binary packet locations, subtract a fixed codeword and let \(V\) be the real span of the remaining positions, of dimension \(r\). The integer combinations form a sublattice \(L\subset V\) of the rectangular physical lattice. In the narrow-packet model, refine the receiver's position residue to a coset modulo \(L\). Every matrix element connects only positions differing by a vector in \(L\), so this leaves the state intact. Resolve the ambient displacement into its component in \(V\) and an independent perpendicular Gaussian. The perpendicular outcome has a fixed distribution, and the momentum phase depends only on the component in \(V\). Relabeling the residue and integer registers gives exactly the \(r\)-dimensional encoding, with an independent classical register. Reversing the relabeling and sampling that register recovers the original output. In particular a superposition of two words of any length is a single two-packet channel at their Euclidean separation.
+
+The two \(r\)-dimensional Gaussian displacement lists at variances \(t,1\) have relative entropy \(r(t-1-\ln t)\). The unit-noise comparison is separable. Apply the success flag and Bell test to obtain \(p[\ln2-h(f)]\le r(t-1-\ln t)\), where \(h\) is binary entropy in nats. At \(t=.99,\ p=.5,\ f=.9\), this requires \(r\ge3657\). Equation (1) independently requires more than \(752\) bits of position entropy. Neither dimension nor a large list of extremely improbable words replaces that entropy.
+
+\newpage
+\sect{An optimized Gaussian comparison for two position packets}
+Write \(g_t(y)=e^{-y^2/(2t)}/\sqrt{2\pi t}\), \(c=e^{-tz^2/2}\), \(l=e^{-z^2/(2t)}\), and \(g_j=g_t(s+jz)\) with \(-z/2\le s<z/2\). The two-packet channel sends a logical matrix unit \(\ket b\bra{b'}\), \(b,b'\in\{0,1\}\), to the density per unit of public receiver offset \(s\)
+\[
+              c^{(b-b')^2}\sum_jg_j\ket{j+b}\bra{j+b'} .                 \tag{5}
+\]
+The laboratory retains the full integer register. Formula (5) follows by averaging the position displacement and the relative momentum phase~\cite{records}. Finite identical packets whose translates by \(z\) have disjoint supports replace \(g_t\) by its convolution with the packet's position density. This extra position shift is a stochastic receiver operation on the offset and the integer register, with the integer carry common to all levels. Narrow normalized packets converge in the integrated trace norm at every fixed finite experiment.
+
+The logical \(Z\) is corrected by integer parity, and \(X\) by \((s,n)\mapsto(-s,1-n)\), up to the immaterial endpoint convention. Teleporting an input qubit through the state's balanced Choi preparation and applying these corrections exactly simulates (5) by LOCC~\cite{plob}. Feeding half a Bell pair prepares that resource in one use. Thus the two-way capacity of the ideal restricted channel at a fixed spacing equals the ordinary distillable entanglement of its flagged Choi state. This identity permits entangled inputs and adaptive choices of later quantum inputs.
+
+For any optical comparison with position variance \(\nu\) and momentum variance \(1/\nu\), its Choi state is separable. The vectors \((\ket{0,j}\pm\ket{1,j+1})/\sqrt2\) diagonalize both states at every offset. Their relative entropy in nats is exactly
+\[
+ \tfrac12(t/\nu-1-\ln(t/\nu))
+  +D_{\rm B}\!\left((1+c)/2\,\middle\|\,[1+e^{-z^2/(2\nu)}]/2\right).   \tag{6}
+\]
+Here \(D_{\rm B}\) is binary relative entropy in nats. The earlier matched comparison sets \(\nu=t\)~\cite{records}. Put \(b=z^2/2,\ \nu=1+w\delta\). The quadratic coefficient in (6) is \((1+w)^2/4+B(1-w)^2\), \(B=b^2/[2(e^{2b}-1)]\). Minimization gives \(U(b)=2b^2/(e^{2b}-1+2b^2)\). The maximum is at the unique positive root of \(1-b=e^{-2b}\), giving \(\max_b U(b)/\ln2<0.352886\).
+
+This is a uniform asymptotic upper bound per squared margin for the restricted two-packet capacity, even with classical spacing choices. On compact spacing intervals the comparisons have uniform Taylor expansions. Outside any such interval use \(\nu=t\). There (6) is at most \((c-l)^2/(1-l^2)\) by the classical chi-square bound, and \((c-l)/\delta\le(1+t)ke^{-t^2 k}\) with \(k=z^2/(2t)\). The resulting scaled bound tends uniformly to zero at either spacing extreme. For adaptive spacing choices, use the separable comparison for the same choice on each classical history. Relative entropy increases per call by at most the supremum of (6), by the chain rule on classical flags, additivity on independently supplied states and data processing. The bound refers to the receiver and input alphabet in (5).
+
+\newpage
+\sect{A single Bell error after many optical transmissions}
+Let \(W=p(2F-1)\) be the unnormalized Bell advantage on an output branch, and \(e\) its unnormalized probability of any one of the three other Bell labels. Local output frames may depend on the branch. For a fixed sequence of spacings, every separable operation on the corresponding packet resources satisfies
+\[
+              W\ \le\ 2e\left[\prod_i(1+K_i)-1\right],\qquad
+      K_i=\frac{(c_i-l_i)(1+1/l_i)}{(1-c_i)(1-l_i)}.                    \tag{7}
+\]
+This also holds on a refined adaptive history with its spacings fixed. At \(z=3/2,\ t=.99\), even an arbitrarily rare event with \(2e\le W\), \(W>0\), requires at least eleven transmissions. A simple lower example uses the balanced neighboring levels followed by matched repetition. When \(l\le1-c\) the two smallest native errors are equal, and this branch gives \(1+W/(2e)=(c/l)^m\) after \(m\) inputs~\cite{records}. At the same operating point 31 successful input preparations suffice on an exceptional branch. The branch probability enters every ordinary rate calculation. With PPT assistance, a Bell-diagonal qubit state with an absent Bell error attains its Rains bound~\cite{ppt}.
+
+\begin{proof}[Proof of (7)]
+Condition on the offset of each input and normalize the \(g_j\)'s there. For one input denote its state with phase parameter \(c\) by \(\rho_c\). Then \(\rho_c=(1-\eta)\rho_l+\eta\rho_1\) with \(\eta=(c-l)/(1-l)\), where \(\rho_l\) is separable. Let \(V_j\ket b=\ket{j+b}\), \(E_j=e^{(s+jz)z/t}\), \(D_j=\mathrm{diag}(1,E_j)\). The state \(\rho_1\) mixes embedded perfect qubit pairs with weights \(g_j\). The computational diagonal \(\Delta\) of \(\rho_l\) has the product decomposition
+\[
+ \Delta=\frac{1}{2(1+1/l)}\sum_j g_jD_j\otimes V_jD_j^{-1}V_j^\dagger,
+ \qquad \rho_l\ge (1-l)\Delta .
+\]
+For each \(\ket{b,n}\), the two terms covering \(n\) contribute \(g_{n-b}\) and \(g_{n-b}/l\) before normalization. The positive-matrix inequality follows in the two-dimensional blocks of (5).
+
+Expand the product of the mixtures, refining each separable site into product vectors and the output leaf into product Kraus operators. For \(h\ge1\) perfect sites let \(d=2^h\), and write \(A,B_{\bf j}\) for the two maps on their embedded \(d\)-level perfect pair. Absorb \(D^{1/2}=(\bigotimes_{i}D_{j_i}^{1/2})\) into \(A\) and \(D^{-1/2}\) into \(B_{\bf j}\), giving \(A',B'\). The perfect-pair amplitude \(A'B'^{\mathsf T}/\sqrt d\) is unchanged. For \(H=\sqrt{\det(A'A'^\dagger)\det(B'B'^\dagger)}\), its unnormalized Bell advantage is at most \(2H/d\), by the two singular values and Cauchy--Schwarz on the second exterior powers. The same output Bell error on \(A'A'^\dagger\otimes B'B'^\dagger\) has probability at least \(H\), by the two-dimensional trace--determinant inequality. Using the displayed decomposition on every active site therefore bounds its advantage by \(2e_0\prod_i(1+l_i^{-1})/(1-l_i)\), where the product is over those sites and \(e_0\) uses the all-separable reference. Integrate the spectators and sum refinements. The all-separable term has nonpositive advantage and the physical \(e\ge e_0\prod_i(1-\eta_i)\). Expanding the resulting scalar product gives (7).
+\end{proof}
+
+\newpage
+\sect{What one transmission can supply under ordinary LOCC}
+Write \(y=2F-1>0\) and \(v'=2e/p\) on a useful output. At spacings in any compact subset of \((0,\infty)\), (7) gives \(y/v'\le C\delta\) on every single-use branch, even with coherent processing of all integer levels. More generally \(m\) such inputs can give \(y\ge a_0\delta,\ v'\le B_0\delta^\alpha\) only if \(m\ge\ln(1+(a_0/B_0)\delta^{1-\alpha})/\ln(1+C\delta)\). For \(0<\alpha\le1\) this requires order at least \(\delta^{-\alpha}\) transmissions.
+
+At extreme spacings, the sum of positive success-weighted advantages is at most \(c-l\) per use. Indeed the partial transpose of the one-use state at \(c=l\) is positive. Its change has one off-diagonal of size \((c-l)g_j/2\) on each of the disjoint blocks \(\{\ket{1,j},\ket{0,j+1}\}\). Each block has at most one negative eigenvalue and its magnitude is at most this size. The summed output advantage is bounded by twice the input negativity by trace norm contraction with all records~\cite{vidal}. As in Section 6, \((c-l)/\delta\) vanishes at the spacing extremes. Even a mixture of spacings, with some records forgotten, therefore cannot deliver \(y\ge a_0\delta,\ v'=o(1)\) on a positive limiting fraction of uses. On compact spacings bound the selected advantage by \(2C\delta\) times the selected error mass in its promised error frame, and on the remaining spacings use the negativity bound. This rules out a one-use preparation for the small-error strategy of the earlier notebook~\cite{records}.
+
+There is nevertheless a gain from retaining unequal pairs. For an integer edge \(j,j+1\), let Bob's two squared amplitudes be \(A,B>0\), fixed by his measurement and the offset. Put \(E=e^{(s+jz)z/t}\), \(h=B/(EA)\), \(H=l+(h+h^{-1})/2\), \(m=\min(AE,B/E)\). Alice chooses squared amplitudes \(\min(1,E/h),\min(1,h/E)\). The two wrong-bit diagonal entries then agree. Direct multiplication of the four-by-four block gives success density \(P=g_jmH\) and Bell advantage \(y=(c-l)/H\). A uniform local twirl gives an isotropic pair \(W_y\). At each integer vertex the allocated squared amplitudes from all incident operators sum to at most one, so a failure operator completes the measurement.
+
+Let \(D(W_y)\) denote ordinary two-way distillable entanglement and let \(\beta=2\) or \(7397/2048\). Independently repeat these operations. For each group of known outputs use the qubit distiller at its own advantage. Binning a continuous offset and diluting to the bin's minimum advantage recovers the integral by refinement. Taking the small-margin lower limit gives
+\[
+ \liminf_{\delta\downarrow0}\frac{Q_2(\mathcal Z_{1-\delta})}{\delta^\beta}
+ \ \ge\ C_\beta\liminf_{y\downarrow0}\frac{D(W_y)}{y^\beta},\qquad
+ C_\beta=\int ds\sum_{j,\mathrm{outcomes}} g_jm(z^2l)^\beta H^{1-\beta}, \tag{8}
+\]
+with the integral at \(t=1\). The coefficient exceeds \(0.16405\) at \(\beta=2,\ z=57/40\) and \(0.06212\) at \(\beta=7397/2048,\ z=3/2\). The earlier same-quality instrument gave a certified quadratic factor \(0.16332\). The qubit factor at exponent two is still unknown.
+
+\newpage
+\sect{Reproducibility and the remaining construction}
+The local filter certificate has 128 equal bins on the positive half-offset for each spacing, reflected on the negative half by exchanging the logical levels. Every squared amplitude is an integer divided by \(2^{32}\). The verifier checks the vertex budgets with integer arithmetic. Each bin is subdivided into 64 cells. For the summand in (8) the absolute logarithmic derivative in the offset is at most \(|s+jz|+\beta z\) between corners of the minimum. Integrating the bound on both sides covers each corner. Outward-rounded midpoint evaluations with this variation bound enclose the two coefficients in \((0.1640588,0.1641096)\) and \((0.0621289,0.0621637)\). The powers are evaluated with correctly rounded decimal exponential and logarithm. The two constants apply to different instruments.
+
+An independent program checks three finite position distributions at three noise margins, five three-use adaptive circuits with noisy intermediate qubit measurements, estimation under three path variances using the physical estimator, the two Pauli corrections, the product decomposition on exact rational Gaussian ratios and 84 complex output filters. Gaussian quadrature is a numerical check on the analytic estimates. Six scalar identities in the Lean project check algebra used in the proofs. The estimation, channel-dilation and capacity statements are analytic arguments. Independent mathematical review and a priority assessment are pending.
+
+For a candidate at the critical budget, one can now test its actual input ensemble before optimizing its output decoder. A polynomial list of narrow configurations, a two-word repetition across many modes and codes decodable from the Gaussian observation all fail for different quantitative reasons given above. A high-entropy position ensemble can pass its test, and the same must hold in the complementary quadrature. Independent weakly entangled inputs already show that extensive input uncertainty alone supplies no distillation protocol. The outstanding construction must retain and use that uncertainty to herald a fixed-fidelity Bell pair frequently, or establish the quadratic ordinary rate through a different asymptotic argument.
+
+\begingroup\linespread{1}\small\raggedright
+\begin{thebibliography}{10}\setlength{\itemsep}{1pt}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani and L. Banchi, \href{https://arxiv.org/abs/1510.08863}{Fundamental limits of repeaterless quantum communications}, Nat. Commun. 8, 15043 (2017).
+\bibitem{mele} F. A. Mele, L. Lami and V. Giovannetti, \href{https://arxiv.org/abs/2303.12867}{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}, Nat. Photonics (2025).
+\bibitem{holevo} A. S. Holevo, \href{https://arxiv.org/abs/0802.0235}{Entanglement-breaking channels in infinite dimensions}, Probl. Inf. Transm. 44 (2008).
+\bibitem{gsv} D. Guo, S. Shamai and S. Verdú, \href{https://arxiv.org/abs/cs/0412108}{Mutual information and minimum mean-square error in Gaussian channels}, IEEE Trans. Inf. Theory 51 (2005).
+\bibitem{bc} S. L. Braunstein and C. M. Caves, \href{https://doi.org/10.1103/PhysRevLett.72.3439}{Statistical distance and the geometry of quantum states}, Phys. Rev. Lett. 72 (1994).
+\bibitem{adaptive} R. Demkowicz-Dobrza\'nski, J. Czajkowski and P. Sekatski, \href{https://arxiv.org/abs/1704.06280}{Adaptive quantum metrology under general Markovian noise}, Phys. Rev. X 7, 041009 (2017).
+\bibitem{bdsw} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin and W. K. Wootters, \href{https://arxiv.org/abs/quant-ph/9604024}{Mixed-state entanglement and quantum error correction}, Phys. Rev. A 54 (1996).
+\bibitem{vidal} G. Vidal and R. F. Werner, \href{https://arxiv.org/abs/quant-ph/0102117}{Computable measure of entanglement}, Phys. Rev. A 65 (2002).
+\bibitem{ppt} M. Barber and S. Pirandola, \href{https://arxiv.org/abs/2610.26783}{PPT-assisted capacities of bosonic Gaussian channels} and \href{https://arxiv.org/abs/2611.33317}{When does a noisy Bell pair attain the Rains bound?} (2026).
+\bibitem{records} M. A. Ponce Martínez, \emph{Optical preparation of one pair and choice of code}, \emph{Bell-error suppression and recovery after parity measurements}, and \emph{Decoding parity records near the optical noise threshold}, \href{https://github.com/manolosake/open-math-agents/tree/research/critical-optical-capacity}{research collection and verification files} (2026).
+\end{thebibliography}\endgroup
+\end{document}

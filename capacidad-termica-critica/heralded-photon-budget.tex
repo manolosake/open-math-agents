@@ -1,0 +1,246 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.76in,bottom=.76in,left=.91in,right=.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,graphicx,xcolor}
+\definecolor{ink}{HTML}{174B58}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Photon requirements for heralded optical entanglement},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Two-way optical quantum capacity}\rhead{\small Research notebook}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4.2pt}\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\Z}{\mathcal Z}\newcommand{\E}{\mathcal E}\newcommand{\F}{\mathcal F}
+\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\id}{\mathbb I}
+\newcommand{\db}{D_{\rm bin}}\newcommand{\PP}{\mathbb P}
+\newtheorem{thm}{Theorem}\newtheorem{prop}[thm]{Proposition}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Photon requirements for heralded\\[3pt] optical entanglement}\\[8pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+\textbf{Abstract.}
+For additive Gaussian noise $t=1-\delta$, the smallest hard signal-photon budget permitting a positive chance of producing a Bell pair of prescribed fidelity $1/2<f<1$ is of order $\delta^{-1}$. The lower bound allows coherent photon numbers, arbitrary mode counts and classical feedback between transmissions with specified cutoffs. An explicit protocol using local operations and two-way classical communication (LOCC) attains this order. At a sufficiently large constant multiple of $\delta^{-1}$ physical channel uses, the best possible success probability has the form $\exp[-\Theta_f(1/\delta)]$. An exact one-copy calculation gives the optimal success probability at each target fidelity after averaging the encoded state over all shared rotations.
+
+\sect{The cost of one successful attempt}
+The channel $\Z_t$ adds $t$ photons on vacuum and breaks entanglement at $t=1$. Two laboratories start with no shared entanglement. Their target is the Bell projector $\Phi_2$. Fidelity is its overlap with the normalized output on a flagged success. A physical use transmits one optical mode. Each batch has a publicly specified upper bound on its total input photon number, and these upper bounds sum to at most $K$ on every history. This includes superpositions of all occupations in each batch and later decisions using feedback. A single parallel transmission can place an arbitrary joint state in the total-number subspace $0,\ldots,K$.
+
+\begin{thm}\label{th:main}
+For any success of positive probability and fidelity $f>1/2$,
+\[
+                       K\ \ge\ \frac{\ln[f/(1-f)]}{2\ln(1/t)}.
+\]
+Conversely any integer $K$ with $t^{-2K}>(4f-1)/[2(1-f)]$ suffices at some finite mode count. At fixed $f$ there is also a protocol with $O_f(\delta^{-1})$ photons and $O_f(\delta^{-1})$ modes whose success probability is $\exp[-O_f(1/\delta)]$.
+\end{thm}
+At $t=0.99$ the hard lower bound for a $90\%$ Bell pair is 110 photons even for an arbitrarily infrequent success. The construction reaches that fidelity with 128 photons and 131,072 modes at probability about $10^{-39248}$. With 383 photons in 766 modes the probability is about $10^{-391}$. These numbers concern the first possible successes. The capacity conjecture asks whether a rate of at least $c\delta^2$ reliable Bell pairs per attempted optical use is possible for fixed $c>0$ as $\delta\downarrow0$. All logarithms in the proofs are natural.
+
+\newpage
+\sect{A comparison valid on every accepted branch}
+Put $g=1+t$, $p=1/g$, $q=t/g$. The quantum-limited amplifier of gain $g$ following pure loss of transmissivity $p$ realizes $\Z_t$. With transmissivity $q$ the same amplifier gives the channel $\E_t$ that heterodyne measures the input and prepares $\ket{\sqrt t\,\alpha}$ for result $\alpha$. Its amplitude gain is $\sqrt t$ and its vacuum output has $t$ thermal photons. These parameters identify the Gaussian channels~\cite{holevo,ivan}. Each use of $\E_t$ breaks entanglement.
+
+For a multimode Fock word $v$, the loss Kraus operator $B_\ell(h)$ labels the lost occupation vector $\ell$. It vanishes unless $\ell\le v$ entrywise, and otherwise
+\[
+ B_\ell(h)\ket v=\sqrt{\prod_i\binom{v_i}{\ell_i}}\,
+   h^{(|v|-|\ell|)/2}(1-h)^{|\ell|/2}\ket{v-\ell}.
+\]
+Here $|v|$ is the total number. On the whole subspace $|v|\le k$ set $T=t^{-\hat N/2}$. Since $p/q=1/t$ and $(1-p)/(1-q)=t$,
+\[
+                        B_\ell(p)=t^{|\ell|} B_\ell(q)T.               \tag{1}
+\]
+This is an operator identity on coherent number superpositions including any memory. For $m$ physical modes let $\F_T(\rho)=T\rho T^\dagger$. Applying the common amplifier proves the completely positive ordering
+\[
+ t^{2k}\,\E_t^{\otimes m}\circ\F_T
+ \ \preccurlyeq_{\rm CP}\ \Z_t^{\otimes m}
+ \ \preccurlyeq_{\rm CP}\ \E_t^{\otimes m}\circ\F_T .                 \tag{2}
+\]
+Indeed, the differences are sums over $\ell$ with nonnegative coefficients. The local filter $T$ can be rescaled to a contraction. Its scalar normalization cancels in the conditional odds.
+
+For a feedback protocol, compare each physical batch with the right-hand map in (2). Insert the corresponding cutoff projection on each sender input in both experiments. It preserves every physical input and enforces the same domain in the comparison. Each completely positive local update preserves the inequalities. At the end of each public history, the product of lower factors is at least $t^{2K}$. Summing the successful histories puts the unnormalized output $\rho_S$ between $t^{2K}\sigma_S$ and $\sigma_S$. The comparison $\sigma_S$ is separable because its transmissions break entanglement and its inserted filters are local. Early stopping can be padded by zero cutoffs.
+
+For $A=\Phi_2$, $B=\id-\Phi_2$, separability gives $\Tr A\sigma_S\le\Tr B\sigma_S$. Consequently $\Tr A\rho_S\le t^{-2K}\Tr B\rho_S$. This gives the lower bound in Theorem~\ref{th:main} on every successful flag. The hard budget is essential to this argument. A mean-energy constraint permits a small probability of a much brighter input.
+
+\newpage
+\sect{An explicit protocol that retains the occupied modes}
+Alice entangles a $d$-level reference with the location of one photon in $d\ge2$ modes. Bob keeps the entire position register whenever exactly one photon arrives. The success probability, normalized state, and rescaled Bell overlap are
+\[
+ \pi_d=\frac{1+dt^2}{(1+t)^{d+2}},\qquad
+ \rho_d=\frac{t^2\id+d\Phi_d}{d(1+dt^2)},\qquad
+ g_d=d\Tr(\Phi_d\rho_d)=\frac{t^2+d}{1+dt^2}.                      \tag{3}
+\]
+A surviving signal with zero added photons contributes $g^{-(d+2)}\Phi_d$. A lost signal followed by one added photon contributes $dt^2g^{-(d+2)}\id/d^2$. The receiver measures only the total photon count in the group.
+
+First require all $K$ independent trials to succeed. The laboratories each have a register of dimension $D=d^K$. They apply conjugate random unitaries $\bar U,U$ using a shared classical seed and average. The resulting isotropic state has Bell fidelity $a/D$, with $a=g_d^K$, because $\Phi_D=\Phi_d^{\otimes K}$~\cite{hor}. Alice selects two levels $\{i,j\}$ using the square-root instrument of the POVM with elements $P_{ij}/(D-1)$, where $P_{ij}$ projects onto those levels. She sends the label to Bob, who projects onto the same two levels. They relabel the accepted levels to obtain a qubit at each end.
+
+Write $P$ for the last acceptance probability and $F$ for its conditional Bell fidelity. The acceptance effect has trace $2D$ and expectation one on $\Phi_D$. The joint effect for acceptance and the Bell test has trace $D/2$ and the same expectation on $\Phi_D$. With $e=1/D$, this gives
+\[
+ DP=a+\frac{(1-ae)(2-e)}{1-e^2},\qquad
+ DPF=a+\frac{(1-ae)(1/2-e)}{1-e^2}.                                 \tag{4}
+\]
+The full success probability is $\pi_d^K P$. At fixed $t,K$ and $d\to\infty$, $a\to t^{-2K}$ and $F\to(2t^{-2K}+1)/(2t^{-2K}+4)$. The strict inequality in Theorem~\ref{th:main} therefore suffices at finite $d$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule Modes per photon $d$ & Signal photons $K$ & Uses $dK$ & Bell fidelity & $\log_{10}(\Pr[\mathrm{success}])$\\ \midrule
+2 &383&766&0.900100&$-391.44$\\
+3 &256&768&0.900680&$-351.04$\\
+8 &165&1,320&0.901259&$-484.76$\\
+32&136&4,352&0.900264&$-1380.05$\\
+1,024&128&131,072&0.900252&$-39247.66$\\ \bottomrule
+\end{tabular}\\[4pt]
+The first $K$ reaching $90\%$ at $t=0.99$ for each listed $d$, from (3)--(4).
+\end{center}
+At fixed $d$ put $r_f=(4f-1)/[2(1-f)]$ and $a_d=(d+1)\ln r_f/[2(d-1)]$. Then $\ln g_d=2(d-1)\delta/(d+1)+O(\delta^2)$. For example $K=\lceil(\ln r_f+\sqrt\delta)/\ln g_d\rceil$ gives $K\delta\to a_d$ and eventually $F\ge f$ by (4). Moreover $\delta\ln(\pi_d^K P)\to-a_d\ln[d/\pi_d(1)]$. This proves the constructive part.
+
+\newpage
+\sect{Optimal decoding after the joint isotropic twirl}
+A single isotropic state on $D$ levels has the form
+\[
+ \tau_{D,\alpha}=\frac{\id+\alpha D\Phi_D}{D(D+\alpha)}.
+\]
+For $\alpha>1$ it is entangled. Formula (4) uses matching projections from earlier distillation protocols~\cite{hor,previous}. The optimum over all subsequent local decoders can be calculated, including all target dimensions and success probabilities. General numerical bounds for this type of optimization are discussed in~\cite{roz}.
+
+\begin{thm}\label{th:iso}
+Let $2\le m\le D$, $\alpha>1$, and consider a single copy of $\tau_{D,\alpha}$ with target $\Phi_m$. Put
+\[
+ f_*=\frac{1+m\alpha}{m(m+\alpha)},\qquad
+ P_*=\frac{m+\alpha}{D+\alpha},\qquad w=\frac{\alpha-1}{D+\alpha}.
+\]
+The greatest conditional fidelity at any positive probability is $f_*$. For $1/m<f\le f_*$ the maximum success probability at fidelity at least $f$ is
+\[
+              P_{\max}(f)=\min\{1,(m-1)w/(mf-1)\}.
+\]
+Ordinary LOCC attains this curve. The upper bounds also hold for all separable operations.
+\end{thm}
+For the fidelity ceiling refine any separable success operation to product Kraus branches $A\otimes B$ mapping into the two $m$-level outputs. Put $C=AB^{\mathsf T}$, $z=\|C\|_2^2$, $s=\|C\|_1^2$ in Schatten norms. Omit the common input normalization. The probability weight is $\|A\|_2^2\|B\|_2^2+\alpha z$. The input numerator splits as the separable operator $\id+D\Phi_D$ plus $(\alpha-1)D\Phi_D$. The first contributes at most zero to the output witness $m\Phi_m-\id$. The second contributes $(\alpha-1)(|\Tr C|^2-z)\le(\alpha-1)(s-z)$. Schatten Hölder gives $s\le\|A\|_2^2\|B\|_2^2$ and Cauchy--Schwarz gives $s\le mz$. Thus any nonzero branch has normalized witness at most $(\alpha-1)(m-1)/(m+\alpha)$, also when $C=0$. Convexity gives the ceiling $f_*$.
+
+Selecting an $m$-level subset at Alice and requiring the same subset at Bob yields $P_*,f_*$. Use every subset with Alice element $P_S/\binom{D-1}{m-1}$. This succeeds with certainty on $\Phi_D$, and the accepted normalized state is $\tau_{m,\alpha}$. For the probability bound write $\tau_{D,\alpha}=w\Phi_D+(1-w)\tau_{D,1}$. On a separable input the success-weighted witness is at most zero. On $\Phi_D$ it is at most $m-1$. Hence $P(mf-1)\le(m-1)w$. The subset protocol saturates this at $f_*$. Declaring an adjustable fraction of its failures successful and preparing a product state of overlap $1/m$ fills the entire tradeoff, with deterministic success possible below its endpoint fidelity.
+
+\newpage
+\sect{The entanglement cost of discarding a shared rotation}
+Equation (4) is the optimal highest-fidelity decoder on its twirled input. Collective processing of many independent twirled blocks also has a quantitative limit. Write $a=D\Tr(\Phi_D\tau)$ for an isotropic state $\tau$ with $a\ge1$. Its relative entropy of entanglement in nats is
+\[
+ E_{\rm R}(\tau)=\db(a/D\|1/D).
+\]
+Every separable comparison can be twirled without increasing its divergence from $\tau$. Its Bell fidelity is at most $1/D$, and $\tau_{D,1}$ realizes that endpoint. Binary minimization gives the expression~\cite{hor,vedral}. At fixed $a>1$ and $D\to\infty$ it is $(a\ln a-a+1)/D+O_a(D^{-2})$. For a prescribed conditional fidelity reached by (4) with a strict limiting margin, the order $1/D$ of its success probability is therefore optimal even as an entanglement yield per independently twirled block.
+
+More generally let the $K$ independent single-photon successes come from arbitrary widths $d_i\ge2$ at the same $t$. Then $D=\prod_i d_i\ge2^K$ and $a=\prod_i g_{d_i}\le t^{-2K}$ after the joint twirl. Even collective local changes of basis before the twirl cannot raise the Bell overlap above this value divided by $D$. The largest eigenvalue of each input is its Bell weight, and the largest eigenvalue of the product is their product. If the chosen basis gives $a<1$, the twirled state is separable.
+
+Using $D(P\|Q)\le\chi^2(P\|Q)$ and $1-t^{2K}\le K(1-t^2)$ gives the finite bound
+\[
+ E_{\rm R}(\tau)\le\frac{(a-1)^2}{D-1}
+ \le 8 K^2\delta^2\left(\frac{t^{-4}}{2}\right)^K.                   \tag{4a}
+\]
+It holds on the selected product of raw events before charging for their preparation. Relative entropy of entanglement upper bounds distillable entanglement after division by $\ln 2$, and subadditivity permits joint processing across independent blocks. Per collected raw pair, (4a) is $o(\delta^2)$ whenever $K\to\infty$ and $\delta\downarrow0$. Every raw pair already costs at least two physical uses. A route using the information erased by the joint twirl must preserve it through the collective measurement. Retaining the shared random-unitary seed leaves that information available and falls outside (4a).
+
+\begin{center}
+\includegraphics[width=.86\linewidth]{isotropic-decoding-probability.pdf}\\[3pt]
+\parbox{.89\linewidth}{\small Exact one-copy probabilities at fixed rescaled input Bell overlap $a=5$. Each dot is the greatest attainable conditional fidelity for its input dimension. At higher requested fidelities the success probability is zero.}
+\end{center}
+
+\newpage
+\sect{Success probability per physical use in short blocks}
+Cap the number of uses by $B/\delta$ for fixed $B>0$ and write $h_f=\tfrac12\ln[f/(1-f)]$, with $1/2<f<1$. Here the optical inputs and their energies are unrestricted.
+\begin{thm}
+Every ordinary LOCC protocol with success probability $p_S$ at conditional fidelity at least $f$ satisfies
+\[
+ \limsup_{\delta\downarrow0}\delta\ln p_S\le-L(B,f),\qquad
+ L(B,f)=h_f-B\ln(1+h_f/B)>0 .
+\]
+For every $B>3\ln r_f$, the two-mode construction has $\ln p_S=-O_f(1/\delta)$. Hence the optimal negative log probability has order $1/\delta$ in that range.
+\end{thm}
+Pad to $N=\lceil B/\delta\rceil$ displacements. Let $H$ be their log likelihood under physical noise relative to unit noise, with laws $\PP_t,\PP_1$. Conditional on the displacements, all processing is common to the experiments. On successful reference records the Bell test passes no more often than it fails. Split the physical pass event at $H=h$ and the reference fail event at $H=-h$. The inequalities $\PP_t(A)\le e^h\PP_1(A)+\PP_t(H>h)$ and $\PP_1(B')\le e^h\PP_t(B')+\PP_1(H<-h)$ for these two events give
+\[
+ [f-e^{2h}(1-f)]p_S\le\PP_t(H>h)+e^h\PP_1(H<-h),\quad 0<h<h_f.     \tag{5}
+\]
+For $G\sim\mathrm{Gamma}(N,1)$ with unit scale, $H$ has law $-N\ln t-\delta G$ physically and $-N\ln t-\delta G/t$ under comparison. The gamma mean $G/N$ has rate function $I(z)=z-1-\ln z$ by its moment generating function. The upper-tail threshold tends to $1+h/B$. The lower-tail threshold tends to $1-h/B$, with rate at least $I(1+h/B)$ when positive. For $h=B$ its rate tends to infinity, and for $h>B$ the event is eventually empty. Sending $h\uparrow h_f$ proves the converse. Equations (3)--(4) with $d=2$ give the other direction.
+
+Extra uses can collect the first $K$ one-photon successes from $\lfloor B/(d\delta)\rfloor$ trials. For $B/d>a_d$ the exponent $-\lim\delta\ln p_S$ equals
+\[
+ a_d\ln d+\frac Bd
+ \begin{cases}
+ \db(da_d/B\ \|\ \pi_d(1)), & da_d/B>\pi_d(1),\\
+ 0,&da_d/B\le\pi_d(1).
+ \end{cases}                                                         \tag{6}
+\]
+The second term is the binomial upper-tail cost. The first comes from (4). Here $\db$ is binary relative entropy in nats.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+$B$ at $90\%$ fidelity & Universal lower bound on exponent & Two modes & Three modes\\\midrule
+8&0.06917&8.49101&7.73313\\
+16&0.03607&4.43021&4.82831\\
+32&0.01844&2.80485&3.34950\\
+48&0.01238&2.66683&2.90263\\\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\sect{How probability scales at prescribed photon numbers}
+When each batch has a definite total $k$, pure loss has a classical comparison with exactly $k$ Bernoulli trials, for every mode count. The sum of $B_\ell(h)^\dagger B_\ell(h)$ over $|\ell|=k-j$ equals $\binom{k}{j}h^j(1-h)^{k-j}\id$ on this subspace by the binomial theorem. Conditional on the survivor count $j$, the normalized quantum channel is independent of $h$ by the Fock formula. The amplifier is common. The comparison has survivor probability $q=t/(1+t)$ and the real experiment has $p=1/(1+t)$.
+
+Draw fresh trials for each public history and pad unused trials to a deterministic photon budget $K$. The protocol output comes from a common mathematical map on the $K$ indicators. Although a map conditional on the hidden count can transmit entanglement, the comparison averaged over its trials is separable. The decoder receives the ordinary physical measurement records. If $J$ is the total number of ones in the list, then the log likelihood is
+\[
+                        H_K=(2J-K)\ln(1/t).                           \tag{7}
+\]
+Applying (5) removes the mode count from the following bounds for definite-number batches.
+\begin{prop}
+If $K\delta\to c>h_f$, then
+\[
+ \limsup\,\delta\ln p_S\le
+ -c\,\db\!\left(\frac{1+h_f/c}{2}\ \middle\|\ \frac12\right).
+\]
+If $K\delta\to\infty$ and $K\delta^2\to0$, then
+$\limsup K\delta^2\ln p_S\le-h_f^2/2$. For fixed $\gamma>0$, success probability $p_S\ge\delta^\gamma$ requires
+\[
+               \liminf K\delta^2\ln(1/\delta)\ge h_f^2/(2\gamma).
+\]
+\end{prop}
+Use binomial Chernoff bounds in (5) and (7) for fixed $h<h_f$. In the first regime both Bernoulli parameters tend to $1/2$, with tail thresholds $(1\pm h/c)/2$ in the limit. In the second regime the shift $h/[2K\ln(1/t)]$ dominates $p-1/2=O(\delta)$. The binary divergence near $1/2$ is twice the squared difference to leading order. Sending $h\uparrow h_f$ gives both constants. For the polynomial claim, a subsequence violating the coefficient can be padded to $\lfloor C/[\delta^2\ln(1/\delta)]\rfloor$ for a positive $C<h_f^2/(2\gamma)$ exceeding the violating subsequence's coefficient. The second bound then contradicts $p_S\ge\delta^\gamma$.
+
+There is also the finite bound
+\[
+ p_S[\ln2-h_{\rm bin}(f)]\ \le\ K\,\frac{1-t}{1+t}\ln(1/t).
+\]
+Apply relative-entropy data processing to the success flag and Bell test. The comparison's conditional Bell probability is at most $1/2$. The $K$ Bernoulli indicators have divergence $K\db(p\|q)$. Here $h_{\rm bin}$ is binary entropy in nats. At $90\%$ fidelity and success probability at least $\delta$, the polynomial-success coefficient is $0.60347448$. These binomial bounds use definite input photon counts. Section~2 covers coherent superpositions for the hard inequality on conditional fidelity.
+
+\newpage
+\sect{A bound using the mixedness of the transmitted qubits}
+The two-mode resource in (3) is the Choi state of $\mathcal D_\lambda(\rho)=\lambda\rho+(1-\lambda)\Tr(\rho)\id/2$. Let $x=2F-1$, $\lambda=(1+2x)/3$, $a=(1+\lambda)/2$, $b=(1-\lambda)/2$, $\eta=1-\lambda^2/a$, and $c=\lambda^2/b$. For $1/3<\lambda<1/\sqrt5$ one has $b<c<\eta$. In any adaptive qubit-channel protocol, let $v_i$ be the smaller eigenvalue of the physical transmitted qubit's marginal conditional on its public history. Put $v_i=0$ for an unused slot.
+\begin{prop}
+For any separable start and arbitrary two-way LOCC between channel uses,
+\[
+ p_S[\ln2-h_{\rm bin}(f)]\ \le\
+ C(x)\sum_i\mathbb E v_i,\qquad
+ C(x)=\eta\,\db(b/\eta\|c/\eta)=10x^2+O(x^3).
+\]
+Thus success bounded below at fixed $f>1/2$ requires $\Omega(x^{-2})$ total smaller-eigenvalue mass. For a parallel input of mean Hamming weight at most $k$ in a chosen product basis, $\sum_i v_i\le k$, including coherent superpositions of weights and locations.
+\end{prop}
+Choose a basis at each public history with $\ket1$ the less probable input. The depolarizing channel is covariant in this basis. Both the physical and comparison channels use the common instrument
+\[
+ \sqrt a\,\ket0\bra0+(\lambda/\sqrt a)\ket1\bra1,\qquad
+ \sqrt b\,\ket1\bra0,\qquad \sqrt\eta\,\bra1 .
+\]
+On the last branch prepare $\ket0$ with probability $b/\eta$ physically and $c/\eta$ in the comparison, and otherwise prepare $\ket1$. The physical map is $\mathcal D_\lambda$. The comparison Choi matrix is positive by construction, and the only coupled block of its partial transpose has determinant proportional to $bc-\lambda^2=0$. The two-qubit positive-partial-transpose criterion makes the comparison entanglement breaking~\cite{ruskai}.
+
+Give the common instrument a mathematical outcome flag. For two input states the flagged output divergence is bounded by the input divergence. Adding the preparation coin increases this by the physical probability $\eta v_i$ times the binary divergence of the two coins. Dropping the flag and comparing the next conditional inputs are common operations. Iterating through public histories and applying the final Bell test proves the inequality. Since $c-b=xa/b=2x+O(x^2)$, with $\eta\to5/6$ and $b\to1/3$, the leading coefficient is 10. This bound applies to the qubit reduction. Section~6 gives the energy-unrestricted bound for the physical optical channel.
+
+For the optical conjecture, (4) identifies the cost in a protocol that keeps all the occupied-mode labels until the last step. Even after enough one-photon events have been collected, a final projection onto two matching levels has probability of order $d^{-K}$ when $g_d^K$ is fixed. The one-copy optimum and (4a) show that a decoder aiming for a positive success probability on $O(\delta^{-2})$ uses must preserve more of the pre-twirl state if it follows this encoding.
+
+\newpage
+\sect{Verification and sources}
+The accompanying Python program reconstructs the loss and amplifier operators in the Fock basis. It checks 96 loss operators on cutoffs containing different photon numbers, both completely positive inequalities for nine parameter choices, and 12 complete optical source matrices. It explicitly sums all branches of 24 two-level subset measurements, including odd-dimensional cases. Additional checks test the complete $m$-level subset protocol in 30 parameter settings, 120 intermediate targets and 540 rectangular product filters. The program also reconstructs the qubit instruments on entangled inputs and checks the partial transpose of their comparisons. The two numerical tables use (4) and (6), respectively.
+
+Optical loss and amplification, heterodyne channels and isotropic twirling are established constructions~\cite{ivan,holevo,hor}. Prior work proves positivity of the capacity at every fixed $t<1$ and gives energy-constrained two-way converses~\cite{mele,energy}. The published unrestricted upper bound is $[-\delta-\ln(1-\delta)]/\ln2$~\cite{plob}. Barber and Pirandola attain that bound with assistance preserving the positive partial transpose~\cite{ppt}. The finite-experiment results above concern ordinary LOCC. The strongest constructive optical rate exponent in this project remains $118337/32768$. The general quadratic lower bound remains open~\cite{previous}.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{holevo} A. S. Holevo, \emph{Entanglement-breaking channels in infinite dimensions}. \href{https://arxiv.org/abs/0802.0235}{arXiv:0802.0235}.
+\bibitem{ivan} J. S. Ivan, K. K. Sabapathy and R. Simon, \emph{Operator-sum representation for bosonic Gaussian channels}. \href{https://arxiv.org/abs/1012.4266}{arXiv:1012.4266}.
+\bibitem{hor} M. Horodecki and P. Horodecki, \emph{Reduction criterion of separability and limits for a class of protocols of entanglement distillation}. \href{https://arxiv.org/abs/quant-ph/9708015}{Preprint}.
+\bibitem{ruskai} M. B. Ruskai, \emph{Qubit entanglement breaking channels}. \href{https://arxiv.org/abs/quant-ph/0302032}{Preprint}.
+\bibitem{mele} F. A. Mele, L. Lami and V. Giovannetti, \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. \href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\bibitem{energy} S. Pirandola, \emph{Energy-constrained two-way capacity bounds for noisy Gaussian channels}. \href{https://arxiv.org/abs/2610.08786}{arXiv:2610.08786}.
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani and L. Banchi, \emph{Fundamental limits of repeaterless quantum communications}. \href{https://doi.org/10.1038/ncomms15043}{Nature Communications}.
+\bibitem{ppt} M. Barber and S. Pirandola, \emph{PPT-assisted capacities of bosonic Gaussian channels}. \href{https://arxiv.org/abs/2610.26783}{arXiv:2610.26783}.
+\bibitem{roz} F. Rozp\k{e}dek et al., \emph{Optimizing practical entanglement distillation}. \href{https://arxiv.org/abs/1803.10111}{arXiv:1803.10111}.
+\bibitem{vedral} V. Vedral and M. B. Plenio, \emph{Entanglement measures and purification procedures}. \href{https://arxiv.org/abs/quant-ph/9707035}{Preprint}.
+\bibitem{previous} M. A. Ponce Martínez, \emph{Collective optical distillation and mode counts}, \emph{Heralding near the optical threshold and symmetric quantum codes} and the joint-fidelity distillation certificate, private research notebook, December 2, 2026.
+\end{thebibliography}
+\end{document}

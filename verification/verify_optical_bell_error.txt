@@ -1,0 +1,14 @@
+675 complex filter pairs and 27 saturating simulator projections checked.
+45 radial densities checked from Fock displacement matrices.
+48 optical filters and 12 closed Gaussian integrals checked.
+24 comparisons checked on a two-use optical protocol with feedback.
+51 correlated output marginals and 1020 rational optical projections checked.
+3036 exact flagged-state decompositions across {'raw': 453, 'amplified': 1247, 'ideal': 1336}; 250 exact recurrence comparisons.
+258 uses: weighted Bell advantage < 0.009971562.
+noise 0.99, error 0.0001: 2.95071952e-05 <= W <= 4.3523228e-05, k=6.915428
+noise 0.999, error 1e-05: 3.66928988e-07 <= W <= 4.88155555e-07, k=9.094639
+noise 0.9999, error 1e-08: 6.30852515e-11 <= W <= 7.59081347e-11, k=15.747279
+L=25: normalized lower 3.671953, upper 4.287704
+L=100: normalized lower 3.895046, upper 4.070470
+L=400: normalized lower 3.967220, upper 4.017529
+L=1000: normalized lower 3.985093, upper 4.007005

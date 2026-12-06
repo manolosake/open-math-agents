@@ -1,0 +1,244 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.76in,bottom=.76in,left=.9in,right=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,graphicx,xcolor}
+\definecolor{ink}{HTML}{174B58}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Heralding near the optical threshold and symmetric quantum codes},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Two-way optical quantum capacity}\rhead{\small Research notebook}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{3.9pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\secn}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ER}{E_{\mathrm R}}\newcommand{\id}{\mathbb I}
+\newcommand{\Prob}{\mathbb P}\newcommand{\E}{\mathbb E}
+\newcommand{\bin}{\mathrm{Bin}}\newcommand{\db}{D_{\mathrm{bin}}}
+\newcommand{\DL}{D_{\leftrightarrow}}\newcommand{\ket}[1]{\lvert #1\rangle}
+\newtheorem{theorem}{Theorem}\newtheorem{prop}[theorem]{Proposition}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Heralding near the optical threshold\\[3pt] and symmetric quantum codes}\\[8pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+\textbf{Abstract.}
+An optical protocol that announces a Bell pair of fixed fidelity with probability at least $\delta^\gamma$ needs order $1/[\delta^2\ln(1/\delta)]$ channel uses near the entanglement-breaking threshold. The lower bound allows arbitrary local memories and classical feedback. A complete separable instrument attains this order. We also test a collective local protocol that retains a growing symmetric quantum register on every attempt. For qubit depolarizing noise its limiting threshold for an entangled output of fixed quality and probability is input Bell fidelity $5/8$. At and below that value the distillable entanglement per full register tends to zero. A second calculation gives the exact one-copy distillation threshold for a symmetric extension of a Werner state and tests a physical optical preparation of that family.
+
+\secn{The physical question and the probability of success}
+The Gaussian channel $\mathcal Z_t$ adds a circular complex displacement of mean squared modulus $t=1-\delta$. At $\delta=0$ the channel is entanglement breaking. The question is whether its ordinary two-way quantum capacity satisfies $Q_2(\mathcal Z_{1-\delta})\ge c\delta^2$ for all sufficiently small positive $\delta$. The laboratories start without shared entanglement. The published upper bound $[-\delta-\ln(1-\delta)]/\ln2$ is quadratic and the capacity is positive at every fixed $\delta>0$~\cite{plob,mele}. The strongest lower exponent in the project remains $118337/32768$~\cite{previous}.
+
+Consider a protocol with a deterministic cap of $N$ uses. Its announced pair has success probability $p$ and conditional Bell fidelity at least $f$, with $1/2<f<1$. All logarithms below are natural unless a bit unit is specified. Put $\mu=N\delta^2$.
+\begin{theorem}\label{th:herald}
+If $\mu\to0$ and $N\delta\to\infty$, every two-way LOCC protocol obeys
+\[
+ \limsup\ \mu\ln p\ \le\ -\tfrac18\ln^2\!\frac{f}{1-f}.
+\]
+For $p\ge\delta^\gamma$ and fixed $\gamma>0$ it follows, without a prior scaling assumption, that
+\[
+ \liminf_{\delta\downarrow0}N\delta^2\ln(1/\delta)
+ \ \ge\ \frac{1}{8\gamma}\ln^2\!\frac{f}{1-f}.
+\]
+For $f=0.90$ and $\gamma=1$ the required coefficient is at least $0.60347448$.
+\end{theorem}
+This is a restriction on the physical cost of a heralded pair. A probability bounded below on $O(\delta^{-2})$ uses would prove the capacity conjecture by repeating independent experiments and distilling their successful outputs~\cite{bdsw}.
+
+\newpage
+\secn{Noise likelihood for arbitrary feedback}
+Draw the $N$ complex displacements in advance, padding unused positions if a protocol stops early. Conditional on the full displacement list, the protocol and any final test give a stochastic map common to both noise laws. Write $P_t,P_1$ for the laws and $H=\ln(dP_t/dP_1)$. The sum $S$ of the squared displacements has law $\Gamma(N,1)$ at threshold and $t\,\Gamma(N,1)$ at physical noise. Hence
+\[
+ H=-N\ln(1-\delta)-\frac{\delta S}{1-\delta}.
+\]
+Let $A$ be success followed by a positive mathematical Bell test, and $B$ be success followed by its complement. Under threshold noise, $P_1(A)\le P_1(B)$ because LOCC preserves separability. This also holds for separable-operation assistance. For $h>0$,
+\[
+ P_t(A)\le e^hP_1(A)+P_t(H>h),\qquad
+ P_1(B)\le e^hP_t(B)+P_1(H<-h).
+\]
+Using $P_t(A)\ge fp$ and $P_t(B)\le(1-f)p$ gives the finite bound
+\[
+  [f-e^{2h}(1-f)]p\le P_t(H>h)+e^hP_1(H<-h).        \tag{1}
+\]
+Choose $0<h<\tfrac12\ln[f/(1-f)]$. At each law the mean of $H$ is $O(\mu)$, and $H-\E H$ equals $-\delta(Z-N)$ or $-(\delta/t)(Z-N)$ with $Z\sim\Gamma(N,1)$. The gamma Chernoff exponents at $Z=N(1+s)$ and $Z=N(1-s)$ are $N[s-\ln(1+s)]$ and $N[-s-\ln(1-s)]$. Under the first hypotheses of Theorem~\ref{th:herald}, $s=(h+o(1))/(N\delta)$ tends to zero. Each tail on the right of (1) has $\limsup \mu\ln P\le-h^2/2$. Let $h$ increase to its endpoint.
+
+There is also a bound uniform in $N\ge1$. For each integer $l\ge2$ and fixed $f>1/2$ there exists $C_{f,l}$ such that
+\[
+                    p\le C_{f,l}\mu^l,\qquad \mu\le1,\quad 0<\delta\le1/2. \tag{2}
+\]
+To see this, expand the $2l$th centered moment of the sum of $N$ independent unit exponentials. Terms with a singleton index vanish. At most $l$ distinct indices remain, and their moments are finite, giving $\E|Z-N|^{2l}\le C_l N^l$. Both laws then give $\E|H|^{2l}\le C_l'(\mu^l+\mu^{2l})$. Markov's inequality in (1) proves (2). If $p\ge\delta^\gamma$, (2) excludes every subsequence with bounded $N\delta$ as $\delta\downarrow0$. On subsequences where $\mu\to0$ the first conclusion gives the second. If $\mu$ stays bounded below the claimed lower bound follows directly.
+
+A single output can also be tested against (2). Suppose each retained flagged register has $\ER\le\epsilon$ bits and admits an ordinary qubit decoder of fixed fidelity $f$ with probability at least $\kappa\ER$, uniformly on its flag. Allow arbitrary adaptive preprocessing and collective distillation across independent batches of these single outputs. The mean $\ER$ per batch is at most $\min(\epsilon,C_{f,l}\mu^l/\kappa)$ for $\mu\le1$. Divide by $N$ and split at $\mu$ proportional to $\epsilon^{1/l}$. The available rate is $O(\delta^2\epsilon^{1-1/l})$ as $\epsilon\to0$. For $\mu>1$ the bound $\epsilon/N$ suffices. This prices both quantum yield and the rarity of a local successful branch.
+
+\newpage
+\secn{The matching block-length order under separable operations}
+For $n$ independent isotropic qubit pairs let $x=2F-1$ denote their Bell advantage. Assume $x\downarrow0$, $nx\to\infty$ and $nx^2\to0$. Choose $\ell>0$, $v=\ell/(nx)$, $c=7/2$, $K=c+1$ and
+\[
+   L=\left\lceil\frac{n\ln(1+v)}{\ln[(1+v)/(1-2v)]}\right\rceil,\qquad
+   r=\frac{1-2v}{1-v}.
+\]
+For all sufficiently small $x$ these are valid parameters. The separable instrument of~\cite{sepinstrument} independently designates each site active with mixture weight $v$. On spectators it compares a shared random Pauli basis and marks mismatches with probability $r$. It requires at least $L$ marks. For $m\ge2$ active sites, an aligned Haar twirl and matched two-plane receiver has success effect proportional, after rescaling and adding a separable boundary output, to $c\id+2^m\Phi_{2^m}$. Its unnormalized Bell advantage on the input considered here is $(2^m+1)((1+x)^m-1)/(2^m-2)$. For $m=0,1$ choose the boundary preparations from the source note. The rescaling is part of the complete separable instrument.
+
+In the product POVM of same-axis matches and mismatches, its success effect before dividing by $K$ has coefficient at mismatch count $d$ equal to
+\[
+ e(d)=c\,\Prob\{\bin(d,1-2v)\ge L\}
+      +(1+v)^{n-d}(1-2v)^d\mathbf1_{d\ge L}.
+\]
+The threshold makes the second term at most one. Thus the complementary effect is a positive sum of product effects. Preparing a product state on failure and dividing both maps by $K$ gives a trace-preserving separable instrument. The rescaled sum of success maps has product Kraus operators by construction.
+
+Let $D$ count marked spectators and $T$ active sites in the multinomial experiment. The per-site weights of the two disjoint events are $s=(1-2v)(1-x)/3$ and $v$. Put $A=\Prob(D\ge L)$ and $A_x=\E[\mathbf1_{D\ge L}(1+x)^T]$. For success probability $P$ and unnormalized Bell advantage $W$ one obtains
+\[
+ KP=cA+A_x,\qquad KW=A_x-A+o(A).
+\]
+For the second identity the absolute error is at most $xnv(1-v)^{n-1}+6[1-v+v(1+x)/2]^n$, by comparing the exact active factors at $m=0,1$ and $m\ge2$ separately.
+
+Now $L/n=1/3-v/3+O(v^2+1/n)$ and $L/n-s=(1+o(1))v/3$. Here $x=o(v)$ and $nv^2\to\infty$. The binomial moderate-deviation estimate gives $\ln A\sim-nv^2/4$. For its lower bound one may tilt the Bernoulli mean just above $L/n$ by $\varepsilon v$, restrict to a typical interval of width $o(v)$ and apply the likelihood ratio there. Taking $\varepsilon\downarrow0$ matches the Chernoff upper bound. The preceding absolute error is exponentially small in $nv\gg nv^2$.
+
+Conditional on $D=d$, $T$ is binomial with $n-d$ trials and success chance $v/(1-s)$. On $D\ge L$ we have $D/n\to1/3$ in probability, since the probability of exceeding $1/3$ by a fixed margin is exponentially small in $n$. Thus $A_x/A\to e^\ell$ by bounded convergence applied to $[1+vx/(1-s)]^{n-D}$.
+
+\newpage
+It follows that $nx^2\ln P\to-\ell^2/4$ and that the limiting conditional fidelity is
+\[
+                 \frac12\left(1+\frac{e^\ell-1}{c+e^\ell}\right).
+\]
+Choose $\ell$ large enough to exceed the prescribed $f<1$. A physical two-mode one-photon preparation gives $x=(1-t^2)/(1+2t^2)\sim2\delta/3$ with success probability tending to $3/16$ per two channel uses~\cite{previous}. Take $n$ a fixed fraction below $3N/32$ and keep the first $n$ independent successes. A shortage has probability tending to zero. With $N$ a sufficiently large fixed multiple of $1/[\delta^2\ln(1/\delta)]$ the resulting $P$ exceeds $\delta^\gamma$. Combined with Theorem~\ref{th:herald}, this identifies the minimal block-length order for separable assistance. The implementation of the success map by ordinary two-way LOCC remains open.
+
+\secn{A growing symmetric encoding under qubit noise}
+Let $\mathcal D_\lambda(\rho)=\lambda\rho+(1-\lambda)\Tr(\rho)\id_2/2$, $0<\lambda<1$. The Bell fidelity of its Choi pair is $F=(1+3\lambda)/4$. Consider all encoders into the entire symmetric subspace of $n$ input qubits, followed by independent $\mathcal D_\lambda$ on the individual sites. Denote this channel by $\mathcal N_{n,\lambda}$ and its normalized Choi state by $J_{n,\lambda}$. Either side can retain ancillary systems. Unlimited two-way local processing across independent encoded blocks is allowed.
+\begin{theorem}\label{th:sym}
+For every fixed $F\le5/8$ in this range, $\DL(J_{n,\lambda})\to0$ Bell pairs per block as $n\to\infty$. For each $F>5/8$, an ordinary protocol gives one entangled qubit pair of fixed fidelity above $1/2$ with probability bounded below as $n\to\infty$. Near the single-pair separability threshold $F=1/2$, with $x=2F-1>0$, the rate per physical qubit input of any such symmetric encoding is at most $C x^2 n e^{-cn}$, uniformly for sufficiently small $x$ and all $n$.
+\end{theorem}
+The symmetric register can be obtained without losing any attempts from $n$ independent Choi pairs. Project one laboratory onto the symmetric space of dimension $n+1$ after relative local rotations. The independent $SU(2)$ orbit of this projector resolves the identity after multiplication by $2^n/(n+1)$. Send the rotations to the other laboratory and undo the conjugate changes. Each corrected outcome yields $J_{n,\lambda}$. Conversely it exactly simulates $\mathcal N_{n,\lambda}$ by teleportation. The collective action on the symmetric input representation is irreducible, so the orbit of its maximally entangled vector resolves the bipartite identity after multiplication by $(n+1)^2$. Send the outcome to the receiver and use covariance to correct the collective rotation. Finite weighted resolutions can be used by convexity. In particular, the entanglement bound covers every symmetric input code and adaptive use of the encoded channels.
+
+Write $z=2\lambda/(1-\lambda)$. The receiver can measure total spin $k/2$, where $k=n-2j$ and $0\le j\le n/2$. Permutation invariance makes the multiplicity factor maximally mixed and independent of the quantum state conditional on this public record. In a coherent vector $\ket u^{\otimes n}$ at the symmetric Choi input, the unnormalized receiver operator is proportional to $[\id+z\ket{\bar u}\!\langle\bar u|]^{\otimes n}$. On the spin-$k/2$ sector, determinant columns give a scalar $(1+z)^j$. The surviving operator has coherent symbol $[\id+z\ket{\bar u}\!\langle\bar u|]^{\otimes k}$ restricted to $\Sym^k$. Coherent projectors on a symmetric space span the full operator space by polynomial polarization, so this identifies the state.
+
+\newpage
+\secn{Which spin records are exactly separable?}
+For $1<z\le2$, every record with $2k\le n$ is separable. To prove this, one receiver qubit and two symmetric reference qubits have a separable invariant state with coherent symbol $\id+z\ket{\bar u}\!\langle\bar u|$. Indeed the unnormalized state is $\id+(z/2)C$, with $C=\sum_{ij}\ket i\!\langle j|\otimes a_i^\dagger a_j$ on the two bosonic slots. At $z=2$ it is proportional to the twirl of the aligned product $\ket{\bar v}\otimes\ket v^{\otimes2}$, as follows by integrating the third coherent moment. For smaller $z$ mix with the identity. Take $k$ such independent separable states, put maximally mixed qubits in the unused $n-2k$ slots and project locally onto the two symmetric spaces. Its coherent symbol is the one on page 4, up to normalization, proving separability.
+
+Put $a=(1+\lambda)/2,\ b=(1-\lambda)/2,\ q=b/a$. The probability of $j$ is
+\[
+ p_j=\left[\binom nj-\binom n{j-1}\right] a^{n-j}b^j
+                   \frac{1-q^{k+1}}{1-q}.
+\]
+Indeed the weight is invariant under collective rotations, so it can be evaluated on the coherent input $\ket0^{\otimes n}$. Sum the $k+1$ magnetic levels of the diagonal product output in each spin copy. This is the qubit Schur spectrum measurement~\cite{keyl}. If $1/3<\lambda<1/2$, the total mass of $j<n/4$ is bounded by $(1-q)^{-1}\exp[-n\db(1/4\|b)]$. For $\lambda\le1/3$ the individual channel is already entanglement breaking.
+
+On an exceptional sector compare its state with that for $\lambda=1/3$ in that same sector. Before normalization the product Choi operator stripped of scalar factors lies between its value at $z=1$ and $z^n$ times that value. Completely positive maps preserve this order. The conditional states therefore satisfy $e^{-h}\sigma\le\rho\le e^h\sigma$ for $h=n\ln z$. Operator monotonicity of the logarithm gives $\|\ln\rho-\ln\sigma\|_\infty\le h$. Applying the two likelihood bounds to the trace-distance test gives $\|\rho-\sigma\|_1\le2\tanh(h/2)$. Thus $D(\rho\|\sigma)\le\Tr[(\rho-\sigma)(\ln\rho-\ln\sigma)]\le h^2$. Choose a separable comparison with identical flag probabilities and exact states on the separable sectors. The flagged relative entropy bounds distillable entanglement by monotonicity and subadditivity~\cite{vw,plob}. Since $z=(1+2x)/(1-x)$, these estimates give the uniform rate in Theorem~\ref{th:sym}. At fixed $1/3<\lambda<1/2$, replacing exceptional outputs by a separable preparation also approximates the encoded channel in diamond norm at twice their exponentially small probability, by its simulation above.
+
+For example, at raw Bell fidelity $0.51$ the mass outside the separability guarantee is $0.1015811$ for $64$ pairs, $0.00410781$ for $256$, and $4.69931\times10^{-8}$ for $1024$. These probabilities are upper bounds on the available exceptional records. They do not count entangled successes.
+
+The same argument applies to inputs entangled across several separately symmetric blocks. Simulate each encoded block from its own Choi state. Subadditivity bounds the yield by the sum of the individual bounds, so blocks whose minimum size diverges give $o(x^2)$ per input near the single-pair boundary.
+
+\newpage
+\secn{The endpoint at Bell fidelity five eighths}
+Consider the conditional state on $\overline{\Sym^k}\otimes\Sym^n$. For a general fixed $z>0$ it has exactly $k+1$ invariant sectors. Label them by $r=0,\ldots,k$, of dimensions $n-k+2r+1$. Put $Z=(n+1)[(1+z)^{k+1}-1]/z$. Their probabilities are
+\[
+ P_r=\frac{n-k+2r+1}{Z}\sum_{h=0}^{k-r}\binom{k-r}{h}
+        z^h\,\frac{\binom{n+r+1}{h}}{\binom nh}.                    \tag{3}
+\]
+To see this let $L_-=\sum_{i=0,1}a_i b_i$ contract two bosonic modes, and $L_+=L_-^\dagger$. The operator with the coherent symbol on page 4 is
+\[
+  \sum_{h=0}^k\frac{z^h L_+^hL_-^h}{h!(n)_{\underline h}},
+ \qquad (n)_{\underline h}=n(n-1)\cdots(n-h+1).
+\]
+The identity follows by taking coherent expectations on both sides. Successively contracted harmonic tensors give the usual spin decomposition. On the sector with $k-r$ contractions, $L_+^hL_-^h$ has eigenvalue $(k-r)_{\underline h}(n+r+1)_{\underline h}$ by $[L_-,L_+]=N_A+N_B+2$. The trace $Z$ follows by integrating the reference coherent vector and summing the $k+1$ receiver occupation numbers.
+
+The twirl of an aligned product of conjugate condensates is separable. Its corresponding sector masses are
+\[
+ S_r=\frac{(n-k+2r+1)n!k!}{(k-r)!(n+r+1)!}.
+\]
+For example, in the ordinary spin representation this is the squared Clebsch--Gordan coefficient for opposite extreme weights $k/2,-n/2$ and total spin $(n-k)/2+r$. Substituting extreme magnetic weights in the factorial formula leaves one term.
+
+Write $\rho=k/n$ and $s=[1+(1-\rho)z]^{-1}$. Uniformly for $\rho$ in a compact subinterval of $(0,1)$, $P_r$ approaches $(1-s)s^r$ and $S_r$ approaches $(1-\rho)\rho^r$. The following control suffices even though the local dimensions grow. For $0\le r\le C\ln n$, divide the sum in (3) by $(1+z)^{k-r}$. It is the expectation of $\prod_{i=1}^{r+1}(n+i)/(n+i-H)$ with $H$ binomial of mean $(k-r)z/(1+z)$. Within $n^{2/3}$ of the mean the product is $(1-\rho z/(1+z))^{-r-1}$ with relative error $O((r+1)n^{-1/3}+(r+1)^2/n)$. Outside this interval its growth is at most exponential in $r+1$, and the binomial probability is $O(e^{-c n^{1/3}})$. Substitution gives the same relative error for the geometric approximation of $P_r$. The factorial expression gives relative error $O((r+1)^2/n)$ for $S_r$. Summing up to $C\ln n$ controls the remaining tail by normalization.
+
+At $\lambda=1/2$, $z=2$ and $|k/n-1/2|\le n^{-1/4}$ outside probability $O(e^{-c\sqrt n})$ by the spin weights. There $|s-\rho|=O(n^{-1/4})$. Two geometric laws with these parameters have total variation distance $O(n^{-1/4})$ by summing the derivatives of their masses. The preceding estimates give trace distance $O(n^{-1/4}+(\ln n)n^{-1/3})$ to the separable twirl on all typical sectors. To bound $\ER$, mix that twirl with weight $\varepsilon=n^{-1/4}\ln n$ of the normalized identity on the sector. Its smallest eigenvalue is at least $\varepsilon/(n+1)^2$. Entropy continuity and the bounded logarithm of this comparison give relative entropy $O(\varepsilon\ln n+h_2(\varepsilon))$. Exceptional sectors cost at most $\log_2(n+1)$ each. The total tends to zero.
+
+\newpage
+\secn{A decoder above the symmetric-code threshold}
+Use the logical vectors $\ket{0^n}$ and $\ket{W_n}=n^{-1/2}\sum_i\ket{0\cdots1_i\cdots0}$ and send half of a logical Bell pair. Measure the receiver's spin and retain its highest two occupation levels $r=0,1$ whenever $k\ge1$. Here $r$ labels occupation within one spin representation, independently of the sector label in (3). In the joint logical basis the state, apart from the factor $a^{n-j}b^j/2$ per multiplicity copy, is
+\[
+ \begin{pmatrix}
+ 1&0&0&w\\0&q&0&0\\0&0&h_0&0\\w&0&0&qh_1
+ \end{pmatrix},\quad
+ w=\frac{\lambda\sqrt{k/n}}{a},\quad
+ h_r=q+\frac{2\lambda(j+r)}{na}+\frac{\lambda^2r(k-r+1)}{nab}.
+\]
+Indeed the vacuum output is $S=\operatorname{diag}(a,b)^{\otimes n}$. The logical off-diagonal output is $\lambda S J_-/(\sqrt n\,a)$, where $J_-$ removes one excitation. In the one-excitation diagonal output the changes on one site give $[(n-j-r)q+(j+r)/q]/n$ relative to $S$. The terms on two distinct sites give $\lambda^2[r(k-r+1)-(j+r)]/(nab)$. Their sum is $h_r$.
+
+At typical $k/n\to\lambda$, the limits are $w=\lambda^{3/2}/a$, $h_0=1-\lambda^2/a=q(1+2\lambda)$, and $h_1=h_0+\lambda^3/(ab)$. The two-qubit partial transpose is negative exactly when $w^2>qh_0$, equivalent in the limit to $(2\lambda-1)(1+\lambda)^2>0$. Attenuate the second reference level by $\eta=\sqrt{q/h_0}$, with the limiting $h_0$. Summing the multiplicity factors $[\binom nj-\binom n{j-1}]a^{n-j}b^j$ over typical $j$ gives $1-q$, by binomial concentration. The limiting success and unnormalized advantage are
+\[
+ P_*=\frac{1-q}{2}[1+q+\eta^2(h_0+q h_1)],\qquad
+ W_*=(1-q)(\eta w-q)>0 \quad(\lambda>1/2).
+\]
+Errors may be twirled after heralding. At raw fidelity $0.70$ one obtains $P_*=0.6434659$ and conditional fidelity $0.5825654$. A finite number of recurrence rounds and hashing give a positive rate per encoded block. The theorem is about retaining one growing symmetric register. Ordinary distillation of independent inputs is available throughout $F>1/2$.
+
+\begin{center}\includegraphics[width=.86\linewidth]{symmetric-spin-decoder-figure.pdf}\end{center}
+{\small The curves count every attempted block, with the same reference filter as above. For each finite length, the decoder discards spin records with nonpositive advantage. The vertical line marks the limiting fidelity threshold. The spin fluctuation approach has a precedent in qubit local asymptotic normality~\cite{lan}.}
+
+\newpage
+\secn{A symmetric register with an antisymmetric reference}
+A different use of a growing register retains one fundamental $d$-level particle opposite $m$ symmetric particles and averages by the \emph{same} rotation at both laboratories. Write $D_m=\binom{m+d-1}m$ and $G=\sum_{ij}a_i^\dagger a_j\otimes\ket j\!\langle i|$ for the sum of the $m$ swaps with the last particle. The invariant state is determined by the mean $f=\Tr(G\tau)/m$. Its fully symmetric component has probability $(1+mf)/(m+1)$ because its projector is $(\id+G)/(m+1)$ on this space. The complement is the irreducible component with Young diagram $(m,1)$, so $-1/m\le f\le1$. Every separable state has $f\ge0$ by the reduced swap test. Twirled parallel and orthogonal condensate products realize the complete separable interval. Thus for $f=-c/m$, $0\le c\le1$,
+\[
+  \ER(\tau)=\db((1-c)/(m+1)\|1/(m+1)) \le c^2/m\quad\text{in nats}.     \tag{4}
+\]
+The formula follows by local twirling and binary minimization~\cite{vw}. The bound is the binary chi-square divergence. For fixed $c>0$ the coefficient in $m\ER$ tends to $c+(1-c)\ln(1-c)$, including $c=1$ by continuity. Symmetric extensions of Werner marginals have been studied in~\cite{jv}.
+
+\begin{prop}
+The full register supplies an entangled qubit pair by one-copy local filtering exactly when
+\[
+                       -f>\frac{d-2}{d+(d-1)m}.                         \tag{5}
+\]
+For fixed $d$ and $c$ with $(d-2)/(d-1)<c\le1$, its ordinary distillable entanglement is $\Theta(1/m)$ as $m\to\infty$.
+\end{prop}
+\begin{proof}
+Write $\tau=A(\id-hG)$ with $h=(1-df)/(m+d-1-mf)$ and $A=[D_m(d-hm)]^{-1}$. Partial transposition gives $A[\id-h(m+d-1)\Pi]$. The projector $\Pi$ has range the isometric image of $\Sym^{m-1}$ under $v\mapsto\sum_i a_i^\dagger v\otimes\ket i/\sqrt{m+d-1}$. The one-particle marginal of this vector has eigenvalues of $[\id+(m-1)\rho_v^{(1)}]/(m+d-1)$, where for $m=1$ the second summand is zero. The sum of its two largest eigenvalues is at most $(m+1)/(m+d-1)$, attained on a condensate. The maximum overlap with $\Pi$ among Schmidt-rank-two test vectors is exactly this number, by optimizing the squared overlap with a unit vector in its range. The Schmidt-rank-two test for distillability~\cite{dur} now gives $h(m+1)>1$, equivalent to (5).
+
+For a usable rate, choose the two-dimensional plane on the symmetric side spanned by the condensate in mode 0 and its normalized single excitation in mode 1. Its covariant orbit, with POVM density $D_m/2$, uses all outcomes. Upon learning the orientation the opposite laboratory retains modes 0 and 1 and attenuates mode 1 by $m^{-1/2}$. Before attenuation the four diagonal entries divided by $A$ are $1-mh,1,1-(m-1)h,1-h$, with coherence $-\sqrt m\,h$ between $\ket{01}$ and $\ket{10}$. Put $u=(d-1)(1-c)$. Since $m(1-mh)\to u$ and $D_m A\to1/(d-1)$, the success probability $P$ and singlet advantage per success obey
+\[
+ mP\longrightarrow\frac{2u+3}{2(d-1)},\qquad
+ 2F_{\rm out}-1\longrightarrow\frac{1-u}{2u+3}.
+\]
+For $u<1$ the output has fixed positive distillable entanglement. Equation (4) provides the other direction.
+\end{proof}
+
+\newpage
+\secn{Can the optical source prepare that register?}
+In $d$ modes, transmit one photon entangled with a local $d$-level reference. On receiving $b$ photons the normalized state is
+\[
+ H_{d,b}(\alpha)=\frac{\id+\alpha\sum_{ij}\ket i\!\langle j|\otimes a_i^\dagger a_j}
+                       {D_b(d+\alpha b)},\qquad \alpha=t^{-2}.
+\]
+This local photon-number preparation is given in~\cite{optical}. Take $d-1$ independent such records with $b_i\ge1$ and parameters $\alpha_i$. Project their references onto $\bigwedge^{d-1}\bar V\simeq V$ and all $m=\sum b_i$ photons onto $\Sym^m V$. The exterior identification is made by the alternating tensor. Put $\bar\alpha=\sum_i b_i\alpha_i/m$. The conditional state is exactly the one on page 8 with
+\[
+             f=\frac{1-\bar\alpha}{d+\bar\alpha m},\qquad
+ P_{\rm fixed}=\frac{D_m(d+\bar\alpha m)}
+                    {\prod_iD_{b_i}(d+\alpha_i b_i)}.                  \tag{6}
+\]
+To verify this, in each reference slot the compression of $\ket i\!\langle j|$ is $(\delta_{ij}\id-\ket j\!\langle i|)/(d-1)$. In photon group $l$, the compression of its one-body generator is $b_l/m$ times the global one. Every product involving contractions in two or more distinct groups vanishes after projection. Indeed the two photon annihilators on a fully symmetric input are symmetric in their contracted indices, whereas the two corresponding reference indices are alternating. Thus the unnormalized numerator after projection is $\id+\bar\alpha(m\id-G)/(d-1)$. Its trace and symmetric eigenvalue one give (6). Independent rotations can make the photon projection a covariant POVM with density $\prod_iD_{b_i}/D_m$, undoing the conjugate rotations on the references before their projection. This removes that part of the probability cost and preserves $f$.
+
+By (5), one-copy qubit distillation on these registers requires exactly $\bar\alpha>d-1$. With equal optical noise, increasing the photon numbers leaves this condition unchanged. For $d\ge3$ the registers have negative partial transpose for every $t<1$ and fail this one-copy test near $t=1$. Moreover $c=-mf\le1-t^2$. Their total extractable rate, even if a register of $m$ photons arrived on every attempt, is at most $(1-t^2)^2/(m\ln2)$ Bell pairs per register. This rigorously excludes the direct growing-photon preparation as a quadratic optical protocol based only on those outputs.
+
+There is a distinct restriction even on a hypothetical preparation with fixed $d$ and $c$ uniformly above $(d-2)/(d-1)$. The decoder on page 8 succeeds with probability of order $1/m$ at fixed positive fidelity advantage. Equation (4) puts its $\ER$ at order at most $1/m$. By (2), an arbitrary optical preparation yielding only one such flagged register with $m\ge M\to\infty$ per independent batch gives $O_l(\delta^2 M^{-1+1/l})$ per use for every fixed integer $l\ge2$, after any subsequent collective distillation of these outputs. Collective preparation of many jointly correlated registers in one batch is still possible in the unrestricted problem.
+
+\textbf{Open step.} The symmetric encoder studied here loses the contributions of permutation multiplicities. A collective protocol can retain those quantum multiplicities together with its classical records. To settle the optical lower bound, such a protocol or another ordinary local operation would have to deliver a rate bounded below by a fixed multiple of $\delta^2$, with heralding probabilities and transmission costs included. The subquadratic converse applies independently of how the protocol encodes its inputs.
+
+\newpage
+\secn{Reproduction and sources}
+The continuum arguments and the impossibility statements are analytic. The companion programs check finite instances and the numerical examples. From the extracted archive run
+\begin{quote}\small\ttfamily
+python3 verify\_subquadratic\_heralding.py\\
+python3 verify\_symmetric\_optical\_codes.py\\
+python3 verify\_optical\_exchange\_registers.py
+\end{quote}
+The first uses only the standard library. It enumerates all count effects in 30 complete instruments with rational arithmetic. The second compares the spin decoder with 99 explicit channel projections, verifies 176 sector spectra and reconstructs 44 marked sectors directly from full channel Choi matrices. The third checks 15 optical projections, 32 exchange matrices and 1,036 exact threshold tests. The latter two use NumPy. The included vector figure can optionally be regenerated with Matplotlib. The archived figure suffices to build this note with Tectonic.
+
+\begin{thebibliography}{10}\small\setlength{\itemsep}{1pt}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani and L. Banchi, \emph{Fundamental limits of repeaterless quantum communications}, Nat. Commun. 8, 15043 (2017). \href{https://arxiv.org/abs/1510.08863}{Author preprint}.
+\bibitem{mele} F. A. Mele, L. Lami and V. Giovannetti, \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}, Nat. Photonics (2025). \href{https://arxiv.org/abs/2303.12867}{Author preprint}.
+\bibitem{bdsw} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin and W. K. Wootters, \emph{Mixed-state entanglement and quantum error correction}, Phys. Rev. A 54, 3824 (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{Author preprint}.
+\bibitem{keyl} M. Keyl and R. F. Werner, \emph{Estimating the spectrum of a density operator}, Phys. Rev. A 64, 052311 (2001). \href{https://arxiv.org/abs/quant-ph/0102027}{Author preprint}.
+\bibitem{lan} M. Gu{\c{t}}{\u{a}} and J. Kahn, \emph{Local asymptotic normality for qubit states}, Phys. Rev. A 73, 052108 (2006). \href{https://arxiv.org/abs/quant-ph/0512075}{Author preprint}.
+\bibitem{vw} K. G. H. Vollbrecht and R. F. Werner, \emph{Entanglement measures under symmetry}, Phys. Rev. A 64, 062307 (2001). \href{https://arxiv.org/abs/quant-ph/0010095}{Author preprint}.
+\bibitem{jv} P. D. Johnson and L. Viola, \emph{Compatible quantum correlations: on extension problems for Werner and isotropic states}, Phys. Rev. A 88, 032323 (2013). \href{https://arxiv.org/abs/1305.1342}{Author preprint}.
+\bibitem{dur} W. Dür, J. I. Cirac, M. Lewenstein and D. Bruß, \emph{Distillability and partial transposition in bipartite systems}, Phys. Rev. A 61, 062313 (2000). \href{https://arxiv.org/abs/quant-ph/9910022}{Author preprint}.
+\bibitem{sepinstrument} M. A. Ponce Martínez, \emph{Quadratic distillation under separable operations and loss under counting}, private research manuscript (November 29, 2026). The active maps and complementary effects are specified in sections 1--3. Original source included.
+\bibitem{optical} M. A. Ponce Martínez, \emph{Distilling optical states with an extra photon}, private research manuscript (2026). The number-sector preparation is given in Proposition 1.
+\bibitem{previous} M. A. Ponce Martínez, \emph{Pooling unequal Bell fidelities in optical distillation}, private research manuscript (December 2, 2026). Theorem 1 gives the current project exponent.
+\end{thebibliography}
+\end{document}
