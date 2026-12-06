@@ -1,0 +1,112 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.78in,bottom=.77in,left=.94in,right=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{174B58}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Entanglement retained by opposite swap outcomes},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Two-way optical quantum capacity}
+\rhead{\small Research collection}\cfoot{\small\thepage}
+\setlength{\headheight}{15pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.4em}\raggedbottom
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathbb I}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\secname}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newtheorem{proposition}{Proposition}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Entanglement retained by opposite swap outcomes}\\[8pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+\textbf{Abstract.} Two laboratories compare the exchange symmetries of two noisy entangled qutrit pairs. Their answers disagree on a fraction tending to $5/12$ of attempts at the separability threshold. The retained $6$-by-$3$ state then has a negative partial transpose at every positive margin $y$. A single such state gives an entangled qubit pair exactly when $y>2/5$. At $y=1/100$, even 28 independent opposite outcomes cannot give one entangled qubit pair. The proof accounts for heralded operations of arbitrarily small probability. The finite-copy bound also limits the usefulness of these registers as auxiliaries for weak qubit pairs.
+
+\secname{The measurement and its four records}
+Write $\Phi_d$ for the normalized maximally entangled projector and $S$ for the swap of two equally sized systems. The qutrit isotropic input is
+\[
+ \rho=A\id+3B\Phi_3,\qquad F=(1+y)/3,\quad A=(1-F)/8,\quad B=(F-A)/3.
+\]
+The range here is $0\le y<2$. At $y=0$ the state is separable, as seen by averaging $\ket{u}\otimes\ket{\bar u}$ over unit vectors~\cite{vw}. One weak isotropic qubit pair of Bell fidelity $(1+y)/2$ prepares this input deterministically for $y\le1$. Embed each qubit in the same qutrit subspace and average by $U\otimes\bar U$. The embedded pair has qutrit fidelity $(1+y)/3$.
+
+Each party measures the local swap on two independent inputs and keeps its eigenspace. The symmetric and alternating spaces have dimensions six and three. Set $T=\Tr\rho^2=F^2+8A^2$. The two single-party swap means equal $1/3$ and the product mean equals $T$. Thus $p_{st}=[1+(s+t)/3+stT]/4$ for signs $s,t\in\{+1,-1\}$.
+\begin{center}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{lccc}\toprule
+Record & Local dimensions & Probability at $y=0$ & Retained state\\\midrule
+Both symmetric & $6$ by $6$ & $11/24$ & Bell overlap above $1/6$\\
+Both alternating & $3$ by $3$ & $1/8$ & Bell overlap above $1/3$\\
+Either opposite record & $6$ by $3$ in either order & $5/12$ combined & Negative partial transpose\\\bottomrule
+\end{tabular}
+\end{center}
+The last column describes $y>0$. For equal signs let $r=3(3+s)/2$ and $F_s$ be the conditional overlap with $\Phi_r$ in conjugate bases. One obtains
+\[
+ p_{ss}(r F_s-1)=(1+2s/3)(2y+y^2)/4.
+\]
+Indeed a qutrit Weyl error has probability $F$ at the identity and $A$ elsewhere. For the equal-sign projector $P_s$, the trace $\Tr[P_s(W\otimes V)]$ vanishes unless $V$ is the inverse of $W$ up to phase. Its modulus is $r$ when both are the identity and $3/2$ for the eight other inverse pairs. This gives $p_{ss}rF_s=r^2 F^2/9+2A^2$ and the displayed identity.
+
+\newpage
+\secname{The partial transpose on an opposite record}
+Put $V=\mathbb C^3$ and choose the record with Alice symmetric and Bob alternating. Interchanging the two laboratories treats the other record. Identify Bob's alternating space with three basis vectors using $\widehat e_i=(e_j\otimes e_k-e_k\otimes e_j)/\sqrt2$ for cyclic $(i,j,k)$. Write $\Gamma$ for partial transposition on Bob. The unnormalized conditional state $\tau$ has
+\[
+ \tau^\Gamma=A(A+B)\id-2AB\,\Pi,\qquad \Pi=LL^\dagger,\qquad
+ Lv=\tfrac1{\sqrt2}\sum_{j=1}^3 P_+(v\otimes e_j)\otimes e_j.                  \tag{1}
+\]
+Here $P_+$ symmetrizes Alice and $L$ is an isometry. In particular the eigenvalue on the three-dimensional range of $\Pi$ is $A(A-B)=-Ay/6$ and the eigenvalue on its 15-dimensional complement is $A(A+B)$. The two opposite records have total probability $(1-T)/2$.
+
+To verify (1), before the local measurements the partially transposed state is $(A\id+B S_1)(A\id+B S_2)$, where $S_i$ exchanges the parties' $i$th inputs. The full exchange $S_1S_2$ sends the record into the orthogonal opposite record. Write $E_{ab}=\ket a\!\langle b\rvert$ and $D_{ab}=E_{ab}\otimes\id+\id\otimes E_{ab}$ on $\Sym^2 V$. On either one of Alice's positions the compression of $E_{ab}$ equals $D_{ab}/2$. On either one of Bob's positions $E_{ba}$ compresses to $(\delta_{ab}\id-E_{ab})/2$ in the hat basis. These identities follow by applying the matrices to symmetric and alternating basis tensors. Thus the compression of $S_1+S_2$ is $\id-\frac12\sum_{ab}D_{ab}\otimes E_{ab}$. The definition of $L$ gives $\Pi=\frac14\sum_{ab}D_{ab}\otimes E_{ab}$.
+
+\begin{proposition}
+A single opposite record yields an entangled two-qubit state by local filtering exactly when $y>2/5$.
+\end{proposition}
+\begin{proof}
+A negative expectation of the partial transpose on a vector of Schmidt rank at most two characterizes such a branch~\cite{dur,div}. Every unit vector $Lv$ has squared Schmidt coefficients $1/2,1/4,1/4$. For $v=e_1$ these follow directly from (1). For general $v$ use $L U=(\Sym^2 U\otimes\bar U)L$. Consequently the maximum of $\langle\psi|\Pi|\psi\rangle$ over unit vectors of Schmidt rank at most two is $3/4$. Indeed it is the largest squared overlap with any unit vector in $\mathrm{ran}\,\Pi$, optimized over both vectors, and Schmidt truncation attains it. Equation (1) gives minimum $A(A-B/2)$. It is negative precisely when $B/A=(2+3y)/(2-y)>2$.
+\end{proof}
+There is a deterministic local extraction on the same record. Alice traces out one of her symmetric particles. In the hat basis the result is a two-qutrit Werner state of swap mean
+\[
+                         f=-4y/(10+3y).                                      \tag{2}
+\]
+Indeed covariance gives $U\otimes U$ invariance after the trace. Its Kraus matrices $K_i=(\langle i|\otimes\id)P_+$ satisfy $(K_i^\dagger\otimes\id)\ket{\Phi_3}=\sqrt{2/3}\,Le_i$, where the ket denotes the Bell vector. Since $S^\Gamma=3\Phi_3$, the unnormalized swap mean is $6A(A-B)=-Ay$. Divide by $(1-T)/4=A(10+3y)/4$ to obtain (2). The formula describes a resource in a specific measurement record. A weak qubit pair in singlet convention can also be embedded and averaged directly to a qutrit Werner state of swap mean $-y$.
+
+\newpage
+\secname{A lower bound on the number of records}
+Set $P=\id-\Pi$ and $\eta=(B-A)/(B+A)=2y/(2+y)$. Up to a positive scalar, (1) is $P-\eta\Pi$. The projector $P$ is a separable positive operator on the $6$-by-$3$ cut. At $y=0$ it is proportional to the partial transpose of the locally filtered separable input. It therefore admits a positive sum of product rank-one operators.
+
+\begin{proposition}
+Take independent opposite outcomes of margins $y_i$ and put $\eta_i=2y_i/(2+y_i)$. No local protocol on these registers can herald an entangled two-qubit pair if
+\[
+ \frac34\sum_{\substack{S\subseteq\{1,\ldots,n\}\\|S|\ {\rm odd}}}
+                  \prod_{i\in S}(4\eta_i)\ \le\ 1.                          \tag{3}
+\]
+In particular $4\sum_i\eta_i\le\ln 3$ suffices.
+\end{proposition}
+\begin{proof}
+On a unit vector $\psi$ of Schmidt rank at most two for the full cut, let $q_S$ be the probability of $\Pi$ on exactly $S$ and $P$ on all remaining sites. With the other sites tested only by $P$ or $\id$, contraction against their separable effects leaves a positive sum of vectors of Schmidt rank at most two at the tested site. Section 2 therefore bounds the expectation of $\Pi$ there by three times that of $P$, and the expectation of $\id$ by four times that of $P$.
+
+For $|S|=k\ge1$, retain one specified $\Pi$ in $S$, drop the other $k-1$ requirements, and apply these two comparisons. This gives $q_S\le3\cdot4^{k-1}q_\varnothing$. Expanding the expectation of $\bigotimes_i(P-\eta_i\Pi)$, the term $q_\varnothing$ covers all negative terms under (3). For the stated simpler bound, the odd elementary symmetric sums of $4\eta_i$ sum to at most $\sinh(4\sum_i\eta_i)$ and $\sinh(\ln 3)=4/3$. The Schmidt-rank test covers every successful local branch, including adaptive processing of the block.
+\end{proof}
+For identical margins the sum in (3) becomes $3[(1+4\eta)^n-(1-4\eta)^n]/8$. At $y=0.01$ it is $0.99823738$ for $n=28$. Hence at least 29 such records are necessary for any entangled qubit pair at this margin. For $y\downarrow0$ this argument rules out all $n\le(\ln3)/(4\eta)$, a length of order $1/y$. Finite-copy tests for Werner-state distillability and the use of separable complementary projectors have precedents in~\cite{dur,div}. The operator (1) comes from retaining the whole opposite record.
+
+\secname{Can these records help an existing qubit pair?}
+Let $C$ be any auxiliary block from which no heralded local protocol can obtain an entangled qubit pair. Let $W_b$ be an independent isotropic qubit pair of fidelity $(1+b)/2$, $0\le b<1$. Every heralded local protocol on $C\otimes W_b$ that outputs two qubits has Bell fidelity at most $(1+b)/2$. Keeping $W_b$ attains this bound.
+
+Indeed $(1-b)W_0\le W_b\le(1+b)W_0$. For the same successful local map on $C\otimes W_0$, the output is separable because $W_0$ is separable. Its Bell probability is at most its complementary probability. Applying the two operator bounds before the map bounds the physical Bell odds by $(1+b)/(1-b)$. The same proof with several independent inputs gives a Bell advantage at most $\tanh(\sum_i\operatorname{atanh}b_i)$.
+
+\newpage
+\secname{What this shows for optical capacity}
+The optical question asks for one constant $c>0$ such that $Q_2(\mathcal Z_{1-\delta})\ge c\delta^2$ for every sufficiently small $\delta$ with ordinary local operations and classical communication and no initially shared entanglement. At fixed $\delta$, one may repeat arbitrarily many experiments. The project's optical preparation supplies weak isotropic qubits with $y$ proportional to $\delta$ and probability bounded away from zero. Each two-qutrit comparison in this note consumes two such raw pairs. The two opposite records together give $5/24+O(y)$ retained registers per raw pair in a large batch. The bound (3) permits both orientations in the same block since each factor has the same Schmidt-rank comparison.
+
+Those registers contain entanglement throughout the weak regime. Section 3 limits attempts to turn them into useful qubit pairs, even with postselection. In particular, at the margin $y=0.01$, a block of 28 such outcomes added to one independent weak isotropic qubit pair leaves the maximum attainable conditional Bell fidelity equal to that of the added pair. The condition on $n$ still permits a collective decoder on the quadratic input scale $n\asymp y^{-2}$. A concrete remaining question is whether jointly keeping equal-sign and opposite-sign records and decoding them at this scale yields a pair of fixed fidelity above $1/2$ with a probability bounded away from zero.
+
+The unrestricted conjecture remains open in this project. The strongest constructive optical lower-bound exponent in the notebook is $7397/2048$~\cite{project}. The swap measurement supplies a new instrument for the notebook and an obstruction to short uses of its opposite records. Independent assessment of priority remains pending.
+
+\subsection*{Reproducibility}
+The companion program constructs the four-qutrit input and both local isometries in their product bases. It checks both opposite records, both equal records, the full matrix (1), a Schmidt-rank-two minimizer, and the physical partial-trace channel in (2) at ten fidelities. Separate rational calculations check the scalar formulas and the 28-copy comparison. The product bound (3) follows from its proof for every block length. The program requires Python and NumPy.
+
+\begin{thebibliography}{4}
+\bibitem{dur} W. D\"ur, J. I. Cirac, M. Lewenstein and D. Bru\ss, \emph{Distillability and partial transposition in bipartite systems}, Phys. Rev. A \textbf{61}, 062313 (2000). \href{https://arxiv.org/abs/quant-ph/9910022}{Author preprint}.
+\bibitem{div} D. P. DiVincenzo, P. W. Shor, J. A. Smolin, B. M. Terhal and A. V. Thapliyal, \emph{Evidence for bound entangled states with negative partial transpose}, Phys. Rev. A \textbf{61}, 062312 (2000). \href{https://arxiv.org/abs/quant-ph/9910026}{Author preprint}.
+\bibitem{vw} K. G. H. Vollbrecht and R. F. Werner, \emph{Entanglement measures under symmetry}, Phys. Rev. A \textbf{64}, 062307 (2001). \href{https://arxiv.org/abs/quant-ph/0010095}{Author preprint}.
+\bibitem{project} M. A. Ponce Mart\'inez, \emph{How much optical input uncertainty must survive near the noise threshold?} and \emph{Pooling Bell error profiles in two-way optical distillation}. \href{https://github.com/manolosake/open-math-agents/tree/research/critical-optical-capacity}{Research collection}.
+\end{thebibliography}
+\end{document}

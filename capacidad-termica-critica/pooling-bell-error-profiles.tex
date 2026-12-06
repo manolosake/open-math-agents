@@ -1,0 +1,323 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.8in,bottom=.79in,left=.9in,right=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,tikz}
+\definecolor{ink}{HTML}{174B58}
+\definecolor{full}{HTML}{75AFA0}\definecolor{visible}{HTML}{F4CD8C}\definecolor{erased}{HTML}{D6E0EC}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Pooling Bell error profiles in two-way optical distillation},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Two-way optical quantum capacity}\rhead{\small Research notebook}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\raggedbottom\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\F}{\mathbb F_2}\newcommand{\id}{\mathbb I}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Prob}{\mathbb P}\newcommand{\E}{\mathbb E}\newcommand{\N}{\Phi_{\mathrm N}}\newcommand{\dens}{\phi_{\mathrm N}}
+\newcommand{\refurl}{https://github.com/manolosake/open-math-agents/tree/research/critical-optical-capacity}
+\input{pooled-profile-metrics}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Pooling Bell error profiles in two-way\\[3pt] optical distillation}\\[8pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+\textbf{Abstract.}
+Pairs coming from different measurement records can have complementary distributions of Pauli errors. We give a rate certificate that combines those records at equal Bell fidelity before choosing an input for the next round. For the additive Gaussian channel at noise \(1-\delta\), this gives an ordinary two-way quantum capacity lower bound \(c\delta^{s}\) with \(s=\RateFrac=\RateDec\). The previous project exponent was \(181/50=3.62\). An exhaustive test on the six-site recurrence shows when exposing several logical pairs individually is sufficient to determine its best yield. For growing registers we identify exactly which further parity measurements are reversible. We derive a threshold for the loss of distillable entanglement when a random global measurement is followed by local measurements on a fixed fraction of the sites. A separate inequality bounds every reported Bell marginal, including correlated outputs, by the information surviving the first parity measurement.
+
+\sect{The optical question}
+Let \(Q_2\) denote the asymptotically reliable qubit rate per use, with arbitrary local quantum operations and classical messages in both directions. Alice and Bob start without shared entanglement. We ask whether \(Q_2(\mathcal Z_{1-\delta})\ge c_0\delta^2\) for all sufficiently small positive \(\delta\). The PLOB bound is quadratic at the threshold, and known ordinary protocols have positive rate below it~\cite{plob,mele}. The exact PPT-assisted capacity provides a different operational benchmark~\cite{barber}.
+
+Write \(W_x\) for the isotropic qubit pair of Bell fidelity \((1+x)/2\). A single photon encoded across two modes, with a one-photon output, gives \(x\sim 2\delta/3\) at success probability tending to \(3/16\) per two channel uses~\cite{previous}. Thus an ordinary distillation rate \(\Omega(x^s)\) transfers to the channel at the same exponent. All subsequent input and output counts include failures.
+
+\begin{theorem}\label{th:rate}
+There exist constants \(c,\delta_0>0\) such that, at every \(0<\delta<\delta_0\),
+\[
+                        Q_2(\mathcal Z_{1-\delta})\ge c\,\delta^{\RateFrac}.
+\]
+Under a budget of order \(\delta^{-2}\) uses, a heralded pair of at least \(90\%\) Bell fidelity can be produced with probability at least \(\exp[-C\delta^{-\nu}]\), where \(\nu=\NuFrac\). A probability bounded below by a positive constant would suffice for the conjecture.
+\end{theorem}
+
+\newpage
+\sect{Combining different error profiles at one fidelity}
+An input of type \(z=(z_1,z_2,z_3)\), sorted increasingly with sum one, has Bell probabilities \(((1+x)/2,(1-x)z_1/2,(1-x)z_2/2,(1-x)z_3/2)\). The advantage \(x\) is twice the excess of its fidelity above one half. The boundary states at \(x=0\) are separable. Local Clifford operations permute the three errors and preserve the ideal Bell state.
+
+For example, suppose two equally frequent outcomes have the same advantage and error profiles \((.10,.44,.46)\) and \((.20,.23,.57)\). Their average profile is \((.15,.335,.515)\). Randomly supplying one of the two outcomes and erasing its label gives this profile at the original advantage. The usual conversion which handles each record separately retains at most \(97/108\) and \(3/4\) of the advantage, respectively, when restricted to permutations and adding separable boundary states. The first profile has too much weight in its two smallest coordinates together. The second has too much in its smallest coordinate.
+
+Here is the ensemble version. At a physical scale \(t\), let a terminal record of a distiller have limiting probability \(p\), advantage \(g t+O(t^2)\), and sorted error profile \(w+O(t)\). Choose \(0<h<1\). With probability \(1-h\) replace it with the boundary pair whose three error probabilities are concentrated on the largest error label. The advantage becomes \(hgt+O(t^2)\). The sums of its first one and two error proportions tend to \(h w_1\) and \(h(w_1+w_2)\). Its advantage can be reduced further to a specified common value by mixing with a boundary pair of its own profile. This last operation preserves the profile.
+
+\begin{prop}\label{th:mix}
+Suppose sources at a common advantage can be supplied at proportions \(\pi_a\). For \(k=1,2\) let \(w_{a,[k]}\) be the sum of the \(k\) smallest error proportions of source \(a\). If \(\sum_a\pi_aw_{a,[k]}\le z_{[k]}\) for both \(k\), the pool can supply type \(z\) at that advantage using shared randomness and local unitaries.
+\end{prop}
+\begin{proof}
+Orient all sources in the same increasing order. Select a source with probabilities \(\pi_a\), yielding the average sorted profile. The two displayed inequalities are precisely the majorization criterion for the target to lie in the convex hull of the permutations of that average. A random bilateral permutation realizes the required point~\cite{rado-major}. The parties may discard the preparation labels. To supply a finite list of independent pairs they draw the source labels independently, taking one state from the corresponding supply for each request. The probability that any list of requests exceeds a strictly larger available quota tends to zero exponentially in its size. Section 4 accounts for such events.
+\end{proof}
+With a single source this specializes to the conversion used in the previous certificate. The new certificate requires only that the two inequalities hold after pooling a complete supply at the destination.
+
+\newpage
+\sect{What the rational certificate proves}
+Four-pair bilateral Pauli measurements, syndrome-dependent splitting, and pairing of independent logical registers supply the physical instruments~\cite{previous,bdsw}. The source package gives every input, frame, measurement and retained record. For a rule \(r\) write \(q_{ria}\) for the number of inputs of type \(i\) at relative advantage \(a\), and \(p_{r\ell}\) for the limiting count of output class \(\ell\). Both are per starting input. Let \(g_{r\ell},w_{r\ell}\) be the native advantage derivative and boundary error profile. An allocation of integer weight \(f_{r\ell jh}\) sends this class to type \(j\) with retention \(h\). For each \(r,\ell\), the sum of all allocations is at most the integer rule frequency \(f_r\). Define
+\[
+ y_{r\ell jh}=f_{r\ell jh}\,p_{r\ell}(h g_{r\ell})^s,\qquad
+ D_j=\sum_{r,a}f_r q_{rja}a^s .
+\]
+The three strict balances required for each type are
+\[
+ \sum_{r,\ell,h} y_{r\ell jh}>D_j,\qquad
+ \sum_{r,\ell,h} y_{r\ell jh}\big[z_{j,[k]}-h w_{r\ell,[k]}\big]>0
+ \quad(k=1,2).
+\]
+The certificate also assigns a unit \(u_i>0\) to every type. In every retained allocation and for every input \((i,a)\) of that rule, \(h g_{r\ell}/u_j>a/u_i\). This last condition permits a finite protocol starting entirely from raw pairs.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Quantity & Verified value\\\midrule
+Exponent \(s\) & \(\RateFrac\)\\
+Bell-error types / active physical rules & \NTypes\ /\ \NRules\\
+Retained rule--output classes / allocations & \NClasses\ /\ \NAlloc\\
+Allocations that exceed a destination's individual shape bound & \NPool\\
+Positive count balances / positive shape balances & \NTypes\ /\ \NShape\\
+\bottomrule\end{tabular}
+\end{center}
+The physical verifier adds exact Bell-word masses and their first derivatives at each measurement, including the cost of combining registers. A second implementation propagates Pauli characters through the same trees. The final verifier encloses rational powers from both sides using integer roots. For a negative shape difference it multiplies by the upper endpoint, and for a positive difference by the lower endpoint. Every balance remains strictly positive at the conservative endpoint. A floating-point search chose the allocations. The proof uses their integer values and the stated inequalities.
+
+\newpage
+\sect{Implementing a pool at every scale}
+For a rule let \(H_r=\max a/u_i\) over its inputs. Rescale its physical variable by \(H_r^{-1}\) and its frequency by \(H_r^s\). Normalized inputs have scale at most one, and assigned outputs have scale strictly above one. The balances at type \(j\) have been multiplied by \(u_j^{-s}\). Choose a fine fixed geometric mesh \(b^k\), \(b>1\). Round input scales up and output scales strictly down. At level \(k\) run rule \(r\) proportionally to \(L f_r H_r^s b^{-sk}\). At a destination level \(l\), shifting the producing rule by the integer offset of its output gives supply proportional to
+\[
+                  L b^{-sl} u_j^{-s} y_{r\ell jh}
+\]
+up to a relative factor tending uniformly to one as \(b\downarrow1\). The same shift calculation gives total required inputs there proportional to \(L b^{-sl}u_j^{-s}D_j\). There are finitely many terms. Mesh rounding, a small discount on production and a small increase in consumption preserve all three strict balances. Continuity of physical probabilities, profiles and gains at \(t=0\) preserves them throughout a fixed sufficiently small neighbourhood.
+
+At each type and level take the normalized discounted supply as the proportions in Proposition~\ref{th:mix}. Each pair already has the destination's exact advantage after local dilution. The two strict shape balances ensure that the actual averaged profile can be converted exactly. Surplus pays for rounding the counts and for the independently drawn source requests. Start at a scale proportional to the raw advantage \(x\). The finitely many initial levels whose supply is incomplete can be prepared at cost \(O(L)\), with a smaller starting constant if necessary. In particular, a sufficiently diluted \(W_x\) can supply any of the finite positive error profiles by adding a boundary state. When records have the same limiting gain and profile, their quotas can be split in proportion to their physical counts. The same strict margins accommodate their finite-scale differences. All producer levels precede the levels they supply. At the last level, of physical scale \(y\), a positive surplus proportional to \(L(x/y)^s\) supplies isotropic pairs of advantage \(\gamma y\) for a fixed \(\gamma>0\).
+
+For finite counts one may couple the protocol to ideal independent source lists and abort if a quota fails. Conditional on the physical records, each native list consists of independent copies of its known state. The two products retained on a split factor after the two subgroup signs are specified. At an ideal destination generate the requested source labels independently and erase them before any subsequent quantum operation. The average product is then exactly the product of the target marginals. An overflow of a native list or a shortfall of a physical outcome has probability at most \(C_1\exp[-c_1L b^{-sk}]\) at level \(k\), with fixed constants for the finite collection of rules. Coupling up to the first such event and summing over the geometric levels bounds total trace distance by \(C_2\exp[-c_2 L(x/y)^s]\). This use of independent sampling avoids assuming that a batch of fixed composition is an independent quantum source.
+
+At fixed \(y>0\), finite recurrence and hashing on the isotropic pairs give positive final yield~\cite{bdsw}. This proves the asymptotic rate. For the finite budget take \(y\) proportional to \(x^{(s-2)/(s-1)}\) and \(m=\lceil\ln(16)/\ln(1+\gamma y)\rceil\). A sufficiently large fixed multiple of \(m(y/x)^s=O(x^{-2})\) inputs yields \(m\) pairs with exponentially small trace error in \(m\), with an arbitrarily large fixed error exponent by increasing that multiple. On the ideal product a \(2^m\)-dimensional isotropic twirl followed by matching two-dimensional projections gives fidelity at least \(33/36\) and success at least a fixed multiple of \(2^{-m}\)~\cite{previous}. The trace error can be made smaller than any prescribed fraction of that success probability. Optical preparation has exponentially small shortfall in the number of uses. These estimates give the finite-budget assertion in Theorem~\ref{th:rate}.
+
+\newpage
+\sect{Releasing several quantum outputs}
+Consider the two-triple protocol that first compares \(X^{\otimes3}\) on each group, then combines the two surviving two-pair registers~\cite{pool}. Previously the decoder could send a weak single-pair output back to the input pool. We now allow it to stop at any node, choose any logical Clifford frame, and release every qualifying marginal pair simultaneously. The advancing cutoff at the separable boundary is gain \(2\); the return cutoff is \(10001/10000\). The gain is the derivative of \(2F-1\) for a marginal with boundary fidelity \(1/2\). At a later round, each released marginal is valued as an individual input.
+
+For a register of \(q\) pairs, a logical qubit is specified by two anticommuting Pauli labels \(a,b\). Its three nonzero characters correspond to \(a,b,a+b\). For an unnormalized Bell-word law of mass \(M\) with character transform \(\widehat m\), twice its unnormalized marginal Bell advantage, for a choice of signs \(s,t\), is
+\[
+          s\widehat m(a)+t\widehat m(b)+st\widehat m(a+b)-M .
+\]
+Its derivative on a zero-contrast leaf is twice \(M\) times the conditional gain. A set of these qubits can be released together exactly when their nondegenerate planes are pairwise symplectically orthogonal. Such planes extend to a full Clifford frame. Exhaust the compatible subsets, valuing an advance at one and a return at \(35/904\). At each internal node compare the best such release to the sum of the two continuation values for every nonzero Pauli check. This finite backward induction includes all simultaneous terminal releases in the stated model.
+
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Input comparison bits & \(00\) & \(01\) & \(11\)\\\midrule
+Conditional advancing count & \(3/14\) & \(41/182\) & \(0\)\\
+Conditional return count & \(30/49\) & \(16/91\) & \(10/13\)\\\bottomrule
+\end{tabular}\end{center}
+The exact verifier enumerates \((4^q-1)2^{2q-1}/6\) nondegenerate planes at each register size; the maximum is 5,440 for \(q=4\). The table attains the largest weighted value in each column. Pairing opposite flags first gives \(H=85/2268\) advances and \(R=127/3969\) returns per fresh input in one pass. The other endpoint pairs equal flags. Its value at this same price is \(1681/73224<35/904\). The feasible opposite-flag frequency is an interval and its best weighted value is affine after choosing a continuation per flag. Thus the net optimum within this enlarged marginal-release family is \(H/(1-R)=35/904\). Its achievability already follows from the earlier single-output and separate-triple decoders. Continued joint processing of still-correlated registers is a more general task.
+
+\newpage
+\sect{Which later comparisons consume a logical qubit?}\label{sec:form}
+Write \(V=\F^{2n}\) with Pauli commutator \([\,\cdot,\cdot\,]\). Both sides measure all local generators of an isotropic space \(S\) and retain both sets of signs. They then measure another commuting space \(T\) on the re-encoded physical register. Alice uses conjugate Paulis relative to Bob. All following statements permit a reference system and arbitrary input states.
+
+\begin{prop}\label{th:form}
+With the classical outcomes retained, the two measurements together are locally reversibly equivalent, up to independent random signs, to one measurement of
+\[
+                         E=S+(T\cap S^\perp).
+\]
+If \(m=\dim S,\ t=\dim T,\ q=\operatorname{rank}[S,T]\), its effective rank is \(m+t-q-\dim(S\cap T)\). A site individually measured in the second stage can be discarded and reinserted in the known eigenstate.
+\end{prop}
+\begin{proof}
+Begin the second stage with a basis of \(T\cap S^\perp\), whose checks are compatible with \(S\). Extend it to a basis of \(T\), and choose generators of \(S\) dual to the \(q\) remaining independent commutators. Consider a new Hermitian Pauli \(h\) anticommuting with an old generator \(s\) of known sign \(\sigma\). On the old code the measurement projector \((\id+\tau h)/2\) is \(1/\sqrt2\) times the Clifford isometry induced by
+\[
+                         U_{\sigma,\tau}=(\id+\tau\sigma h s)/\sqrt2 .
+\]
+Each sign is therefore uniform and the isometry can be reversed from the record. The chosen basis of \(S\) makes every remaining check act this way in turn. The random signs from the two laboratories are independent because the restrictions of their effects are scalar on their local codes. This proves two-way simulation of the complete instruments. The elementary measurement update is standard stabilizer code switching~\cite{rewire,gottesman}. The formula specifies the effective initial comparison even when the two sets do not commute with each other.
+\end{proof}
+Consequently a long sequence of uniform physical checks can have little effect. If at each step the same fresh uniformly chosen nonidentity Pauli is measured on the two \(n\)-site registers, the effective rank increases from \(k\) to \(k+1\) with probability
+\[
+                         p_k=\frac{2^{2n-k}-2^k}{4^n-1}.
+\]
+These are the checks in \(E^\perp\setminus E\). Otherwise the rank stays put. The known Clifford frame preserves the uniform law and acts identically on the two binary label spaces, as changing signs changes only a Pauli correction. Conditional on the rank, the effective space is uniform by symplectic invariance. The waiting times for successive ranks are independent geometric variables with these parameters.
+
+For \(M\) checks with \(\log_2 M\le(1-\epsilon)n\), the rank is \(\log_2 M+O_{\Prob}(1)\) as \(M\to\infty\). Indeed, the expected time to reach \(k\) is at most \(C_\epsilon2^k\) in this range. To pass \(k\) in \(M\) draws has probability at most \(M p_k\). Applying these bounds below and above \(\log_2 M\) gives the claimed tight deviations. The analogous classical counter increases with probability \(2^{-k}\)~\cite{counter}. In particular, subexponentially many such full-space checks allow recovery of \(n-o(n)\) original weak pairs by LOCC with joint error tending to zero. On a typical uniform effective space of rank \(k=o(n)\), sacrifice \(t'=o(n)\) sites with \(t'\gg k+1\). Reading their \(Z\) comparisons estimates the uniform Pauli mask through a binary symmetric channel of crossover \((1-x)/3\)~\cite{recovery}. The usual random linear decoding bound is exponential in \(t'\). This observation concerns random full-space choices; codes can choose independent logical checks deliberately.
+
+\newpage
+\sect{Routing the complete surviving register}
+Let the first code \(S\) have rank \(m\). Fix in advance \(m\) specific physical sites to be read and removed. At each site allow a choice between the two single-site axes \(X,Z\). Select the axes from the known code before any outcome. To make all new signs independent random bits while retaining the code, the chosen commutator columns against \(S\) must be linearly independent. Indeed, this means \(q=m\) in Proposition~\ref{th:form}, hence \(E=S\). A dependent check can also preserve the data if it measures an already known observable.
+
+\begin{prop}\label{th:route}
+For a uniform rank-\(m\) isotropic code, the independent-columns condition holds on the prescribed \(m\) sites with probability \(1-O(e^{-cm})\) as \(m\to\infty\), uniformly in \(n\ge m\). On each such design the two laboratories can measure and release those sites using single-qubit measurements and retain all \(n-m\) logical qubits per laboratory, exactly on every outcome.
+\end{prop}
+\begin{proof}
+The independent transversal theorem~\cite{rado} requires that, for every subset \(J\) of the prescribed sites, its available columns span dimension at least \(j=|J|\). This rank is \(m-\dim(S\cap V_{J^c})\), where \(V_{J^c}\) consists of Paulis supported in the complement. Failure requires a \(k=m-j+1\) dimensional subspace of \(S\) supported there. A given \(k\)-dimensional coefficient subspace in a uniformly ordered isotropic frame has that probability at most \(2^{-2jk}\). To see this, divide the counts of ordered independent commuting \(k\)-frames in \(2(n-j)\) and \(2n\) dimensions. Their ratio is
+\[
+       \prod_{i=0}^{k-1}\frac{2^{2(n-j)-i}-2^i}{2^{2n-i}-2^i}\le 2^{-2jk},
+\]
+with probability zero when \(k>n-j\). There are at most \(C2^{k(m-k)}\) coefficient subspaces. Thus the probability of any failure is bounded by
+\[
+        C\sum_{j=1}^m\binom mj\,2^{-(m-j+1)(j+1)}=O(e^{-cm}).
+\]
+For \(j\le m/2\), use \(\binom mj\le m^j\) and \(m-j+1\ge m/2\). For larger \(j\), use \(\binom mj\le m^{m-j}\) and \(j+1\ge m/2\). The transversal criterion constructs the desired axes by finite search, or by matroid intersection. The quantum conclusion follows from the isometries of Section~\ref{sec:form}.
+\end{proof}
+The distinction between axes specified before the code and axes selected from the code matters if the measured set is at capacity. As a simple finite example, let \(S=\langle Z_1Z_2,X_1X_2\rangle\) on three sites. Reading \(Z\) on sites 1 and 2 gives commutator rank one. Reading \(Z\) on site 1 and \(X\) on site 2 gives rank two. In the latter case both signs are independent random bits on the local code. A logical qubit entangled with a reference is preserved. The retention theorem applies to arbitrary logical states and says nothing by itself about their Bell fidelity.
+
+\newpage
+\sect{A second measurement on a fixed fraction of sites}\label{sec:joint}
+Return to \(W_x^{\otimes n}\) with \(x=u/\sqrt n\), \(u>0\) fixed. Choose \(S\) uniformly of dimension \(m\), then read \(Z\) on a fixed set of \(t\) sites and retain every sign and all other quantum systems. Write \(a=t/n,\ r=m/n\) for limiting densities, and take \(0<a<1\). Use \(h_2\) for binary entropy in bits. Define
+\[
+ H_0=1+\tfrac12\log_2 3,\quad r_{\rm p}=2-H_0,\quad C_Z=1-h_2(1/3),
+ \quad H_\phi=H_0-h_2(1/3),\quad r_*(a)=(1-a)r_{\rm p}+a C_Z .
+\]
+Thus \(r_{\rm p}\simeq.207519,\ C_Z\simeq.081704,\ H_\phi\simeq.874185\).
+The effective state of a Bell-diagonal input after commuting checks has spectrum equal to the distribution of its error word modulo the effective subspace, with uniform multiplicity. In a Clifford frame aligning the measured coordinates, dephasing on Alice masks the Bell word uniformly on the subspace. The resulting state is already dephased on Bob, and the individual sign registers can be read or restored locally. A \emph{joint} spectral observer can see the coset; the simulation statements below concern that statistical experiment. Trace distance to the separable uniform state also bounds all LOCC continuations.
+
+\begin{center}
+\begin{tikzpicture}[x=10.2cm,y=11.5cm,font=\small]
+\fill[visible] (0,0)--(1,0)--(1,.08170)--(.20752,.18141)--cycle;
+\fill[full] (0,0)--(.20752,.18141)--(.20752,.20752)--(0,.20752)--cycle;
+\fill[erased] (0,.20752)--(.20752,.20752)--(.20752,.18141)--(1,.08170)--(1,.305)--(0,.305)--cycle;
+\draw[ink,thick] (0,.20752)--(.20752,.20752)--(.20752,.18141)--(1,.08170);
+\draw[ink,thick] (0,0)--(.20752,.18141);
+\draw[->] (0,0)--(1.025,0) node[below right]{\(a\)};
+\draw[->] (0,0)--(0,.322) node[left]{\(r\)};
+\foreach \x in {.2,.4,.6,.8,1} {\draw (\x,0)--(\x,-.005) node[below]{\x};}
+\foreach \y in {.1,.2,.3} {\draw (0,\y)--(-.007,\y) node[left]{\y};}
+\node[align=center] at (.59,.243) {Exponentially close to separable};
+\node[align=center] at (.55,.059) {Bit errors on measured sites\\full Bell errors on survivors};
+\node[font=\footnotesize,align=center] at (.082,.163) {Full Bell\\word};
+\fill[ink] (.5,.16) circle (1.65pt);
+\end{tikzpicture}
+\end{center}
+\textbf{Regimes away from the separating lines.} If \(a<r_{\rm p}\), the retained experiment recovers the visible word (the measured bit errors and all Bell letters on the remaining sites) and loses the conditional phase information when \(r<aH_\phi\). It recovers the entire original Bell word when \(aH_\phi<r<r_{\rm p}\). It is exponentially close to separable when \(r>r_{\rm p}\). If \(a>r_{\rm p}\), it is equivalent to the visible word for \(r<r_*(a)\), and exponentially close to separable for \(r>r_*(a)\). These statements hold in probability over the code, with exponentially small error for fixed gaps. We exclude \(r=a\) from the assertions here. The full and visible word laws have limiting divergence \(u^2/2\) and \((1-a/2)u^2/2\) from their respective separable-boundary laws.
+
+For example, at \(a=1/2\), \(r_*(a)=.144611\ldots\). Choosing \(r=.16\) retains the full limiting divergence before the local \(Z\) measurements~\cite{pool}. Afterwards the entire record has exponentially little distillable entanglement per block, even with arbitrary joint distillation across blocks.
+
+\newpage
+\sect{Why the thresholds change}
+Let \(T\) be the \(t\)-dimensional phase space on the measured sites. For \(r<a\) with a fixed gap the pairing \(S\to T^*\) has full rank \(m\) with probability \(1-e^{-\Omega(n)}\): each nonzero coefficient vector is mapped to a uniform nonzero Pauli, and the probability it commutes with \(T\) is at most \(2^{-t}\). For \(r>a\) the same union bound in the other direction gives full rank \(t\), using \(\Prob(v\in S^\perp)\le2^{-m}\). Then \(E=S\), and the one-stage transition~\cite{pool} applies. Work with \(m<t\) and condition on full rank.
+
+Here \(\dim E=t,\ K=|V/E|=2^{2n-t}\). Differences of two physical words have exactly the following probabilities of collision in \(V/E\):
+\[
+ \begin{array}{c|c}
+ v\in T\setminus0 &(2^{t-m}-1)/(2^t-1)\le 2^{-m}\\
+ v\in T^\perp\setminus T&0\\
+ v\notin T^\perp &(2^t-2^{t-m})/(4^n-2^{2n-t})\le 1/K .
+ \end{array}
+\]
+Indeed \(E\cap T^\perp=E\cap T=T\cap S^\perp\). The subgroup preserving \(T\) is transitive on each of the three sets. Extend a basis of \(T\) to a symplectic frame and align the additional vector by its pairing with \(T\); in \(T^\perp\setminus T\) its image in \(T^\perp/T\) is nonzero. Counting elements on each orbit gives the table. The visible word is \(w=e+T\). Its coarse observation \(w+(E+T)/T\) has \(K/2^m\) values. Distinct visible words collide with probability at most \(2^m/K\), by the same counting of the \(2^m-1\) nonzero coarse translations.
+
+At the boundary the full word has entropy \(nH_0\), the visible word has entropy \(H_W=(n-t)H_0+t h_2(1/3)\), and the discarded phase entropy conditional on the visible word is \(tH_\phi\). Their information densities concentrate exponentially at a fixed linear distance, since they are sums of bounded independent site variables. The same statements hold at local margins \(u/\sqrt n\) with \(O(\sqrt n)\) mean shifts.
+\begin{itemize}\setlength\itemsep{2pt}
+\item If \(nH_0<\log_2K\) and \(tH_\phi<m\) by linear gaps, decode a jointly typical full word using its coset. There are at most \(2^{nH_0+\epsilon n}\) candidates overall and \(2^{tH_\phi+\epsilon n}\) candidates in each visible row, by the respective lower bounds on typical word probabilities. The two collision probabilities give exponentially small expected error.
+\item If \(tH_\phi>m\), the residual phase observation is asymptotically uniform even given \(w\), by hashing the conditional phases into the \(2^m\) fine buckets. Their kernel is \(T\cap S^\perp\), uniform of codimension \(m\) in \(T\). Trim the conditional large atoms, apply the collision bound and Cauchy--Schwarz, and average over \(w\). If also \(H_W<\log_2 K-m\), typical visible words are recovered from the coarse observation with exponential accuracy. Uniform fine buckets can be simulated from the visible word.
+\item To prove complete erasure, trim full atoms larger than \(2^{-nH_0+\epsilon n}\) and visible rows larger than \(2^{-H_W+\epsilon n}\). For the retained subdistribution \(v\) of mass \(b\), the collision table gives
+\[
+ \E\|Q_*v-bU_K\|_2^2\le \sum_e v_e^2+2^{-m}\sum_w v_w^2 .
+\]
+Thus \(nH_0>\log_2 K\) and \(H_W+m>\log_2 K\) by linear gaps imply exponential distance to uniform. In the canonical state entropy continuity gives a distillable-rate upper bound \(2n\epsilon_n+h_2(\epsilon_n)\) bits for trace distance \(\epsilon_n\) to uniform.
+\end{itemize}
+Markov's inequality transfers all exponential estimates to typical designs. Since \(r_*(a)-aH_\phi=r_{\rm p}-a\), these alternatives give the regions in the figure.
+
+\newpage
+\sect{The transition for the complete register}
+Take \(a>r_{\rm p}\) fixed, \(t/n\to a\), and
+\[
+        \frac{m-[(n-t)r_{\rm p}+tC_Z]}{\sqrt n}\to d .
+\]
+The fine buckets are exponentially close to uniform because \(r_*(a)<aH_\phi\). On each survivor the boundary likelihood score is \(+1\) for the identity and \(-1\) otherwise. On a measured site the score is \(1/2\) for a zero bit and \(-1\) for a one. Put \(b=(\log_2 3)/2,\ c=2/3\), and define
+\[
+  J=1-a/2,\qquad V=(1-a)b^2+ac^2/2,\qquad C=(1-a)b+ac/2 .
+\]
+Write \(L\) for the total score divided by \(\sqrt n\), and \(G\) for the visible word's mean information minus its actual boundary information, also divided by \(\sqrt n\). The latter is the sum of the survivor scores multiplied by \(b\) and the measured scores multiplied by \(c\), divided by \(\sqrt n\). At margin \(u/\sqrt n\), their limiting joint normal law has means \((uJ,uC)\), variances \(J,V\), and covariance \(C\). The limiting observer receives \((L,G)\) if \(G\ge d\) and an erasure symbol otherwise.
+
+To justify the experiment, use the coarse two-universal quotient on the visible source. Set a heavy/light strip of width \(n^{1/4}\) on either side of its log bucket count. With probability tending to one a heavy word can be recovered. Its list has at most \(2^{-n^{1/4}}\) times the number of buckets, which bounds the expected collision and spill probabilities. The light subdistribution hashes to uniform. For bounded \(u\) the likelihood ratio can first be truncated at a fixed constant \(M\); its second moment under the boundary is \((1+x^2)^{n-t}(1+x^2/2)^t\le e^{u^2}\). The truncated light list has expected variation error \(O(M\,2^{-n^{1/4}/2})\). Remove the truncation and the middle strip by the second-moment bound and the central limit theorem. A reverse kernel samples a uniformly chosen word at each revealed pair of counts and a uniformly chosen bucket on erasure. The two binomial counts are sufficient; jittering their lattices and using the local central limit theorem identifies the displayed Gaussian experiment. The two score combinations are linearly independent for \(0<a<1\).
+
+Let \(z_0=d/\sqrt V,\ z_u=(d-uC)/\sqrt V\). The resulting limit of the physical relative entropy in nats, with respect to the boundary output, is
+\[
+  \N(z_u)\ln\frac{\N(z_u)}{\N(z_0)}
+    +\frac{u^2J}{2}[1-\N(z_u)]+\frac{uC}{\sqrt V}\dens(z_u).
+\]
+The Gaussian likelihood is \(\exp(uL-u^2J/2)\). Integrate its logarithm on the revealed region and add the erasure contribution. Relative entropy transfers under the approximate simulations by truncating \(v\ln v\) with tangent lines and using the uniform second-moment bound, which also holds for the full input and all its processed likelihood ratios~\cite{pool}. At \(a=1/2,\ u=1,\ d=0\) the limit is approximately \(0.355856\) nats. The complete formula concerns the joint spectral experiment. Dividing its divergence by \(\ln2\) upper bounds ordinary distillable ebits, since the boundary output is separable.
+
+\newpage
+\sect{A bound on all reported Bell pairs}
+Consider \(w\) independent input pairs with advantages \(a_i x\), \(0\le a_i\le1\), and fixed positive Bell-error profiles. Alice and Bob first compare a Pauli \(P\) supported on all \(w\) sites. They can then use any LOCC protocol, retain every outcome \(y\), and report any finite number of disjoint pairs of qubits. Let \(F_{yi}\) be their Bell fidelities, allowing a different Bell frame on each outcome. Define \(d_+(F)=F\ln(2F)+(1-F)\ln(2-2F)\) for \(F>1/2\), and put \(d_+(F)=0\) for \(F\le 1/2\), with \(0\ln 0=0\).
+
+\begin{prop}\label{th:allpairs}
+Write \(p_e\) for the boundary probability of a physical Bell word \(e\), \(L_e=\sum_i a_i(2\mathbf1_{\{e_i=0\}}-1)\) for its score, and \(Q_x\) for the coset law modulo \(P\). With one summand per unordered coset put
+\[
+ {\cal L}_P=\sum_{\{e,e+P\}}\frac{p_ep_{e+P}}{p_e+p_{e+P}}(L_e-L_{e+P})^2 .
+\]
+Every such output satisfies
+\[
+ \sum_y \Pr_x(y)\sum_i d_+(F_{yi})\ \le\ D(Q_x\|Q_0)
+   =\frac{x^2}{2}\left(\sum_i a_i^2-{\cal L}_P\right)+O_w(x^3).
+\]
+If each error proportion is at least \(\mu>0\), then
+\[
+ {\cal L}_P\ \ge\ \frac{2^{2-w}\mu^w}{1+\mu^w}\sum_i a_i^2 .
+\]
+For fixed \(w\) and \(\mu\), the expansion is uniform in the stated input parameters.
+\end{prop}
+\begin{proof}
+On any separable state, the probability that a joint Bell test passes on every member of a subset \(J\) is at most \(2^{-|J|}\). Indeed its joint projector is maximally entangled in dimension \(2^{|J|}\) across the two laboratories. For pass indicators \(Y_i\) and \(\lambda_i\ge0\), expanding the product gives
+\[
+ \mathbb E_{\rm sep}\exp(\textstyle\sum_i\lambda_iY_i)
+ \le\prod_i[1+(e^{\lambda_i}-1)/2].
+\]
+The classical variational formula for relative entropy, optimized separately in each \(\lambda_i\), bounds the divergence from every separable comparator below by \(\sum_i d_+(F_i)\), even for correlated output pairs. Apply the test conditional on the record. The output from boundary inputs is separable on every record. Data processing, including the classical outcome, gives the first inequality. As in Section~\ref{sec:joint}, the complete post-parity state is equivalent for joint observations to the coset, even when both local measurement signs are retained. Its score is \(\mathbb E[L_e\mid e+\langle P\rangle]\). Total variance gives the displayed coefficient. Positivity on the fixed compact family controls the Taylor remainder. The coset containing the two words \(0,P\) alone contributes at least \(2^{2-w}\mu^w(\sum_i a_i)^2/(1+\mu^w)\).
+\end{proof}
+For disjoint initial blocks the divergence budgets add before any joint continuation. This places a strict loss on every round organized in this way at bounded width and uniformly positive profiles, even if the terminal accounting credits several correlated Bell marginals. One fixed fractional loss alone is compatible with a quadratic channel rate. The marginal test uses the same maximally entangled overlap that appears in symmetric-state relative entropy calculations~\cite{symmetry}.
+
+\newpage
+\sect{How much a long parity loses}
+Take isotropic inputs with \(a_i=1\). For \(w=4\), the lost fraction of the input's quadratic distinguishability is exactly
+\[
+                  {\cal L}_P/4=17509/77490 \simeq 0.225952 .
+\]
+The direct four-letter sum in Proposition~\ref{th:allpairs} gives a loss matrix with diagonal \(25441/77490\) and off-diagonal \(-1322/38745\). Its smallest eigenvalue is the equal-input fraction above. For arbitrarily many sites the same measurement has a different limit.
+
+Write \(A_x=(1+x)/2,\ B_x=(1-x)/6,\ b_x=2\sqrt{A_x B_x}+2B_x\), and \(\ell_x=\ln(A_x/B_x)\). Let \(\Delta_w(x)\) be the full input divergence from the boundary minus the divergence of the complete post-parity output from its own boundary. Put \(\sigma^2=1/(\sqrt3\,b_0)\) and
+\[
+ C_0=\frac{1}{\sqrt{2\pi\sigma^2}}
+              \sum_{k\in\mathbb Z}\frac{k^2}{\cosh(k\ln(3)/2)} .
+\]
+For fixed \(w\), \(\Delta_w(x)/x^2\to{\cal L}_P/2\). As \(w\to\infty\),
+\[
+ {\cal L}_P\sim C_0 b_0^w/\sqrt w,\qquad
+ \Delta_w(x_w)\sim \frac{C_0 x_w^2 b_{x_w}^{\,w}}{2\sqrt w}
+ \quad\text{for every sequence }x_w>0,\ x_w\to0 .
+\]
+In particular, at \(x_w=u/\sqrt w\) the full input divergence tends to \(u^2/2\) and the lost part is asymptotic to \(C_0 u^2 b_{u/\sqrt w}^{\,w}/(2w^{3/2})\).
+
+\begin{proof}
+Split each parity orbit into its two orientations. Let \(K\) count identity letters minus letters equal to the local parity axis. Under the probability law proportional to the geometric mean of each word's mass and that of its partner, \(K\) is a sum of \(w\) independent steps. Each step is \(+1\) or \(-1\) with probability \(\sqrt{A_xB_x}/b_x\) each and otherwise zero. The normalizing factor is \(b_x^w\). The orientation odds at that word are \(e^{K\ell_x}\). Writing \(B(\theta)\) for a Bernoulli law of log odds \(\theta\), the chain rule for relative entropy gives the exact identity
+\[
+ \Delta_w(x)=b_x^w\,\mathbb E_x\!\left[\cosh(K\ell_x/2)
+                             D\big(B(K\ell_x)\|B(K\ell_0)\big)\right].
+\]
+At \(x=0\) the exact conditional-variance sum likewise gives
+\({\cal L}_P=b_0^w\,\mathbb E_0[K^2/\cosh(K\ell_0/2)]\).
+With \(d=\ell_x-\ell_0=\ln((1+x)/(1-x))\sim2x\), the integrand divided by \(d^2\) tends at each \(k\) to \(k^2/[8\cosh(k\ell_0/2)]\). Indeed the second derivative of \(\ln(1+e^\theta)\) is \(1/[4\cosh^2(\theta/2)]\). By evenness, for \(0\le d<\ell_0/2\) the divided integrand is bounded by \(Ck^2e^{-|k|\ell_0/4}\). The lattice local limit theorem gives \(\sqrt w\,\Pr_{x_w}(K=k)\to1/\sqrt{2\pi\sigma^2}\) at fixed \(k\), bounded uniformly in \(k,w\) for small \(x_w\). Specifically the one-step characteristic function is \(1-2v_x(1-\cos t)\), \(v_x=\sqrt{A_xB_x}/b_x\). Its absolute value drops uniformly away from the origin on \([-\pi,\pi]\), and its quadratic expansion there gives both assertions by Fourier inversion. Dominated summation proves the two asymptotics.
+\end{proof}
+The complete register can therefore retain nearly all statistical distinguishability after one long check. The protocol still needs to turn it into a fixed-fidelity entangled pair with positive limiting probability.
+
+\newpage
+\sect{What is still needed for quadratic capacity?}
+The pooled profiles improve the rate \emph{per physical transmission}, and the exponent \(s=\RateDec\) still exceeds two. A fixed positive probability of producing a pair of fidelity \(1/2+\eta\), for a fixed \(\eta>0\), on every sufficiently small-margin block of \(O(\delta^{-2})\) transmissions would close this gap. Selecting individual marginals from the six-site decoder has now been optimized at the two stated cutoffs. The phase diagram identifies designs whose entire residual state can support at most exponentially small distillable yield. A full parity on a growing block preserves nearly all divergence at the quadratic budget. Can a subsequent structured measurement convert a positive part of that information into a fixed-fidelity pair while preserving its success probability?
+
+\textbf{Reproduction.} The supplement contains the rational allocation, physical instruments, Bell-word and character verifiers, the full marginal-release recursion, and independent calculations for the two-stage measurement. The latter compare the projector identity on small codes, exhaust the collision orbits and single-site transversal criterion, and evaluate the two-binomial experiment in the central window. Exact sums over Bell words also reproduce the four-site information loss. The supplement evaluates the long-parity asymptotic through width 8,192. Lean verifies 13 accompanying scalar identities. The large-block and operational statements are proved in the text. Priority of the project-specific results is pending independent review.
+
+\begingroup\small
+\begin{thebibliography}{12}\raggedright\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani and L. Banchi, \emph{Fundamental limits of repeaterless quantum communications}, Nat. Commun. 8, 15043 (2017). \href{https://arxiv.org/abs/1510.08863}{Preprint}.
+\bibitem{mele} F. A. Mele, L. Lami and V. Giovannetti, \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}, Nat. Photonics 19, 329 (2025). \href{https://arxiv.org/abs/2303.12867}{Preprint}.
+\bibitem{barber} M. Barber and S. Pirandola, \emph{PPT-assisted capacities of bosonic Gaussian channels} (2026). \href{https://arxiv.org/abs/2610.26783}{Preprint}.
+\bibitem{bdsw} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin and W. K. Wootters, \emph{Mixed-state entanglement and quantum error correction}, Phys. Rev. A 54, 3824 (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{Preprint}.
+\bibitem{symmetry} K. G. H. Vollbrecht and R. F. Werner, \emph{Entanglement measures under symmetry}, Phys. Rev. A 64, 062307 (2001). \href{https://arxiv.org/abs/quant-ph/0010095}{Preprint}.
+\bibitem{rado-major} R. Rado, \emph{An inequality}, J. Lond. Math. Soc. 27, 1--6 (1952). \href{https://doi.org/10.1112/jlms/s1-27.1.1}{Article}.
+\bibitem{rewire} K. R. Colladay and E. J. Mueller, \emph{Rewiring stabilizer codes}, New J. Phys. 20 (2018). \href{https://arxiv.org/abs/1707.09403}{Preprint}.
+\bibitem{gottesman} D. Gottesman, \emph{Stabilizer codes and quantum error correction} (1997). \href{https://arxiv.org/abs/quant-ph/9705052}{Thesis}.
+\bibitem{counter} P. Flajolet, \emph{Approximate counting: a detailed analysis}, BIT 25, 113--134 (1985). \href{https://algo.inria.fr/flajolet/Publications/Flajolet85c.pdf}{Article}.
+\bibitem{rado} R. Rado, \emph{A theorem on independence relations}, Q. J. Math. os-13, 83--89 (1942). \href{https://doi.org/10.1093/qmath/os-13.1.83}{Article}.
+\bibitem{previous} M. A. Ponce Martínez, \emph{Optimal two-copy purification and a collective optical rate}, research collection (2026). \href{\refurl}{Manuscript and sources}.
+\bibitem{pool} M. A. Ponce Martínez, \emph{Which syndrome registers can the two parties use?}, research collection (2026). \href{\refurl}{Manuscript and sources}.
+\bibitem{recovery} M. A. Ponce Martínez, \emph{Bell-error suppression and recovery after parity measurements} (English title), research collection (2026). \href{\refurl}{Manuscript and sources}.
+\end{thebibliography}\endgroup
+\end{document}

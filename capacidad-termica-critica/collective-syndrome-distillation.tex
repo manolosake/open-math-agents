@@ -1,0 +1,208 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.79in,bottom=.8in,left=.91in,right=.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\definecolor{teal}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Optimal two-copy purification and a collective optical rate},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{teal}Two-way optical quantum capacity}
+\rhead{\small Research notebook}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{thm}{Theorem}\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\sect}[1]{\section[#1]{\color{teal}#1}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}\newcommand{\one}{\mathbb I}
+\newcommand{\Z}{\mathcal Z}\newcommand{\ER}{E_{\rm R}}
+\newcommand{\booklink}{https://github.com/manolosake/open-math-agents/tree/research/critical-optical-capacity}
+\input{collective-syndrome-metrics.tex}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Optimal two-copy purification}\\[2pt]
+{\LARGE\bfseries and a collective optical rate}\\[8pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+For the Gaussian random-displacement channel that adds \(1-\delta\) photons to vacuum, we obtain an ordinary two-way quantum capacity of at least \(c\delta^{s}\) with \(s=\RateFrac=\RateDec\). The protocol uses the outcomes of joint parity measurements on noisy Bell pairs. A rational certificate accounts for every input type, gain and retained output. We also determine the best conditional fidelity from two full-rank isotropic qubit pairs sufficiently near the separable boundary, allowing every separable operation with nonzero success probability. For equal inputs a bilateral parity check attains both the optimal fidelity and the largest probability at that fidelity. A further bound treats coherent encodings into any number of qubits through two arbitrary product words.
+
+\sect{The optical rate and the two-pair benchmark}
+\(Q_2\) counts asymptotically reliable qubits per use when the parties start with a separable state, retain quantum memories and exchange classical messages in both directions. The order of limits is many transmissions at fixed \(\delta\), followed by \(\delta\downarrow0\). The conjectured lower bound is \(c_0\delta^2\). The published quadratic upper bound and positivity below the threshold give the physical context~\cite{plob,mele}.
+\begin{thm}\label{rate}
+There are \(c,\delta_0>0\) such that \(Q_2(\Z_{1-\delta})\ge c\delta^{\RateFrac}\) for \(0<\delta<\delta_0\).
+\end{thm}
+An independent qubit pair with Bell fidelity \((1+x)/2\) and equal probabilities of the other three Bell states is denoted \(W_x\). One photon entangled over two spatial modes, conditioned on receiving one photon, yields \(W_x\) with \(x=(M-1)/(M+2)\sim2\delta/3\), \(M=(1-\delta)^{-2}\), and success probability tending to \(3/16\)~\cite{optical}. In this normalization each complex displacement has variance \(n=1-\delta\). Projection onto the one-photon subspace gives the trace-decreasing qubit map
+\[
+             \rho\longmapsto \frac{\rho+n^2(\Tr\rho)\one_2}{(1+n)^4}.
+\]
+For example, the vacuum survival, the vacuum--one-photon transition in either direction, and one-photon survival in a single mode have probabilities \(1/(1+n)\), \(n/(1+n)^2\) and \((1+n^2)/(1+n)^3\). Multiplying the independent mode probabilities gives the diagonal entries of the map. Invariance under passive two-mode rotations fixes the rest. Thus the total success probability is \((1+2n^2)/(1+n)^4\), with two transmissions per attempt.
+
+For two equally weak \(W_x\)'s, the exact optimal output excess \(2F-1\), for all sufficiently small positive \(x\), is \(3x(2+x)/(5+2x+2x^2)\). It grows initially as \(6x/5\) and occurs with maximum probability tending to \(5/9\). This consumes two inputs per trial. At maximum fidelity only \(2/5\) of the initial squared excess survives in the success-weighted output to leading order. The collective construction retains correlated logical registers on selected outcomes. Its earlier project benchmark was \(s=60993429/16777216\simeq3.635491669178\)~\cite{prior}. The critical exponent \(2\) remains open.
+
+\newpage
+\sect{Optimizing two full-rank input pairs}
+Let \(\Phi_d\) be the normalized Bell projector. A successful separable operation admits Kraus operators \(\bar a\otimes b\), where the bar denotes entrywise conjugation. Local ancillas, classical conditioning, local output rotations and partial traces are included by refining Kraus records. The qubit output fidelity is taken with respect to a specified Bell state after these rotations. Define
+\[
+ g(x,y)=\frac{3(x+y+xy)}{5+x+y+2xy},\qquad
+ p_{\rm par}(x,y)=\frac{5+x+y+2xy}{9},\qquad 0\le y\le x.
+\]
+\begin{thm}\label{two}
+Fix \(r_0>2/3\), \(r_0\le1\). For all sufficiently small \(x>0\) and \(r_0x\le y\le x\), the largest conditional excess from \(W_x\otimes W_y\) is \(g(x,y)\). The largest success probability at this fidelity is \(p_{\rm par}(x,y)\). Ordinary LOCC attains both. More generally, if \(y/x\to r\in[0,1]\), the optimal excess divided by \(x\) tends to \(\max\{1,3(1+r)/5\}\).
+\end{thm}
+We first compute the objective for matched local filters \(\bar a\otimes a\), where \(a\) maps two qubits to one. Normalize \(\Tr H=1\) for \(H=a^\dagger a\), so \(\operatorname{rank}H\le2\). With \(h_P=\Tr(PH)\) for the 16 tensor-product Hermitian Paulis, write \(u,v\) for the sums of \(h_P^2\) over nonidentity support only on the first or second qubit, respectively. Put \(L=\sum_{P\ne I}h_P^2=4\Tr H^2-1\ge1\). Both \(u,v\le1\), since each is a squared single-qubit Bloch-vector length.
+
+The qubit teleportation channel of \(W_x\) is \(X\mapsto\lambda_x X+(1-\lambda_x)(\Tr X)\one/2\) with \(\lambda_x=(1+2x)/3\). For a Pauli error \(P\), the unnormalized output vector is the vectorization of \(aPa^\dagger/2\). Thus success \(p\) is the average of \(\Tr[aPa^\dagger(aPa^\dagger)^\dagger]/4\), and \(2pF\) the average of \(|\Tr(PH)|^2/4\). Expanding in the Pauli basis, as in quantum weight enumerators~\cite{sl}, gives \(2F-1=N/D\) with \(D=16p\) and
+\begin{align*}
+ N&=(x+y+xy)(1-L/3)+2(x-y)(v-u)/3,\\
+ D&=1+\lambda_x\lambda_y L+\lambda_x(1-\lambda_y)u+\lambda_y(1-\lambda_x)v .
+\end{align*}
+For positive excess, replacing \(L\) by 1 and \(u\) by 0 only improves this quotient. The resulting linear fractional function on \(0\le v\le1\) attains its maximum at an endpoint. Its values at 0 and 1 are \(g(x,y)\) and \(x\). Both are achievable. The first uses \(H=P/2\), where \(P\) projects onto \(\ket{00},\ket{11}\); the second forwards the stronger pair and fixes the other input locally. If \(g(x,y)>x\), equality requires \(L=1\) and \(u=v=0\).
+
+\newpage
+\sect{Why asymmetric filters cannot improve the weak optimum}
+Normalize both \(a,b\) to Hilbert--Schmidt norm one. The input at \(x=y=0\) has smallest eigenvalue \(1/36\); hence the probability \(p(a,b)\) stays bounded below uniformly on this compact set for small \(x,y\). This normalization only serves to optimize conditional fidelity. The probability of a physical instrument is computed separately.
+
+At the boundary use \(W_0=\int \ket{\bar z,z}\bra{\bar z,z}\,dz\), uniform on pure qubit directions. For \(z=z_1\otimes z_2\) with independent Haar factors, the unnormalized Bell excess satisfies
+\begin{equation}\label{det}
+ J_0(a,b)=p(2F-1)=-\mathbb E_z|\det(az,bz)|^2 .
+\end{equation}
+Consequently saturation forces the two bilinear vector polynomials \(az,bz\) to be collinear for all product inputs. Remove a greatest common divisor from the two components of \(az\), writing \(az=h(z)c(z)\) with \(c_0,c_1\) coprime. The polynomial identity \(c_0(bz)_1=c_1(bz)_0\) implies \(bz=k(z)c(z)\). By homogeneity in each of \(z_1,z_2\), the primitive vector \(c\) has degree 0 or 1 in each site. If it uses both, \(h,k\) are constants, so the filters are matched up to a scalar. If it uses one site, the other acts only by a scalar spectator filter on each side. If the output direction is constant the result is a product. This reasoning also covers an identically zero component by taking a constant primitive direction.
+
+For a single active site with a matched filter of unit Hilbert--Schmidt norm the same Pauli sum gives excess \(x(1-U)/(1+\lambda_x U)\le x\), \(U=2\Tr H^2-1\). Independent spectators cancel upon normalization. On any sequence of improving filters with \(x\downarrow0,\ y/x\to r\), pass to a convergent subsequence. If its limit fails to saturate \eqref{det}, the excess is eventually negative. At a saturating limit the normalized excess derivative in direction \((1,r)\) bounds the limiting excess divided by \(x\) from above. Indeed the boundary term is nonpositive and the Taylor remainder is uniformly \(O(x^2)\). The matched-filter formula and the one-site bound give the slope assertion in Theorem~\ref{two}. For \(r>2/3\) equality in this slope forces a matched filter with \(L=1,u=v=0\).
+
+To pass from the slope to the exact finite-noise claim, set \(J_{x,y}=p(2F-1-g(x,y))\) for arbitrary \(\bar a\otimes b\). This real function is symmetric in \(a,b\), as follows by taking adjoints of \(bPa^\dagger\) in the two trace formulas. Around a slope optimizer align the scalar phases and write \(a=h+d,\ b=h-d\) with \(d\perp h\). Equal norms and real inner product give this complex orthogonality. At any such limiting \(h\), the kernel in \(d\) of \(d\mapsto\det(hz,dz)\) consists exactly of scalar multiples of \(h\). Indeed the primitive vector uses both sites; a one-site primitive cannot exceed slope one. Compactness and continuity on the orthogonal complement give
+\[
+ J_0(h+d,h-d)=-4\mathbb E|\det(hz,dz)|^2\le -c\|d\|^2
+\]
+in a neighborhood of each optimizer. The change \(J_{x,y}-J_0\) is even in \(d\) and has second derivatives in \(d\) of size \(O(x)\) on bounded maps with \(0\le y\le x\). This follows from its polynomial dependence on the filter entries and smooth dependence on \(x,y\). Since \(J_0(h,h)=0\), we obtain
+\[
+ J_{x,y}(h+d,h-d)\le J_{x,y}(h,h)-(c-O(x))\|d\|^2 .
+\]
+For \(r_0x\le y\le x\), \(g(x,y)>x\) uniformly in ratio for small \(x>0\). The matched-filter result makes the right side nonpositive. A hypothetical sequence of violations, or of additional equality cases, must converge up to subsequence to one of the slope optimizers, where this inequality applies. This proves uniform exact optimality on the stated ratio interval.
+
+\newpage
+\sect{Success at the optimum and encodings over many sites}
+At optimal fidelity \(H=P/2\) for a rank-two projector \(P\) with maximally mixed single-qubit marginals. Local basis rotations bring its real Pauli correlation matrix to diagonal form by a signed singular-value decomposition. The state \(P/2\) is then Bell diagonal with two eigenvalues \(1/2\). Its support is a Pauli-product parity eigenspace. Consequently any maximizing product Kraus effect is \(t\,\bar P\otimes P\) for some \(t\ge0\) and such a projector. Since \(\Tr(\Phi_4\,\bar P\otimes P)=1/2\), completeness of the successful instrument gives \(\sum t\le2\). Each effect contributes \(t\,p_{\rm par}(x,y)/2\) by the matched-filter formula with the projector itself. A convex average reaches the maximum only when every contributing record maximizes the fidelity. Bilaterally measuring the parity \(Z\otimes Z\), keeping both matching signs and undoing the known basis choices attains the probability bound. This completes Theorem~\ref{two}. Exact rank-three Bell-diagonal results and numerical studies of full-rank isotropic inputs appear in~\cite{roz,network}.
+
+Measuring further syndromes can leave a pair encoded in two entire product words \(U=\bigotimes_{i=1}^n u_i,\ V=\bigotimes_{i=1}^n v_i\). Distinct words may be nearly parallel at every site and need not use the same local basis. Consider any successful product branch on \(W_x^{\otimes n}\) for which one party's final map has the form
+\begin{equation}\label{two-words}
+                    a=\ket{\xi}\bra U+\ket{\zeta}\bra V .
+\end{equation}
+The other party's operation is arbitrary. The words, the output vectors and even which side obeys \eqref{two-words} may depend on the complete classical record. This includes limits of these maps at fixed block length.
+\begin{thm}\label{words}
+For every such branch, its conditional qubit Bell excess is at most
+\[
+ y_*(x)=\frac{3x(2+x)}{(1-x)^2},
+\]
+uniformly in the block size and in the success probability. For small \(x\) the conditional relative entropy of entanglement of the output is at most \([2\operatorname{atanh}(y_*(x))]^2/(8\ln2)\) bits. If all the kept records have this form, the entanglement available per independently prepared block, including flags, is \(O(x^2)\), also under subsequent joint distillation.
+\end{thm}
+For orthogonal computational words differing at exactly \(h\) sites there is a sharper expression. Once Bob projects these sites onto the span of the two prescribed words, the normalized Bell-diagonal output for the orthonormal logical encoding has excess
+\[
+ \frac{a^h-b^h}{1+b^h},\qquad a=\frac{1+2x}{2+x},\quad b=\frac{1-x}{2+x},\quad a+b=1 .
+\]
+All other configurations on these sites are classical. The expression is largest at \(h=2\) if two sites are available. For \(h\ge3\), \((a^h-b^h)/(a-b)\le1-ab\) by the recurrence \(R_{h+1}=R_h-ab R_{h-1}\), and \((1+b^2)(1-ab)\le1\). Repetition in one orthogonal basis is a special case. Related repetition formulas appear in~\cite{ranade}.
+
+\newpage
+\sect{A separable comparison for two nonorthogonal words}
+Write \(\Lambda(X)=\lambda X+(1-\lambda)(\Tr X)\one/2,\ \lambda=(1+2x)/3\). By the Choi identity a branch \eqref{two-words} is a local operation on the state obtained by sending \(U,V\) coherently through \(\Lambda^{\otimes n}\), with orthogonal reference letters. Complex conjugation of the codewords is immaterial. Its two diagonal blocks are \(A/2,B/2\) and its upper-right block is \(C/2\), with
+\[
+ A=\bigotimes A_i,\quad B=\bigotimes B_i,\quad C=\bigotimes C_i,\qquad
+ (A_i,B_i,C_i)=\big(\Lambda(\ket{u_i}\bra{u_i}),\Lambda(\ket{v_i}\bra{v_i}),
+                             \Lambda(\ket{u_i}\bra{v_i})\big).
+\]
+Let \(q_i=1-|\langle u_i,v_i\rangle|^2,\ k=2\lambda/(1-\lambda),\ k'=2\lambda/(1+\lambda)\), and
+\[
+ z(k,q)=\frac{kq+\sqrt{k^2q^2+4(1-q)}}2,\qquad
+ \beta=\prod_i z(k',q_i),\qquad \gamma=\prod_i 1/z(k,q_i).
+\]
+For each site the largest singular values of \(A_i^{-1/2}C_i B_i^{-1/2}\) and \(B_i^{-1/2}C_i A_i^{-1/2}\) are respectively \(z(k',q_i)\) and \(z(k,q_i)\). To verify, set \(u=\ket0,v=\sqrt{1-q}\ket0+\sqrt q\ket1\), and use eigenbases of the two diagonals. Up to a reflection and an interchange of coordinates the two matrices are real symmetric with trace \(k'q\) or \(kq\) and determinant \(-(1-q)\). Explicitly their off-diagonal magnitudes after reflection are \(\sqrt{(1-k')q(1-q)}\) and \(\sqrt{(1+k)q(1-q)}\), respectively. The equation \(z^2-kqz-(1-q)=0\) gives the stated larger magnitude.
+
+Scaling the single-site cross block by \(1/z(k,q_i)\) gives a positive matrix whose partial transpose is positive, by the two Schur-complement tests. As a two-qubit state it is separable~\cite{ppt}. Take the tensor product of these separable states and project the reference qubits onto \(\ket{0^n},\ket{1^n}\). The normalized result is a separable comparator with the same diagonals \(A/2,B/2\) and cross block \(\gamma C/2\). Alternatively the state \(\tau\) with cross block \(C/(2\beta)\) is positive by the first Schur test and multiplicativity of singular norms. Both the physical state and its comparator are mixtures of \(\tau\) and \(Z\tau Z\) using phase biases \(\beta\) and \(\beta\gamma\), respectively.
+
+Apply the same successful local operations to both mixtures. Before normalization the two outputs are ordered between the factors \((1-\beta)/(1-\beta\gamma)\) and \((1+\beta)/(1+\beta\gamma)\) relative to the comparator. A Bell test has odds at most one on its separable comparator. Therefore the physical excess is at most \(h=\beta(1-\gamma)/(1-\beta^2\gamma)\). For \(D=\sum q_i\), the root identity
+\((z-1)(z+1-q)=(k-1)qz\) gives \(\ln(1/\gamma)\le(k-1)D\) and \(\beta\le e^{-(1-k')D/2}\), using \(z\ge1-q\). Hence \(h\le(k-1)D/[2\sinh((1-k')D/2)]\le(k-1)/(1-k')=y_*(x)\). At \(D=0\) the encoded state is separable. Continuity covers vanishing or coincident terms on any nonzero branch.
+
+Conditioning also changes the two binary mixing distributions by the same likelihood tilt, so their log odds still differ by \(2\operatorname{atanh}h\). Relative entropy in nats is at most one eighth the squared difference, since the second derivative of \(\ln(1+e^s)\) is at most \(1/4\). Mapping these classical labels to their common conditional output states proves the entanglement bound. Subadditivity of relative entropy of entanglement bounds the asymptotic yield across independently prepared blocks~\cite{plob}.
+\newpage
+\sect{A collective protocol using the syndrome records}
+A weak input of type \(i\) and excess \(a t\) has Bell probabilities
+\[
+             \left((1+at)/2,\ (1-at)z_{i1}/2,\ (1-at)z_{i2}/2,\ (1-at)z_{i3}/2\right).
+\]
+Each of the \(\TypeCount\) triples \(z_i\) is positive, sorted and sums to one. Any such type at excess \(c_i x\) can be obtained from \(W_x\) by mixing with a suitable separable state on the Bell face. Choose \(c_i<3\min z_{ij}\) and small enough \(x\) that all three remaining error masses are nonnegative. Local unitaries can freely permute the three errors while preserving the target Bell state.
+
+Each active rule consumes four independent pairs of specified types and relative excesses before measuring a syndrome. Both laboratories measure \(X\otimes X\otimes X\otimes X\) on their local qubits, retain their logical quantum registers and exchange their signs. Two choices for each sign comparison give four distinct decision programs. Subsequent choices depend on the signs. On a split, measuring the two subgroup parities refines their known product and leaves separate logical pairs. On a regrouping, two independent two-pair registers with the same previous record are pooled, and another sequence of parity checks is applied on their four logical pairs. This uses two occurrences of the record per regrouping attempt. Supplying two successes from a pool changes the count by a factor \(1/2\), even when the record is rare. These local operations are standard bilateral stabilizer measurements~\cite{bdsw}. Heuristic searches for improved distillation protocols offer related techniques~\cite{barber}.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity checked from the decision programs & Exact count\\
+\midrule
+Input error types & \TypeCount\\
+Distinct decision programs receiving positive frequency & \ProgramCount\\
+Rules with specified inputs, output assignments and frequency & \RuleCount\\
+Rules using a split after a syndrome & \SplitCount\\
+Retained output classes across these rules & \OutputCount\\
+Input-to-output scale comparisons & \CheckCount\\
+\bottomrule
+\end{tabular}
+\end{center}
+The accompanying JSON specifies every Pauli check and every input, including its local frame. The verifier starts with all 256 four-site Bell words. A word with letters \(e_j\) has probability \(m_e\) at \(t=0\), and derivative \(m_e\sum_j a_j(2\mathbf1_{e_j=0}-1)\). Each parity transition groups these words by the measured symplectic sign and the surviving logical Pauli labels. Conditioned on a complete record, regrouping multiplies two independent mass tables and applies the product rule to their derivatives. A useful terminal leaf has a Bell mass equal to half its total at \(t=0\). The derivative of twice its conditional Bell fidelity is its gain \(g\). Each leaf contributes its actual frequency per initial input pair. This computation charges all mismatches, failures, discarded leaves and rounding losses in the finite-batch implementation.
+
+The linear program was used to search for input proportions, gains and output assignments. Its numerical output supplies candidate integer frequencies. The certificate reconstructs the branches from their physical rules and checks all inequalities by rational arithmetic. The rate theorem relies on this latter check.
+
+\newpage
+\sect{From the finite certificate to a rate per transmission}
+If an output leaf has sorted error profile \(w\) and first-order excess \(gt\), its assigned type \(z\) receives excess \(\beta t\), with
+\[
+ \beta=\tfrac{999999}{1000000}\,g\min\{1,\ z_1/w_1,\ (z_1+z_2)/(w_1+w_2)\}.
+\]
+This is implementable locally at all small \(t>0\). To see it, a retained fraction \(h\) of the input can be permuted and mixed with a freely prepared state on the separable Bell face. At the boundary the attainable profiles form \(h\,\mathrm{conv}\{\pi w\}+(1-h)\Delta_3\), with \(\Delta_3\) the probability simplex. Its lower bounds on sums of the smallest \(k\) components are \(h\sum_{j\le k}w_j\) for \(k=1,2\). These characterize the polytope by the rearrangement inequality applied to every linear functional. Taking \(h=\beta/g\) makes both inequalities strict. At finite \(t\), adjust the mixing fraction to the actual excess; the uniform slack covers the perturbation of relative error masses. Finitely many leaves are involved.
+
+For frequency \(f_r\), let \(q_{ri a}\) and \(p_{ri\beta}\) denote, per starting input, the consumption of type \(i\) at relative amplitude \(a\) and production at amplitude \(\beta\). In the integer-frequency units of the file the checker proves, for every type,
+\[
+ B_i=\sum_{r,\beta} f_r p_{ri\beta}\beta^s-\sum_{r,a} f_r q_{ri a}a^s>0,
+                 \qquad s=\RateFrac .
+\]
+For a rational base \(a>0\), the verifier encloses the 50th root of \(\lfloor 10^{1200}a^{181}\rfloor\) between consecutive integers. Dividing those endpoints by \(10^{24}\) encloses \(a^{181/50}\). Lower endpoints are used for production and upper endpoints for consumption. In the common frequency units, the smallest resulting lower bound has integer part \BalanceFloor. Each type has a positive scale unit \(u_i\). In every retained transition the output \(\beta/u_i\) exceeds every input \(a/u_j\) of that rule by a factor of at least \Advance. This strict advancement permits initialization entirely from raw pairs.
+
+For completeness, rescale each rule by its largest input value \(a/u_j\), called \(H_r\). In the rescaled variables its inputs are at most one, its outputs strictly larger than one. Giving it frequency \(f_rH_r^s\) multiplies each type balance by \(u_i^{-s}\), leaving it positive. Round inputs up and outputs strictly down to a sufficiently fine fixed geometric mesh \(b^k\), \(b>1\). The rounded inequalities stay strict. A small fixed discount on output counts and a fixed allowance for each consumed input also preserve the inequalities. Actual gains and branch probabilities are continuous at zero, so these budgets hold on a common interval \(0<t<t_0\).
+
+At mesh level \(k\), schedule each rule in number proportional to \(L f_rH_r^s b^{-sk}\), rounded to a whole count. Each required input is drawn at a level at most \(k\), and outputs arrive strictly above \(k\). Translation of the strict balance by a fixed mesh level gives positive surplus there. There are only finitely many input and output offsets. Supply the finite lower boundary from raw \(W_x\)'s for a total cost \(O(L)\), setting the physical size of the first level proportional to \(x\). Stop at the largest level at or below a chosen \(y\le y_0\). Omitting later consumers only increases the final inventories.
+
+\newpage
+For each fixed rule and level, use independent starting groups. Condition on the complete signs. Within a record, disjoint groups give independent copies of its conditional state, so the next regrouping and sign measurement again has binomial concentration. If both parts of a split are retained, their states factor conditionally on the two measured subgroup signs; dependence of their counts only requires a union bound. The program depths are finite. Discount quotas by successively small fixed fractions to absorb all deviations and integer leftovers. The probability that any quota in round \(k\) fails is at most \(C_1\exp[-c_1 Lb^{-sk}]\), uniformly over earlier successful rounds. The sum over the rounds is bounded by \(C_2\exp[-c_2 Lb^{-sJ}]\) up to the last level \(J\), as the earlier batch sizes grow geometrically. Constants can cover all small final quotas by increasing the initial batch size. After deterministic local dilution to a common excess the retained pairs are independent even after retaining only the final success flag.
+
+In particular, there are constants \(A,c,\gamma,y_0>0\) such that \(N\ge A(m+1)(y/x)^s\) raw pairs supply \(m\) independent isotropic pairs of excess \(\gamma y\) with probability at least \(1-\exp[-cN(x/y)^s]\) for \(0<x\le y\le y_0\). At fixed \(y>0\) this gives yield \(\Omega(x^s)\). A fixed positive qubit excess has a fixed positive distillation rate by a finite recurrence followed by hashing~\cite{bdsw}. The two-mode optical preparation in Section 1 provides \(N\) raw pairs in \(O(N)\) uses with exponentially small failure, by bounded independent attempts. This proves Theorem~\ref{rate} including all losses.
+
+\begin{cor}\label{critical}
+In a predetermined budget of \(O(\delta^{-2})\) optical uses the parties can herald a qubit pair of Bell fidelity at least \(90\%\) with probability at least
+\[
+               \exp[-C\delta^{-\nu}],\qquad
+       \nu=\frac{s-2}{s-1}=\NuFrac\simeq\NuDec .
+\]
+\end{cor}
+\begin{proof}
+Use \(N\asymp x^{-2}\) raw pairs. Choose \(y=a_0x^{(s-2)/(s-1)}\) and \(m=\lceil\ln16/\ln(1+\gamma y)\rceil\). A sufficiently small fixed \(a_0>0\) satisfies the finite-batch requirement. Apply an isotropic twirl across the whole final \(D=2^m\) level pair. Its Bell fidelity is \(S/D\) where \(S=(1+\gamma y)^m\ge16\). The state has form \((\one+M D\Phi_D)/[D(D+M)]\) with \(M=(DS-1)/(D-S)\ge16\). Project both sides onto matching two-dimensional groups. The total success probability is \((2+M)/(D+M)\) and the retained fidelity is \((1+2M)/[2(2+M)]\ge33/36\). This gives the claimed lower bound after the physical collection and recurrence stages~\cite{encoder}.
+\end{proof}
+The guarantee in Corollary~\ref{critical} still tends to zero. For the quadratic conjecture it would suffice to extract a pair of fixed positive excess on a fixed fraction of these critical blocks, or to prove a quadratic asymptotic yield directly. The two-copy theorem fixes the best local step near the boundary. The larger-register protocol shows that its probability and the value of other syndrome records must be counted when comparing strategies.
+
+\newpage
+\sect{Verification and sources}
+The archived standalone Python rate verifier accepts the JSON decision programs, type coordinates, mesh units, integer frequencies and destinations. It uses the Python standard library to enumerate the physical outputs and verify gains, type balances and scale comparisons. A second verifier uses Pauli characters. If \(S\) is measured with sign \(\sigma\), the unnormalized character of a surviving logical Pauli \(L\) is \((\widehat m(\tilde L)+\sigma\widehat m(\tilde L S))/2\), with \(\tilde L\) its commuting lift. It reproduced all input counts and all \(\OutputCount\) output records exactly. The earlier Bell-word interpreter agreed as well. NumPy checks compare the two-copy matrix formulas against 180 examples and optimize over Bob's filters for 140 choices of Alice's filter. They also test 128 two-word encodings through four sites and verify the boundary determinant average with the six qubit Pauli eigenstates. Nine Lean lemmas cover scalar identities used in the analytical proofs. The optimality classification, the implementation of the rates and the general conjecture are outside this Lean file.
+
+The optimality interval in Theorem~\ref{two} is existential. The compactness argument supplies a neighborhood for each fixed lower ratio \(r_0>2/3\); the manuscript assigns no numerical value to its upper endpoint. The finite numerical checks serve as independent consistency tests. The certificate supplies a constructive lower bound; optimizing over all collective protocols remains open.
+
+\begin{thebibliography}{12}\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani and L. Banchi, \emph{Fundamental limits of repeaterless quantum communications}, Nat. Commun. 8, 15043 (2017). \href{https://arxiv.org/abs/1510.08863}{Preprint}.
+\bibitem{mele} F. A. Mele, L. Lami and V. Giovannetti, \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}, Nat. Photonics 19, 329 (2025). \href{https://arxiv.org/abs/2303.12867}{Preprint}.
+\bibitem{optical} M. A. Ponce Martínez, \emph{Distilling optical states with an extra photon}, research collection (2026). \href{\booklink}{Manuscript and files}.
+\bibitem{prior} M. A. Ponce Martínez, \emph{Distillation with inputs chosen after a syndrome measurement}, and \emph{Distillation from raw pairs with a finite budget} (English titles), research collection (2026). \href{\booklink}{Earlier rules and finite-batch arguments}.
+\bibitem{sl} P. Shor and R. Laflamme, \emph{Quantum analog of the MacWilliams identities for classical coding theory}, Phys. Rev. Lett. 78, 1600 (1997). \href{https://arxiv.org/abs/quant-ph/9610040}{Preprint}.
+\bibitem{roz} F. Rozp\k{e}dek et al., \emph{Optimizing practical entanglement distillation}, Phys. Rev. A 97, 062333 (2018). \href{https://arxiv.org/abs/1803.10111}{Preprint}.
+\bibitem{network} X. Zhao et al., \emph{Practical distributed quantum information processing with LOCCNet}, npj Quantum Inf. 7, 159 (2021). \href{https://www.nature.com/articles/s41534-021-00496-x}{Article}.
+\bibitem{ranade} K. S. Ranade and G. Alber, \emph{Asymptotic correctability of Bell-diagonal quantum states and maximum tolerable bit error rates}, J. Phys. A 39, 1701 (2006). \href{https://arxiv.org/abs/quant-ph/0510041}{Preprint}.
+\bibitem{ppt} M. Horodecki, P. Horodecki and R. Horodecki, \emph{Separability of mixed states: necessary and sufficient conditions}, Phys. Lett. A 223, 1 (1996). \href{https://arxiv.org/abs/quant-ph/9605038}{Preprint}.
+\bibitem{bdsw} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin and W. K. Wootters, \emph{Mixed-state entanglement and quantum error correction}, Phys. Rev. A 54, 3824 (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{Preprint}.
+\bibitem{barber} M. Barber and S. Pirandola, \emph{Heuristic lookahead distillation protocol search} (2026). \href{https://arxiv.org/abs/2608.13644}{Preprint}.
+\bibitem{encoder} M. A. Ponce Martínez, \emph{Preparing optical correlations from weak Bell pairs}, research collection (2026). \href{\booklink}{Manuscript and files}.
+\end{thebibliography}
+\end{document}
