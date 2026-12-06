@@ -1,0 +1,561 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.77in,bottom=.76in,left=.88in,right=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Destilación desde pares crudos con un presupuesto finito},
+ pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar}Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[1]
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\I}{\mathbb I}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\fn}{\hfill$\square$}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\renewcommand{\refname}{Referencias}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Destilación desde pares crudos\\[2pt] con un presupuesto finito}\\[8pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[3pt]
+30 de noviembre de 2026
+\end{center}
+
+Para el canal gaussiano aditivo \(\mathcal Z_{1-\delta}\),
+la conjetura pide \(Q_2\ge c\delta^2\) con una constante
+positiva uniforme cerca del umbral, usando operaciones
+locales y comunicación clásica en ambos sentidos (LOCC).
+El cuaderno anterior mejoró la cota inferior y ejecutó
+un protocolo por lotes con una reserva \cite{ret}.
+Demostramos que el mismo repertorio permite empezar
+sólo con pares crudos. Con una unidad de exceso distinta
+para cada uno de los 412 tipos, las 17\,220 relaciones
+entre entradas y salidas avanzan en la escala elegida.
+El balance certificado sin descuento usa el exponente
+\[
+ s=\frac{61138877}{16777216}
+       =3{,}644161045551\ldots .
+\]
+En \(O(\delta^{-2})\) usos permite anunciar un par al
+\(90\,\%\) con probabilidad al menos
+\(\exp[-C\delta^{-0{,}621808209570\ldots}]\).
+Obtenemos también un límite para un decodificador LOCC
+arbitrario que recibe los pares procesados a partir de
+una calidad intermedia. A presupuesto cuadrático y éxito uniforme,
+el decodificador necesita recibir del orden de \(\delta^{-2}\)
+pares cuyo exceso es \(O(\delta)\), en promedio. La cota
+cuadrática para LOCC general permanece abierta.
+
+\tit{Ordenar las ramas por tipo y exceso}
+
+Un par diagonal en Bell de tipo \(i\) y exceso \(u\)
+tiene masas \((1+u)/2\) en el objetivo \(\Phi_2\) y
+\((1-u)z_{ia}/2\) en los tres errores, con
+\(z_i=(z_{i1},z_{i2},z_{i3})\) fijo y de soporte pleno.
+Una regla \(R\) usa \(n_R\) entradas de tipos \(i_d\)
+y excesos \(\alpha_d \tau\). Su salida declarada \(\ell\)
+tiene tipo \(j_\ell\), exceso \(\beta_\ell\tau\) y
+frecuencia límite \(c_\ell\) por entrada física consumida.
+Se puede preparar el exceso declarado por dilución.
+Las probabilidades y los conjuntos de salidas se computan
+al refinar las banderas LOCC.
+Condicionados a dichas banderas, los registros conservados
+son producto tras una división y se reagrupan sólo registros
+de la misma historia que permanecen independientes
+\cite{flujo,ret}. Las monedas internas de las conversiones
+que mezclan estados se descartan al acabar la conversión.
+
+Elegimos unidades \(d_i>0\) y ordenamos los pares por
+\(q=u/d_i\). El certificado verifica, para cada entrada
+\(d\) y salida \(\ell\) de la misma regla,
+\begin{equation}\label{eq:order}
+   \frac{\beta_\ell/d_{j_\ell}}{\alpha_d/d_{i_d}}
+     \ge \frac{101}{100}.
+\end{equation}
+El factor certificado es \(101/100\).
+El cálculo incluye las ocho salidas con
+\(\beta_\ell<\max_d\alpha_d\) en las unidades físicas.
+Se reconstruyen las ganancias a partir de las palabras
+de Bell y se comparan fracciones enteras.
+
+En las unidades \(q\) se usan las amplitudes
+\(a_d=\alpha_d/d_{i_d}\) y \(b_\ell=\beta_\ell/d_{j_\ell}\).
+Si se renormaliza cada regla por su mayor entrada \(H_R=\max_d a_d\),
+se divide \(a_d,b_\ell\) por \(H_R\) y se multiplican
+sus frecuencias de uso \(f_R\) por \(H_R^s\).
+Así se conserva la desigualdad de producción de cada tipo.
+El cambio de unidades divide toda la desigualdad del tipo
+\(i\) por la misma potencia \(d_i^s\).
+Por ello basta certificar el balance en las unidades
+físicas originales:
+\begin{equation}\label{eq:primal}
+ \sum_R f_R \left(\sum_{\ell:j_\ell=i}c_\ell\beta_\ell^s
+       -\frac1{n_R}\sum_{d:i_d=i}\alpha_d^s\right)>0.
+\end{equation}
+En \eqref{eq:primal} se usa la producción completa de cada
+hoja retenida. El menor saldo racional de los 412 tipos
+tiene parte entera \(1041\) en las frecuencias del
+certificado.
+
+\tit{Arranque con un número prefijado de pares}
+
+\textbf{Teorema 1.} Hay constantes uniformes \(K,c,\gamma,y_0>0\)
+tales que, para \(0<x\le y\le y_0\), se pueden preparar
+\(M\ge1\) pares isotrópicos independientes de exceso
+al menos \(\gamma y\), con probabilidad al menos
+\(1-\exp[-cN(x/y)^s]\), cuando
+\[
+ N\ge K(M+1)(y/x)^s .
+\]
+Las entradas son \(N\) pares crudos de exceso \(x\).
+
+\textit{Prueba.}
+Usamos las amplitudes en \(q\) normalizadas, de modo que
+toda entrada tiene amplitud a lo sumo uno.
+Por \eqref{eq:order}, toda salida tiene amplitud mayor
+que uno por un margen uniforme.
+En una malla geométrica fija \(a^m t_0\), \(a>1\) próximo a
+uno, se pide cada entrada en un nivel \(m+d\) con \(d\le0\)
+y se promete cada salida en un nivel \(m+e\) con \(e>0\).
+Se redondean hacia arriba las entradas y estrictamente
+hacia abajo las salidas. Los márgenes dejan \eqref{eq:primal}
+estricta para las amplitudes redondeadas.
+Las frecuencias reproducibles pueden reducirse por un
+factor cercano a uno para cubrir sus errores \(O(\tau)\).
+Al preparar el par de tipo y exceso prescritos se usan
+las mismas conversiones por mayoración y dilución de
+\cite{flujo,ret}.
+
+Se fijan de antemano las cantidades de cada regla en
+cada base \(0\le m\le J\), proporcionales a
+\(L f_R a^{-sm}\), redondeadas a enteros.
+El nivel \(j\) recibe sus salidas de rondas anteriores
+y las entrega a consumidores de ronda \(j\) o posteriores.
+Se abastecen con entradas crudas los primeros niveles
+(la extensión de la frontera es fija) eligiendo
+\(t_0=\gamma_0 x\) con \(\gamma_0\) pequeño.
+Cada consumidor de ronda \(m\) se abastece en niveles
+\(m+d\le m\), cuyas entregas se produjeron antes de la
+ronda \(m+d\) o se cubrieron al inicio. Las demandas de
+las rondas posteriores a \(J\) que se omiten aumentan los
+saldos. Elegir \(\gamma_0\) pequeño garantiza que el
+último nivel supera la frontera de inicio incluso si \(y=x\).
+Entonces el coste total no supera \(C L\). En el último nivel
+\(J\) con \(t_0a^J\le y\) queda un número proporcional
+a \(L a^{-sJ}\) de pares de cada tipo.
+Cada conteo multinomial condicionado al historial
+presenta una cola de fallo a lo sumo
+\(C_1 e^{-c_1 L a^{-sm}}\) en la ronda \(m\).
+Se aplica Chernoff por separado a cada historia,
+asignando holguras sucesivas al número finito de
+mediciones y reagrupaciones de una regla.
+Cuando hay dos resultados de una división se usa la
+unión de sus cotas marginales.
+Después de conocer ambos resultados los subbloques
+guardados son producto.
+Los restos de redondeo por tipo y nivel están
+uniformemente acotados.
+Sumando sobre \(m\le J\), si \(L a^{-sJ}\) supera una
+constante, la probabilidad de que falte una cuota es
+\(O(e^{-c_2 L a^{-sJ}})\), porque los valores de
+\(L a^{-sm}\) crecen geométricamente hacia el comienzo.
+Con \(L\) proporcional a \(N\) y la condición del enunciado,
+hay al menos \(M\) pares finales. Al aumentar \(K\)
+se puede absorber el prefactor de la cola en el exponente
+con una constante menor. Se eligen por banderas,
+se isotropizan y se igualan sus excesos físicos.
+Esto conserva su independencia condicionada al éxito. \fn
+
+\textbf{Desde el canal óptico.}
+Con dos usos se consigue un par crudo con probabilidad
+tendiente a \(8/27\) y exceso \(x\sim\delta/2\)
+\cite{flujo}. Para obtener \(N\) de ellos en \(O(N)\) usos se ejecuta
+un número prefijado de intentos independientes, con una
+media de éxitos mayor que \(2N\) para \(\delta\) pequeño.
+Los primeros \(N\) éxitos se seleccionan por la bandera
+y el lote falla si faltan pares, con probabilidad
+\(e^{-c_0 N}\) a lo sumo.
+Sobre \(M=\lceil\ln16/\ln(1+x')\rceil\) parejas
+isotrópicas de exceso \(x'=\gamma y\), la isotropización
+bilateral del registro y la coincidencia en un bloque
+de dos dimensiones dan un par de fidelidad mayor que
+\(0{,}9\) con probabilidad al menos \(e^{-C_2/y}\)
+para \(y\) pequeño \cite{dec}.
+Se escoge
+\[
+ y=\min\left\{y_0,\ c_3(Nx^s)^{1/(s-1)}\right\}
+\]
+con \(c_3>0\) pequeño.
+Si \(N\ge C_3/x\), se puede escoger así \(y\ge x\) y
+la condición del teorema 1 cubre los \(M\) pares.
+Por tanto la probabilidad de anunciar el par al
+\(90\,\%\) obedece
+\begin{equation}\label{eq:curve}
+ p\ \ge\ \exp\!\left[-C_4
+      \max\left\{1,(Nx^s)^{-1/(s-1)}\right\}\right].
+\end{equation}
+Con \(N\) de orden \(\delta^{-2}\) resulta
+\(-\ln p\le C_5\delta^{-(s-2)/(s-1)}\).
+Con \(N\) de orden \(\delta^{-s}\) la probabilidad está
+separada de cero. Repetir estos últimos intentos
+independientes y destilar sus éxitos también da una cota
+asintótica \(Q_2\ge c_4\delta^{s}\).
+
+\tit{Qué permite entregar el catálogo a un decodificador}
+
+Además de las frecuencias para la construcción, el
+certificado proporciona precios enteros positivos
+\(v_i\). En el exponente
+\[
+ r=\frac{7642347}{2097152}=3{,}644155025482\ldots
+\]
+cada una de las 664 reglas satisface con holgura
+\begin{equation}\label{eq:dual}
+ \sum_\ell c_\ell v_{j_\ell}\beta_\ell^r
+   < \frac1{n_R}\sum_d v_{i_d}\alpha_d^r.
+\end{equation}
+El menor margen relativo certificado supera
+\(3{,}35\cdot 10^{-6}\).
+No intervienen las frecuencias \(f_R\) en esta prueba.
+Al cambiar de unidades se usan los precios \(v_i d_i^r\);
+la desigualdad por regla se conserva.
+Por la holgura y \eqref{eq:order}, ambos enunciados
+continúan siendo válidos con el redondeo cercano usado
+en el teorema 1.
+
+\textbf{Familia de protocolos del límite.}
+La primera etapa sólo usa las reglas del certificado
+sobre pares de los tipos declarados.
+Puede elegir qué reglas aplicar, el orden en el que
+agrupa historias, el exceso nominal y qué registros
+descartar. Al agrupar se usan las amplitudes prescritas,
+con un redondeo fijo para cada regla y base que conserva
+\eqref{eq:order} y \eqref{eq:dual}, contando como entrada
+el par consumido antes de su dilución prescrita. Entre
+reglas se conservan los pares declarados o se descartan.
+Los pares entregados en el decodificador tienen
+\(q\ge h\). El decodificador puede trabajar en
+paralelo, usar memoria, realizar cualquier LOCC en
+sus registros y enviar mensajes clásicos al resto de
+las reglas. El intercambio de registros cuánticos
+hacia el decodificador se hace en forma de esos pares;
+también se permite procesar reglas del catálogo sobre
+pares que ya excedieron \(h\). Los registros cuánticos
+del decodificador no vuelven a alimentar el catálogo.
+La primera etapa sólo comparte sus banderas clásicas
+y los pares previstos por los traspasos.
+Los números \(h\) y \(x\) se fijan antes de ejecutar
+el protocolo. No se requiere un tamaño de lote para
+la operación final.
+
+\textbf{Teorema 2.} Para esta familia y \(f>1/2\)
+fijo, la probabilidad de anunciar un par de
+fidelidad media condicionada al éxito al menos \(f\)
+satisface, para \(C_0 x\le h\le h_0\),
+\begin{equation}\label{eq:upper}
+ p_f(N,x;h)\le C_f
+    \exp\!\left[-\frac{c_f}{h+N x^r h^{2-r}}\right].
+\end{equation}
+Aquí \(h\) es cualquier corte que el protocolo respete.
+El resultado es uniforme en la estrategia LOCC usada
+después de los traspasos.
+
+\textit{Contar los traspasos.}
+Hacemos un corte virtual en \(q=h\).
+Un par producido por debajo del corte está en el lado
+inferior hasta que se descarte, se use ahí o se transfiera.
+Una regla que recibe alguna entrada \(q\ge h\) se ejecuta
+enteramente en el lado superior. Si usa además un par
+inferior, se cuenta su traspaso en ese momento.
+Por finitud, las amplitudes calibradas de entradas de
+la misma regla son comparables por un factor fijo.
+Así, en un traspaso al lado superior la calidad está
+entre \(c_5h\) y \(C_5h\), sea por cruzar el corte en
+una salida o por alimentar una regla de entradas mixtas.
+Un par del lado superior entrega sólo salidas encima
+del corte. Las reglas incompletas se agrupan por regla,
+base e historia. El lado de ejecución queda determinado
+por regla y base, de modo que sus reagrupaciones se
+realizan en un mismo lado.
+El refinamiento de las banderas deja independientes los
+pares traspasados y los registros inferiores que siguen
+activos \cite{flujo,ret}.
+
+\begin{samepage}
+Cada par de tipo \(i\) y exceso físico \(u\) del lado
+inferior tiene valor \(V_i(u)=v_i(u/h)^r\).
+Cuando se traspasa, se congela ese valor en la cuenta
+aunque después se use o se descarte.
+Los nodos internos de una regla también reciben un
+valor. Desde la salida se hace la inducción hacia
+atrás. Si un nodo consume \(k\) registros y
+produce un conjunto de hijos, se asigna a cada
+registro el valor condicionado a la historia de esa clase
+dado por
+\[
+    \frac{1}{\theta k}
+        \ln\E\exp\!\left(\theta\sum_{\rm hijos} V_{\rm hijo}\right)
+\]
+La expresión se usa en los nodos que reúnen dos
+registros y en los que dividen y producen dos signos
+correlacionados. Los descartes llevan valor cero.
+Para la exponencial del valor total, ese nodo
+conserva la esperanza condicional.
+Este cómputo logarítmico por nodo se usó para un
+catálogo de tipo único en \cite{amp}.
+\par\end{samepage}
+
+En la raíz se exige que el valor de su continuación
+sea inferior a la suma de valores de entrada.
+A escala física \(\tau\), todos los valores de
+continuación están a lo sumo en
+\(C(\tau/h)^r\), por finitud y porque sus hojas
+tienen esa cota. Para una variable en
+\([0,V_{\max}]\), el logaritmo de la media exponencial,
+dividido por \(\theta\), supera a la media a lo sumo
+en \(\theta V_{\max}^2/8\), por la cota de la varianza
+inclinada. La profundidad y las aridades fijas
+dan un error de orden \(\theta(\tau/h)^{2r}\)
+en la comparación de la raíz con la continuación
+lineal de \eqref{eq:dual}.
+El error de las probabilidades físicas es \(O(\tau)\)
+relativo a \((\tau/h)^r\).
+Si todas las entradas de la raíz son inferiores,
+\(\tau/h\) está uniformemente acotada.
+La holgura de la desigualdad, de orden
+\((\tau/h)^r\), absorbe los dos errores para
+\(\theta>0\) y \(h_0>0\) suficientemente pequeños.
+Esto hace de la exponencial del valor inferior
+más el valor congelado una supermartingala,
+incluidas las decisiones adaptativas.
+Cada traspaso congela al menos una constante positiva.
+El valor inicial está acotado por \(C_6N(x/h)^r\).
+Por Markov, si \(T\) cuenta los traspasos,
+\begin{equation}\label{eq:cross}
+  \PP(T\ge M)\ \le\
+      \exp[C_7N(x/h)^r-c_7M].
+\end{equation}
+Puede detenerse en una bandera final o truncar
+la historia y luego tomar el límite.
+
+\tit{Comparar la entrada del decodificador con la frontera separable}
+
+Trunquemos al pedir el traspaso número \(M+1\).
+En el proceso de referencia reponemos cada par
+traspasado por el estado separable de su mismo
+tipo a exceso cero.
+Los mensajes y las instrucciones conservan sus
+reglas de transición condicionales.
+Dado el historial refinado, cada nuevo par es
+producto con los registros anteriores.
+Para el análisis se le asigna una etiqueta de
+Bell en una descomposición clásica, que se
+mantiene oculta a los laboratorios.
+Una vez dadas esas etiquetas y las banderas,
+los núcleos de operaciones y mediciones son
+los mismos en las dos leyes.
+La razón de verosimilitudes del proceso truncado
+es el producto de \(1+\epsilon u\) sobre los
+traspasos, con \(\epsilon=1\) en la etiqueta
+objetivo y \(\epsilon=-1\) en las otras tres.
+
+Bajo las dos leyes, cada término
+\(\ln(1+\epsilon u)\) tiene media condicional
+\(O(u^2)\) y recorrido \(O(u)\).
+Se rellenan hasta \(M\) los traspasos con
+términos cero.
+Por la desigualdad exponencial de Hoeffding
+aplicada condicionalmente a cada término,
+el logaritmo \(Z\) de la razón, en cualquiera de
+las leyes truncadas, satisface
+\[
+  \PP(|Z|>\varepsilon)\le
+  2\exp[-c_\varepsilon/(M h^2)]
+\]
+para \(M h^2\) suficientemente pequeño y
+\(\varepsilon>0\) fijo.
+Los excesos pueden depender de los mensajes
+previos. Basta que estén acotados por \(C h\).
+Este es el mismo principio de comparación que
+en el canal antes de cualquier destilación
+\cite{dec}, aplicado únicamente a los registros
+que entran al lado superior.
+
+Sea \(W\) la bandera de éxito multiplicada por el
+resultado del test de Bell menos \(1/2\), medido
+sólo para el análisis.
+Se cumple \(|W|\le1/2\) y en la ley de
+referencia \(\E W\le0\), pues el lado superior
+parte de una entrada separable por cada traspaso.
+En la ley real original \(\E W\ge(f-1/2)p_f\).
+Truncar modifica esta esperanza a lo sumo
+\(\PP(T>M)/2\).
+
+En la comparación truncada, la contribución a
+\(\E W_{\rm real}-\E W_{\rm ref}\) de
+\(|Z|\le\varepsilon\) es a lo sumo
+\((e^\varepsilon-1)p_f/2\).
+La contribución restante es a lo sumo la
+semisuma de las probabilidades de cola.
+Se elige \(\varepsilon\) fijo suficientemente
+pequeño en función de \(f-1/2\).
+
+\begin{samepage}
+Resulta
+\[
+ p_f\le C_f\left(\PP(T>M)+e^{-c_f/(Mh^2)}\right)
+\]
+cuando \(Mh^2\) es pequeño.
+Para el resto basta la cota uno con una
+constante en el prefactor.
+Tomando \(M=\lceil K[N(x/h)^r+1/h]\rceil\),
+\eqref{eq:cross} y \(Mh^2\le C(h+Nx^r h^{2-r})\)
+dan \eqref{eq:upper}. \fn
+\par\end{samepage}
+
+\tit{Cuántos pares débiles necesita el decodificador}
+
+Permitamos ahora que el decodificador reciba también
+pares declarados de calidad calibrada \(q<h\).
+Llamemos \(L_h\) al número de esas entregas directas.
+Se mantienen las demás condiciones del teorema 2,
+incluida la comunicación clásica de vuelta al catálogo.
+
+\textbf{Teorema 3.} Para cualquier \(C_0 x\le h\le h_0\), la ley
+observable del protocolo, incluida la bandera de éxito y el resultado
+del test final de Bell, cambia en variación total a lo sumo
+\(C\sqrt{N x^r h^{2-r}}\) si en los traspasos que se contaban
+en el teorema 2 se sustituye cada par por el separable de su tipo.
+Se mantienen las entregas directas de calidad inferior a \(h\).
+Además, para un par anunciado con fidelidad media al menos \(f>1/2\),
+\begin{equation}\label{eq:weak}
+ (f-1/2)^2p_f^2
+    \le C\bigl(N x^r h^{2-r}+h^2\E L_h\bigr).
+\end{equation}
+En particular, a presupuesto \(N\le B x^{-2}\), si \(p_f\ge p_0>0\)
+hay constantes \(A,c>0\) tales que
+\[
+ \E L_{A x}\ge c x^{-2}
+\]
+para \(x\) suficientemente pequeño.
+Las constantes pueden depender de \(B,f,p_0\).
+
+\textit{Prueba.}
+Se conserva la cuenta del teorema 2. En ella, entregar
+directamente un par inferior al decodificador retira su valor
+del lado inferior sin congelar aporte alguno.
+El valor congelado total sigue controlando los traspasos
+de la cuenta original. Por Jensen y la supermartingala
+exponencial, su esperanza no supera el valor inicial,
+y por tanto \(\E T\le C N(x/h)^r\).
+Esto vale con las entregas directas y la realimentación
+del decodificador, que sólo modifican las decisiones adaptativas.
+
+Comparamos los historiales aumentados por las etiquetas de Bell.
+En cada traspaso sustituido, la divergencia relativa
+condicionada es
+\[
+ \tfrac{1+u}{2}\ln(1+u)+\tfrac{1-u}{2}\ln(1-u)\le C u^2.
+\]
+Las demás transiciones comparten su núcleo condicionado.
+La regla de la cadena, con la esperanza tomada en el protocolo real,
+da divergencia a lo sumo \(C h^2\E T\) si sólo se sustituyen
+los traspasos de la cuenta original. Se concluye por Pinsker.
+Si también se sustituyen las entregas directas, se añade
+a lo sumo \(C\E\sum_{\mathrm{entregas~directas}}u^2\),
+que es \(O(h^2\E L_h)\) por la cota \(u\le C h\). El lado del decodificador recibe
+ahora únicamente entradas separables. La esperanza del
+test centrado \(W\) del teorema 2 queda a lo sumo en cero
+frente a al menos \((f-1/2)p_f\) en la ley real.
+El recorrido de \(W\) es de longitud uno. Pinsker y la
+cota de divergencia dan \eqref{eq:weak}. Los argumentos
+valen en truncamientos finitos y pasan al límite para
+las banderas de éxito anunciadas tras un número finito
+de rondas.
+Se toma \(h=A x\) y se escoge \(A\) para que
+\(CB A^{2-r}\le (f-1/2)^2p_0^2/2\), lo cual es
+posible porque \(r>2\). De \eqref{eq:weak} se sigue
+la cota sobre \(\E L_{A x}\). \fn
+
+\clearpage
+\tit{Consecuencias y alcance de los certificados}
+
+En \(N\) de orden \(x^{-2}\), para todo umbral
+de acceso al decodificador que satisfaga \(h/x\to\infty\),
+la probabilidad de un par con fidelidad fija por encima
+de \(1/2\) tiende a cero en la familia anterior.
+Si el umbral queda alto, se puede colocar el corte
+en el mínimo entre el umbral y
+\((N x^r)^{1/(r-1)}\).
+Ese corte también supera \(x\) por una razón
+que tiende a infinito, y ambos términos del denominador
+de \eqref{eq:upper} tienden a cero.
+
+Para el corte de la construcción,
+\(h\asymp x^{(s-2)/(s-1)}\), el teorema 2
+da una cota superior
+\(\exp[-c x^{-(r-2)/(s-1)}]\) hasta un prefactor.
+El exponente de esta cota es
+\(0{,}621805932830\ldots\), frente a
+\(0{,}621808209570\ldots\) en la garantía constructiva.
+Este par de cotas usa el mismo repertorio de
+reglas y admite un decodificador arbitrario
+una vez que sus entradas han alcanzado la
+calidad indicada.
+Un protocolo que transfiera al decodificador
+pares de exceso comparable a \(x\) sigue
+siendo una vía para la conjetura.
+
+Los dos balances también acotan la primera potencia
+en la que el catálogo tiene producción estrictamente
+positiva en todos los tipos.
+En unidades calibradas, al normalizar las entradas
+todas las ganancias retenidas están por encima de uno.
+Al subir la potencia, crece cada producción y decrece
+cada consumo.
+El precio positivo de \eqref{eq:dual} separa las
+frecuencias de un saldo estrictamente positivo
+en \(r\) y en potencias menores.
+La frecuencia de \eqref{eq:primal} da el otro extremo.
+Se obtienen
+\[
+ \frac{7642347}{2097152}
+   \ \le\ s_{\rm cat}\ \le\
+ \frac{61138877}{16777216}.
+\]
+Es un intervalo para el catálogo y el orden de niveles.
+
+El verificador reconstruye las 664 reglas con
+aritmética racional, compara las razones de
+\eqref{eq:order}, redondea en el sentido correcto
+cada término de \eqref{eq:primal} y
+\eqref{eq:dual}, y comprueba las dos desigualdades
+estrictas.
+Lean comprueba identidades escalares del cambio
+de unidades y de los exponentes de la ventana.
+
+\begin{thebibliography}{9}
+\bibitem{ret} Cuaderno de Manuel Alejandro Ponce Martínez,
+\emph{Reciclar pares de Bell a escalas inferiores} (2026).
+\href{flujos-con-retorno.pdf}{Teoremas y certificado}.
+\bibitem{flujo} Cuaderno de investigación,
+\emph{Flujos de pares de Bell y señal óptica en el umbral} (2026).
+\href{flujos-y-senal-optica.pdf}{Balance y probabilidad en bloques}.
+\bibitem{dec} Cuaderno de investigación,
+\emph{Destilación anunciada y mediciones colectivas cerca
+del umbral gaussiano} (2026).
+\href{decodificacion-colectiva.pdf}{Filtro final y comparación de ruido}.
+\bibitem{amp} Cuaderno de investigación,
+\emph{Amplificación en bloques y elección de paridades} (2026).
+\href{amplificacion-en-bloques.pdf}{Valores logarítmicos de los nodos}.
+\end{thebibliography}
+\end{document}

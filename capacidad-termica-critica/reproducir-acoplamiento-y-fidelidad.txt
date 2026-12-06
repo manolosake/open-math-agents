@@ -1,0 +1,20 @@
+Intensidad necesaria para destilar con controles locales
+Cuaderno de investigación, 30 de noviembre de 2026
+
+Demostración analítica
+  acoplamiento-y-fidelidad.pdf
+  acoplamiento-y-fidelidad.tex
+
+Antecedente del cuaderno
+  memorias-y-capacidad.pdf
+
+Comprobaciones
+  tectonic --only-cached acoplamiento-y-fidelidad.tex
+  python3 verificar-acoplamiento-y-fidelidad.py
+  lean AcoplamientoYFidelidad.lean
+
+El verificador requiere NumPy. Comprueba exactamente la tabla de signos
+con fracciones y contrasta las compuertas complejas, las dilataciones, las
+sondas anisótropas con masas nulas y un árbol adaptativo con paradas.
+Lean 4.20.0 con Mathlib comprueba tres pasos escalares. La demostración
+de la cota uniforme y el tratamiento de las rondas están en el texto.

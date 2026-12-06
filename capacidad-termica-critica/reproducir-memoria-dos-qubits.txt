@@ -1,0 +1,24 @@
+Una memoria de dos qubits y bloques de sondas
+Cuaderno de investigación, 30 de noviembre de 2026
+
+Integridad
+  shasum -a 256 -c SHA256SUMS
+  En GNU/Linux se puede usar sha256sum -c SHA256SUMS.
+
+Comprobaciones con Python 3.10 o posterior
+  python3 verificar-memoria-dos-qubits.py
+
+Se usa sólo la biblioteca estándar y aritmética racional. Se prueban
+los momentos de Bloch en 31 geometrías, 90 filtros de memoria y sonda,
+45 cadenas finitas contra eliminación directa y la fórmula de
+coincidencia en 12 bloques. Los cálculos finitos se complementan
+con las pruebas uniformes en el texto.
+
+Compilación
+  tectonic --only-cached memoria-de-dos-qubits.tex
+  lean MemoriaDosQubits.lean
+
+Lean 4.20.0 con Mathlib verifica cuatro lemas escalares sobre el
+momento de Haar, el umbral de ganancia y el producto de sondas.
+La tensorización, los filtros, la forma normal y la fórmula de
+absorción se prueban analíticamente en el PDF.

@@ -1,0 +1,25 @@
+Amplitudes desiguales y elección por síndrome
+Cuaderno de investigación, 30 de noviembre de 2026
+
+Integridad de los archivos
+  shasum -a 256 -c SHA256SUMS
+  En GNU/Linux se puede usar sha256sum -c SHA256SUMS.
+
+Con Python 3.10 o posterior, en la carpeta del paquete
+  python3 certificar-amplitudes.py
+  python3 certificar-amplitudes.py certificado-prefijo-parcial.json
+
+Se usa sólo la biblioteca estándar. El primer certificado demuestra la
+mejor cota de la nota. El segundo verifica otra mezcla que incluye dos
+reglas activas con una primera paridad de dos sitios sobre cuatro.
+El verificador reconstruye las masas y derivadas, compara los avances
+de escala con fracciones y comprueba los saldos con potencias redondeadas
+por exceso para los consumos y por defecto para las salidas.
+
+Compilación
+  tectonic --only-cached amplitudes-y-sindromes.tex
+  lean AmplitudesYSindromes.lean
+
+Lean 4.20.0 con Mathlib comprueba la identidad de la derivada y los
+dos cálculos con exponentes. Las pruebas de la realizabilidad LOCC y
+de la tasa asintótica están en el texto y en los antecedentes incluidos.

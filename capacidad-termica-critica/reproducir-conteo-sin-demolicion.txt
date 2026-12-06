@@ -1,0 +1,20 @@
+Costo de leer la bandera conservando los pares de Bell
+Cuaderno de investigación, 30 de noviembre de 2026
+
+Demostración
+  conteo-sin-demolicion.pdf
+  conteo-sin-demolicion.tex
+
+Antecedentes del cuaderno
+  instrumento-separable-y-conteo.pdf
+  lectura-coherente-y-costo.pdf
+
+Compilación y comprobaciones
+  tectonic --only-cached conteo-sin-demolicion.tex
+  python3 verificar-conteo-sin-demolicion.py
+
+El verificador usa únicamente la biblioteca estándar de Python.
+Comprueba con fracciones exactas la identidad del efecto de la bandera,
+las igualdades de Walsh y la cota de masa retenida con un banco perfecto.
+La cuadratura de la función normal es ilustrativa. La demostración
+analítica usa la positividad de la varianza y el límite central.

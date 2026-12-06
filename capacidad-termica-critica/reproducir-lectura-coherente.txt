@@ -1,0 +1,23 @@
+Costo de conservar la coherencia al leer el conteo
+Cuaderno de Manuel Alejandro Ponce Martínez, 30 de noviembre de 2026
+
+Verifique los archivos después de extraer el ZIP:
+    shasum -a 256 -c SHA256SUMS
+
+Compile el texto:
+    tectonic lectura-coherente-y-costo.tex
+
+Con Python 3 y su biblioteca estándar:
+    python3 verificar-lectura-coherente.py
+Se verifican por aritmética racional los pesos de conteo en un caso finito.
+La transformada de Walsh, los momentos de las salidas, las sumas binomiales
+y la integral límite se contrastan mediante números de punto flotante.
+
+Para verificar las tres identidades escalares en Lean 4.20.0 con el Mathlib
+fijado, ejecute desde el proyecto umbral-fotonico-lean:
+    lake env lean -DwarningAsError=true /ruta/a/LecturaCoherente.lean
+
+La prueba de la cota asintótica, la recuperación del entrelazamiento y la
+aplicación a la bandera separable se encuentran en la nota. La hipótesis de
+simulación exige conservar la referencia de la fuente junto con el estado
+posterior al instrumento de Lüders.

@@ -1,0 +1,24 @@
+Memoria cuántica entre respuestas y destilación
+Cuaderno de investigación, 30 de noviembre de 2026
+
+Integridad y verificación desde el paquete
+  shasum -a 256 -c SHA256SUMS
+  python3 verificar-memoria-entre-respuestas.py
+  python3 certificar-precios.py --json
+
+Se requiere Python 3.10 o posterior. Se usa sólo la biblioteca
+estándar. La última orden reconstruye el certificado de balance.
+Sus valores deben concordar con metricas-precios.json. Las
+frecuencias son enteros y las cotas de potencias se verifican
+mediante potencias y comparaciones enteras. No hace falta un
+optimizador para comprobar la cota inferior.
+
+Compilación
+  tectonic --only-cached memoria-entre-respuestas.tex
+  lean MemoriaEntreRespuestas.lean
+
+Lean 4.20.0 con Mathlib comprueba tres identidades y desigualdades
+escalares. El texto contiene la demostración por información
+mutua condicional y describe la realización y el alcance del
+certificado de tasa. El verificador de cadenas usa aritmética
+racional salvo por los logaritmos del ejemplo clásico.

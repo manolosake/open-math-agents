@@ -1,0 +1,550 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.72in,bottom=.75in,left=.86in,right=.86in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Fiabilidad y errores de Bell cerca del umbral},
+ pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar}Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{teo}{Teorema}
+\newtheorem{cor}[teo]{Corolario}
+\newtheorem{lem}[teo]{Lema}
+\renewcommand{\proofname}{Demostración}
+\renewcommand{\refname}{Referencias}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Fiabilidad y errores de Bell cerca del umbral}\\[8pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[3pt]
+30 de noviembre de 2026
+\end{center}
+
+Para anunciar una pareja de Bell con fidelidad al menos
+\(1-\varepsilon\) y probabilidad fija positiva, cualquier
+protocolo LOCC adaptativo sobre el canal gaussiano aditivo de
+ruido \(1-\delta\) requiere
+\(\Omega(\delta^{-2}\ln(1/\varepsilon))\) usos. La cota vale
+también para el número esperado de usos de un intento con
+parada y para la clase de operaciones separables. En esta
+última clase el orden es alcanzable. La demostración controla
+la masa de los dos errores de Bell que se quieren suprimir,
+incluso cuando el tercer error conserva peso. Incluye un
+resultado para reservas de pares independientes de excesos
+comparables.
+
+\tit{La salida y el presupuesto}
+
+El canal de cada uso desplaza el modo por un número complejo
+circular de varianza \(1-\delta\). Se usa la convención en la
+que la varianza \(1\) rompe el entrelazamiento
+\cite{holevo,barber}. Se admiten energía sin cota, memoria
+cuántica y realimentación, con estado inicial separable entre
+laboratorios. Las operaciones separables finitas admiten
+Kraus producto y preservan la separabilidad, incluso por
+resultado. En ambos modelos basta que las salidas sean PPT en
+todo el intervalo de referencia. En particular, se admiten
+instrumentos completamente preservadores de PPT
+\cite{rains}.
+
+La segunda fuente es un producto de \(n\) parejas isotrópicas
+de qubits de excesos \(x_i\in[0,1/2]\). La etiqueta objetivo
+tiene masa \((1+x_i)/2\) y cada otra etiqueta \((1-x_i)/6\).
+El presupuesto cuadrático \(A\) es \(n\delta^2\) para el canal
+y \(\sum_i x_i^2\) para los qubits. En particular, un número
+de usos del orden \(\delta^{-2}\) corresponde a \(A\) acotado.
+
+En cada resultado aceptado se identifican localmente dos
+qubits de salida. La base puede elegirse por separado para
+cada resultado. Se lleva el objetivo a
+\(\Phi=|\Phi_+\rangle\langle\Phi_+|\),
+\(|\Phi_+\rangle=(|00\rangle+|11\rangle)/\sqrt2\).
+Se escriben
+\[
+ \Pi=|01\rangle\langle01|+|10\rangle\langle10|,\qquad
+ C=|00\rangle\langle11|+|11\rangle\langle00|,\qquad
+ 2\Phi-\Id=C-\Pi .
+\]
+Si la masa de la rama es \(p_b\), su fidelidad condicional
+\(F_b\) y la masa condicional de los dos errores de \(\Pi\)
+es \(q_b\), definimos
+\[
+ Q=\sum_b p_b q_b,\qquad W=\sum_b p_b(2F_b-1).
+\]
+La suma se toma sobre las ramas aceptadas. Ambos son
+contrastes de la salida sin normalizar. La rama de fracaso
+aporta cero a los dos. El cociente \(q_b/(2F_b-1)\) mide
+cuánto pesa el sector de los dos errores que se quieren
+suprimir respecto al exceso de entrelazamiento. Para
+seleccionar esos dos errores de entre los tres se puede
+cambiar el marco de Bell de cada rama.
+
+\begin{teo}[Presupuesto y supresión de errores]\label{thm:principal}
+Para cada \(0<\eta<1\) existen constantes positivas
+\(D_\eta,\delta_\eta\), independientes de \(n\), del
+instrumento y de los resultados aceptados, tales que
+\begin{equation}
+ (W)_+\ \le\ 5e^{D_\eta A} Q^{\,1-\eta}. \label{eq:principal}
+\end{equation}
+En el canal óptico se requiere \(0<\delta\le\delta_\eta\)
+y un máximo de \(n\) usos. En la fuente isotrópica de qubits
+se permite \(x_i\le1/2\) sin restricción adicional.
+Las ramas y su marco de Bell pueden escogerse de forma
+adaptativa. Los ensayos de referencia mantienen la misma
+regla de adaptación diseñada para el ruido real.
+\end{teo}
+
+\begin{cor}[Fiabilidad de un par anunciado]\label{cor:reliability}
+Fíjese \(p_*>0\). Para anunciar un par de fidelidad al menos
+\(1-\varepsilon\) con probabilidad al menos \(p_*\), el canal
+requiere
+\[
+ n\ \ge\ c\,\delta^{-2}\ln(1/\varepsilon)
+\]
+para \(\delta\) y \(\varepsilon\) suficientemente pequeños.
+También vale \(\E T\ge c_{p_*}\delta^{-2}\ln(1/\varepsilon)\)
+cuando la longitud \(T\) del intento es aleatoria. Las
+constantes y los intervalos son uniformes una vez fijada
+la cota de éxito. Para operaciones separables el orden es
+alcanzable incluso con un máximo fijo de usos por intento.
+Para la fuente isotrópica el análogo necesario es
+\(\sum_i x_i^2\ge c\ln(1/\varepsilon)\).
+\end{cor}
+
+Una fidelidad \(1-\varepsilon\) es un caso particular de
+\(q_b\le\varepsilon\) y \(2F_b-1\) separado de cero.
+La estimación \eqref{eq:principal} también exige pagar
+por acercar la salida al subespacio
+\(\operatorname{span}\{|00\rangle,|11\rangle\}\)
+cuando la fidelidad ideal queda lejos de uno. Si \(A\le B\),
+para cada \(j>0\) existe \(K_{B,j}\) tal que
+\begin{equation}
+ W\le K_{B,j}\zeta^j
+ \quad\text{si las ramas aceptadas tienen }\
+ u_b=2F_b-1>0,\qquad q_b\le\zeta u_b . \label{eq:ratio}
+\end{equation}
+En el canal, el margen \(\delta\) ha de ser suficientemente
+pequeño según \(j\). Es una cota para toda la masa aceptada
+en un intento, aun si hay muchas transcripciones.
+Elija \(\eta=1/(j+1)\) en \eqref{eq:principal} y use
+\(Q\le\zeta W\). Si \(W=0\), la desigualdad es inmediata.
+
+\tit{Comparar con un intervalo separable}
+
+Se introduce un parámetro real \(s\). En el canal se
+reemplaza la varianza por \(1-s\delta\). En los qubits
+se reemplazan los excesos por \(s x_i\).
+El caso \(s=1\) es el real. Para \(s\in[-1,0]\) la fuente
+cuántica y la operación permitida dan una salida PPT en
+cada rama. Para los qubits esto se sigue de que ninguna
+masa de Bell de cada entrada supera \(1/2\). Para el
+canal, cada transmisión en el intervalo se puede sustituir
+por una medición y una preparación que usan un mensaje
+clásico \cite{holevo}. La propiedad PPT implica
+\[
+ 2|\omega_{00,11}|\le2\sqrt{\omega_{01,01}\omega_{10,10}}
+ \le \omega_{01,01}+\omega_{10,10}.
+\]
+Se usa el menor principal en \(01,10\) después de
+transponer en Bob. Al sumar todas las ramas aceptadas se
+obtiene
+\begin{equation}
+ |\mathcal C(s)|\ \le\ \mathcal Q(s)
+ \qquad (-1\le s\le0), \label{eq:ppt}
+\end{equation}
+donde \(\mathcal C\) es la esperanza del observable \(C\)
+con bandera de éxito y \(\mathcal Q\) la de \(\Pi\).
+En el modelo real
+\(\mathcal Q(1)=Q\) y \(\mathcal C(1)=W+Q\).
+
+El experimento se puede condicionar en todas las
+variables clásicas originales de la fuente. Para los
+qubits se condiciona en sus palabras de Bell. En el
+canal se condiciona en todo el vector de desplazamientos.
+Dado ese vector, las puertas del canal son unitarias y
+el resto del experimento, incluidas las decisiones
+adaptativas, define funciones del vector independientes
+de \(s\). Hay una función \(f\) entre cero y uno para
+\(\Pi\), y una función \(g\) de módulo a lo sumo uno
+para \(C\). Si el procedimiento termina antes del máximo
+\(n\), las variables que sobren se ignoran en las funciones.
+Con \(\mathbb P_0\) la ley en el umbral, y \(L_s\) la razón
+de verosimilitudes respecto de ella, se cumple
+\begin{equation}
+ \mathcal Q(s)=\E_0 f L_s,\qquad
+ \mathcal C(s)=\E_0 g L_s. \label{eq:averages}
+\end{equation}
+No se mide físicamente el vector de desplazamientos ni
+la palabra de Bell. Sólo se usan como descomposición
+clásica para calcular la salida.
+
+\tit{Momentos del experimento original}
+
+\begin{lem}\label{lem:scalars}
+Fíjense \(p\ge2\) y \(R\ge2\).
+La función \(\mathcal C\) es analítica en un entorno
+del disco \(|z|\le R\) y satisface
+\[
+ \sup_{|z|\le R}|\mathcal C(z)|\le e^{R^2 A},
+ \qquad
+ \sup_{-1\le s\le0}\mathcal Q(s)\le
+       e^{4pA} Q^{\,1-1/p}.
+\]
+Para el canal se requiere \(R\delta\le1/2\) y
+\(4p\delta\le1\). Para los qubits vale para todo \(p,R\).
+\end{lem}
+
+\begin{proof}
+En el canal, bajo \(\mathbb P_0\) cada módulo cuadrado
+\(|w_i|^2\) tiene ley exponencial de media uno. El
+cociente de densidades para una variable es
+\[
+ \ell_z(w)=\frac{1}{1-z\delta}
+       \exp\!\left[-\frac{z\delta}{1-z\delta}|w|^2\right].
+\]
+Expandiendo la parte real del exponente e integrando la
+exponencial se obtiene, para \(|z|\delta<1\),
+\begin{equation}
+ \E_0|\ell_z(w)|^2=\frac1{1-|z\delta|^2},\qquad
+ \|L_z\|_{L^2(\mathbb P_0)}
+   =(1-|z\delta|^2)^{-n/2}. \label{eq:optical-moment}
+\end{equation}
+En efecto,
+\(|1-a|^2[1+2\operatorname{Re}(a/(1-a))]=1-|a|^2\)
+para \(a=z\delta\). La cota exponencial de la norma
+resulta de \(-\ln(1-y)\le 2y\) para \(0\le y\le1/4\).
+En discos compactos de \(|z|\delta<1\), el integrando
+incluida la densidad base queda dominado por una
+constante por una gaussiana integrable. Esto se sigue
+de \(\operatorname{Re}(1/(1-a))\ge 1/(1+|a|)\).
+Por lo tanto se puede extender
+\(\mathcal C(z)=\E_0 g L_z\) analíticamente y acotarla
+por la norma \(L^2\).
+
+Para comparar las leyes \(s\le0\) con la real,
+\(h=(1-s)\delta/(1-s\delta)\) está en \([0,2\delta]\).
+Bajo la ley real de una sola variable se escribe
+\(\ell_s/\ell_1=(1-h)e^{h Y}\), con \(Y\) exponencial
+de media uno. Por lo tanto
+\[
+ \E_1(\ell_s/\ell_1)^p=\frac{(1-h)^p}{1-ph}
+       \le e^{p^2h^2}\le e^{4p^2\delta^2},
+\]
+usando \(ph\le1/2\),
+\(\ln(1-h)\le-h\) y \(-\ln(1-ph)\le ph+(ph)^2\).
+Multiplicar y aplicar Hölder a \(\E_1 f(L_s/L_1)\)
+da el segundo resultado porque \(0\le f\le1\).
+
+En los qubits, bajo el umbral los signos \(\xi_i\)
+que distinguen la etiqueta ideal de las otras son justos
+e independientes. Por tanto
+\[
+ L_z=\prod_i(1+zx_i\xi_i),\qquad
+ \|L_z\|_{L^2(\mathbb P_0)}^2=\prod_i(1+|z|^2x_i^2)
+                   \le e^{|z|^2 A}.
+\]
+Para \(-1\le s\le0\), el logaritmo del cociente por
+sitio entre \(s\) y \(1\) tiene rango de longitud
+\(2(\operatorname{atanh}x_i-\operatorname{atanh}(s x_i))
+ \le(16/3)x_i\).
+Su media bajo la ley real es no positiva por Jensen.
+La segunda derivada del logaritmo de la función de
+momentos es una varianza sobre el mismo intervalo. Para
+un intervalo de longitud \(l\), esta varianza es a lo
+sumo \(l^2/4\), usando el centro del intervalo como
+estimador constante. Integrar dos veces en el parámetro
+de los momentos deja la cota \(4p^2x_i^2\) para
+el logaritmo del momento. Hölder concluye como antes.
+\end{proof}
+
+\tit{Extrapolar hasta el ruido real}
+
+\begin{proof}[Demostración del Teorema \ref{thm:principal}]
+Sea \(b=3+\sqrt 8\). Un polinomio real \(P\) de
+grado \(k\) cumple
+\[
+ |P(1)|\le T_k(3)\sup_{-1\le s\le0}|P(s)|
+                      \le b^k\sup_{-1\le s\le0}|P(s)| ,
+\]
+donde \(T_k\) es el polinomio de Chebyshev. Se cambia
+la variable a \(2s+1\) y se normaliza el supremo a \(1\).
+Si el valor en \(3\) excediera \(T_k(3)\) en módulo,
+se puede escoger el signo de \(P\) y restar a \(T_k\)
+un múltiplo de \(P\) de módulo inferior a uno que
+anule la diferencia en \(3\). Los \(k+1\) extremos
+alternados de \(T_k\) en \([-1,1]\) darían \(k\)
+ceros adicionales, lo cual contradice el grado.
+Además \(T_k(3)=(b^k+b^{-k})/2\). Para \(k=0\)
+se toma la desigualdad trivial.
+
+Supóngase \(0<Q\le1\). Sean \(L=\ln(1/Q)\),
+\(p\ge2\), \(R>b\) y
+\(k=\lfloor(1-1/p)L/\ln R\rfloor\).
+El Taylor de orden \(k\) tiene coeficientes reales
+porque \(\mathcal C\) es real sobre el eje real.
+El resto en \(|z|\le1\) es a lo sumo
+\(2e^{A R^2}R^{-k-1}\le2e^{A R^2}Q^{1-1/p}\)
+mediante Cauchy y la serie geométrica.
+Aplicando la cota de Chebyshev,
+\eqref{eq:ppt} y el Lema \ref{lem:scalars} se obtiene
+\[
+ \begin{split}
+ |\mathcal C(1)|&\le b^k e^{4pA}Q^{1-1/p}
+       +2(1+b^k)e^{A R^2}Q^{1-1/p}\\
+ &\le 5 e^{\max(4p,R^2)A}
+       Q^{(1-1/p)(1-\ln b/\ln R)} .
+ \end{split}
+\]
+Al tomar \(p=2/\eta\) y \(R=b^{2/\eta}\), el
+exponente es \((1-\eta/2)^2\ge1-\eta\).
+En el canal se puede fijar
+\(\delta_\eta=\min(1/(2R),1/(4p))\).
+Para \(Q=0\), las leyes del intervalo son absolutamente
+continuas respecto a la real. Así \(\mathcal Q(s)=0\)
+en el intervalo y \(\mathcal C(1)=0\) por el teorema
+de identidad. Finalmente \((W)_+\le|\mathcal C(1)|\).
+\end{proof}
+
+En particular, con \(p=2,\ R=10\), el exponente
+es mayor que \(1/10\) porque \(b<6\) y \(6^5<10^4\).
+Se obtiene la cota explícita \(5 e^{100 A}Q^{1/10}\)
+para \(0<\delta\le1/20\) en el canal y para todos los
+excesos admitidos en la fuente isotrópica.
+
+\tit{Cantidad de usos a error pequeño}
+
+\begin{proof}[Demostración del Corolario \ref{cor:reliability}]
+La fidelidad condicional promedio en el éxito es al
+menos \(1-\varepsilon\). Sea \(p\ge p_*\) su probabilidad.
+Como \(\Pi\le\Id-\Phi\), se tiene \(Q\le p\varepsilon\)
+y \(W\ge p(1-2\varepsilon)\). Para
+\(\varepsilon\le1/4\), la cota explícita da
+\begin{equation}\label{eq:needed}
+ A\ \ge\ \frac{\frac1{10}\ln(1/\varepsilon)-\ln(10/p_*)}{100}.
+\end{equation}
+Para una longitud aleatoria \(T\) de esperanza finita,
+córtese el intento en
+\(n=\lceil 2\E T/p_*\rceil\). Markov deja probabilidad
+de éxito al menos \(p_*/2\). La masa total de infidelidad
+de los éxitos restantes sigue a lo sumo \(\varepsilon\).
+Así \(W\ge p_*/2-2\varepsilon\ge p_*/4\) para
+\(\varepsilon\le p_*/8\), y \(Q\le\varepsilon\).
+Aplicar la misma cuenta a ese \(n\) y usar la definición
+del corte da la cota sobre \(\E T\).
+
+Para alcanzar el orden bajo operaciones separables se
+usa el instrumento de \cite{sep} que, en \(m^2\) pares
+isotrópicos de exceso \(3/m\), anuncia un par con
+probabilidad que tiende a \(0{,}07729\ldots\) y
+fidelidad que tiende a \(0{,}90460\ldots\).
+La preparación óptica de \cite{opt} da pares
+independientes con exceso \(\asymp\delta\) y probabilidad
+uniformemente positiva. Se toma \(m\asymp1/\delta\)
+y se diluyen las entradas hasta \(3/m\) cuando procede.
+Un presupuesto fijo \(C m^2\) de usos llena el bloque
+con probabilidad tendente a uno por una cota binomial.
+Así, cada bloque de \(O(\delta^{-2})\) usos anuncia
+con probabilidad uniforme un par de fidelidad al menos
+\(0{,}88\). Se puede fijar esa fidelidad por mezcla local
+con el estado isotrópico separable de fidelidad \(1/2\).
+
+De \(J\) bloques independientes, con probabilidad
+\(1-e^{-cJ}\) se obtienen \(r=\lfloor c'J\rfloor\)
+éxitos de esa ley fija. El \emph{hashing} bilateral
+de Pauli \cite{bdsw} entrega un par con error
+\(e^{-\Omega(r)}\). Para ese exponente, el conjunto
+típico de palabras tiene cardinal a lo sumo
+\(2^{r(H+\gamma)}\), con \(H<1\) la entropía de las
+cuatro masas, \(\gamma>0\) pequeño y probabilidad
+complementaria \(e^{-\Omega(r)}\) por concentración.
+Para \(r-1\) comprobaciones estabilizadoras aleatorias,
+cada diferencia no nula da el mismo síndrome con
+probabilidad \((2^{r+1}-1)/(2^{2r}-1)\).
+Se cuenta el espacio simpléctico ortogonal de dimensión
+\(r+1\), y por invariancia cada diferencia no nula
+tiene la misma probabilidad. Una unión sobre las
+palabras típicas da error \(e^{-\Omega(r)}\).
+Existe un código fijo con esa cota. Si los éxitos son
+insuficientes, se entrega un par producto. Con
+\(J=O(\ln(1/\varepsilon))\) se alcanza
+fidelidad promedio \(1-\varepsilon\) con salida determinista.
+\end{proof}
+
+\tit{Reservas de pares con errores concentrados}
+
+Considérese un resultado que entrega \(M\) pares
+independientes al condicionar en la transcripción
+clásica, diagonales en Bell en marcos conocidos.
+Supóngase que, para algún \(t>0\) y para constantes
+\(H\ge1\), \(\beta>0\) fijadas,
+\begin{equation}\label{eq:bank}
+  t\le u_i\le Ht,\qquad \sum_{i=1}^M u_i^2\ge\beta,
+        \qquad q_i\le\zeta u_i .
+\end{equation}
+Aquí \(u_i\) es el exceso y \(q_i\) la masa de los
+dos errores que se quieren suprimir. La escala \(t\)
+y el tamaño \(M\) pueden depender de la transcripción.
+
+\begin{cor}[Una reserva de una escala]\label{cor:bank}
+Fijados \(B,H,\beta\), la probabilidad total de producir
+resultados que cumplen \eqref{eq:bank} con presupuesto
+\(A\le B\) es a lo sumo \(K_{B,H,\beta,j}\zeta^j\)
+para cualquier \(j>0\), para \(\zeta\) suficientemente
+pequeño. Para el canal se toma además \(\delta\) pequeño
+según \(j\). La cota vale también para protocolos
+separables.
+\end{cor}
+
+\begin{proof}
+Elegimos
+\(g=\min(1/8,\sqrt{\beta/(8H^2)})\).
+Si \(t\ge g\), basta conservar un par.
+Para \(0<t<g\), usamos marcos comunes. Conviene
+ordenar las masas como \((a,b,c,d)\), con objetivo
+\(a=(1+u)/2\) y errores menores de masa \(q=c+d\).
+Mezclar cada par con la referencia separable de masas
+\((1/2,1/2,0,0)\) deja \(u=t\) y conserva
+el cociente \(q/u\). Mediante una permutación local
+aleatoria que intercambia \(c,d\), y una isotropización
+parcial del error, se igualan las masas a
+\[
+ a=(1+t)/2,\qquad b=(1-t)/2-\zeta t,\qquad
+ c=d=\zeta t/2 .
+\]
+La isotropización mezcla con las masas de error
+iguales manteniendo fijo \(a\). La masa requerida
+\(\zeta t\) queda entre la recibida y la isotrópica
+\((1-t)/3\) cuando \(\zeta\le1/32\) y \(t<g\).
+Los pares siguen independientes. La cantidad
+satisface \(M t^2\ge\beta/H^2\).
+
+Se aplica una comparación bilateral de paridad
+\cite{bdsw} al agrupar las masas en \((a,c)\) y
+\((b,d)\). Al aceptar la coincidencia, la siguiente
+cuaterna, antes de normalizar, es
+\[
+ (a^2+c^2,\ b^2+d^2,\ 2ac,\ 2bd),\qquad
+ P=(a+c)^2+(b+d)^2\ge1/2 .
+\]
+Póngase \(z=(a+c)-(b+d)=u+2c\).
+El nuevo sesgo es \(2z/(1+z^2)\). Las probabilidades
+condicionales de error de fase dentro de los dos
+grupos son \(c/(a+c)\) y \(d/(b+d)\). Cada una se
+transforma en \(2h(1-h)\le2h\).
+Después de \(k\) iteraciones,
+\(z_k=\tanh(2^k\operatorname{atanh}z_0)\).
+Tómese el mínimo \(k\) con \(2^k t\ge g\).
+Entonces \(2^k t<2g\), \(z_k\ge\tanh(g)\ge g/2\)
+y la masa de los dos errores es \(q_k\le4g\zeta\).
+Se usó que las dos razones de error en la entrada
+son a lo sumo \(2\zeta t\). Luego
+\(u_k=z_k-2c_k\ge g/4\) para \(\zeta\le1/32\).
+En ambas alternativas se entrega un par con
+\(u\ge g/4\) y \(q/u\le16\zeta\) si hay al menos
+un superviviente.
+
+Se justifica la probabilidad de tener un par sin
+usar una reserva infinita. Si se empareja todo el
+inventario de cada etapa, el conteo domina
+estocásticamente
+\(Z_{l+1}\sim\operatorname{Bin}(\lfloor Z_l/2\rfloor,1/2)\),
+\(Z_0=M\). Condicionar en el inventario da
+\[
+ \frac{\E Z_l-1}{4}\le\E Z_{l+1}\le\frac{\E Z_l}{4},
+ \quad
+ \E Z_{l+1}^2\le\frac{\E Z_l^2}{16}+\frac{\E Z_l}{8}.
+\]
+Si \(s=M4^{-k}\), resulta
+\(\E Z_k\ge s-1/3\), \(\E Z_k^2\le s^2+2s/3\).
+Como \(s\ge\beta/(4H^2g^2)\ge2\), Cauchy--Schwarz
+da \(\Prb(Z_k>0)\ge(s-1/3)^2/(s^2+2s/3)\ge1/2\).
+Las decisiones se pueden ejecutar por mensajes
+clásicos. Los pares de cada generación tienen el
+mismo estado al condicionar en los resultados.
+
+Se adjunta este procesamiento local al instrumento
+prescrito, sin usos adicionales del canal ni parejas
+crudas adicionales. Si la reserva tenía probabilidad
+\(p_{\rm res}\), el nuevo instrumento obtiene
+\(W\ge g p_{\rm res}/8\). Su cociente satisface
+\(Q/W\le16\zeta\). Por \eqref{eq:ratio} se
+obtiene la cota anunciada.
+\end{proof}
+
+\tit{Alcance para la capacidad}
+
+La supresión óptima de errores en una rama de
+longitud prefijada ya tenía una fórmula de producto
+en \cite{supresion}, relacionada con los monótonos
+de una copia de Liang, Masanes y Doherty \cite{lmd}.
+La cota aquí controla la suma de ganancias sobre
+todas las ramas, en bloques crecientes, y se aplica
+directamente a estrategias ópticas adaptativas.
+En particular, una reserva independiente de una
+escala no puede concentrar los errores en un solo
+tipo con cociente que tiende a cero, mantener una
+suma cuadrática positiva y producirse con frecuencia
+uniforme a presupuesto crítico.
+
+Para la capacidad \(Q_2(\mathcal Z_{1-\delta})\) se
+fija primero \(\delta\) y se deja crecer el número de
+usos. Un protocolo que, en \(O(\delta^{-2})\) usos,
+entregue con éxito uniforme una fidelidad fija
+estrictamente superior a \(1/2\) bastaría para la
+cota inferior cuadrática \cite{casogeneral}. El
+Corolario \ref{cor:reliability} controla la
+fidelidad que tiende a uno en un solo anuncio.
+Queda por construir ese protocolo de fidelidad
+fija, o aprovechar un bloque mayor que produzca
+muchos pares. La conjetura con LOCC general
+permanece abierta. Los archivos adjuntos verifican
+identidades clásicas y escalares de las pruebas.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{0pt}
+\bibitem{holevo}
+A. S. Holevo, \emph{Entanglement-breaking channels in
+infinite dimensions}, 2008.
+\href{https://arxiv.org/abs/0802.0235}{arXiv:0802.0235}.
+\bibitem{barber}
+M. Barber y S. Pirandola, \emph{PPT-assisted capacities of
+bosonic Gaussian channels}, 2026.
+\href{https://arxiv.org/abs/2610.26783}{arXiv:2610.26783}.
+\bibitem{rains}
+E. M. Rains, \emph{A semidefinite program for distillable
+entanglement}, 2000.
+\href{https://arxiv.org/abs/quant-ph/0008047}{arXiv:quant-ph/0008047}.
+\bibitem{bdsw}
+C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters,
+\emph{Mixed State Entanglement and Quantum Error Correction},
+1996. \href{https://arxiv.org/abs/quant-ph/9604024}{arXiv:quant-ph/9604024}.
+\bibitem{lmd}
+Y.-C. Liang, L. Masanes y A. C. Doherty,
+\emph{Convertibility between two-qubit states using stochastic
+local quantum operations assisted by classical communication},
+2008. \href{https://arxiv.org/abs/0710.5350}{arXiv:0710.5350}.
+\bibitem{supresion}
+Cuaderno del proyecto, \emph{Supresión de errores de Bell y
+recuperación de paridades}, 2026.
+\bibitem{sep}
+Cuaderno del proyecto, \emph{Destilación cuadrática con operaciones
+separables y pérdida de entrelazamiento al contar}, 2026.
+\bibitem{opt}
+Cuaderno del proyecto, \emph{Elección del par lógico después de observar
+los errores}, 2026, secciones 10 a 12.
+\bibitem{casogeneral}
+Cuaderno del proyecto, \emph{El caso general de la conjetura
+cuadrática}, 2026.
+\end{thebibliography}
+\end{document}

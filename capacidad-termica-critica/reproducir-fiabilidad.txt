@@ -1,0 +1,19 @@
+Fiabilidad y errores de Bell cerca del umbral
+Cuaderno de investigación, 30 de noviembre de 2026
+
+Integridad
+  shasum -a 256 -c SHA256SUMS
+  En GNU/Linux se puede usar sha256sum -c SHA256SUMS.
+
+Verificación
+  python3 verificar-fiabilidad.py
+Usa sólo la biblioteca estándar y fracciones. Contrasta los momentos
+gaussianos, una extrapolación por Lagrange independiente del criterio
+de Chebyshev del texto, la comparación de errores de Bell y las
+distribuciones finitas del conteo de pares supervivientes.
+
+Compilación
+  tectonic --only-cached fiabilidad-y-errores-bell.tex
+  lean FiabilidadYErroresBell.lean
+Lean 4.20.0 con Mathlib comprueba tres pasos escalares. Las pruebas
+analíticas, cuánticas y de complejidad por uso están en el PDF.

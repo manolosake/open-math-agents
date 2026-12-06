@@ -1,0 +1,335 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.76in,bottom=.75in,left=.88in,right=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,fancyhdr,xcolor,booktabs}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Reciclar pares de Bell a escalas inferiores},
+ pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar}Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[1]
+\newcommand{\Bell}{\Phi_2}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\newcommand{\fn}{\hfill$\square$}
+\newcommand{\sflo}{s_{\rm f}}
+\newcommand{\snew}{s}
+\renewcommand{\refname}{Referencias}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Reciclar pares de Bell\\[2pt] a escalas inferiores}\\[8pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[3pt]
+30 de noviembre de 2026
+\end{center}
+
+En el canal gaussiano aditivo \(\mathcal Z_{1-\delta}\),
+la pregunta es si dos laboratorios pueden obtener, por uso,
+al menos \(c\delta^2\) pares de Bell casi perfectos con
+operaciones locales y comunicación clásica en ambos
+sentidos (LOCC). El límite de PLOB da un techo de ese orden
+\cite{plob}. El cuaderno anterior demostró una cota inferior
+de exponente \(\sflo=15300551/4194304\) \cite{flujo}.
+Aquella regla de balance exigía que cada salida retenida
+superara en exceso a todas sus entradas.
+
+Aquí se permite devolver un par a la reserva en una escala
+inferior. Se puede operar por lotes a ruido fijo, usando
+inventario de lotes anteriores y amortizando la preparación
+inicial. Un balance ponderado, con descuento para las
+devoluciones a escalas menores, basta para cerrar el ciclo.
+Aplicado a reglas de paridades de dos y cuatro pares,
+obtiene
+\[
+ Q_2(\mathcal Z_{1-\delta})\ge c\,\delta^{\snew},
+ \qquad
+ \snew=\frac{61139205}{16777216}
+       =3{,}644180595875\ldots .
+\]
+La demostración contabiliza las ramas que fallan, las
+que devuelven pares más débiles y los pares puestos en la
+reserva. La conjetura de exponente \(2\) queda abierta.
+
+\tit{Entradas, salidas y condición de balance}
+
+Un tipo \(i\) corresponde a la forma de error fija
+\(z_i=(z_{i1},z_{i2},z_{i3})\), ordenada y de soporte pleno.
+A exceso \(t>0\) el par es diagonal en la base de Bell
+con probabilidades
+\[
+ \frac12(1+t,\ (1-t)z_{i1},\ (1-t)z_{i2},\ (1-t)z_{i3}).
+\]
+La regla \(r\) consume \(n_r\) entradas. La entrada \(h\)
+tiene tipo \(i_h\) y exceso \(\alpha_h t\). Se normaliza
+\(\max_h\alpha_h=1\).
+Cada salida \(\ell\) deja un par del tipo \(j_\ell\)
+con exceso a lo menos \(\beta_\ell t\).
+Su frecuencia límite por entrada consumida es \(c_\ell\).
+Se admiten factores menores que uno en \(\beta_\ell\).
+En el repertorio usado aquí los pares se preparan en lotes
+independientes, y cada conjunto retenido después de refinar
+las banderas es apto para volver a alimentar las reglas.
+
+Supongamos que, además, desde cualquier tipo de exceso
+\(u\) existe una regla de respaldo que alcanza cualquier
+tipo de exceso \(v\) con costo a lo sumo \(C(v/u)^b\)
+al pedir una salida con probabilidad separada de cero,
+uniformemente para \(0<u\le v\le v_0\).
+En esta aplicación se toma \(b=\sflo\).
+Se obtiene por isotropización inicial, el intento finito
+de \cite{flujo} y la conversión al tipo pedido.
+La constante puede depender del repertorio de tipos.
+
+\textbf{Teorema 1.} Sean \(s,\lambda>0\) con \(s+\lambda>b\).
+Si hay frecuencias \(f_r\ge0\) tales que, para cada tipo
+utilizado,
+\begin{equation}\label{eq:slack}
+ \sum_r f_r\!\left[
+       \sum_{\ell:j_\ell=i}
+       c_\ell\beta_\ell^s\min(1,\beta_\ell^\lambda)
+       -\frac1{n_r}\sum_{h:i_h=i}\alpha_h^s
+              \right]>0,
+\end{equation}
+se obtiene un rendimiento asintótico \(\Omega(x^s)\)
+desde pares crudos de exceso \(x\).
+Se supone que cada tipo inicial se prepara desde un par
+crudo al conservar una fracción fija, estrictamente
+positiva, de su exceso.
+Se permite gastar y reponer una reserva hecha a partir de
+la misma fuente a ruido fijo.
+
+\tit{Ejecución del balance}
+
+\textit{Redondeo.}
+Escogemos \(a>1\) próximo a uno. A una regla que se ejecuta
+con base \(t_m=t_0a^m\), se le asignan entradas en niveles
+\(m+d_h\) y salidas en niveles \(m+e_\ell\), con
+\(d_h=\lceil\log_a\alpha_h\rceil\le0\) y
+\(e_\ell=\lceil\log_a\beta_\ell\rceil-1\).
+Al ejecutar la regla se diluyen las entradas para obtener
+exactamente las amplitudes pedidas.
+Al anuncio de cada salida se la diluye al nivel prometido.
+Las frecuencias reales pueden reducirse en un factor fijo
+próximo a uno. Por finitud y las desigualdades estrictas en
+\eqref{eq:slack}, queda una holgura uniforme si se reemplazan
+\(\alpha_h,\beta_\ell\) por \(a^{d_h},a^{e_\ell}\).
+Se toma \(t_0=\gamma x\), con \(\gamma>0\) pequeño.
+
+\textit{Asignación de la reserva.}
+Fijamos un nivel \(J\) de salida y un entero \(D\)
+que se determinará con independencia de \(x\).
+Trabajamos con niveles base \(0\le m\le J+D\) y definimos
+\[
+ v_m=a^{-\lambda(m-J)_+}.
+\]
+Por lote se destinan \(L f_r a^{-sm} v_m\) entradas
+a la regla \(r\) en el nivel \(m\), redondeando el
+número de grupos a enteros.
+Para justificar el estado estacionario, se puede extender
+la misma fórmula para \(v_j\) a todo \(j\in\mathbb Z\).
+Sea \(R\) el máximo valor absoluto de los desplazamientos.
+En un nivel interior \(R\le j\le J+D-R\) todos los
+consumos y producciones de ese nivel provienen de reglas
+incluidas en el lote.
+
+Al dividir por \(L a^{-sj}v_j\), un consumo de entrada
+lleva el factor
+\(a^{sd_h}v_{j-d_h}/v_j\), a lo sumo \(a^{sd_h}\)
+porque \(d_h\le0\).
+En producción aparece
+\(a^{se_\ell}v_{j-e_\ell}/v_j\).
+Si \(e_\ell\ge0\) el cociente es al menos uno.
+Si \(e_\ell<0\) es al menos \(a^{\lambda e_\ell}\),
+por la definición de \(v\).
+La holgura de \eqref{eq:slack} garantiza un excedente
+de al menos \(\eta L a^{-sj}v_j\) de cada tipo en los
+niveles interiores, con \(\eta>0\) fijo.
+Todos estos conteos se entienden con un margen estricto
+para los redondeos y las fluctuaciones.
+
+\textit{Primeros niveles.}
+Los posibles déficits cercanos al nivel cero están
+en un conjunto fijo de niveles.
+Se compran con \(O(L)\) pares crudos,
+pues \(t_0=\gamma x\) y los excesos pedidos sólo cambian
+en un factor constante. La elección de \(\gamma\) hace
+admisible esa preparación para todos los tipos.
+
+\textit{Últimos niveles.}
+Los déficits cercanos a \(J+D\), contando que sólo se
+programaron las reglas hasta ese nivel, suman a lo más
+\[
+ C_1 L a^{-sJ} a^{-(s+\lambda)D}.
+\]
+En efecto, sólo se ven afectados niveles con distancia
+a lo sumo \(R\) de la última base y consumidores de
+bases con distancia a lo sumo \(2R\).
+El número de tipos, reglas y desplazamientos está fijado.
+Las cantidades se acotan directamente por la asignación
+\(L f_r a^{-sm}v_m\).
+Se pueden rellenar las faltas mediante la regla de respaldo,
+usando pares del excedente de un tipo en \(J\).
+Hacen falta a lo sumo
+\[
+ C_2 L a^{-sJ} a^{-(s+\lambda-b)D}
+\]
+de esos pares. Se incluyen el ajuste de tipo,
+los factores de hasta \(a^{2R}\) en la calidad
+y la probabilidad de éxito del respaldo.
+Se elige \(D>2R\) fijo y suficientemente grande para que
+ese gasto sea menor que la mitad del excedente del tipo
+elegido. Esta elección es posible porque \(s+\lambda>b\).
+Se elige luego el exceso terminal fijo \(y_*>0\)
+suficientemente bajo para que todo el tramo hasta
+\(J+D+R\) esté en el rango uniforme de las reglas.
+Se toma \(J\) como el último nivel con \(t_J\le y_*\).
+Así, \(a^{-sJ}\) es de orden \(x^s\).
+
+\textit{Orden de ejecución.}
+Se prepara primero un banco que contiene, por tipo y
+nivel, todas las entradas asignadas a un lote.
+A \(x\) fijo cuesta \(O_x(L)\) pares crudos mediante la
+regla de respaldo. De hecho, si \(b>s\), el costo
+asintótico de preparación del banco es
+\(O(L a^{(b-s)J})\). Para el nivel \(j\), cada posición
+se abastece con \(O(a^{bj})\) entradas y se piden
+\(O(L a^{-sj}v_j)\) posiciones. Los niveles negativos
+son finitos. La serie sube geométricamente hasta \(J\)
+y decrece por encima de \(J\) porque
+\(\lambda>b-s\). También se puede preparar el banco
+por destilación a ruido fijo y dilución \cite{mele}.
+Dentro de un lote sólo se gastan registros del banco,
+más las compras de los primeros niveles.
+Al terminar se repone el banco con las salidas,
+las correcciones de borde y una parte del excedente de
+\(J\). El resto del excedente de \(J\) es la entrega.
+La holgura permite que todas las cuotas se cumplan con
+probabilidad que tiende a uno cuando \(L\to\infty\) a
+\(x\) fijo. Se aplican la ley de los grandes números
+a las pruebas y la concentración binomial a los intentos
+de respaldo. Las rondas y las clases son finitas a
+ese \(x\).
+El repertorio sólo agrupa instancias independientes
+de un historial, o usa subbloques que son producto
+después de refinar sus signos \cite{flujo}.
+Por ello los registros almacenados se pueden preparar
+en los estados prescritos, condicionados a las banderas.
+
+Se fija primero un número \(B\) de lotes y se hace
+\(L\to\infty\). El costo inicial del banco se amortiza
+al hacer crecer \(B\) a ruido fijo.
+Los pares entregados tienen exceso al menos \(y_*/a\)
+y una destilación final da una fracción fija de ellos.
+El costo repetido es \(O(L)\) por lote y la entrega
+es \(\Omega(L a^{-sJ})\), lo que prueba el teorema. \fn
+
+\tit{Asignación de intensidades y comprobación exacta}
+
+Los programas miden paridades de Pauli con estos mismos
+ejes en las dos partes. Cada resultado revelado especifica
+un subespacio en el que se corrigen localmente las
+etiquetas lógicas. La regla del producto se aplica
+también al reunir dos registros de una rama.
+Este es el cálculo de destilación por códigos
+estabilizadores de \cite{bdsw}, con los recorridos
+y los coeficientes precisos de \cite{flujo}.
+
+En cada rama que satura la frontera separable,
+el exceso de salida tiene derivada
+\(g_\ell(\alpha)=\sum_h k_{\ell h}\alpha_h\).
+Las probabilidades de las palabras de Pauli separan
+las contribuciones de cada entrada.
+Los \(k_{\ell h}\) de las ramas usadas son no negativos.
+Esto se comprueba con aritmética racional al calcular
+la derivada colocando todo el incremento de fidelidad
+en la entrada \(h\).
+
+Con precios \(u_i>0\) para los tipos, se calcularon las
+intensidades que maximizan la razón entre valor producido
+y valor consumido, antes de aplicar el descuento de
+devolución. Si \(A_\ell\) es el precio de la hoja
+después de convertir la forma, el problema es
+\[
+ \max_{\alpha}
+ \frac{\sum_\ell A_\ell(k_\ell\cdot\alpha)^s}
+      {\sum_h(u_{i_h}/n_r)\alpha_h^s}.
+\]
+Fijados los destinos, el cambio
+\(w_h=(u_{i_h}/n_r)\alpha_h^s\) con
+\(\sum_h w_h=1\) da una suma de medias de potencias
+cóncavas de orden \(1/s\).
+Esto permite ajustar intensidades continuas sin fijar de
+antemano una sola razón de exceso entre dos entradas.
+En la búsqueda se redondearon a fracciones racionales
+antes de comprobar el balance.
+
+El certificado usa \(412\) tipos y
+\(252\) reglas adicionales que varían los tipos y las intensidades de entrada. Conserva \(4305\)
+transiciones y \(8\) de ellas tienen
+\(\beta_\ell<1\).
+El programa reconstruye cada hoja a partir de las palabras
+de Pauli. Para convertir la forma de error \(w_\ell\) en
+\(z_j\) usa, como pendiente garantizada,
+\[
+ \beta_\ell=\frac{999999}{1000000}\,g_\ell
+       \min\left(1,\frac{z_{j1}}{w_{\ell1}},
+               \frac{z_{j1}+z_{j2}}{w_{\ell1}+w_{\ell2}}\right).
+\]
+La holgura recubre los términos de orden superior,
+con la misma mezcla y mayoración que en \cite{flujo}.
+Se acotan las potencias desde abajo y arriba por
+aritmética entera con raíces cuadradas, y se resta
+el consumo superior de la producción inferior.
+La comprobación racional es independiente del
+solucionador numérico usado para buscar frecuencias.
+Lean verifica las dos desigualdades de desplazamiento
+y la identidad del exponente que rige la reposición final.
+
+En la nueva cota \eqref{eq:slack} se usa
+\(\lambda=\frac{377}{65536}\), que cumple
+\(\snew+\lambda>\sflo\).
+El menor excedente certificado por tipo es al menos
+\(643\) en la escala entera del certificado.
+
+\newpage
+\tit{Tasa del canal}
+
+Con dos transmisiones ópticas se puede preparar un par
+crudo diagonal en Bell con probabilidad tendiente a
+\(8/27\) y exceso \(x\sim\delta/2\)
+\cite{flujo}. A ruido fijo se reúnen los éxitos en
+reservas de pares independientes. Si se necesita un tipo
+específico de soporte pleno, se mezcla con un estado
+separable apropiado de fidelidad \(1/2\) manteniendo
+una fracción fija de \(x\).
+El teorema 1 da así la cota anunciada por transmisión.
+El certificado financia su inventario en el límite de
+muchos usos a ruido fijo. El criterio de extraer un par
+con probabilidad fija en \(O(\delta^{-2})\) usos sigue
+pendiente, al igual que la cota cuadrática general.
+
+\begin{thebibliography}{9}
+\bibitem{flujo} Cuaderno de Manuel Alejandro Ponce Martínez,
+\emph{Flujos de pares de Bell y señal óptica en el umbral} (2026).
+\href{flujos-y-senal-optica.pdf}{Teoremas y certificado anterior}.
+\bibitem{plob} S.~Pirandola, R.~Laurenza, C.~Ottaviani y L.~Banchi,
+\emph{Fundamental limits of repeaterless quantum communications},
+Nature Communications 8, 15043 (2017).
+\href{https://arxiv.org/abs/1510.08863}{Preprint}.
+\bibitem{mele} F.~A.~Mele, L.~Lami y V.~Giovannetti,
+\emph{Maximum tolerable excess noise in continuous-variable
+quantum key distribution and improved lower bound on two-way capacities},
+Nature Photonics (2025).
+\href{https://arxiv.org/abs/2303.12867}{Preprint}.
+\bibitem{bdsw} C.~H.~Bennett, D.~P.~DiVincenzo, J.~A.~Smolin
+y W.~K.~Wootters, \emph{Mixed-state entanglement and quantum
+error correction}, Phys. Rev. A 54, 3824 (1996).
+\href{https://arxiv.org/abs/quant-ph/9604024}{Preprint}.
+\end{thebibliography}
+\end{document}

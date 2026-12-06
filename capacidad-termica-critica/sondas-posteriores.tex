@@ -1,0 +1,331 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.72in,bottom=.76in,left=.91in,right=.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Destilación con entradas elegidas después del síndrome},
+ pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar} Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{teo}{Teorema}
+\newtheorem{lem}[teo]{Lema}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\newcommand{\Q}{Q_2(\mathcal Z_{1-\delta})}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\proofname}{Demostración}
+\input{metricas-sondas.tex}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Destilación con entradas elegidas\\
+después del síndrome}\\[8pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[3pt]
+30 de noviembre de 2026
+\end{center}
+
+Para destilar pares de Bell débiles, conservamos dos pares
+lógicos de un grupo de cuatro y decidimos, a partir de
+dos síndromes, si incorporamos otro par. El historial
+puede elegir su forma y su exceso. Demostramos cómo
+aprovisionar las entradas elegidas durante la ejecución
+y trasladar su balance a una tasa por uso del canal.
+Un certificado racional da una nueva cota inferior
+para la capacidad ordinaria con comunicación clásica
+en ambos sentidos.
+
+\begin{teo}[Cota inferior para operaciones locales]
+Para el canal aditivo gaussiano de ruido \(1-\delta\),
+con la varianza de vacío \(1/2\) y los desplazamientos
+en las dos cuadraturas, existe \(c>0\) independiente
+de \(\delta\) tal que, para todo \(\delta>0\) suficientemente
+pequeño,
+\[
+                 \Q\ge c\,\delta^{\snew},
+            \qquad \snew\simeq \sdecimal .
+\]
+Se permite LOCC arbitraria con mensajes clásicos en
+ambos sentidos y se empieza sin entrelazamiento
+compartido.
+\end{teo}
+
+\tit{Pares débiles y ramas de los instrumentos}
+
+Una forma de error \(z=(z_1,z_2,z_3)\) tiene entradas
+positivas y suma uno. Su par de exceso \(a t\) tiene
+masas de Bell \((1+a t)/2\) y
+\((1-a t)z_i/2\) para los otros tres estados.
+Cada par se puede rotar localmente para permutar sus
+tres errores. A partir de un par crudo isotrópico se
+prepara cualquiera de las formas del catálogo con
+exceso \(c_i x\), con \(c_i>0\) y \(x\) el exceso crudo
+\cite{flujos,memoria}.
+
+Una medición de Pauli bilateral deja un signo y
+reduce el número de pares lógicos en uno. En la base
+de Bell, el signo y la etiqueta lógica son funciones
+lineales simplécticas de las etiquetas anteriores.
+Por eso sobre un bloque de tamaño fijo pueden
+calcularse todas las masas con enteros, sumando
+los pesos de las palabras compatibles. Ésta es la
+representación de los protocolos de purificación de
+estabilizadores \cite{bdsw}.
+
+Cada regla nueva empieza con cuatro pares.
+Se mide un primer Pauli. Su signo elige el segundo
+Pauli, y los dos signos identifican el historial
+\(h\). Quedan dos pares. Hay tres continuaciones
+permitidas.
+\begin{enumerate}
+\item Medir otra paridad en el registro y conservar
+la salida cuando cumpla la condición de fidelidad.
+\item Juntar dos registros de intentos independientes
+del mismo historial y medir luego en ese registro
+conjunto. La regla admite continuar con reagrupaciones
+de profundidad fija.
+\item Incorporar un par del tipo y del exceso que
+indica \(h\), efectuar una paridad sobre los tres
+pares y elegir la última paridad según el signo.
+\end{enumerate}
+Los dos laboratorios comparten los signos antes de
+elegir la continuación. La medición de cada Pauli se
+hace localmente en cada laboratorio. La quinta
+entrada se retira del banco después de decidir la
+rama. Las ramas descartadas también cuentan en el
+costo de las cuatro entradas iniciales.
+
+\tit{El peso de una entrada posterior}
+
+Fijemos una regla y llamemos \(t\) a su parámetro
+de escala. El par añadido en \(h\) se elige con
+exceso \(a_h t\), y se toma de un lote independiente
+del prefijo. Sea \(p_h(t)\) la probabilidad del
+historial. Por intento, la demanda de ese par es
+\(p_h(t)\), y en el cálculo del borde se usa
+\(p_h(0)\). Si la regla se normaliza por cada una
+de las cuatro entradas iniciales, el coeficiente
+es \(p_h(0)/4\). Se suma por separado sobre los
+historiales que piden un par del mismo tipo.
+En una de las reglas certificadas, el historial \(11\)
+ocurre con probabilidad de borde \(0{,}255637501\)
+aproximadamente. Su sonda añade esa fracción
+de par al costo medio por intento de cuatro
+entradas.
+
+Tras incorporar la sonda, sean \(P_e,D_e\) las
+masas y derivadas no normalizadas del registro de
+dos pares, y \(q_j,\dot q_j\) las de la sonda.
+El nuevo registro tiene masa y derivada
+\[
+                   P_e q_j,\qquad D_e q_j+P_e\dot q_j .
+\]
+Esto conserva la probabilidad del historial anterior.
+En una rama final con masa límite total \(P\),
+se conserva el resultado si su mayor masa de Bell
+es \(P/2\) y
+\[
+                 g=\frac{2D_{\max}-\sum_jD_j}{P}>0 .
+\]
+El exceso anunciado es \(gt+O(t^2)\) y la
+probabilidad es \(P+O(t)\). La pendiente usa la
+derivada del cociente. El término de derivar el
+denominador ya está incluido en la suma de \(D_j\).
+
+En una reagrupación se cobra la producción de un
+registro nuevo por cada dos registros del mismo
+historial. El coeficiente en la entrada original
+es la probabilidad del historial multiplicada por
+\(1/2\) y por las probabilidades condicionales de la
+continuación. Si se agrupan otra vez registros de
+un subhistorial, aparece el mismo factor en ese
+subhistorial. Esto sale de emparejar los registros
+después de identificar las banderas en lotes
+independientes \cite{flujos,memoria}.
+
+\begin{lem}[Aprovisionamiento con demanda condicional]\label{lem:cost}
+Un catálogo finito de reglas de esta forma puede
+usar en su balance la demanda media en el borde
+de cada entrada posterior. Se requiere holgura
+estricta en el balance y que cada salida conservada
+avance respecto a todos los tipos y escalas que
+su regla puede pedir.
+\end{lem}
+
+\begin{proof}
+Fijemos un tipo de regla. Antes de ejecutar \(M\)
+prefijos independientes, se apartan para cada
+\(h\) a lo sumo
+\(\lceil M(p_h(0)+\eta)\rceil\) sondas del tipo
+indicado. Por continuidad, para \(t\) pequeño
+se cumple \(p_h(t)\le p_h(0)+\eta/2\).
+La probabilidad de que una petición supere la
+reserva es a lo sumo \(C e^{-c_\eta M}\) por
+concentración binomial y unión sobre los
+historiales. Las sondas sobrantes se pueden
+descartar. El muestreo es independiente del
+contenido de las sondas pedidas.
+
+En la construcción con una reserva ilimitada,
+una vez refinadas las banderas, los registros de
+cada historial son productos de copias de su
+estado condicional. Tomar sondas de lotes
+separados conserva esa propiedad. Al emparejar
+dos registros en un subhistorial se pierde a lo
+sumo uno por redondeo. Los pares de registros
+emparejados proceden de intentos distintos.
+Condicionado a los historiales precedentes, sus
+nuevos signos se obtienen de instrumentos
+independientes. Se repite este argumento en
+cada profundidad finita de reagrupación.
+Así, al crecer \(M\), los recuentos por prefijo
+convergen en media a los coeficientes del
+catálogo. Se descuentan todos los redondeos.
+Al limitar la reserva, el cambio en la
+producción esperada por prefijo tiende a cero,
+pues sólo se aborta cuando faltan sondas y
+la producción máxima es \(O(M)\).
+
+Para \(\eta\) pequeño y \(M\) fijo suficientemente
+grande, la regla de lote tiene consumos
+deterministas por tipo y amplitud. Sus
+coeficientes por entrada inicial se aproximan
+a los del catálogo al borde, del lado del
+costo reservado. La condición de avance
+sobrevive porque se verifica para todas
+las sondas posibles. La holgura estricta
+absorbe los costos de reserva, los redondeos
+y el aborto. Al condicionar en la transcripción
+completa, cada par conservado procede de un
+grupo disjunto. Repetir lotes permite aplicar
+el balance con entradas deterministas
+\cite{flujos,retornos,arranque}.
+\end{proof}
+
+\tit{El balance exacto y la tasa física}
+
+Una entrada de tipo \(i\) con exceso \(\alpha t\)
+se contabiliza en el balance de exponente \(s\)
+con el peso \(\alpha^s\) por unidad demandada.
+Una salida de forma \(w\) y pendiente \(g\) se
+degrada localmente al destino \(z\) con
+amplitud garantizada por
+\[
+ \beta =\frac{999999}{1000000}\,g
+ \min\left(1,\frac{z_1}{w_1},
+                  \frac{z_1+z_2}{w_1+w_2}\right),
+\]
+para formas ordenadas de menor a mayor. El
+factor de holgura permite realizar la conversión
+con las probabilidades y formas físicas a \(t\)
+positivo \cite{flujos,memoria}.
+Escribamos \(a_{ri\alpha}\) para el coeficiente
+de consumo, y \(b_{ri\beta}\) para el de producción
+de la regla \(r\). Con frecuencias \(f_r\) se exige
+en cada tipo \(i\) que
+\[
+   \sum_{r,\beta} f_r b_{ri\beta}\beta^s
+      >\sum_{r,\alpha} f_r a_{ri\alpha}\alpha^s.
+\]
+Se asigna a cada forma una unidad de escala.
+El reloj de una amplitud es el cociente entre
+la amplitud y la unidad de su forma. Se exige
+que el reloj de cada salida retenida supere
+por un mismo factor \(>1\) el reloj de todas
+las entradas posibles de su regla.
+
+Se contabilizan \nTypes\ tipos y \nRules\ reglas,
+de las cuales \nOptional\ usan una sonda posterior.
+En el certificado se retienen \nOutputs\ salidas y
+se comprueban \nChecks\ relaciones de avance.
+El menor saldo certificado supera
+\minBalance\ en la escala de frecuencias del
+archivo.
+La búsqueda numérica elige programas y
+destinos. La prueba del balance usa masas y
+derivadas racionales, cuenta una entrada
+posterior con la probabilidad exacta del
+historial, redondea las potencias de oferta
+hacia abajo y las de demanda hacia arriba.
+El verificador suma esas cotas para cada tipo.
+
+El lema \ref{lem:cost} permite aplicar el criterio
+de los relojes a estos saldos. A ruido fijo se
+abastecen los niveles iniciales desde los pares
+crudos. Después de los niveles de amplificación
+queda un rendimiento \(\Omega(x^s)\) de pares
+con un exceso fijo, donde \(x\) es el exceso
+de los pares crudos \cite{arranque,memoria}.
+Destilar esos pares tiene rendimiento positivo
+independiente de \(x\) \cite{bdsw}.
+La preparación óptica local produce pares
+crudos con \(x\asymp\delta\), a costo medio
+acotado por par, incluso contando todos los
+fallos \cite{flujos,memoria}. Se toma primero
+el número de usos a ruido fijo y luego el límite
+del margen. Se obtiene el teorema.
+
+\clearpage
+\tit{Qué aproxima esta cota}
+
+El canal aditivo ya admitía tasas constructivas en el
+régimen no separable \cite{mele,barber}. Nuestro
+enunciado de tasa fija el orden en \(\delta\) para
+todo margen suficientemente pequeño.
+La mejora resulta de optimizar el catálogo completo,
+con nuevas asignaciones de destino además de las
+reglas de sonda posterior. El exponente certificado baja de
+\(61000795/16777216\) al valor arriba indicado.
+La ruta final sigue siendo un repertorio finito
+de reglas y el exponente permanece por encima
+de dos. La conjetura cuadrática exige un control
+uniforme de eficiencia a medida que crece la
+longitud de los registros. El mecanismo de
+pedir un par después del síndrome permite
+ensayar esa estrategia pagando las entradas
+que la política solicita, con reserva y
+concentración explícitas.
+
+El contraste independiente reconstruye por
+caracteres la probabilidad de cada petición.
+También enumera las palabras físicas de
+cinco entradas para comprobar las masas y
+las derivadas de las salidas nuevas.
+Lean comprueba las identidades escalares de
+costo, de los dos signos y del margen de reserva.
+El balance y la tasa se justifican en el texto.
+El certificado comprueba los saldos y el avance.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{0pt}
+\bibitem{bdsw}
+C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters,
+\emph{Mixed-state entanglement and quantum error correction},
+Phys. Rev. A 54, 3824 (1996).
+\href{https://doi.org/10.1103/PhysRevA.54.3824}{DOI}.
+\bibitem{mele}
+F. A. Mele, L. Lami y V. Giovannetti,
+\emph{Maximum tolerable excess noise in continuous-variable quantum key
+distribution and improved lower bound on two-way capacities}, 2024.
+\href{https://doi.org/10.1038/s41566-024-01595-9}{DOI}.
+\bibitem{barber}
+M. Barber y S. Pirandola, \emph{Improved lower bound for the two-way-assisted
+quantum capacity of the bosonic thermal-loss channel}, 2026, apéndice B.
+\href{https://arxiv.org/html/2609.27792v2}{arXiv:2609.27792v2}.
+\bibitem{flujos}
+Cuaderno del proyecto, \emph{Flujos de pares de Bell y señal óptica
+en el umbral}, 2026.
+\bibitem{retornos}
+Cuaderno del proyecto, \emph{Reciclar pares de Bell a escalas
+inferiores}, 2026.
+\bibitem{arranque}
+Cuaderno del proyecto, \emph{Destilación desde pares crudos
+con un presupuesto finito}, 2026.
+\bibitem{memoria}
+Cuaderno del proyecto, \emph{Memoria cuántica entre respuestas
+y destilación}, 2026.
+\end{thebibliography}
+\end{document}

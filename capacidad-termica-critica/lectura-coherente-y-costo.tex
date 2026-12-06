@@ -1,0 +1,476 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.76in,bottom=.75in,left=.87in,right=.87in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Costo de conservar la coherencia al leer el conteo},
+ pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar}Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt}
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks[1]
+\newcommand{\I}{\mathbb I}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Ncdf}{\mathsf\Phi}
+\newcommand{\Nden}{\mathsf\phi}
+\newcommand{\fn}{\hfill$\square$}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\renewcommand{\refname}{Referencias}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Costo de conservar la coherencia\\[2pt] al leer el conteo}\\[8pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[3pt]
+30 de noviembre de 2026
+\end{center}
+
+En el canal gaussiano aditivo, un instrumento separable alcanza
+una tasa cuadrática de producción de pares de Bell cerca del
+umbral. El problema pide esa tasa con operaciones locales y
+comunicación clásica en ambos sentidos (LOCC). Con los pares
+de qubits que se pueden preparar a partir del canal, un bloque de \(m^2\) pares de qubits a
+margen \(x=3/m\) produce unos \(0{,}03050\) ebits por bloque
+mediante la operación separable y destilación final \cite{sep}.
+Estudiamos una posible implementación de su bandera. Se aplica
+la raíz cuadrada del efecto de cada resultado y se conservan
+todos los registros de entrada. Esta lectura, llamada
+instrumento de Lüders, preserva las coherencias dentro de la
+rama. Demostramos que simularla cuesta una cantidad de ebits
+que crece con el bloque, incluso en la propia fuente y en lotes.
+
+\tit{Efectos, fuente y simulación}
+
+Sea \(\Phi\) el proyector sobre
+\((|00\rangle+|11\rangle)/\sqrt2\), y sea
+\[
+ \rho_x=\frac{1+x}{2}\Phi+\frac{1-x}{6}(\I-\Phi).
+\]
+Los efectos de coincidencia y discrepancia de la prueba de
+Pauli con eje común uniforme son \(M=(\I+2\Phi)/3\) y \(J=\I-M\).
+Para \(0\le d\le n\), \(H_d\) suma los productos de estos
+efectos con \(d\) factores \(J\) y \(n-d\) factores \(M\).
+Consideramos cualquier bandera pública \(b\) con efectos
+\begin{equation}\label{eq:coarse}
+ E_b=\sum_{d=0}^n w_b(d)H_d,\qquad
+ w_b(d)\ge0,\qquad \sum_b w_b(d)=1 .
+\end{equation}
+El número de valores de \(b\) puede depender de \(n\).
+El mapa de Lüders entrega \(b\) y la salida sin normalizar
+\(E_b^{1/2}\rho E_b^{1/2}\), todavía repartida entre ambas partes.
+La probabilidad de \(b\) es \(\Tr(E_b\rho_x^{\otimes n})\).
+Sea \(\Delta_n(x)\) la distancia de variación total entre las
+leyes de la bandera a márgenes \(0\) y \(x\).
+
+Se fija \(n\) y \(x\) antes de simular un lote de \(N\) bloques.
+Se exige que la distancia de traza a \(N\) instrumentos ideales
+tienda a cero al crecer \(N\), evaluada sobre una purificación
+de la entrada \((\rho_x^{\otimes n})^{\otimes N}\), con la
+referencia incluida en el estado final. Se permite procesamiento
+LOCC conjunto del lote y una reserva de pares de Bell. El
+gasto neto cuenta los ebits iniciales menos los que se devuelven
+limpios y disponibles al finalizar.
+
+\textbf{Teorema 1.} Supongamos \(0<x\le1/2\) y \(nx^2\le U^2\)
+para una constante \(U\). Hay una cantidad \(G_n(x)\) calculable
+a partir de \eqref{eq:coarse} tal que el gasto neto por bloque
+de toda simulación descrita cumple
+\begin{equation}\label{eq:main}
+ a_n(x)\ \ge\ G_n(x)\log_2 n-O_U(1),\qquad
+ G_n(x)\ \ge\
+ \frac{\Delta_n(x)^2}{4((1-x^2)^{-n}-1)} .
+\end{equation}
+Además, \(0\le G_n(x)\le2\).
+Por tanto, si la bandera distingue con ventaja fija el margen
+real del umbral en bloques de \(O(x^{-2})\) pares, el gasto
+neto de esa lectura coherente es \(\Omega(\log n)\).
+El argumento admite que los costos y la reserva se repartan
+entre todos los bloques. La cota se aplica a los registros
+completos y su referencia. La conjetura también admite protocolos cuya salida contiene
+sólo la bandera y un par de qubits.
+
+\tit{Una descomposición con etiquetas de preparación}
+
+La isotropización de \(|00\rangle\langle00|\) es \(\rho_0\),
+usando rotaciones correlacionadas \(\bar V\otimes V\).
+Se puede usar una mezcla finita que elige uniformemente
+los seis vectores propios de \(X,Y,Z\) en Bob y sus conjugados
+en Alicia. Aplicar algebraicamente a cada vector de la mezcla
+\(T_x=\sqrt{1+x}\Phi+\sqrt{1-x}(\I-\Phi)\) da una
+descomposición de \(\rho_x\), pues \(T_x\rho_0T_x=\rho_x\).
+Todos los vectores de la mezcla quedan unitarios. Salvo
+rotaciones locales conocidas por las etiquetas, son
+\begin{equation}\label{eq:probe}
+ |\psi_x\rangle=\alpha |00\rangle+\beta |11\rangle,\qquad
+ \alpha=\frac{\sqrt{1+x}+\sqrt{1-x}}2,\qquad
+ \beta=\frac{\sqrt{1+x}-\sqrt{1-x}}2 .
+\end{equation}
+Las rotaciones conmutan con cada \(E_b\). En particular,
+al conocer las etiquetas, las partes pueden corregirlas
+después de aplicar el instrumento ideal.
+
+La descomposición se puede leer con una medición de la
+referencia en una purificación de \(\rho_x\), por la
+correspondencia entre purificaciones y descomposiciones
+de un estado \cite{hjw}. Para verlo directamente, si
+\(\rho_x=\sum_\lambda p_\lambda |v_\lambda\rangle\langle v_\lambda|\),
+el efecto de referencia es la transpuesta de
+\(\rho_x^{-1/2}p_\lambda|v_\lambda\rangle\langle v_\lambda|\rho_x^{-1/2}\)
+en la base de Schmidt de la purificación. Los efectos suman
+la identidad y producen la mezcla citada. Se tensoriza en
+todos los sitios y bloques. Esta lectura conmuta con
+el protocolo en los laboratorios. Por contractividad de
+la distancia de traza, la simulación sobre la purificación
+sirve también si las partes preparan la mezcla, guardan
+sus etiquetas con azar común y ejecutan el protocolo sobre
+los datos sin darle esas etiquetas.
+
+Así, para probar la cota basta que las partes preparen
+la mezcla por dilución, a costo asintótico
+\(E_{\rm in}=n h_2(\beta^2)\) ebits por bloque, y recuperen
+el entrelazamiento posterior con las etiquetas y la bandera.
+La dilución y la concentración de estados puros tienen
+tasa igual a la entropía de Schmidt \cite{bbps}.
+Para una mezcla con bandera de estados puros, se reúnen
+los resultados de cada tipo a \(n\) fijo y se concentra
+cada grupo. Se obtiene su entropía media \(E_{\rm out}\).
+Los errores de dilución, simulación y concentración se suman
+por contractividad. Con una reserva inicial y los pares
+devueltos incluidos, LOCC no puede producir más ebits
+limpios de los que se aportan. Una justificación es que
+desde \(s\) ebits el rango de Schmidt de cada hoja sobre
+entradas puras locales es a lo sumo \(2^s\). El solapamiento
+máximo de una mezcla de esas hojas con \(s+r\) ebits es
+a lo sumo \(2^{-r}\), también si se descartan sistemas.
+Tomar el límite en el tamaño \(N\) del lote da
+\begin{equation}\label{eq:cost}
+ a_n(x)\ge E_{\rm out}-E_{\rm in}.
+\end{equation}
+La misma comparación admite un error conjunto acotado por
+$1-\eta$ con $\eta>0$ fijo, más error que tiende a cero en
+la devolución de la reserva. En ese caso el test de los
+ebits limpios aún pasa con probabilidad al menos
+$\eta-o(1)$, suficiente para aplicar la cota de rango.
+La referencia permite justificar la aproximación sobre
+la mezcla etiquetada.
+
+\tit{El incremento del peso de Schmidt}
+
+En una palabra de Bell con \(k\) letras ortogonales al objetivo,
+\(H_d\) tiene autovalor \(\PP\{\Bin(k,2/3)=d\}\). Definimos
+\[
+ p_b(k)=\E_{D\sim\Bin(k,2/3)}w_b(D),\quad
+ f_b(k)=\sqrt{p_b(k)},\quad \sum_b f_b(k)^2=1.
+\]
+Escribimos \(f(k)=(f_b(k))_b\), con norma euclidiana,
+\(\Delta f(k)=f(k+1)-f(k)\), y
+\(q=(1-x)/2\). Entonces
+\begin{equation}\label{eq:G}
+ G_n(x)=\frac n4\sqrt{1-x^2}\,
+           \E_{K\sim\Bin(n-1,q)}\|\Delta f(K)\|_2^2 .
+\end{equation}
+
+Para probar la fórmula, expandimos \(|\psi_x\rangle^{\otimes n}\)
+en la base de los pares \(\Phi^+\) y \(\Phi^-\) de fase.
+A una palabra \(e\in\{0,1\}^n\) con \(K=|e|\)
+le corresponde la amplitud \(2^{-n/2}F_x(e)\), donde
+\[
+ F_x(e)=\prod_{i=1}^n\sqrt{1+x(-1)^{e_i}} .
+\]
+El filtro de Lüders multiplica esa amplitud por \(f_b(|e|)\).
+En las bases de posición de ambos qubits la salida sin
+normalizar toma la forma
+\[
+ \sum_{z\in\{0,1\}^n}\widehat{F_x f_b}(z)\,|z,z\rangle ,
+\qquad \widehat g(z)=2^{-n}\sum_e g(e)(-1)^{e\cdot z}.
+\]
+Así, \(P(b,z)=|\widehat{F_x f_b}(z)|^2\) es una distribución
+conjunta y \(E_{\rm out}=H(Z|b)\).
+Por simetría los coeficientes son iguales para cada peso fijo.
+
+Sea \(\mu_{\rm out}=\E|Z|\). Para cualquier función real \(g\)
+en el cubo, el promedio uniforme de
+\((g(e)-g(e\oplus i))^2/4\) es la suma del cuadrado de sus
+coeficientes sobre \(z_i=1\). Sumamos sobre \(i,b\).
+Si \(a,a'\) son dos valores de \(F_x\) y \(v,v'\) los
+respectivos vectores unitarios \(f\), usamos la identidad
+\[
+ \|a v-a'v'\|^2=(a-a')^2+aa'\,\|v-v'\|^2 .
+\]
+El primer término corresponde a la entrada y suma
+\(\mu_{\rm in}=n\beta^2\). En el segundo,
+\(aa'\) es \(\sqrt{1-x^2}\) por el cambio de un solo
+bit, multiplicado por la verosimilitud del producto
+de Bernoulli de parámetro \(q\) en los demás bits.
+Resulta \(\mu_{\rm out}-\mu_{\rm in}=G_n(x)\).
+
+Para acotar \(G_n(x)\) por abajo, elijamos un conjunto de
+banderas \(B\) que alcanza la distancia \(\Delta_n(x)\).
+El efecto de \(B\) tiene autovalor
+\(a(k)=\sum_{b\in B}f_b(k)^2\).
+Su diferencia de medias bajo las palabras de Bernoulli de
+parámetros \(q\) y \(1/2\) es \(\Delta_n(x)\). En ese orden,
+Cauchy--Schwarz, aplicada a la razón de verosimilitudes
+del segundo producto respecto al primero, da
+\[
+ \Delta_n(x)^2
+ \ \le\ \big((1-x^2)^{-n}-1\big)
+              \operatorname{Var}_{q}(a(K_n)),
+ \qquad K_n\sim\Bin(n,q).
+\]
+El segundo momento de la razón en una sola posición es
+\(1/(1-x^2)\), y se multiplica sobre posiciones.
+La desigualdad de varianza para variables independientes
+\cite{efron} y
+\(|a(k+1)-a(k)|\le2\|\Delta f(k)\|_2\) dan
+\[
+ \operatorname{Var}_{q}(a(K_n))
+ \le 4nq(1-q)\,\E_{K\sim\Bin(n-1,q)}\|\Delta f(K)\|_2^2
+ =4\sqrt{1-x^2}\,G_n(x).
+\]
+Como \(\sqrt{1-x^2}\le1\), esto prueba la segunda desigualdad
+de \eqref{eq:main}. Hasta aquí la cota usa la ley de la bandera.
+Para convertir el incremento de \(|Z|\) en entropía se
+necesita controlar los pesos grandes.
+
+\tit{Control de pesos mediante el ruido del conteo}
+
+\textbf{Lema 2.} Para cualquier elección de \(w_b(d)\) en
+\eqref{eq:coarse} y todo \(k\ge0\),
+\begin{equation}\label{eq:differences}
+ \|\Delta f(k)\|_2^2\le\frac{2}{k+1},\qquad
+ \|\Delta^2 f(k)\|_2^2\le\frac{C_0}{(k+1)^2}.
+\end{equation}
+Cuando se requieren tamaños mayores a \(n\) basta extender
+arbitrariamente la ley de \(b\) a los conteos adicionales.
+
+Para la primera cota comparamos \(P_{k}=\Bin(k,2/3)\)
+y \(P_{k+1}\) antes de generar la bandera a partir de \(D\).
+Con \(N=k+1\), \(R=N-D\) y \(r=1/3\),
+la razón \(P_{N-1}/P_N\) es \(A=R/(Nr)\).
+Su varianza es \(2/N\). La suma de cuadrados de las
+diferencias de raíces se contrae al aplicar la ley
+\(w_b(D)\), por Cauchy--Schwarz al sumar las probabilidades
+que dan cada bandera. Antes de aplicarla se acota por
+\(\E_{P_N}(A-1)^2=2/N\), pues
+\((\sqrt A-1)^2\le(A-1)^2\).
+
+Para la segunda cota ponemos \(N=k+2\).
+Además de \(A\) aparece
+\(C_2=R(R-1)/(N(N-1)r^2)=P_{N-2}/P_N\).
+Las razones de las probabilidades de las banderas son
+\(\bar A=\E[A|b]\) y \(\bar C_2=\E[C_2|b]\) bajo
+el experimento \(P_N\) seguido de \(w_b\). Si una bandera
+tiene probabilidad cero en \(P_N\), también la tiene en
+las otras dos distribuciones. La diferencia segunda
+dividida por \(f_b(N)\) es \(1-2\sqrt{\bar A}+\sqrt{\bar C_2}\).
+De \(\sqrt t=1+(t-1)/2-(\sqrt t-1)^2/2\)
+se deduce que su cuadrado está acotado por una constante
+por
+\[
+ (1-2\bar A+\bar C_2)^2+(\bar A-1)^4+(\bar C_2-1)^4 .
+\]
+Al promediar, Jensen permite quitar las esperanzas
+condicionadas. El cuarto momento centrado de \(R\)
+es \(O(N^2)\), por expansión de la cuarta potencia de
+una suma de Bernoulli centradas. Además
+\[
+ C_2-A^2=-\frac{R(N-R)}{N^2(N-1)r^2}=O(N^{-1})
+\]
+uniformemente, y \(A\le3\).
+Por tanto los tres términos promediados son
+\(O(N^{-2})\). Esto prueba \eqref{eq:differences}. \fn
+
+\tit{El costo en ebits}
+
+La primera parte de \eqref{eq:differences} y
+\[
+ \E_{K\sim\Bin(n-1,q)}\frac{1}{K+1}
+             =\frac{1-(1-q)^n}{nq}
+\]
+dan \(G_n(x)\le2\) porque \(q\ge1/4\).
+La misma prueba de Fourier con diferencias en dos coordenadas
+da una cota para \(\E[|Z|(|Z|-1)]\). En detalle, pongamos
+\(K\) igual al peso de las otras \(n-2\) coordenadas y
+\(s=\sqrt{1-x^2}\). La diferencia mixta, sin el factor \(1/4\)
+y sin las amplitudes de las coordenadas restantes, tiene
+norma igual a la de
+\[
+ (1+x)f(K)-2s f(K+1)+(1-x)f(K+2)
+   =(1-x)\Delta^2 f(K)
+       +2(1-x-s)\Delta f(K)+2(1-s)f(K).
+\]
+El signo de la diferencia mixta depende de los valores
+originales de las dos coordenadas y desaparece al cuadrar.
+El último coeficiente es \(O(x^2)\) y el intermedio es
+\(O(x)\). Tras promediar las restantes coordenadas con
+\(\Bin(n-2,q)\), el cuadrado es
+\(O(n^{-2}+x^2/n+x^4)\) por \eqref{eq:differences}.
+Aquí \(\E(K+1)^{-2}=O(n^{-2})\), por concentración de la
+binomial con \(q\ge1/4\). Por Parseval, sumar las
+\(n(n-1)\) diferencias mixtas ordenadas, con el factor
+\(1/16\) al cuadrar, da el momento factorial buscado.
+Así, \(\E|Z|^2=O_U(1)\).
+
+Si \(j=|Z|\), la simetría de permutación de las
+probabilidades da
+\[
+ H(Z|b)=H(j|b)+\E\log_2\binom n j.
+\]
+La primera entropía es a lo sumo \(\E j+1\), por
+comparación con la ley geométrica \(2^{-j-1}\).
+Para \(j\ge1\) se tiene
+\((n/j)^j\le\binom n j\le n^j\); la primera desigualdad
+se obtiene al comparar cada factor de
+\(\prod_{i=0}^{j-1}(n-i)/(j-i)\) con \(n/j\).
+Como \(\E[j\log_2 j]\le O_U(1)\), concluimos que
+\(E_{\rm out}=\mu_{\rm out}\log_2 n+O_U(1)\).
+Análogamente,
+\(n h_2(\beta^2)=\mu_{\rm in}\log_2 n+O_U(1)\)
+porque \(\mu_{\rm in}\) se mantiene acotada.
+Sustituir en \eqref{eq:cost} prueba
+\eqref{eq:main}. \fn
+
+\tit{Aplicación a la bandera del instrumento separable}
+
+Para el instrumento de \cite{sep} pongamos \(n=m^2\),
+\(p=1/m\), \(L=\lceil n/3-m\rceil\), \(c=7/2\).
+Su peso de éxito para un conteo \(d\) es
+\[
+ w_1(d)=\tfrac1{24}\left[
+     c\,\PP\{\Bin(d,1-2p)\ge L\}
+     +(1+p)^{n-d}(1-2p)^d\,{\bf1}_{d\ge L}\right].
+\]
+La relación con \eqref{eq:coarse} es \(w_0(d)=1-w_1(d)\).
+Marcar cada discrepancia demuestra
+\begin{align}
+ p_1(k)=\tfrac1{24}\Big[&
+ c\,\PP\{\Bin(k,\tfrac23(1-2p))\ge L\}\nonumber\\
+ &+(1+p)^{n-k}(1-p)^k\,
+        \PP\{\Bin(k,\tfrac23(1-2p)/(1-p))\ge L\}\Big].
+ \label{eq:thinning}
+\end{align}
+Para el segundo término se extrae \((1+p)^n\)
+y se inclina por \(((1-2p)/(1+p))^d\) la binomial
+\(\Bin(k,2/3)\). La probabilidad total de éxito al margen
+\(x=u/m\), para \(u\) fijo, tiende a
+\[
+ P_*(u)=\frac{c+e^u}{24}\Ncdf\!\left(\frac{1-u}{\sqrt2}\right),
+\]
+donde \(\Ncdf\) es la distribución normal estándar.
+En efecto, el conteo de partida es \(\Bin(n,(1-x)/3)\).
+En ambos términos la media de la binomial que se compara
+con \(L\) vale \(n/3-(2+u)m/3+O(1)\) y la desviación
+estándar es \(m\sqrt2/3+O(1)\). En el segundo, la
+normalización al inclinar tiende a \(e^u\).
+Para \(u=0,3\) las probabilidades son aproximadamente
+\(0{,}14255\) y \(0{,}07729\), respectivamente.
+La diferencia es estricta, por ejemplo usando
+\(\Ncdf(1/\sqrt2)\ge1/2+\Nden(1/\sqrt2)/\sqrt2\) y
+\(\Ncdf(-\sqrt2)\le\Nden(\sqrt2)/\sqrt2\),
+donde \(\Nden\) es la densidad normal estándar.
+Ya se aplica \eqref{eq:main}.
+
+También se puede obtener el coeficiente límite de
+\eqref{eq:G}. Si \(y=(2k-n)/m\) queda en un compacto,
+\eqref{eq:thinning} converge a
+\begin{equation}\label{eq:normal-weight}
+ A(y)=\frac{c\,\Ncdf(y+1)+e^{-y-1/2}\Ncdf(y+2)}{24}.
+\end{equation}
+Se aplica el teorema central del límite a las dos
+colas. Las medias se separan de \(L\) por
+\((y+1)m/3+O(1)\) y \((y+2)m/3+O(1)\);
+ambas desviaciones son asintóticas a \(m/3\).
+El prefactor del segundo término tiende a \(e^{-y-1/2}\).
+
+Para el paso a primeras diferencias, bajo
+\(D\sim\Bin(k+1,2/3)\) se cumple
+\[
+ p_1(k+1)-p_1(k)=
+ \frac{\E[w_1(D)(D-2(k+1)/3)]}{(k+1)/3}.
+\]
+Es la identidad de la razón binomial usada en el lema.
+En la variable \(z=(D-n/3)/m\), el peso \(w_1(D)\)
+tiende a
+\[
+ \frac{c\,{\bf1}_{z>-1/3}
+       +e^{-1-3z}{\bf1}_{z>-1}}{24}
+\]
+fuera de los dos puntos de salto. La primera
+transición resulta al comparar la media de
+\(\Bin(D,1-2/m)\) con \(L\); su desviación es \(O(\sqrt m)\).
+El límite de \(z\) es normal de media \(y/3\) y
+varianza \(1/9\). El producto por la desviación
+centrada converge en media por acotación de los
+segundos momentos y de los pesos.
+Derivar la esperanza normal respecto a \(y\)
+da \(m[p_1(k+1)-p_1(k)]\to2A'(y)\).
+La prueba vale para cada sucesión \(y_m\to y\), y
+por compacidad la convergencia es uniforme en compactos.
+
+Aplicando esto a las dos raíces de las probabilidades
+y a \eqref{eq:G} se obtiene
+\begin{equation}\label{eq:lim}
+ \lim_{m\to\infty} G_{m^2}(u/m)=
+ \int_{\mathbb R}\Nden(y+u)
+       \frac{A'(y)^2}{4 A(y)(1-A(y))}\,\mathrm dy .
+\end{equation}
+Para justificar el límite, \(y\) converge en ley a una
+normal de media \(-u\) y varianza uno en \eqref{eq:G}.
+La primera cota de \eqref{eq:differences} da una
+mayoración constante para \(m^2\|\Delta f(k)\|^2\)
+cuando \(k\ge n/4\). El complemento tiene probabilidad
+exponencialmente pequeña y allí el mismo término es a lo
+sumo \(4n\). Se aplican estas cotas fuera de compactos
+y la convergencia uniforme dentro. El límite es
+estrictamente positivo porque \(A\) es suave y no constante.
+Para \(u=3\), la cuadratura da aproximadamente \(0{,}00761301\).
+Este es el coeficiente límite del incremento de entrelazamiento
+\(E_{\rm out}-E_{\rm in}\) al dividirlo por \(\log_2 n\).
+Las sumas binomiales independientes dan \(0{,}00831674\) con
+\(m=64\) y \(0{,}00769662\) con \(m=512\).
+
+\newpage
+\tit{Consecuencia para la conjetura}
+
+El precio de esta lectura coherente crece aunque sólo se
+haga público un bit de éxito o fracaso. Esto sucede en
+la fuente a \(x=3/m\) aunque el cálculo del costo use
+etiquetas auxiliares, porque la simulación debe preservar
+la referencia y las etiquetas se pueden leer de ella.
+La medición destructiva de los ejes de Pauli
+reproduce la ley de esa bandera con LOCC \cite{sep}.
+El instrumento separable también entrega un par
+entrelazado de gran fidelidad con probabilidad constante,
+y paga todos los fallos. Para resolver la conjetura
+queda por realizar con LOCC una operación que retenga
+ese recurso en una salida pequeña, o que produzca la
+tasa cuadrática por otra vía. El objetivo de aproximar
+sólo la bandera y el par está formulado en \cite{sep}.
+
+\begin{thebibliography}{9}
+\bibitem{sep} Cuaderno de Manuel Alejandro Ponce Martínez,
+\emph{Instrumento separable y lectura del conteo} (2026).
+\href{instrumento-separable-y-conteo.pdf}{Nota y demostraciones}.
+\bibitem{hjw} L.~P. Hughston, R.~Jozsa y W.~K. Wootters,
+\emph{A complete classification of quantum ensembles having
+a given density matrix}, Phys. Lett. A 183, 14--18 (1993).
+\href{https://doi.org/10.1016/0375-9601(93)90880-9}{Artículo}.
+\bibitem{bbps} C.~H. Bennett, H.~J. Bernstein, S.~Popescu y
+B.~Schumacher, \emph{Concentrating partial entanglement by
+local operations}, Phys. Rev. A 53, 2046 (1996).
+\href{https://arxiv.org/abs/quant-ph/9511030}{Preprint}.
+\bibitem{efron} B.~Efron y C.~Stein,
+\emph{The jackknife estimate of variance}, Ann. Statist.
+9, 586--596 (1981).
+\href{https://doi.org/10.1214/aos/1176345462}{Artículo}.
+\end{thebibliography}
+\end{document}

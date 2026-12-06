@@ -1,0 +1,36 @@
+Reciclar pares de Bell a escalas inferiores
+Cuaderno de Manuel Alejandro Ponce Martínez, 30 de noviembre de 2026
+
+Al extraer el expediente, compruebe las sumas:
+    shasum -a 256 -c SHA256SUMS
+
+Para verificar la cota racional con Python 3.10 o posterior y su biblioteca estándar:
+    python3 certificar-retornos.py
+
+El verificador importa los cuatro scripts anteriores de este expediente y lee
+sus fichas de tipos y de referencia. Reconstruye todos los coeficientes a partir
+de las palabras de Bell. Verifica la holgura de mayoración, todas las entradas
+y las 4305 salidas. Descuenta los ocho retornos por debajo de la escala inicial.
+También se puede usar junto al cuaderno mediante --base RUTA.
+
+Para compilar la nota:
+    tectonic flujos-con-retorno.tex
+
+Las tres identidades escalares se verifican con Lean 4.20.0 y el Mathlib
+fijado. Desde el proyecto umbral-fotonico-lean ejecute:
+    lake env lean -DwarningAsError=true /ruta/a/FlujosConRetorno.lean
+
+El directorio busqueda conserva los scripts con los que se obtuvieron las
+frecuencias. Requieren NumPy y SciPy y sus resultados usan punto flotante.
+Desde ese directorio, la secuencia usada fue:
+    python3 intensidades.py
+    python3 buscar-vecinas.py 6
+    python3 balance-nuevo.py retorno
+    cp vecinas.json vecinas-primera.json
+    python3 buscar-vecinas.py 5
+    python3 combinar-vecinas.py
+    python3 balance-nuevo.py retorno
+
+El entorno de la búsqueda usó SciPy 1.18.1. El archivo de frecuencias
+incluido es suficiente para la comprobación exacta aunque el solucionador
+numérico proponga otro en una nueva ejecución.

@@ -1,0 +1,466 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.71in,bottom=.74in,left=.86in,right=.86in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Extracción de dos pares correlacionados y paridades sucesivas},
+ pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar}Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{teo}{Teorema}
+\newtheorem{cor}[teo]{Corolario}
+\renewcommand{\proofname}{Demostración}
+\renewcommand{\refname}{Referencias}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Id}{\mathbb I}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Extracción de dos pares correlacionados\\
+y paridades sucesivas}\\[8pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[3pt]
+30 de noviembre de 2026
+\end{center}
+
+La rama de coincidencia del código \([[4,2,2]]\) aplicado a
+cuatro pares isotrópicos deja dos pares lógicos con
+entrelazamiento conjunto, aunque cada par sea separable
+cerca del umbral. Calculamos exactamente la frontera
+fidelidad--éxito para extraer un solo par de esa rama.
+Una proyección en planos conjugados, realizable por LOCC,
+alcanza la frontera incluso frente a operaciones separables.
+En otra arquitectura, donde una memoria fija se actualiza
+mediante paridades bilaterales con una sonda independiente
+por etapa, demostramos una cota uniforme para el contraste a
+exceso finito sobre las ramas que saturan la frontera
+separable. Esta cota admite control clásico sin límite.
+
+\tit{Una familia con simetría ortogonal}
+
+Sea \(\Phi_d\) el proyector del Bell canónico en dimensión
+local \(d\), y \(S_d\) el intercambio de los dos sistemas.
+Consideremos un estado normalizado
+\[
+ R=\alpha\Id+\beta S_d+\gamma\Phi_d,\qquad
+ \alpha>0,\quad 0\le\beta\le\alpha,\quad\gamma\ge0 .
+\]
+Un resultado con salida de dos qubits tiene probabilidad
+\(p\), fidelidad de Bell \(F\) y contraste
+\(w=p(2F-1)\). Escribimos \(W=2\Phi_2-\Id\) para el
+observable cuyo valor sin normalizar es \(w\). Se puede
+ajustar el marco de Bell por resultado con unitarias
+locales. Una operación separable se descompone en
+Kraus producto \cite{rains}.
+
+\begin{teo}[Frontera para extraer un par]\label{th:pareto}
+Sea \(d\) múltiplo de cuatro y supóngase \(\gamma>d\alpha\).
+Defínanse
+\[
+ u_*=\frac{\gamma-d\alpha}{\gamma+2d\alpha},\qquad
+ w_*=\gamma-d\alpha,\qquad p_*=\gamma+2d\alpha .
+\]
+Toda rama separable de probabilidad positiva tiene
+\(2F-1\le u_*\). Sobre todas las ramas de un instrumento
+la suma de contrastes positivos está acotada por \(w_*\).
+La suma de \(p(2F-1)_+^2\) está acotada por \(u_*w_*\).
+Un mismo procedimiento LOCC alcanza las tres cotas.
+Para un éxito total prescrito \(0<p\le1\), el exceso
+medio óptimo en ese éxito es
+\[
+       2 F_{\rm medio}-1=\min\{u_*,w_*/p\}.
+\]
+Si \(\gamma\le d\alpha\), la máxima fidelidad es \(1/2\).
+\end{teo}
+
+\begin{proof}
+Basta acotar cada Kraus producto \(A\otimes B\),
+\(A,B:\mathbb C^d\to\mathbb C^2\). Sea
+\[
+ z=|\det(BA^{\mathsf T})|,\qquad
+ q=\sqrt{\det(AA^\dagger)\det(BB^\dagger)} .
+\]
+La submultiplicatividad de la norma de la segunda
+potencia exterior da \(z\le q\).
+La salida de \(\Phi_d\) tiene matriz de coeficientes
+\(BA^{\mathsf T}/\sqrt d\). De aquí
+\(w_{\Phi_d}\le2z/d\) y \(p_{\Phi_d}\ge2z/d\), por la
+desigualdad para los dos valores singulares de esa
+matriz. Para la entrada \(\Id\), se tiene
+\(p_{\Id}=\tr(AA^\dagger)\tr(BB^\dagger)\ge4q\).
+Como \(W^\Gamma=-2\Psi_-\) con \(\Psi_-\) el proyector
+antisimétrico de dos qubits, la contribución
+\(w_{\Id}\le-2q\) sigue de AM--GM para la esperanza de
+\(AA^\dagger\otimes\overline{BB^\dagger}\) en un Bell
+normalizado de dos qubits. En efecto, esa esperanza
+es media traza de un producto de dos positivas de
+orden dos convenientemente conjugadas, y está
+acotada inferiormente por la raíz de su determinante.
+
+Para el término \(S_d\), su contribución al peso es
+\(\tr(A^\dagger A B^\dagger B)\ge0\). Su contraste
+es no positivo, pues \(S_d^\Gamma=d\Phi_d\) y
+\(W^\Gamma\le0\). Se usa la transposición parcial
+del mapa producto, que sigue siendo completamente
+positiva. Así
+\[
+ w\le 2\gamma z/d-2\alpha q,\qquad
+ p\ge 4\alpha q+2\gamma z/d .
+\]
+Para \(w>0\) y \(q>0\), dividir las dos cotas y
+maximizar en \(0\le z/q\le1\) da \(u_*\).
+En el caso \(q=0\) tampoco hay contraste positivo.
+Además
+\[
+ (w)_+\le(\gamma-d\alpha)\,p_{\Phi_d},
+\]
+porque \(q\ge z\) y \(p_{\Phi_d}\ge2z/d\).
+La suma de \(p_{\Phi_d}\) de los Kraus de éxito
+es a lo sumo uno. Agrupar Kraus en banderas
+preserva la cota de fidelidad condicional, y el
+contraste positivo de un grupo es a lo sumo la
+suma de los contrastes positivos de sus Kraus.
+Se obtiene también la cota cuadrática multiplicando
+\(w_*\) por \(u_*\).
+
+Para alcanzar las cotas, se parte la base local en
+subespacios de dimensión dos \(L_i\) tales que
+\(L_i\perp\overline{L_i}\). Una construcción toma
+los vectores \((e_{2j-1}\pm i e_{2j})/\sqrt2\) y
+los agrupa de dos en dos con el mismo signo.
+Alicia mide esa partición y Bob la conjugada.
+Aceptan si coinciden las etiquetas y llevan su
+subespacio al qubit estándar. El componente
+\(\Phi_d\) pasa siempre y produce \(\Phi_2\).
+El término \(S_d\) se anula en los resultados
+aceptados: para \(B=\bar A\), el filtro del
+intercambio es
+\((A B^\dagger\otimes B A^\dagger)S_2=0\).
+La identidad aporta peso cuatro y contraste
+\(-2\) por cada uno de los \(d/2\) resultados.
+En conjunto el peso es \(p_*\) y el contraste
+es \(w_*\), repartidos en ramas de igual
+fidelidad. Se puede adelgazar el conjunto para
+imponer \(p<p_*\). Para \(p>p_*\), en una parte
+de los fallos se puede entregar un producto con
+solapamiento \(1/2\). Si \(\gamma\le d\alpha\) las
+cotas de los Kraus dan directamente \(w\le0\).
+\end{proof}
+
+\tit{Aplicación a cuatro entradas y dos salidas}
+
+Un par isotrópico de exceso \(x\) tiene masas
+\(a=(1+x)/2\) y \(b=(1-x)/6\) en las otras tres
+etiquetas. Se usan cuatro pares crudos independientes
+y se miden \(XXXX\), \(ZZZZ\) por separado en cada
+laboratorio \cite{bdsw}. Se añade la corrección del marco local.
+La rama de coincidencia de ambos signos deja dos
+pares \cite{correlacionados}. Podemos elegir
+\(XXII,ZIZI\) como operadores del primero y
+\(XIXI,ZZII\) como los del segundo.
+
+La identidad lógica tiene peso \(a^4+3b^4\).
+Las otras nueve etiquetas simétricas ante \(S_4\)
+tienen peso \(2a^2 b^2+2b^4\) cada una.
+Las seis etiquetas antisimétricas tienen peso
+\(4ab^3\) cada una. Esto se obtiene recorriendo
+las palabras físicas que conmutan con los dos
+generadores y leyendo sus cuatro indicadores
+lógicos. Aquí la simetría de una etiqueta es la
+paridad del número de letras \(Y\), pues un
+vector de Bell con un número impar de \(Y\) es
+antisimétrico. La probabilidad del primer
+síndrome es
+\[
+ P_0=a^4+18a^2b^2+24ab^3+21b^4 .
+\]
+Por tanto la salida de esa rama tiene la forma
+del Teorema \ref{th:pareto}, con \(d=4\) y
+\[
+ P_0\alpha=b^2(a+b)^2,\qquad
+ P_0\beta=b^2(a-b)^2,\qquad
+ P_0\gamma=(a^2-b^2)^2 .
+\]
+Las marginales son separables cerca de \(x=0\),
+como se verifica por sus pesos máximos \(17/42\)
+en la frontera \cite{correlacionados}.
+
+La proyección en planos conjugados se implementa
+midiendo el eje \(Y\) de un par lógico y
+conservando el otro si coinciden los signos
+después de la conjugación. Incluyendo las dos
+aceptaciones, el peso, exceso y contraste son
+\begin{equation}
+ P_{\rm total}(x)=\frac{(2+x)^2(1+2x^2)}{27},
+ \qquad
+ 2F(x)-1=\frac{2x+x^2}{1+2x^2},\qquad
+ W_{\rm total}(x)=\frac{x(2+x)^3}{27}.
+ \label{eq:code}
+\end{equation}
+Estas cifras incluyen la probabilidad \(P_0\)
+del síndrome de entrada y la de decodificar
+el registro preparado.
+El Teorema \ref{th:pareto} da la optimalidad
+para decodificar ese registro en un solo par.
+La salida del filtro óptimo es isotrópica,
+dado que elimina el término de intercambio.
+
+De \eqref{eq:code}, el rendimiento por entrada
+tiende a \(1/27\) y el exceso se multiplica por
+dos cerca del umbral. Repetir esta regla hasta
+una fidelidad fija y luego destilar da exponente
+\(\log_2 27=4{,}754887\ldots\).
+En efecto, al multiplicar las razones de
+amplificación \(2+O(x)\) de niveles sucesivos, y
+los rendimientos \(1/27+O(x)\), las correcciones
+son acotadas porque los excesos suben
+geométricamente hasta un nivel pequeño fijo.
+Es una mejora de la política anterior que
+isotropizaba todo el registro de dimensión cuatro
+y luego repetía la recurrencia de esa dimensión
+\cite{correlacionados}. El repertorio que
+selecciona distintos destinos de Bell tiene un
+exponente inferior más próximo al objetivo
+cuadrático \cite{destinos}.
+
+\tit{Una memoria fija sometida a paridades sucesivas}
+
+Tomamos una memoria de \(h\ge1\) pares con estado
+diagonal en palabras de Bell. Se empieza con \(h\)
+pares isotrópicos independientes de exceso \(x\).
+Cada actualización incorpora un par nuevo de
+esa misma fuente y ejecuta el control bilateral
+de Pauli de intensidad uno de
+\cite{memorias}. Se conserva la memoria de \(h\)
+pares y el signo observado. La elección de
+paridad y el momento de terminar pueden
+depender de toda la historia. Se admiten
+cambios bilaterales de marco Clifford y
+aleatorización clásica. Se termina con una LOCC
+arbitraria que puede anunciar un par.
+Denótese por \(w_f(x)\) el contraste terminal de
+la bandera \(f\). Fijamos la política como función
+del historial clásico y escribimos \(\mathcal S\)
+para la colección de banderas con \(w_f(0)=0\).
+
+\begin{teo}[Cota uniforme a exceso finito]\label{th:tangent}
+Para cualquier política de ese tipo, cualquier
+profundidad finita y \(0\le x<1\),
+\[
+ \sum_{f\in \mathcal S} |w_f(x)|
+ \ \le\ x\left(h+\frac{3(4^h-3^h)}{1-x}\right).
+\]
+La suma de las derivadas positivas sobre esas
+ramas es a lo sumo \(h+3(4^h-3^h)\).
+Para dos pares de memoria, esta última cota es \(23\).
+\end{teo}
+
+\begin{proof}
+Escribimos \(G=\mathbb F_2^{2h}\) para el conjunto
+de errores de Pauli, con producto simpléctico
+\([\cdot,\cdot]\).
+Si \(p_e\) son las masas de Bell, el vector \(t\)
+de autovalores de la transpuesta parcial en la
+misma base tiene transformación \(t=H p\), con
+\[
+ H_{w,e}=2^{-h}(-1)^{q(w+e)},\qquad
+ q(v)=\text{paridad del número de letras \(Y\) de \(v\)}.
+\]
+La polarización de \(q\) es el producto simpléctico.
+La ortogonalidad de sus caracteres da \(H^2=\Id\).
+Sea \(L_g\) la traslación por una palabra de Pauli
+\(g\ne0\) y \(D_g\) la diagonal de
+\((-1)^{[g,e]}\). Entonces
+\(H L_g H=L_g\) y
+\(H D_g H=(-1)^{q(g)}D_gL_g\)
+por la misma identidad cuadrática.
+
+Para la actualización y signo \(s\in\{0,1\}\),
+la matriz de transición sobre \(p\) es
+\[
+  \frac{a+b}{2}\Id+
+       \frac{a-b}{2}(-1)^s D_g+b L_g .
+\]
+Es la regla de la sonda medida de \cite{memorias}:
+el peso diagonal es \(a\) si la paridad coincide
+y \(b\) en caso contrario. La otra contribución
+traslada la etiqueta por \(g\).
+En las coordenadas \(t\) la matriz se convierte en
+\begin{equation}
+ \frac{2+x}{6}\Id+
+ \left(b\Id+\frac{a-b}{2}(-1)^{s+q(g)}D_g\right)L_g.
+ \label{eq:u}
+\end{equation}
+Para un estado oculto \(w\), ambos signos tienen
+un arco de permanencia de peso \((2+x)/6\).
+Uno de los signos tiene además un arco
+\(w\to w+g\) de ese mismo peso. El otro signo
+tiene ese arco de peso \(-x/2\). Se usa que
+\([g,w+g]=[g,w]\).
+En \(x=0\) quedan tres transiciones de peso \(1/3\)
+para cada \(w\). Un cambio de marco Clifford sólo
+permuta las coordenadas de transposición parcial.
+En efecto, \(U\otimes U\) lleva palabras de Bell a
+palabras de Bell, pues \(UU^{\mathsf T}\) es un Pauli
+salvo fase. Las conjugaciones por \(U\) y \(\bar U\)
+inducen la misma acción sobre Pauli módulo fase.
+
+Para cada historial, sea \(S\subseteq G\) el soporte
+de \(t\) al ejecutar la política de referencia con
+todas las entradas en \(x=0\). Al principio tiene
+\(3^h\) elementos. Antes de cualquier permutación de
+marco, \(S\) se conserva bajo ambos signos debido al
+arco de permanencia. Para una paridad \(g\), al menos
+uno de los signos aumenta \(S\) si y sólo si existe
+\(w\in S\) con \(w+g\notin S\). En ese caso decimos
+que la etapa requiere sustitución. Si ninguno de
+los dos signos aumenta \(S\), el núcleo completo
+\eqref{eq:u}, incluso para \(x>0\), lleva vectores
+soportados en \(S\) a vectores soportados en \(S\)
+para cualquiera de los dos signos.
+
+Construimos un segundo protocolo físico con la
+misma política. Inicializamos su memoria en \(x=0\).
+En cada etapa que requiere sustitución, le damos
+una sonda isotrópica de \(x=0\). En las demás
+etapas usa la sonda real de exceso \(x\).
+La decisión se toma antes de medir, usando el
+soporte de referencia calculado a partir del
+historial. Por inducción, su vector de transpuesta
+parcial siempre está soportado en el conjunto de
+referencia correspondiente. En una etapa sustituida,
+el núcleo es el de referencia. En las restantes,
+ambos signos preservan el soporte por la propiedad
+anterior. Los valores de las coordenadas del
+segundo protocolo pueden variar dentro del soporte.
+
+Al transponer los factores de Bob de los Kraus
+producto de la LOCC terminal se obtiene un mapa
+completamente positivo en cada bandera. Dado que
+\(W^\Gamma=-2\Psi_-\), el contraste terminal
+es el negativo de la expectativa de un efecto
+positivo sobre \(t\).
+En la referencia \(x=0\), las coordenadas de \(t\)
+son estrictamente positivas sobre su soporte.
+Por ello, si \(w_f(0)=0\), el efecto se anula en
+cada diagonal de ese soporte. El contraste de
+la misma bandera en el segundo protocolo,
+que está soportado ahí, es también cero.
+
+Falta comparar físicamente los dos protocolos.
+La distancia en norma de traza entre una sonda
+real y su sustituta es \(x\). Sustituir las \(h\)
+entradas iniciales cuesta a lo sumo \(hx\).
+Para las etapas, una suma telescópica conserva
+el prefijo real antes de la etapa comparada y
+usa el protocolo con sustituciones en el sufijo.
+Los canales con banderas preservan la traza y
+contraen la norma de traza de diferencias
+hermíticas. Por tanto la contribución de una
+etapa es como máximo \(x\) por la probabilidad
+real de que requiera sustitución.
+
+Cada signo del control fuerte tiene probabilidad
+condicional al menos \(2b=(1-x)/3\) en el
+experimento real, porque en coordenadas de Bell
+cada columna del núcleo de ese signo pesa
+\(a+b\) o \(2b\) y las masas de Bell son positivas.
+En una etapa que requiere sustitución, se produce
+así un crecimiento del soporte de referencia
+con probabilidad real al menos \((1-x)/3\).
+Como el soporte puede crecer a lo sumo
+\(4^h-3^h\) veces en cualquier historial, el número
+esperado real de etapas que requieren sustitución
+es a lo sumo \(3(4^h-3^h)/(1-x)\).
+Esto controla la norma de traza de la diferencia
+de los dos experimentos incluidos sus resultados.
+
+Finalmente, cada test de contraste \(W\) tiene
+norma de operador uno. En las banderas saturadas,
+el segundo experimento da contraste cero.
+Al sumar su diferencia absoluta sobre esas banderas,
+obtenemos la cota por la norma de traza anterior.
+Dividir por \(x\) y tomar \(x\downarrow0\) da la
+afirmación sobre derivadas positivas.
+\end{proof}
+
+Los controles débiles de \cite{memorias} en memorias
+desfasadas en Bell se realizan por mezcla de este
+control, un paso de intensidad cero y un Clifford
+aleatorio. Podemos refinar el registro con la
+moneda de la mezcla y usar la misma comparación.
+Una bandera gruesa saturada sólo agrupa subramas
+saturadas de peso positivo en la referencia,
+ya que todos sus contrastes son no positivos en
+\(x=0\). Se fijan de antemano la política y las
+probabilidades de sus monedas al comparar con
+ese valor. La hipótesis de conservar el registro
+de \(h\) pares permite sumar los aumentos de
+cardinal. Si se descarta la memoria y se instala
+otra, se reinicia esa cuenta.
+
+\clearpage
+\tit{Relación con el objetivo cuadrático}
+
+Ya se puede extraer de forma óptima un par
+de la rama correlacionada concreta del
+código \([[4,2,2]]\), con su probabilidad
+exacta. Su fidelidad de salida se queda a
+distancia \(O(x)\) de \(1/2\).
+El Teorema \ref{th:tangent} impide que una
+memoria fija con sondas de Pauli acumule
+contraste uniforme exclusivamente en ramas
+exactamente saturadas en \(x=0\), incluso al
+aumentar la longitud como \(x^{-2}\) o más.
+Esa es la escala del experimento de una sola
+inserción \cite{ventana}. La prueba deja
+abiertas las salidas que en el borde tienen
+un déficit pequeño. La conjetura de capacidad
+cuadrática para LOCC general permanece abierta.
+Dos desvíos concretos son procesar
+varios registros correlacionados juntos
+antes de la proyección, o explotar
+actualizaciones que conserven coherencias
+entre palabras de Bell.
+
+Los archivos adjuntos reconstruyen el
+espectro del código, comparan las
+transiciones de transposición parcial con
+la suma de caracteres y verifican la
+proyección óptima con matrices complejas.
+También comprueban la comparación de estados
+en árboles adaptativos finitos. Lean verifica las
+identidades escalares de las tasas y de los pesos.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{0pt}
+\bibitem{rains}
+E. M. Rains, \emph{Entanglement purification via separable
+superoperators}, 1997.
+\href{https://arxiv.org/abs/quant-ph/9707002}{arXiv:quant-ph/9707002}.
+\bibitem{bdsw}
+C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters,
+\emph{Mixed-state entanglement and quantum error correction},
+Phys. Rev. A 54, 3824--3851 (1996).
+\href{https://doi.org/10.1103/PhysRevA.54.3824}{DOI}.
+\bibitem{correlacionados}
+Cuaderno del proyecto, \emph{Bloques correlacionados
+cerca del umbral gaussiano}, 2026.
+\bibitem{destinos}
+Cuaderno del proyecto, \emph{Memoria cuántica entre respuestas
+y destilación}, 2026.
+\bibitem{memorias}
+Cuaderno del proyecto, \emph{Memorias de destilación y
+capacidad cerca del umbral}, 2026, secciones 9 a 12.
+\bibitem{ventana}
+Cuaderno del proyecto, \emph{Síndromes, fidelidad óptima
+y la ventana crítica de destilación}, 2026.
+\end{thebibliography}
+\end{document}

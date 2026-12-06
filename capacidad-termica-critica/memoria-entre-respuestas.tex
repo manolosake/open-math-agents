@@ -1,0 +1,477 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.72in,bottom=.74in,left=.87in,right=.87in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Memoria cuántica entre respuestas y destilación},
+ pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar}Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{teo}{Teorema}
+\newtheorem{cor}[teo]{Corolario}
+\renewcommand{\proofname}{Demostración}
+\renewcommand{\refname}{Referencias}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Es}{E_{\mathrm{sq}}}
+\newcommand{\Id}{\mathbb I}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Memoria cuántica entre respuestas y destilación}\\[8pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[3pt]
+30 de noviembre de 2026
+\end{center}
+
+Para un canal que puede difundirse a \(k\) receptores
+virtuales, una etapa sin información de vuelta aumenta el
+entrelazamiento \emph{squashed} a lo sumo en \(m/k\) ebits,
+si \(m\) es el número de qubits que conserva el emisor al
+acabar la etapa. Se permite cualquier número de
+transmisiones en ella y entrelazamiento previo arbitrario.
+Al sumar las etapas se obtiene una condición necesaria de
+memoria y realimentación para destilar cerca del umbral
+óptico. La prueba conserva el registro cuántico previo de
+Bob y sólo replica los sistemas nuevos. Una reasignación
+de las salidas del repertorio da además una nueva
+cota inferior LOCC con exponente \(3{,}635930716991\ldots\).
+
+\tit{Canales y etapas}
+
+Un canal \(\mathcal N\) admite \(k\) receptores si existe
+un canal a \(k\) registros de salida, simétrico al
+permutarlos, cuya marginal en cada registro es
+\(\mathcal N\). Todas las transmisiones de una etapa usan
+canales con esta propiedad para el mismo \(k\).
+No se requiere que las \(k\) salidas de una transmisión
+sean independientes. Los canales entre transmisiones son
+sin memoria.
+
+Una etapa termina justo antes de que lleguen nuevos datos
+de Bob a Alicia, o cuando se agotan las transmisiones hacia
+Bob. Dentro de ella se permiten operaciones locales,
+mensajes de Alicia a Bob y decisiones de Alicia basadas
+en su historial. Si el instante de un mensaje o la parada
+comunica una decisión de Bob, ese instante delimita la
+etapa. Las operaciones de Bob pueden depender de lo que
+él haya recibido o medido. Se permite que su registro
+cuántico previo esté entrelazado con Alicia. Después de
+la etapa puede haber LOCC arbitraria antes de iniciar
+otra etapa.
+
+Usaremos el entrelazamiento \emph{squashed}
+\[
+ \Es(A:B)=\frac12\inf_E I(A:B|E),
+\]
+en bits, con la infimización sobre extensiones del
+estado de \(AB\) \cite{cw}. Incluimos en \(C\) los
+registros de mensajes hacia delante y los resultados
+clásicos disponibles en Alicia al final de la etapa.
+En la prueba se pueden copiar esos registros a Bob.
+El envío adicional de una copia sólo da información
+clásica y se puede deshacer localmente descartándola.
+El registro \(A\) contiene todos los sistemas cuánticos
+que retiene Alicia en el corte. Definimos
+\[
+ m=\sum_c\Pr(C=c)\,S(A)_{\sigma^c}
+       \ \le\ \sum_c\Pr(C=c)\,\log_2 d_c ,
+\]
+donde \(d_c\) acota la dimensión del registro cuántico
+condicional. Formulamos las cotas para instrumentos con historia
+clásica finita o numerable. En el
+modelo óptico los sistemas cuánticos de Bob y los modos
+transmitidos pueden ser de dimensión infinita.
+
+\begin{teo}[Aumento por etapa]\label{th:local}
+Supóngase que Alicia y Bob empiezan con un estado
+\(\rho_{A_0 B_0}\) y que durante una etapa no llega
+información de Bob a Alicia. Si todas las transmisiones
+hacia Bob admiten \(k\) receptores, el estado real
+\(\omega\) al acabar satisface
+\begin{equation}
+        \Es(\omega)\ \le\ \Es(\rho)+\frac{m}{k}.
+        \label{eq:am}
+\end{equation}
+Las banderas se pueden conservar o promediar. Con
+banderas compartidas, la cantidad de la izquierda es
+el promedio de \(\Es\) sobre sus resultados.
+\end{teo}
+
+\begin{proof}
+Se fija una extensión \(A_0B_0E\) de la entrada.
+Se simulan las señales de la etapa con la difusión a
+\(k\) receptores. En la simulación se dejan pendientes
+todas las operaciones de Bob sobre su registro inicial
+\(B_0\) y las señales recibidas. Se pueden aplicar al
+final en el mismo orden y con los mismos mensajes de
+Alicia. Las acciones de Alicia durante la etapa no
+dependen de los resultados privados de Bob. Cada
+receptor del experimento ampliado acumula en \(B_i\)
+las señales de todas las transmisiones de esa etapa.
+La ley conjunta \(\sigma_{A B_0 B_1\ldots B_k E C}\)
+es simétrica en \(B_1,\ldots,B_k\). El registro \(B_0\)
+es único. La marginal \(A B_0 B_i C\) reproduce la
+entrada a la operación aplazada de Bob.
+
+Para \(i\in\{1,\ldots,k\}\) escríbase \(B_{<i}=B_1\ldots
+B_{i-1}\). La regla de la cadena y el procesamiento de
+datos en el lado de Alicia dan
+\begin{align}
+ I(A:B_0|E B_{<i} C)_\sigma
+ &\le I(A B_{<i} C:B_0|E)_\sigma \notag\\
+ &\le I(A_0:B_0|E)_\rho .                      \label{eq:old}
+\end{align}
+En la segunda línea, \(A B_{<i} C\) se obtiene de
+\(A_0\) por un solo canal si se considera toda la
+difusión como parte del mapa matemático. La etiqueta
+\(C\) incluye los mensajes en un único registro.
+Este paso conserva el coste cuántico del estado
+compartido previo. El promedio de la nueva parte se
+acota mediante otra regla de la cadena:
+\begin{align}
+ \sum_{i=1}^k I(A:B_i| E C B_0 B_{<i})_\sigma
+ &= I(A:B_1\ldots B_k|E C B_0)_\sigma \notag\\
+ &\le 2m .                                    \label{eq:new}
+\end{align}
+La última desigualdad usa \(I(A:X|Y)_{\sigma^c}
+\le 2S(A)_{\sigma^c}\) y promedia sobre \(C\).
+
+En cada marginal real se puede escoger \(E C B_{<i}\)
+como extensión para acotar el entrelazamiento
+\emph{squashed}. Si \(C\) se conserva como bandera
+en los laboratorios, se incluye también una copia en
+la extensión, lo que da la CMI condicional en \(C\).
+Por \eqref{eq:old} y \eqref{eq:new}, el promedio de
+\(I(A:B_0B_i|E C B_{<i})_\sigma\) es a lo sumo
+\(I(A_0:B_0|E)_\rho+2m/k\).
+Todas las marginales \(A B_0 B_i C\) son iguales,
+por lo que la menor de esas cotas es también una cota
+para la marginal física.
+Se divide por dos, se aplica la operación local
+aplazada de Bob y se infimiza sobre \(E\).
+Si Bob entrega una bandera local, rige la monotonía
+en promedio \cite{cw}.
+
+Para los modos bosónicos se usa la CMI extendida
+\cite{shirokov}. Las dos partes de la regla de la cadena
+son finitas cuando la extensión de entrada tiene coste
+finito y el \(m\) de salida es finito, por
+\eqref{eq:old} y \eqref{eq:new}. La cota por dimensión
+condicional sustituye toda exigencia de una cota
+energética en los registros de Bob.
+\end{proof}
+
+\tit{Acumulación de memoria y salidas}
+
+\begin{cor}[Presupuesto a lo largo del protocolo]\label{cor:total}
+Pártase de un estado de coste \(\Es(\rho_{\rm inicial})\)
+y divídase el protocolo en etapas de transmisiones
+hacia Bob separadas por información de vuelta. Sean
+\(m_j\) las entropías medias de los registros cuánticos
+de Alicia al fin de las etapas, condicionadas en sus
+registros clásicos. Se promedian también las historias
+que llegan a cada etapa. Toda salida final cumple
+\begin{equation}
+ \Es(\omega_{\rm final})\ \le\
+ \Es(\rho_{\rm inicial})+\frac{1}{k}\sum_j m_j .
+ \label{eq:total}
+\end{equation}
+La cantidad \(\sum_j m_j\) se puede reemplazar por
+\(\E\sum_j\log_2 d_j\), con \(d_j\) la dimensión
+cuántica disponible en el corte correspondiente.
+\end{cor}
+
+\begin{proof}
+Se aplica el Teorema \ref{th:local} condicionado en
+la historia pública a la entrada de cada etapa.
+Entre etapas sólo se usan LOCC, cuya monotonía
+fuerte permite promediar las ramas y sumar. Los
+intervalos que no usan el canal consumen cero
+presupuesto de esta cota. Para una regla de
+terminación con número aleatorio de etapas, se
+trunca primero el instrumento. El conteo esperado
+de las salidas no negativas se obtiene después
+por convergencia monótona.
+
+Si se retiran pares en cortes intermedios, quedan
+incluidos en el registro cuántico en el corte
+donde se entregan. Una vez separados del inventario
+que sigue operando, la superaditividad fuerte de
+\(\Es\) permite sumar sus contribuciones sin contarlos
+como memoria retenida en cortes posteriores.
+\end{proof}
+
+Se puede expresar la cota en pares anunciados.
+Sea \(u=(2F-1)_+\) para una salida de dos qubits
+con un objetivo de Bell conocido. La cota de
+fidelidad de una medición Pauli bilateral da
+\begin{equation}\label{eq:bell}
+ \Es(\omega_{AB})\ \ge\ \frac{u^2}{36\ln 2}.
+\end{equation}
+En efecto, el efecto que compara un eje aleatorio
+\(X,Y,Z\), con el signo conjugado apropiado, es
+\(M=(\Id+2\Phi)/3\), siendo \(\Phi\) el proyector
+de Bell. Para cualquier estado separable el valor
+de \(M\) es a lo sumo \(2/3\), y la distribución
+binaria real dista de la separable al menos \(2u/3\)
+en norma \(\ell^1\) si \(u>0\).
+La cota \(\Es\ge\|\omega-\mathrm{SEP}\|^2_{\rm
+LOCC\ unidireccional}/(16\ln 2)\) de
+Brandão, Christandl y Yard \cite{bcy} implica
+\eqref{eq:bell}. El test funciona en cualquiera de
+los dos sentidos del mensaje de comparación.
+
+Si la bandera final \(b\) tiene probabilidad \(p_b\)
+y devuelve varios pares, se elige la corrección de
+cada par según \(b\). La superaditividad fuerte y la
+monotonía en promedio permiten usar incluso pares
+de salida correlacionados:
+\begin{equation}
+ \sum_b p_b\sum_i (2F_{bi}-1)_+^2
+ \ \le\ 36\ln 2\left(\Es(\rho_{\rm inicial})+
+                 \frac{1}{k}\E\sum_j\log_2 d_j\right).
+ \label{eq:pairs}
+\end{equation}
+Si además se devuelve un banco con su mismo estado
+marginal inicial, se puede restar su
+\(\Es\) antes de aplicar \eqref{eq:pairs} a los
+pares nuevos. La superaditividad funciona aun
+correlacionando el banco con las salidas, y por
+convexidad el coste del banco marginal devuelto es
+una cota inferior de su promedio por banderas.
+
+\tit{Canales cerca del umbral}
+
+Para el canal aditivo de ruido \(1-\delta\) se toma
+\(k=\lfloor1/\delta\rfloor\). Un amplificador ideal de
+ganancia \(k\), seguido de una división simétrica
+entre \(k\) salidas, da en cada puerto el canal aditivo
+de ruido \(1-1/k\). Se añade ruido local independiente
+\(1/k-\delta\). La primera igualdad se verifica en el
+operador de campo: la señal tiene coeficiente uno
+después de la división, y las dos contribuciones de
+vacío de aniquilación y creación tienen cada una
+coeficiente \(\sqrt{1-1/k}\). Esto realiza la
+extensibilidad gaussiana conocida \cite{lami}.
+El mismo argumento admite preparación entrelazada
+entre varios usos, sobre la que se aplica la extensión
+por producto de canales.
+
+Para pares isotrópicos de qubit con exceso \(x=2F-1\),
+el canal despolarizante cuyo Choi normalizado es ese
+par admite \(k=\lfloor1/x\rfloor\) copias. Una realización
+es el clonador covariante de Werner \cite{cloning}
+seguido de dilución local. En efecto, para entrada
+\(|0\rangle\) el clonador
+\(2P_{\rm sim}(\rho\otimes\Id^{\otimes k-1})P_{\rm sim}/(k+1)\)
+da peso \(2(k-r)/[k(k+1)]\) al espacio de Dicke de
+peso \(r\). La probabilidad marginal de cero es
+\((2k+1)/(3k)\) al sumar sobre \(r\). El parámetro
+despolarizante es \((k+2)/(3k)\) y el exceso de su
+Choi es \(1/k\). Reducir el exceso a \(x\le1/k\)
+por ruido añade una operación local simétrica a la
+extensión. Para pares crudos independientes se
+puede preparar el Choi en Alicia y transmitir la
+mitad por ese canal, lo que reproduce los mismos
+estados para cualquier decodificador posterior.
+
+\begin{cor}[Un par en la ventana crítica]\label{cor:budget}
+Desde un estado separable, anunciar un par con
+probabilidad \(p>0\) y fidelidad media \(F>1/2\)
+requiere, en el canal óptico,
+\[
+       \E\sum_j\log_2 d_j
+       \ \ge\ \frac{p(2F-1)^2}{36\ln 2}
+                      \left\lfloor\frac{1}{\delta}\right\rfloor .
+\]
+Para la fuente isotrópica se sustituye \(\delta\) por \(x\).
+Con a lo sumo \(m_0\) qubits en cada corte, hacen falta
+en promedio \(\Omega(1/(m_0\delta))\) etapas con
+transmisiones si \(p\) y \(F-1/2\) permanecen
+separados de cero.
+\end{cor}
+
+El enunciado usa Jensen dentro de las banderas
+aceptadas, pues \(u\mapsto (u_+)^2\) es convexa.
+Para \(N=O(\delta^{-2})\), una secuencia de etapas
+que promedia \(o(\delta^{-1})\) qubits sumados en
+los cortes queda descartada por esta condición.
+En particular, comprimir a una memoria pequeña
+repetidamente y posponer el siguiente mensaje de
+vuelta a una fracción apreciable de ese presupuesto
+no alcanza el objetivo dentro de esa arquitectura.
+
+Para un código que devuelve determinísticamente
+\(\ell\) pares con fidelidad conjunta \(1-\varepsilon\),
+el lado izquierdo de \eqref{eq:total} es al menos
+\((1-2\varepsilon)\ell-h_2(\varepsilon)\) cuando
+\(\varepsilon\le1/2\). Se isotropiza en el objetivo
+de \(2^\ell\) dimensiones y se aplica \emph{hashing}
+\cite{bdsw}. La entropía de las etiquetas queda a lo
+sumo \(h_2(\varepsilon)+\varepsilon\log_2(4^\ell-1)\).
+Así la tasa fiable de cualquier familia con estas
+restricciones queda acotada por su presupuesto
+medio \(\E\sum_j\log_2 d_j\) por uso, dividido por
+\(k\), tomando primero el límite de códigos largos
+a margen fijo. Una densidad \(o(\delta)\) de ese
+presupuesto por uso implica tasa \(o(\delta^2)\).
+
+\tit{Optimalidad del factor y alcance}
+
+El factor \(1/k\) es exacto para la clase de fuentes
+definida por la existencia de una difusión.
+Un canal de borrado de dimensión \(d\) con
+probabilidad de entrega \(1/k\) admite la extensión
+que elige uniformemente un receptor y manda al
+resto la bandera de borrado. En una etapa, Alicia
+envía la mitad de un par máximo entrelazado y
+conserva la otra. El estado entregado con bandera
+tiene \(\Es=(\log_2d)/k\), por el promedio
+condicional de las ramas de borrado y éxito. Esto
+alcanza \eqref{eq:am} con \(m=\log_2d\) y coste inicial
+cero. Una mejora para el canal gaussiano aditivo
+necesita usar estructura adicional a la mera difusión.
+
+El trabajo anterior sobre un solo corte \cite{amplificacion}
+estimaba el efecto de los bits de vuelta acumulados y
+de sustituir por el umbral las transmisiones posteriores.
+Aquí se pueden sumar muchos cortes e incluir la
+reutilización de entrelazamiento. La demostración de
+amortización para un canal individual de
+Takeoka, Guha y Wilde \cite{tgw} carga cada uso con el
+entrelazamiento del canal. En \eqref{eq:am} se carga
+todo un intervalo sin realimentación con la entropía
+del sistema que queda en Alicia.
+La cota deja disponible la ruta de un protocolo con
+memoria creciente o intercambios suficientemente
+frecuentes. La conjetura cuadrática general sigue
+abierta. Una construcción tendría que conservar
+memoria útil hasta esos intercambios y convertirla
+en un exceso de Bell de orden constante.
+
+\tit{Una cota inferior con nuevos destinos de Bell}
+
+Se conservó el inventario de \(412\) tipos de pares,
+definidos por sus tres proporciones de error en la
+frontera separable \cite{amplitudes}. En cada bloque,
+las paridades y la historia determinan ramas de
+probabilidad límite \(p\), pendiente de exceso \(g\)
+y forma de error \(w\). Si las amplitudes de las
+entradas están normalizadas según el máximo común,
+una rama se puede convertir localmente a un tipo
+\(i\) con exceso un poco menor que la pendiente
+\(\beta_i\) dada por majorización. Se conservó la
+holgura racional \(999999/1000000\) para esa
+conversión. Cada posible destino se verifica además
+contra el reloj de todas las entradas de su bloque.
+
+La búsqueda alternó la asignación de destinos y un
+problema de balance por tipo. Para un exponente \(s\)
+y precios auxiliares positivos \(y_i\), el aporte
+de una rama de un bloque de \(n\) entradas al precio
+del tipo \(i\) es \(y_i(p/n)\beta_i^s\). Se comparan
+todos los destinos permitidos por los relojes. Con
+ellos se añaden al problema de balance nuevas reglas
+de asignación. Varias reglas con el mismo instrumento
+de medición se pueden usar en frecuencias distintas,
+lo que permite repartir los resultados entre destinos.
+En el certificado final se usan más de una asignación
+para 47 instrumentos. Los precios sólo intervienen en
+la búsqueda de esas asignaciones.
+
+Se incluyó en la búsqueda una familia que mide una
+primera paridad de tres pares y conserva dos pares
+lógicos condicionados a cada signo. Dos registros
+del mismo signo y de intentos independientes se
+pueden reunir antes de medir hasta un solo par.
+Si el signo ocurre con probabilidad \(p\), se paga
+un prefactor \(p/(2n)\) por reunir el registro,
+seguido del peso condicional de su continuación.
+Un conjunto de reglas de dos y cuatro pares fue
+suficiente para el certificado final.
+
+\begin{teo}[Exponente certificado]\label{th:exponente}
+Para el canal gaussiano aditivo bajo LOCC sin
+entrelazamiento inicial existe \(c>0\) tal que,
+uniformemente para \(\delta>0\) suficientemente
+pequeño,
+\[
+ Q_2(\mathcal Z_{1-\delta})\ge
+ c\,\delta^{61000795/16777216}.
+\]
+\end{teo}
+
+\begin{proof}
+El certificado da frecuencias enteras para \(667\)
+reglas, incluidas las \(412\) reglas de respaldo.
+El verificador reconstruye los \(4355\) resultados
+retenidos desde las palabras de Bell y comprueba
+\(17420\) comparaciones de niveles mediante fracciones.
+El avance mínimo en las unidades de los relojes es
+\(101/100\). Para \(s=61000795/16777216\), en los
+consumos se redondean las potencias hacia arriba y en
+las entregas hacia abajo. El menor saldo por tipo
+supera \(581\) en la escala entera del certificado.
+Estas son las hipótesis del teorema de saldo y arranque
+desde pares crudos de \cite{amplitudes}. Su
+argumento de malla geométrica usa sólo el saldo
+positivo, el avance estricto y la realización local
+de las reglas. El presente certificado conserva esos
+requisitos. Por tanto, a ruido fijo se producen pares
+destilables a rendimiento \(\Omega(x^s)\) desde pares
+crudos de exceso \(x\). La preparación óptica de
+probabilidad uniforme y exceso \(x\asymp\delta\)
+da la cota escrita, tras contar los intentos fallidos.
+\end{proof}
+
+El nuevo exponente vale \(3{,}635930716991\ldots\).
+La comparación precedente era
+\(61057689/16777216=3{,}639321863651\ldots\).
+La diferencia acorta, de forma certificada, la
+distancia al orden cuadrático. Llegar al exponente
+\(2\) requiere todavía una familia de operaciones
+distinta o un control asintótico adicional.
+
+\noindent Los archivos adjuntos verifican el cálculo del
+clonador, las cotas escalares de salida y un ejemplo de
+información condicional con un registro previo correlacionado.
+Los argumentos de operaciones cuánticas están en el texto.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{0pt}
+\bibitem{cw} M. Christandl y A. Winter,
+\emph{Squashed Entanglement. An Additive Entanglement Measure},
+2003. \href{https://arxiv.org/abs/quant-ph/0308088}{arXiv:quant-ph/0308088}.
+\bibitem{bcy} F. G. S. L. Brandão, M. Christandl y J. Yard,
+\emph{Faithful Squashed Entanglement}, versión 5.
+\href{https://arxiv.org/abs/1010.1750v5}{arXiv:1010.1750v5}.
+\bibitem{shirokov} M. E. Shirokov, \emph{Squashed
+entanglement in infinite dimensions}, 2015.
+\href{https://arxiv.org/abs/1507.08964}{arXiv:1507.08964}.
+\bibitem{tgw} M. Takeoka, S. Guha y M. M. Wilde,
+\emph{The squashed entanglement of a quantum channel}, 2013.
+\href{https://arxiv.org/abs/1310.0129}{arXiv:1310.0129}.
+\bibitem{lami} L. Lami, S. Khatri, G. Adesso y M. M. Wilde,
+\emph{Extendibility of bosonic Gaussian states}, 2019.
+\href{https://arxiv.org/abs/1904.02692}{arXiv:1904.02692}.
+\bibitem{cloning} R. F. Werner,
+\emph{Optimal Cloning of Pure States}, 1998.
+\href{https://arxiv.org/abs/quant-ph/9804001}{arXiv:quant-ph/9804001}.
+\bibitem{bdsw} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin
+y W. K. Wootters, \emph{Mixed State Entanglement and
+Quantum Error Correction}, 1996.
+\href{https://arxiv.org/abs/quant-ph/9604024}{arXiv:quant-ph/9604024}.
+\bibitem{amplitudes} Cuaderno del proyecto,
+\emph{Amplitudes desiguales y elección por síndrome}, 2026.
+\bibitem{amplificacion} Cuaderno del proyecto,
+\emph{Amplificación en bloques de pares débiles}, 2026,
+sección 9.
+\end{thebibliography}
+\end{document}

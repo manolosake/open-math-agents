@@ -1,0 +1,22 @@
+Pares desiguales y ramas separables
+Cuaderno de investigación, 30 de noviembre de 2026
+
+Integridad
+  shasum -a 256 -c SHA256SUMS
+  En GNU/Linux se puede usar sha256sum -c SHA256SUMS.
+
+Python 3.10 o posterior con NumPy
+  python3 verificar-pares-desiguales.py
+La primera rutina usa sólo la biblioteca estándar. Enumera los rayos
+extremos PPT para dos entradas isotrópicas y un par de salida. Verifica
+con enteros el polinomio de comparación en todo el cuadrante y con
+fracciones la fidelidad y la máxima probabilidad en 16 ejemplos.
+La segunda usa una semilla fija y NumPy para comprobar las identidades
+del filtro en 250 ejemplos de matrices complejas.
+
+Compilación
+  tectonic --only-cached pares-desiguales.tex
+  lean ParesDesiguales.lean
+Lean 4.20.0 con Mathlib verifica el defecto al racionalizar, el signo
+de la mezcla y la ganancia estricta del exceso para la operación PPT.
+El PDF contiene las pruebas operatoriales y el alcance de la cota de tasa.
