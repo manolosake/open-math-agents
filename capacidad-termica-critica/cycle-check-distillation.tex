@@ -1,0 +1,393 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.82in,bottom=.80in,left=.92in,right=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,mathtools}
+\definecolor{ink}{HTML}{174B58}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Cycles and weak Bell-pair distillation},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Two-way optical quantum capacity}
+\rhead{\small Research notebook}\cfoot{\small\thepage}\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{1em}\raggedbottom
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F_2}
+\newcommand{\id}{\mathbb I}\newcommand{\supp}{\operatorname{supp}}\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dist}{D_{\leftrightarrow}}\newcommand{\suppC}{\mathcal U}
+\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\bra}[1]{\langle #1\rvert}
+\newtheorem{theorem}{Theorem}\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\notebook}{https://github.com/manolosake/open-math-agents/tree/research/critical-optical-capacity}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Cycles and weak Bell-pair distillation}\\[8pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+\textbf{Abstract.} Alice and Bob measure local parities of weakly entangled pairs and retain every measurement result and surviving quantum register. We bound the relative entropy to a separable comparison state by the expected number of sites that still support a codeword after independent random erasures. The limiting retention parameter is \(1/6\). On every adaptive one-basis parity record the surviving relative entropy of entanglement is at most \(9kx^2/(1+2x)^2\) for small \(x\), with \(k\) logical pairs retained. On a fixed graph of maximum degree seven, a vanishing fraction of edges in cycles of each bounded length rules out a quadratic yield even with arbitrary subsequent two-way local operations. Conversely, a positive density of bounded cycles recovers a positive density of isotropic pairs whose excess Bell fidelity is proportional to the original excess. We give extensions to adaptive choices, compare two chains of three-site checks, and construct graphs of growing degree and girth on which nearly all raw pairs can be recovered. The unrestricted optical rate remains open.
+
+\sect{The rate being tested}
+Write \(W_x=(1+x)\Phi/2+(1-x)(\id-\Phi)/6\), where \(\Phi\) projects onto \((\ket{00}+\ket{11})/\sqrt2\). The parameter \(x=2F-1\) is the input Bell advantage. In the optical reduction \(x\) is proportional to the distance \(\delta\) below the entanglement-breaking threshold and such pairs arrive at a positive limiting frequency~\cite{project}. A two-way rate at least \(c_0x^2\) for these pairs would suffice. A single pair of fixed fidelity above \(1/2\) on \(O(x^{-2})\) inputs with success bounded below would also suffice, by repetition and ordinary distillation~\cite{bdsw}.
+
+With \(n\) input pairs, let \(\Omega\) contain the outputs of an initial nondestructive measurement and all its public records. We bound \(\dist(\Omega)\) in Bell pairs per block, allowing arbitrary LOCC across independent blocks. Let \(D\) denote relative entropy in nats. For every separable state \(\Sigma\) on the same registers,
+\[
+ (\ln2)\dist(\Omega)\le E_R(\Omega)\le D(\Omega\Vert\Sigma),\qquad
+ P_{\rm succ}\,d(2F_{\rm out}-1\Vert0)\le D(\Omega\Vert\Sigma)
+ \quad(F_{\rm out}\ge\tfrac12).
+\]
+Here \(E_R\) uses nats and \(d(a\Vert b)\) is the classical binary divergence for probabilities \((1+a)/2,(1+b)/2\). The rate inequality is the relative-entropy bound~\cite{vedral}. The second follows by recording success, testing the Bell projector there and applying data processing. A separable success has fidelity at most \(1/2\). Since \(d(a\Vert0)\ge a^2/2\), the bound charges both fidelity and success.
+
+\newpage
+\sect{The full register after commuting parity checks}
+A binary matrix \(H\) prescribes the computational-basis Pauli checks. Both laboratories measure the parity of the bits in each row, send the results, and retain the postmeasurement systems, as in stabilizer distillation~\cite{mats}. Redundant rows are allowed. Write \(C=\ker H\). A useful comparison has the same diagonal as the physical input. For each site set
+\[
+ s=(2+x)/3,\quad p=(1-x)/3,\quad c=(1+2x)/3,\quad h=c/s,\quad r=p/s.
+\]
+In the order \(00,01,10,11\), the diagonal is \((s,p,p,s)/2\) and the only off-diagonal entries are \(c/2\) at \(00,11\) and its transpose. Replace \(c\) by \(p\). The largest Bell eigenvalue of the replacement is \((s+p)/2=1/2\), so it is separable. Applying the same protocol to independent replacements gives \(\Sigma\).
+
+The computational discrepancy \(E\) between Alice's and Bob's words has independent Bernoulli-\(p\) bits. Given \(E=e\), Alice's word \(a\) is uniform. The public record is \((Ha,H(a+e))\). The retained density matrix splits into orthogonal subspaces indexed by \(e\) and the record. Within one such subspace, \(a\) runs over an affine copy of \(C\). The normalized matrix entry between \(a\) and \(a+g\), \(g\in C\), is
+\[
+             |C|^{-1}h^{|g|}\mathbf 1_{\supp(g)\cap\supp(e)=\varnothing}.
+\]
+Indeed a differing site permits off-diagonal entries only when its physical discrepancy is zero. The comparison has \(r\) in place of \(h\).
+
+Character vectors on \(C\) simultaneously diagonalize these matrices. Let \(Z\) have conditionally independent phase bits, fair on \(e\) and with sign mean \(h\) on its complement. The eigenvalue at a character represented by \(z\) is \(\Pr\{Z\in z+C^\perp\mid e\}\), by binary Fourier inversion. Adding an independent uniform \(U\in C^\perp\) spreads each mass uniformly over its coset and preserves relative entropy. Thus the exact divergence is the expected classical divergence of \(Y=U+Z\) at biases \(h\) and \(r\), conditional on \(E\). The decoder receives the actual public parities. The variables \(E,Y\) describe the spectrum for the upper bound.
+
+For adaptive computational checks the diagonal records still have the same law in both models. Given the entire record \(y\), its rows \(H_y\) are fixed and exactly the indicated affine constraints were imposed. Sample independent raw \(a,E\), generate the actual record \(y\), and use the corresponding \(C_y\) in this conditional calculation. This identity also covers stopping according to previous signs.
+
+\newpage
+\sect{Comparison with independent erasures}
+For a code \(C\) and a set \(S\) of sites, let \(\suppC(C,S)\) be the union of supports of its codewords contained in \(S\). For fixed \(H\) take \(S\) by keeping each site independently with probability \(b\).
+\begin{theorem}\label{erase}
+For \(c^2/s\le b\le s\) and \(0<x<1\), the physical state and its separable comparison satisfy
+\[
+ D(\Omega\Vert\Sigma)\le
+ d\!\left(\frac{c}{\sqrt{sb}}\,\bigg\Vert\,\frac{p}{\sqrt{sb}}\right)
+          \E|\suppC(C,S)|
+ \ \le\ \frac{x^2}{sb-p^2}\,\E|\suppC(C,S)|.
+ \tag{1}
+\]
+For an adaptive design put \(t=\sqrt{b/s}\). Before averaging, replace \(\suppC(C,S)\) by \(\suppC(C_y,T\setminus\supp(E))\), where \(T\) retains sites with probability \(t^2\) independently of \(a,E,y\). The factors outside the expectation are the same.
+\end{theorem}
+\begin{proof}
+A binary symmetric channel multiplying sign means by \(t\) has relative-entropy contraction coefficient at most \(t^2\), meaning \(D(PK\Vert QK)\le t^2D(P\Vert Q)\). In the mean parameter \(z\), binary divergence is generated by a convex function \(\phi\) with \(\phi''(z)=1/(1-z^2)\). After the channel the generating function is \(\phi(tz)\), whose second derivative is \(t^2/(1-t^2z^2)\le t^2/(1-z^2)\). Integrate with the same nonnegative Taylor weight and extend by continuity at endpoints. The channel which reveals its input with probability \(t^2\) and flags an erasure otherwise gives exactly \(t^2D(P\Vert Q)\). For dependent input vectors replace the channels one coordinate at a time, using the divergence chain rule conditional on all other outputs. This is the binary symmetric to erasure comparison from strong data processing~\cite{pw,perc}.
+
+In Section 2 first generate \(U+Z'\), using phase biases \(h/t,r/t\) off \(e\) and zero on \(e\). Applying independent symmetric channels of bias \(t\) gives the exact physical and comparison laws. Replacing them by erasures is an upper bound. On revealed coordinates in \(e\), fair independent phase bits convey no distinction. On \(S=T\setminus\supp(e)\), the uniform mask projects to the uniform distribution on the restriction of \(C^\perp\). Its orthogonal space consists exactly of the codewords supported on \(S\). The coset, and hence the divergence, depends only on the phase bits in \(\suppC(C,S)\). Data processing from these independent bits gives the first bound. For fixed \(C\), retention is \(s t^2=b\). Finally \(d(A\Vert B)\le (A-B)^2/(1-B^2)\) by the classical chi-squared bound and \(c-p=x\). This proves (1).
+\end{proof}
+
+\newpage
+\sect{Fixed graphs and a finite success bound}
+In a simple graph put one physical pair on each edge and measure one vertex parity on its incident pairs in each laboratory. Each pair then participates in two checks. Kernel words are even edge sets, and their supports are unions of cycles. Thus \(\suppC(C,S)\) is exactly the set of retained edges lying on a retained cycle. The conclusion also covers arbitrary commuting vertex Pauli operators on this graph. Two adjacent checks share just one site, on which the axes must agree. Independent local changes of conjugate basis put every check in computational form, preserving \(W_x\).
+
+Let \(g\) be the girth (length of a shortest cycle), \(\Delta\) a maximum degree, and \(f_L\) the fraction of edges lying on a simple cycle of length at most \(L\). A forest has zero such fraction and the complete register is separable. If \(\Delta\ge2\), the number of cycles of length \(j\) through one edge is at most \((\Delta-1)^{j-1}\) by following a nonbacktracking path. When \((\Delta-1)b<1\) the fraction of edges on a retained cycle has expectation at most
+\[
+ f_L+\sum_{j>L}(\Delta-1)^{j-1}b^j .
+\]
+For growing girth one may start this sum at \(g\) and drop \(f_L\). Since \(c^2/s\to1/6\), some fixed \(b>1/6\) works for every maximum degree up to six, at sufficiently small \(x\).
+
+For maximum degree three, choose \(b=1/4\). For \(0<x\le1/10\) this is admissible and \(s/4-p^2\ge1/18\). In particular
+\[
+       D(\Omega\Vert\Sigma)\le18\,n x^2\,2^{-g},\qquad
+       \frac{\dist(\Omega)}{n}\le \frac{18}{\ln2}\,x^2\,2^{-g}.
+       \tag{2}
+\]
+At \(nx^2=1\) and \(g\ge20\) the probability of reporting a \(90\%\)-fidelity pair is less than \(4.7\,10^{-5}\). These statements allow arbitrary later quantum operations at each laboratory and unlimited classical communication in both directions. Unmeasured independent sites may be included at a cost of at most \(x^2\) nats each, by comparison with \(W_0\), whose divergence is \(d(x\Vert0)\le x^2\).
+
+At retention \(1/4\), the exact expected fractions of edges on retained cycles are \(1/64\) on a triangle, \(71/2048\) on the complete four-vertex graph, and \(153547/16777216\) on the cube. The calculation enumerates every retained subgraph and independently identifies its non-bridge edges.
+
+\newpage
+\sect{The endpoint at degree seven}
+\begin{theorem}\label{seven}
+For any sequence of fixed simple graphs with \(n\) edges, maximum degree at most seven, and \(f_L\to0\) for every fixed \(L\), one has \(D(\Omega\Vert\Sigma)=o(n x^2)\) as \(n\to\infty,\ x\downarrow0\). In particular the unrestricted two-way yield after the checks is \(o(x^2)\) per raw pair. A fixed-fidelity success has vanishing probability if \(n x^2\) is bounded. For graphs of girth \(g\) tending to infinity the stronger finite-order bound is \(D(\Omega\Vert\Sigma)\le Cn x^2(x+1/g)\) for small \(x\).
+\end{theorem}
+\begin{proof}
+Fix a depth \(R\). Apart from \(o(n)\) edges, the two depth-\(R\) neighborhoods reached from the ends of an edge, with the edge itself excluded, are disjoint trees. A failure produces a cycle of length at most \(4R+5\) within distance \(R+1\). The bounded degrees and the assumption on \(f_{4R+5}\) imply the exceptional fraction tends to zero. For a retained cycle through a remaining edge, both endpoints must admit an independent open path of depth \(R\). Its probability is at most \(b\,z_R^2\), where \(z_0=1\), \(z_{j+1}=1-(1-bz_j)^6\).
+
+For fixed \(b>1/6\), these probabilities decrease to \(z_\infty\). The union of six events of probability \(w\) has probability at most \(6w-w^2\) for independent events, by keeping the overlap of the first two. Hence \(z_\infty\le(6b-1)/b^2\). At \(x=0\) the denominator in (1) is \((2/3)(b-1/6)\). Take the upper limit along the graph sequence, let \(R\) grow and then let \(b\downarrow1/6\). The squared two-sided survival factor cancels the singular denominator and the quotient tends to zero.
+
+For a uniform bound in the girth take \(R=\lfloor(g-2)/4\rfloor\) and \(b=1/6+K(x+1/R)\) for a fixed sufficiently large \(K\). For large \(R\) and small \(x\) this lies between \(c^2/s\) and \(s\), and \(sb-p^2\ge c_1(x+1/R)\). Write \(a=6b\). The recurrence gives \(1/z_{j+1}\ge 1/(a z_j)+b^2/a^2\), whence \(1/z_R\ge (b^2/a^2)\sum_{i=0}^{R-1}a^{-i}\). For \(a\) in a fixed neighborhood of one this is at least a constant times \(\min(R,1/(a-1))\), by summing the first \(\min(R,\lfloor1/(a-1)\rfloor)\) terms. Thus \(z_R\le C(x+1/R)\), proving the finite-order assertion.
+\end{proof}
+The result concerns the entire output register, including correlations between distant edges. Its proof makes no locality or memory assumption on the final decoder.
+\newpage
+\sect{Recovering independent weak pairs on short cycles}
+Take any disjoint supports of binary codewords in \(C\) (edge-disjoint simple cycles suffice on a graph). Their span \(B\) is a direct sum of repetition codes. Alice and Bob can complete their initial measurements to all checks in \(B^\perp\), since \(C^\perp\subset B^\perp\). Measuring the unused sites and the repetition parities in each support gives exactly the refined joint instrument obtained by making those fine measurements from the outset. One may ignore the redundant coarse flags.
+
+On a support of length \(j\), the two local strings remain undetermined up to simultaneous complement in each laboratory. Matching the two repetition syndromes succeeds when the \(j\) bit discrepancies are all equal, an event of probability \(q_j=s^j+p^j\). The accepted logical Bell probabilities are
+\[
+ \frac{s^j+c^j}{2q_j},\quad\frac{s^j-c^j}{2q_j},\quad
+ \frac{p^j}{2q_j},\quad\frac{p^j}{2q_j}.
+\]
+Discrepancies that differ somewhere within the support leave a diagonal state. On success, bilateral twirling delivers \(W_{g_j}\) with \(g_j=(c^j-p^j)/q_j\). For a fixed \(j\), \(g_j/x\to 3j/(2^j+1)>0\). Outcomes in disjoint supports are independent. If \(\inf f_L>0\) for some fixed \(L\), a greedy packing supplies linearly many disjoint cycles of lengths \(\le L\) at bounded degree. Each chosen cycle excludes only a bounded number of edges of other short cycles, all within distance \(L\). Thus for constants \(a,\eta>0\) uniform in \(n\) and small \(x\),
+\[
+         \eta\,\dist(W_{a x})
+          \ \le\ \frac{\dist(\Omega)}{n}\ \le\ \dist(W_x).
+          \tag{3}
+\]
+For the lower bound one may dilute the accepted pairs to the common advantage \(a x\). Pooling across independent runs realizes their mean yield. On a single block a fixed smaller number of recovered pairs has an exponentially small shortage probability. The upper bound follows by running the original measurement on raw inputs.
+
+Together, (3) and Theorem~\ref{seven} give a conditional characterization for any fixed-design sequence of maximum degree seven. If raw weak-pair distillation has a uniform quadratic lower bound, the measured sequence preserves a uniform quadratic lower bound per pair exactly when \(\liminf f_L>0\) for some finite \(L\). If that condition fails, choose a subsequence with \(f_j<1/j\) at its \(j\)-th member, then apply Theorem~\ref{seven}. The comparison (3) itself is unconditional.
+
+\textbf{One cycle and the number \(1/6\).} For a single \(j\)-cycle, the exact spectral divergence is \(s^j d(h^j\Vert r^j)\). Only \(E=0\) leaves nonuniform phase parity. The exact one-block relative entropy of entanglement is \(q_j d(g_j\Vert0)\). The shared syndrome flag permits optimizing the separable approximation per branch after the flags have been read. For a matched Bell-diagonal state one can dephase the comparator in the Bell basis and minimize classical divergence subject to all four weights \(\le1/2\). The optimum sets the largest weight to \(1/2\) and preserves the other relative weights~\cite{vedral}. Consequently
+\[
+ \lim_{x\downarrow0}\frac{E_R(\Omega)}{j x^2}
+       =\frac{9j}{2\,6^j(1+2^{-j})}.
+\]
+A bound \(E_R\le Kx^2\E|\suppC(C,S)|\) at a universal fixed retention \(b\le1/6\) and constant \(K\) cannot hold, since a cycle is retained with probability \(b^j\). This establishes the endpoint for this form of relative-entropy comparison.
+
+\newpage
+\sect{Two chains of triples with different outcomes}
+A path of checks can retain many weak pairs or destroy even the ability to obtain a rare pair of appreciable fidelity. The local overlap pattern determines which of these conclusions is available.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Physical layout&First three measured triples&Surviving kernel dimension\\\midrule
+One shared site&\(123,\ 345,\ 567\)&\(m+1\) for \(m\) triples\\
+Two shared sites&\(123,\ 234,\ 345\)&\(2\) for \(n-2\) triples\\\bottomrule
+\end{tabular}
+\end{center}
+For the first layout number the connecting vertices \(v_0,\ldots,v_m\), with a private site \(u_i\) in each triple \(v_{i-1},u_i,v_i\). Let \(m=2k\). Measure the even-numbered \(v_i\) in the computational basis, sharing their results. What remains is \(k\) independent three-site repetition groups about the odd vertices, with known signs. Each match has probability
+\[
+       q_3=s^3+p^3=\frac{1+x+x^2}{3},\qquad
+       c^3-p^3=x(s^3+p^3).
+\]
+Thus each accepted output after twirling is exactly the original \(W_x\). On \(4k+1\) physical pairs the recovered count has the binomial law with parameters \(k,q_3\). The mean fraction tends to \((1+x+x^2)/12\). Arbitrary subsequent protocols have at least this fraction of the original yield in the large-chain limit.
+
+There is also an optimum within the operation of Section 6 that packs disjoint repetition supports and returns individual isotropic pairs of advantage at least \(x\). A word has vertex pattern \(a_0,\ldots,a_m\) and private bits \(a_{i-1}+a_i\). Its weight is the number of occupied vertices plus the number of transitions. In the interior, the only weight-at-most-three words are single occupied vertices with their two adjacent private sites. Neighboring such words intersect. Endpoint effects change the count by at most a constant. Only lengths one, two and three can reach \(x\). Indeed \(g_1=g_3=x\), \(g_2>x\), and the sign of \(g_{j+1}-g_j\) is that of
+\[
+         -(1-h)+(r/h)^j(1-r)+r^j(h-r),
+\]
+which decreases with \(j\) and is negative at \(j=2\). This proves asymptotic optimality of the recovered fraction within this packing procedure.
+
+In the second layout the sliding constraints require \(g_{i+2}=g_{i+1}+g_i\) on a kernel word. Its pattern repeats with period three, with the three residue-class values adding to zero. Each nonzero word covers two whole residue classes. The next section determines the optimal average Bell advantage to relative error tending to zero even when every subsequent separable operation is permitted.
+
+\newpage
+\sect{A sharp success-weighted score for the sliding chain}
+Let \(L_i\) denote the three residue classes, \(m_i=|L_i|\), and \(t_i=n-m_i\). Let \(W^*\) be the supremum of \(P_{\rm succ}(2F_{\rm out}-1)\) over all subsequent LOCC. The upper bound below also holds for any separable decoder, and an explicit local protocol attains the lower bound in
+\[
+ \sum_{i=1}^3(1-s^{m_i}-p^{m_i})(c^{t_i}-p^{t_i})
+ \ \le\ W^*\ \le\ \sum_{i=1}^3(c^{t_i}-p^{t_i}).
+ \tag{4}
+\]
+Both bounds include failures. For \(x=u/\sqrt n\) their ratio tends to one exponentially fast and \(n^{-1}\ln W^*\to -(2/3)\ln3\).
+
+For the upper bound split the matrix difference from Section 2 into its shifts \(g\in C\setminus\{0\}\). For each shift, across all public records, the nonzero entries form a weighted partial permutation. Their absolute sum is exactly \(c^{|g|}-p^{|g|}\) because a discrepancy on its support must vanish, giving probability \(s^{|g|}\), and the conditional difference is \(h^{|g|}-r^{|g|}\). Classical flags retain each shift entry in precisely one block. Summing the trace norms and testing the success observable, equal to \(2\Phi-\id\) on successes and zero on failures, proves the claim because any separable reference has nonpositive score.
+
+For the protocol, the bit syndrome \(HE\) identifies whether the discrepancy pattern is nonconstant within each residue class because adding any kernel word complements entire classes. If just \(L_i\) is nonconstant, refine to the one repetition supported on its complement as in Section 6. Keep a match there. For an eligible match the discrepancies on the other two classes are jointly all zero or jointly all one, so \(L_i\) is indeed the unique nonconstant class. The event in \(L_i\) has probability \(1-s^{m_i}-p^{m_i}\) independent of the selected repetition. Its success probability is \(q_{t_i}\), and its success-weighted advantage is \(c^{t_i}-p^{t_i}\). Summing disjoint decisions gives the lower bound.
+
+Even an arbitrarily unlikely individual success has exponentially small conditional advantage. More generally write \(B_r=\sum_{0\ne g\in C}r^{|g|}\) and \(A=\sum_{0\ne g\in C}(h^{|g|}-r^{|g|})\). Relative to its computational diagonal, each matrix block in Section 2 has comparison off-diagonal absolute row sum at most \(B_r\) and difference row sum at most \(A\). Diagonal dominance gives \((1-\xi)\Sigma\preceq\Omega\preceq(1+\xi)\Sigma\) with \(\xi=A/(1-B_r)\) when \(B_r<1\). Each product filter preserves these inequalities. Testing a Bell pass and a Bell failure gives \(2F_{\rm out}-1\le\xi\) for \(\xi<1\). In the sliding chain the minimum \(t_i\) is \(2n/3+O(1)\) and selecting its repetition attains \(g_{t_i}\). At critical scaling the optimal positive conditional advantage therefore has log divided by \(n\) tending to \(-(2/3)\ln2\).
+
+\newpage
+\sect{Choosing the network from previous results}
+The recorded graph may depend on earlier signs. First consider arbitrary such choices, with a simple graph of maximum degree five on every realized path. Each checked site keeps its assigned axis throughout that path. A previously untouched site may be assigned its axis using the history. Rotate its independent isotropic pair into a canonical conjugate basis at first use and restore the known inverse frames for decoding. This reduces the adaptive experiment to Section 2 and local frame registers. We assume the final row space on each such path is the graph check space.
+
+In (1), drop the restriction \(E_i=0\) when upper-bounding \(|\suppC(C_y,T\setminus\supp(E))|\). The remaining mask \(T\) is independent of the entire chosen graph and has retention \(\eta=t^2\), admissible for \(\eta\ge h^2\), where \(h^2\to1/4\). The outside factor is at most \(x^2/(s^2\eta-p^2)\). The critical branching number is now four. The proof of Theorem~\ref{seven}, with four descendants and \(\eta\downarrow1/4\), gives \(D(\Omega\Vert\Sigma)=o(nx^2)\) whenever \(\E f_L(G_y)\to0\) for each fixed \(L\). A uniform girth \(g\) on every history gives the bound \(Cn x^2(x+1/g)\). All expectations of earlier flags are under the physical diagonal law, which is the same in the separable comparison experiment.
+
+For maximum degree seven the same qualitative conclusion holds even with history dependence, provided \(I(G_y;E)=o(n)\) in nats and again \(\E f_L(G_y)\to0\). In particular a menu of \(\exp(o(n))\) possible labeled check graphs suffices. To see this, keep the full mask \(S=T\setminus\supp(E)\), marginally independent Bernoulli-\(b\) across sites. For a fixed labeled graph define \(A_R(G,S)\) to be the fraction of edges whose radius-\(R\) neighborhoods fail the disjoint-tree test, or have the edge open with an open depth-\(R\) path on both sides. This dominates the occupied-cycle fraction. Flipping one site of \(S\) changes it by at most \(K_R/n\), uniformly under the degree bound. Under the product law of \(G,S\), conditionally on \(G\), bounded differences give
+\[
+ \ln\E \exp\{\lambda[A_R-\E(A_R\mid G)]\}\le\lambda^2 K_R^2/(8n).
+\]
+The entropy variational inequality applied to the true joint law gives
+\[
+ \E_{\rm joint}A_R
+ \le \E_{\rm product} A_R+K_R\sqrt{I(G;S)/(2n)}
+ \le \E_{\rm product} A_R+K_R\sqrt{I(G;E)/(2n)} .
+\]
+Here \(S\) and \(G\) are independent given \(E\), since \(T\) is fresh. For each fixed \(R\) the product expectation obeys the two-tree estimate of Section 5. The same successive limits prove the conclusion. If the realized graphs need a choice of representation, include in \(G\) the labeled representation actually used, including any independent tie-breaking.
+
+\newpage
+\sect{Completing the loose path in a complementary basis}
+Keep the entire one-site-overlap path of Section 7. After the \(m\) physical \(Z\)-checks there are \(m+1\) logical qubits on each side. A logical \(X_j\) flips \(v_j\) and its incident private sites. Alice and Bob now compare arbitrary products of these logical \(X_j\)'s, choosing them from any earlier results until one qubit remains. They may keep any records, choose the Bell frame, and filter the last pair. This is a genuinely collective continuation outside the commuting two-site model~\cite{project}.
+
+\begin{theorem}\label{path}
+There are absolute constants \(C<\infty\) and \(0<\kappa<1\) such that on every refined record, for \(0<x\le1/10\),
+\[
+       (2F_{\rm out}-1)_+\le C\,x\,l\,\kappa^{\,l/4}\le C' x.
+       \tag{5}
+\]
+Here \(l\) is the number of logical vertices on which the one undetermined binary phase pattern is nonzero. The constants are uniform in path length, signs, measurement choices and success probability.
+\end{theorem}
+To describe the record, label a raw Pauli error by its bit and phase bits. Its mass is \(w_x(0,0)=(1+x)/2\) and \(w_x(a,b)=(1-x)/6\) otherwise. Let \(A_j\) be the bit error on \(v_j\) and \(B_i\) the phase error on \(u_i\), setting \(B_0=B_{m+1}=0\). The public differences \(y_i\) fix the private-site bit errors to \(y_i+A_{i-1}+A_i\). The phases of the logical \(X_j\) comparisons are \(P_j=\phi_{v_j}+B_j+B_{j+1}\). On a final record, the measured phase linear forms leave precisely \(P=P^0+L e\), \(L\in\F\), for a known \(P^0\) and nonzero binary vector \(e\). Put \(J=\supp e,\ l=|J|\). Up to known corrections, the logical Bell-error bits are \(L\) and \(\sum_{j\in J}A_j\). Absolute local signs supply uniform ancillary labels. This follows directly from Pauli commutation, or by mapping the local \(Z\)-cosets isometrically to their vertex bits. Adaptive queries fix the same affine space on each realized path.
+
+Given \(L\) and the record, the unnormalized mass on the hidden variables is
+\[
+ \prod_{j=0}^m w_x(A_j,P_j^0+Le_j+B_j+B_{j+1})
+ \prod_{i=1}^m w_x(y_i+A_{i-1}+A_i,B_i).
+ \tag{6}
+\]
+Thus \(X_j=(A_j,B_j)\) is a four-state chain. The transition from \((a,b)\) to \((a',b')\) contains the vertex-\(j\) factor and the private-site-\((j+1)\) factor. At \(0\le x\le1/10\) every transition entry is between \(a_0=(3/20)^2\) and \(a_1=(11/20)^2\), regardless of signs. The terminal factor at \(j=m\) is a single \(w_x\). A fixed choice of record has positive probability throughout the interval, since all raw Pauli masses are positive.
+
+\newpage
+\sect{Uniform control of a collective phase comparison}
+Write \(Z_L\) for the total mass in (6), \(\pi_L=Z_L/(Z_0+Z_1)\), and \(H_L=\E_L[(-1)^{\sum_{j\in J}A_j}]\). The four logical Bell probabilities are \(\pi_L(1\pm H_L)/2\). A set of at least \(l/2\) nonadjacent vertices of \(J\) has conditionally independent \(A_j\)'s when all other \(A\)'s and every \(B\) are given. Each of their odds ratios is between \(R^{-3}\) and \(R^3\), where \(R=11/3\), since at most three physical factors contain \(A_j\). Hence
+\[
+ |H_L|\le\kappa^{l/2},\qquad
+ \kappa=(R^3-1)/(R^3+1)<1 .
+\]
+
+Two derivative bounds hold with constants independent of the record.
+\[
+ |H_L'|\le C l\kappa^{l/4},\qquad
+ |(\ln Z_1-\ln Z_0)'|\le C l .
+ \tag{7}
+\]
+For completeness, a chain with transitions in \([a_0,a_1]\), even with a fixed right boundary, has forward conditional rows \(M(v,w)r(w)/\sum_zM(v,z)r(z)\). Each row dominates \(a_0/a_1\) times the same probability proportional to \(r\). Coupling contracts total variation by at least this common mass at each step. The reverse argument holds with the left boundary fixed. Changing both boundaries of an interval therefore changes the expectation of a bounded local score at distance \(k\) from them by at most \(C\theta^{\max(0,k-2)}\), with \(\theta=1-a_0/a_1<1\). The allowance of two sites includes scores on adjacent states. This holds for all nonzero boundary messages and their mixtures.
+
+Differentiate (6). Each local log-weight score has absolute value at most \(1/(1-x)\). Changing \(L\) changes vertex factors only on \(J\). Away from them the two laws have identical interval kernels and differ only in their boundary distributions. The preceding estimate bounds the difference of their expected local scores by \(C\theta^{\max(0,k-2)}\) at distance \(k\) from \(J\). There are \(O(l)\) scores at each distance, proving the second part of (7).
+
+For the first part, \(H_L'\) is the sum of the covariances of the parity sign with these scores. Conditioning on the chain states at \(J\) gives the same distance bound for each covariance. To obtain the additional bound \(C\kappa^{l/2-2}\), remove the at most two vertices of the score from the previous nonadjacent set, condition on all the other bits, and the score is fixed while the remaining parity biases multiply. The geometric mean of these two estimates is summable over the distance shells and proves (7).
+
+For a Bell label whose excess is nonnegative, \(1-\pi_L\le |H_L|\), and \(|\pi_L'|\le C l(1-\pi_L)\) by (7). Therefore its excess has derivative of size at most \(C l\kappa^{l/4}\) wherever it is positive. Every excess is nonpositive at \(x=0\) by separability. Integrating its positive part proves (5) before final filtering. Product filters cannot increase the conditional positive Bell advantage of a two-qubit Bell-diagonal state. Its concurrence equals this advantage. Before normalization a two-qubit filter scales concurrence by the product of the local determinant moduli. Each Bell vector passes with probability at least that product by the arithmetic--geometric mean inequality~\cite{wootters}. This also covers arbitrary additional local filtering of the isolated output pair. Since a Bell-diagonal output of advantage \(g>0\) has \(E_R=d(g\Vert0)\le g^2\), pooling independent completed one-pair paths yields at most \(Cx^2/(2m+1)\) Bell pairs per raw pair, with a changed absolute constant. \(\square\)
+
+\newpage
+\sect{What the matching complementary measurement achieves}
+On an even path take \(J\) to consist only of the central vertex. Choose every bit and transverse comparison difference to be zero. At \(x=0\) this record has fidelity exactly \(1/2\). As the path grows, its conditional Bell-advantage derivative tends to
+\[
+       \frac{9+6\sqrt5}{11}=2.0378552604\ldots .
+       \tag{8}
+\]
+The record is exponentially rare. At the boundary its probability is \(\Theta([(6+2\sqrt5)/36]^m)\) for \(m\) triples. Thus this choice amplifies a weak pair while remaining within the uniform bound (5).
+
+For the calculation divide each weight by its nonidentity value and write \(u=3(1+x)/(1-x)\). In the order \(00,01,10,11\) the last two rows of the homogeneous transfer matrix coincide. With their right coordinates identified its three-state matrix is
+\[
+ M=\begin{pmatrix}u^2&1&u+1\\ u&u&u+1\\1&1&u+1\end{pmatrix}.
+\]
+Changing \(L\) at the center exchanges the first two rows there. Write \(\lambda\) for the Perron root, \(k=1-(u^2-1)/\lambda\), \(v_0=1/k,\ v_1=u-1+k,\ W=(\lambda-u)k-1\). The right and left eigenvectors are proportional to \((v_0,v_1,1)\) and \((1,k,W)\). The merged third coordinate represents the two states with vertex bit one. The matching Bell label projects on vertex bit zero and \(L=0\). Hence the limiting advantage is
+\[
+       \frac{(1-k)(v_0-v_1)-2W}{(1+k)(v_0+v_1)+2W}.
+\]
+At \(u=3\), \(\lambda=6+2\sqrt5\) and the other two eigenvalues are \(4\) and \(6-2\sqrt5\). The strictly positive boundary vectors on their allowed coordinates have nonzero Perron overlap. The spectral gap also gives convergence of the first derivatives with the center tending away from both ends. On a small complex disk about three the leading eigenvalue is simple and the subleading powers decay geometrically, so differentiation follows by Cauchy's estimate. Differentiating the Perron equation gives \(\lambda'(3)=3+\sqrt5\). At that point the displayed numerator is zero and its \(u\)-derivative is \(1+\sqrt5\), while the denominator is \(14-2\sqrt5\). Multiplying by \(du/dx=6\) gives (8). For each finite path the matching local syndrome maps are conjugates. The boundary input is a mixture of aligned local pure products, so each surviving product contributes Bell fidelity \(1/2\).
+
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}\toprule
+Triples \(m\)& Matching-record probability at \(x=0\)& Conditional derivative\\\midrule
+4&\(7.7732\,10^{-3}\)&1.8627451\\
+8&\(5.5800\,10^{-5}\)&2.0099917\\
+16&\(2.8610\,10^{-9}\)&2.0372530\\
+32&\(7.5204\,10^{-18}\)&2.0378550\\\bottomrule
+\end{tabular}
+\end{center}
+The verifier adds both masses and derivatives with exact integers. A second computation starting from the individual physical Pauli words reproduces all four logical masses and derivatives on 328 syndrome records.
+
+\newpage
+\sect{How many logical pairs must survive the transverse checks?}
+Now stop the transverse comparisons with \(k\ge1\) logical pairs and give the entire register to an arbitrary two-way quantum decoder. On a record let \(V\subset\F^{m+1}\) be its \(k\)-dimensional remaining phase space, so \(P\in P^0+V\). In a chosen basis \(v_1,\ldots,v_k\), its logical Bell labels are the coordinates \(L\) of \(P-P^0\) and the bits \(b_i=v_i\cdot A\). These can be used as orthogonal spectral labels regardless of how the query directions were chosen. Any change of basis is a local logical Clifford change of coordinates. Write \(u_x=\ln(1/x)\). Uniform numerical constants below apply for sufficiently small \(x\).
+\begin{theorem}\label{memory}
+For adaptive choices on a loose path, each normalized \(k\)-pair record satisfies
+\[
+ E_R(\rho_y)\le C x^2 k^2(k+u_x)^2 + C x^3
+ \quad\text{if }xk(k+u_x)\le c_0 .
+ \tag{9}
+\]
+For a remaining subspace \(V\) fixed in advance, the full flagged ensemble obeys
+\[
+ E_R(\Omega_{\rm stop})\le C x^2 k(k+u_x)(1+u_x)+C x^3 .
+ \tag{10}
+\]
+A fixed-fidelity output with success bounded below after arbitrary further decoding therefore requires a worst-case \(k=\Omega(x^{-1/2})\) under adaptive choices. With fixed \(V\) it requires \(k=\Omega(1/[x\sqrt{\ln(1/x)}])\). At \(x=u/\sqrt n\) these orders are \(n^{1/4}\) and \(\sqrt{n/\ln n}\), respectively.
+\end{theorem}
+Choose an integer \(d=\lceil C_1(k+u_x)\rceil\). Let \(U\subset V\) be the span of vectors of weight at most \(d\). Use \(r=\dim U\) of these vectors as the first \(r\) basis elements, whose supports have union \(S\) of size \(s_0\le kd\). The remaining basis elements are called high coordinates here. For a fixed phase pattern \(P\), the logical bit distribution has Fourier coefficient at \(v\in V\) equal to \(\E_P(-1)^{v\cdot A}\), of absolute value at most \(\kappa^{|v|/2}\) by the nonadjacent-site argument of Section 11. Replace the \(k-r\) high bit labels by independent uniform bits. This erases precisely the Fourier coefficients for \(v\notin U\), all of weight \(>d\). Parseval and Cauchy--Schwarz bound the conditional total variation by \(\epsilon\le2^{k/2-1}\kappa^{d/2}\). The phases and the low bits keep their original joint law.
+
+The flattened logical state is also obtained by random local bit-Pauli shifts, and its high pairs are separable flags for their phase labels because the equal mixture of two Bell states of fixed phase and opposite bits is diagonal in the local transverse bases. Their phases can be read by LOCC without disturbing the low pairs. At \(x=0\), on the same record and conditional on any such high label, the low state is therefore separable. Construct a comparator using the physical probabilities for the record and high phases, the boundary conditional low law, and uniform high bits. It is separable. All states here are Bell diagonal. By the classical chain rule, divergence to this comparator is the entropy increase under flattening plus the expected divergence between the conditional low laws. The entropy increase is at most \(2k\ln2\,\epsilon+h_{\rm nat}(\epsilon)\), where \(h_{\rm nat}\) is binary entropy in nats. Choosing \(C_1\) large gives a bound \(C x^3\) uniformly in \(k\).
+
+\newpage
+\sect{Keeping track of the physical sites behind a logical label}
+Fix all flags and high phase labels. A fine low event consists of the \(r\) low phase coefficients and the values \(A_S\). The low Bell labels are a function of this event. Its mass is a partition sum (6) with those pinning conditions. Between any two such events, local factors differ only on \(S\) and the pinned vertex sites are also in \(S\). Conditional on boundary states around an interval disjoint from \(S\), its transition kernels agree. The interval coupling in Section 11 bounds differences of expected log-weight scores at distance \(j\) by \(C\theta^{\max(0,j-2)}\). Scores touching \(S\) are bounded directly, even at pinned sites. This argument holds for all inhomogeneous noise margins in \([0,1/10]\). Every fine event consistent with the low bit definition has positive mass.
+
+Under a homogeneous change of \(x\), the log ratio of the masses of any two fine events therefore has derivative at most \(C s_0\) in absolute value. The log probability of each event after normalization has the same bound, since its derivative subtracts the average score. Integrating gives ratios in \([\exp(-Cs_0x),\exp(Cs_0x)]\) between the physical and boundary conditional laws. The chi-squared upper bound gives divergence \(O((s_0x)^2)\) for \(s_0x\) bounded. Coarse-graining to low Bell labels proves (9). If \(r=0\) the low contribution is zero. For a record-dependent construction, weighting each separable comparator with the true record probability gives a separable comparator for the shared flags as well.
+
+For (10), \(S\) is fixed in advance. Use an intermediate independent raw law with margin zero on all vertices and private sites within distance \(R\) of \(S\) along the path, retaining the true \(x\) outside. There are at most \(C s_0(R+1)\) modified physical sites. The full raw Pauli divergence from the true source is at most \(C x^2s_0(R+1)\) because each change costs \(d(x\Vert0)\le x^2\). This bounds the true-probability average divergence of the fine events conditional on all flags and high phases, by data processing and the chain rule. To compare the intermediate conditional laws with the boundary laws, vary only the unchanged exterior sites from zero to \(x\). The bound on score differences, summed over distances \(>R\), gives a uniform absolute conditional log ratio at most \(C x s_0\theta^R\). In the expected log ratio from true to boundary, inserting the intermediate law gives the sum of the two estimates. Take \(R=\lceil C_2\ln(1/x)\rceil\) with \(\theta^R\le x\), and coarse-grain. This proves (10). If \(S\) is empty the same conclusion is immediate.
+
+Finally (9) tends to zero uniformly for \(k=o(x^{-1/2})\), and (10) tends to zero for \(k=o(1/[x\sqrt{\ln(1/x)}])\). The sharper \(\Omega\)-statements follow by taking subsequences and applying the success bound of Section 1 to \(E_R\). If a register is bounded by a common maximum \(k\) on all histories, the right side of (9) can use that maximum. These are requirements on quantum pairs retained before unrestricted decoding. The proof credits every syndrome, including exceedingly rare ones.
+
+\newpage
+\sect{High-girth graphs which preserve nearly all inputs}
+Growing girth alone is insufficient to make the measured resource vanish. There are simple graphs with \(v\) vertices, \(n\asymp v(\ln v)^2\) edges, girth tending to infinity, and maximum degree \(O((\ln v)^2)\), on which a one-way decoder after the vertex checks returns \(n-o(n)\) of the original pairs with joint trace distance \(O(v^{-4})\), uniformly for \(0<x<1\). Obtaining the conjectured rate from the recovered pairs is the original distillation problem.
+
+Ignoring both laboratories' vertex outcomes implements a uniform \(Z\)-mask in the binary row space on Bob. Local dephasing is uniform conjugation by the measured group, and applying equal conjugate physical Paulis at both sides preserves \(W_x^{\otimes n}\). Equivalently choose independent fair vertex bits and flip the phase on an edge when its endpoint bits differ. Set aside pilot edges. Alice and Bob measure them in the \(X\) basis, Alice sending her results. Bob observes the vertex differences through independent bit flips of probability \(p\le1/3\). He fits the most likely pattern, modulo a global complement, and corrects the surviving edges. If the fit succeeds their joint state is exactly the original product. The error probability therefore bounds the joint trace distance.
+
+Here is an existence proof which counts the pilots. On every possible edge choose independently among pilot, data and absent, with probabilities \(a=400\ln v/v\), \(b=(\ln v)^2/v\), and \(1-a-b\), respectively, for sufficiently large \(v\). With high probability there are \(O(v\ln v)\) pilots, \(\Theta(v(\ln v)^2)\) data edges, and maximum degree \(O((\ln v)^2)\), by binomial concentration. Let \(\theta=2\sqrt2/3<1\). A competing assignment flipping \(j\le v/2\) vertices has likelihood at least the true one with probability at most \(\theta^k\) when \(k\) pilot edges cross that cut, by the binary Bhattacharyya bound. Deleting a matching of edges removes at most \(j\) of these pilots. Uniformly over all such deletions, the union bound has expected upper estimate
+\[
+ \sum_{j=1}^{\lfloor v/2\rfloor}\binom{v}{j}\theta^{-j}
+       [1-a(1-\theta)]^{j(v-j)}=O(v^{-10}).
+\]
+Indeed \(400(1-\theta)/2>11\). Markov's inequality gives an \(O(v^{-4})\) error bound with probability tending to one.
+
+Set \(g_v=\lfloor\sqrt{\ln v/\ln\ln v}\rfloor\). With probability tending to one no two distinct cycles of length at most \(g_v\) meet. Their connected union would have \(j\le2g_v\) edges and at most \(j-1\) vertices. Summing the expectations of all such labeled embeddings gives at most \(v^{-1}(2g_v)^{O(g_v)}[v(a+b)]^{2g_v}=o(1)\). The short cycles are then vertex-disjoint. Removing one edge from each deletes a matching. At most \(v/2\) data or pilot edges were removed, and the simultaneous cut estimate above still holds. Choosing a realization proves the assertion. This construction uses increasing check weight. For fixed degree eight or above, the yield of an adaptive quantum decoder on locally tree-like graphs remains open.
+
+\newpage
+\sect{A dimension bound for every parity record}
+There is a graph-independent consequence of (1). Suppose \(k=n-\operatorname{rank}H_y\) logical pairs remain after an arbitrary adaptive sequence of comparisons in a fixed conjugate product basis. For every nonzero record \(y\), including arbitrarily improbable records, the normalized quantum state obeys
+\[
+ E_R(\rho_y)\le D(\rho_y\Vert\sigma_y)
+       \le \frac{9k x^2}{(1+2x)^2}
+ \quad \text{when } h^2\le r .
+ \tag{11}
+\]
+Here \(\sigma_y\) is the normalized separable comparator on precisely the same record. The condition includes \(0\le x\le1/10\). No assumptions on check weights, on how many comparisons were made, or on the subsequent decoder are needed. On a critical block \(nx^2=O(1)\), a protocol that compresses to \(k=o(n)\) logical pairs on every record at this stage has vanishing probability of subsequent fixed-fidelity success and vanishing distillable entanglement per block.
+
+For a fixed \(k\)-dimensional binary code \(C\), let \(S_z\) retain each site with probability \(z\), and put \(f(z)=\E\dim C_{S_z}\), where \(C_S\) is the subcode supported in \(S\). Adding one site raises the dimension by one precisely when some supported codeword needs that site. This possibility increases when the other retained set grows. Differentiating the multilinear expectation in each coordinate gives
+\[
+ z f'(z)=\E|\suppC(C,S_z)|,\qquad
+ 0\le f'(z)\le k/(1-z).
+\]
+The second bound follows from monotonicity of the derivative and \(f(1)=k\). Conditional on \(y,E\) in (1), discard the restriction \(E_i=0\) to upper-bound the support count. At \(\eta=t^2\) the independent retention estimate is \(k\eta/(1-\eta)\). The scalar factor in (1) is at most \(x^2/(s^2\eta-p^2)\). Choosing \(\eta=p/s\), admissible if \(h^2\le r\), proves (11) since \(s-p=c\). Averaging with the physical flag probabilities bounds the complete ensemble by the same coefficient times \(\E k_y\). For fixed \(C\) one can use \(b\) directly, and choose \(b=p/\sqrt{s}\) when admissible. This gives the smaller unconditional coefficient \(x^2/(\sqrt{s}-p)^2\) per logical pair for small \(x\).
+
+Bound (11) allows at most order \(x^2\) nats per surviving logical pair after the one-basis prefix. A later, very rare success can increase conditional fidelity. For example, to produce a pair of \(90\%\) fidelity with probability at least \(1/2\) starting on a given record, one must have \(9k x^2/(1+2x)^2\ge d(0.8\Vert0)/2\). At input fidelity \(50.5\%\), this requires at least 213 logical qubits in each laboratory on that record. When success is averaged over records, the same inequality holds with their mean surviving dimension parameter \(\E k_y\). The protocol can change basis while this register is still available.
+
+\newpage
+\sect{Nonlinear selections of basis strings}
+The critical-block requirement also admits a one-shot form for nonlinear selections. On each refined record suppose the local maps in a common conjugate product basis send different surviving words to different output basis vectors, with arbitrary complex weights. Such strictly incoherent maps may be nonlinear, adaptively chosen on both sides, and very unlikely. Let \(m_A,m_B\) be their numbers of surviving words. After this record allow unrestricted two-way decoding. With absolute \(K\) for \(0<x\le1/10\),
+\[
+           P_{\rm succ}[(2F_{\rm out}-1)_+]^2
+                  \le Kx^2\min\{\ln m_A,\ln m_B\}.
+           \tag{12}
+\]
+This controls one block and any heralded decoder. Equation (11) gives an asymptotic distillation bound for linear parity prefixes.
+
+To prove (12), real and comparison outputs have exactly the same diagonal distribution even after such a branch. Decompose both into the same-weight sectors of physical discrepancy \(e\) and of Alice's bits on \(\supp(e)\), whose off-diagonals already vanish. On the other sites a conditional sector has amplitudes with squared magnitudes \(\pi(a)\), the diagonal on surviving strings. Include the local phases in the amplitudes. Its matrix is a pure-state outer product times \(h^{|a+a'|}\) in the physical case or \(r^{|a+a'|}\) in the comparator. The latter comparator before the sector refinement is separable. No hidden sector is granted to the decoder.
+
+Take \(t=3/4\). Independently retain sites with probability \(t\), dephase the others, and use biases \(h/t,r/t\) on the retained sites. Averaging realizes the required two states. In a common refinement, condition on the retained set \(T\) and the dephased bit values \(A_{T^c}\). In this fiber put \(q_i=\Pr(A_i=1\mid A_{T^c})\) for each \(i\in T\). A purification for bias \(z\) attaches, on word \(a\), one real unit vector per retained site at angle \((a_i-q_i)\arccos z\). Their inner products furnish the exact powers of \(z\) in the reduced matrix. Write \(\Delta=\arccos(h/t)-\arccos(r/t)\), so \(|\Delta|\le Cx\) uniformly. The physical and comparison purifications have overlap at least
+\[
+ 1-\tfrac12\Delta^2\sum_{i\in T}q_i(1-q_i),
+\]
+by multiplying the nonnegative single-site cosines, using \(1-\cos v\le v^2/2\), then averaging over the word. The root fidelity \(\mathfrak f(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1\) is at least this overlap. Dropping common refinement flags can only increase it.
+
+For a random word of law \(\pi\), set \(b(z)=\E H(A\mid A_{T_z^c})\) with independent retention \(z\). Revealing a bit decreases entropy by its conditional entropy. Differentiation, and monotonicity under forgetting other conditioning bits, give
+\[
+ \E\sum_{i\in T_t}H(A_i\mid A_{T_t^c})=t b'(t)\le tH(\pi)/(1-t).
+\]
+Here the sum includes the expectation over actual values of the revealed bits through conditional entropy. Since \(q(1-q)\le h_{\rm nat}(q)\), the root-fidelity deficit is at most \(C x^2 H(\pi)\) after averaging. One may use the mean sector entropy, which is bounded by both log support sizes because \(b=a+e\) before the injective local relabelings.
+
+\newpage
+\sect{Success, sparsity and the scope of the comparison}
+For a successful fraction \(P\) of fidelity \(F\ge1/2\), give the measurement the Bell test and the herald. If the separable comparison succeeds with any probability \(Q\), the classical root fidelity is at most
+\[
+ \sqrt{P Q}\frac{\sqrt F+\sqrt{1-F}}{\sqrt2}
+       +\sqrt{(1-P)(1-Q)}
+ \le \sqrt{1-P(1-\sqrt{1-(2F-1)^2})/2}.
+\]
+Monotonicity of root fidelity therefore gives \(P(2F-1)^2\le8(1-\mathfrak f)\), proving (12). For independent retained registers the root fidelities of the chosen comparisons multiply, so their entropy budgets can also be added when bounding a single joint output.
+
+There is a consequence for an individual \emph{unrestricted} product branch \(A\otimes B\) of an LOCC protocol. In any product basis of Alice's \(n\) input qubits let \(M\) be the number of words on which \(A\) is nonzero. Project Alice onto those words first. This succeeds with probability \(M/2^n\) since her raw marginal is maximally mixed. Bob may use the conjugate coordinates in the comparison. The desired original branch can then be simulated with the same product contraction and the same unnormalized output. Applying (12) to this conditional decoder shows
+\[
+ p_{\rm branch}[(2F_{\rm branch}-1)_+]^2
+       \le Kx^2\,2^{-n}M\ln M .
+\]
+Interchanging laboratories gives the analogous bound for Bob. Bases may be chosen separately for each refined branch. This single-branch bound charges the filtering probability. Summing it over arbitrary unrelated branches requires controlling their total weight. It is separate from an upper bound on unrestricted LOCC capacity.
+
+The relative-entropy dimension bound and its fidelity counterpart express different operational conclusions. The first covers rates from arbitrarily many independent registers. The second permits nonlinear weighted filters and gives a finite-block bound. In particular neither a rare parity syndrome nor a nonlinear selection of a small number of words can by itself supply frequent high-fidelity output on a quadratic input budget.
+
+\newpage
+\sect{Consequences for the optical conjecture}
+The optical target is \(Q_2(\mathcal Z_{1-\delta})\ge c_0\delta^2\) for all sufficiently small positive \(\delta\) under ordinary two-way LOCC. The project's constructive exponent remains \(7397/2048=3.61181640625\)~\cite{project}. The erasure bound rules out a physical approach even if one grants its decoder arbitrary further interaction. On a cubic graph, increasing the shortest cycle length forces the yield per input below quadratic order. Conversely the loose path preserves one raw pair per twelve inputs in the weak limit. It carries the original distillation problem forward with a bounded loss.
+
+On the loose path, complementary comparisons ending in one pair give uniformly \(O(x)\) advantage even on rare successes. Theorem~\ref{memory} bounds how many logical qubits a decoder must retain if those comparisons stop early. Interleaved incompatible quantum measurements, or a bounded-degree graph above seven with few short cycles, remain candidates. For either route, a construction must deliver fixed positive Bell advantage with probability bounded below on \(O(x^{-2})\) raw pairs, or otherwise establish the corresponding uniform asymptotic rate. Reading the global spectrum in the entropy calculation is unavailable as a free local operation. The uniform lower bound for that final conversion remains open.
+
+\textbf{Verification.} The numerical companion constructs full tensor-product states and projects them on every record of five fixed and two adaptive designs. It compares their quantum relative entropies to the Fourier model, enumerates all \(4{,}168\) retained subgraphs in three examples, and replays the chain instruments on physical Pauli error words with integer weights. The companion also compares nonlinear filters and multi-pair transfer laws. Fifteen Lean lemmas verify scalar identities and inequalities. The information comparison, LOCC constructions and asymptotic statements have analytic proofs above. Independent review and assessment of priority remain pending.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}\setlength{\itemsep}{1.5pt}
+\bibitem{bdsw} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin and W. K. Wootters, \emph{Mixed-state entanglement and quantum error correction}. \href{https://arxiv.org/abs/quant-ph/9604024}{arXiv:quant-ph/9604024}.
+\bibitem{vedral} V. Vedral and M. B. Plenio, \emph{Entanglement measures and purification procedures}. \href{https://arxiv.org/abs/quant-ph/9707035}{arXiv:quant-ph/9707035}.
+\bibitem{wootters} W. K. Wootters, \emph{Entanglement of formation of an arbitrary state of two qubits}. \href{https://arxiv.org/abs/quant-ph/9709029}{arXiv:quant-ph/9709029}.
+\bibitem{pw} Y. Polyanskiy and Y. Wu, \emph{Strong data-processing inequalities for channels and Bayesian networks}. \href{https://arxiv.org/abs/1508.06025}{arXiv:1508.06025}.
+\bibitem{perc} Y. Polyanskiy and Y. Wu, \emph{Application of information-percolation method to reconstruction problems on graphs}. \href{https://arxiv.org/abs/1806.04195}{arXiv:1806.04195}.
+\bibitem{mats} R. Matsumoto, \emph{Conversion of a general quantum stabilizer code to an entanglement distillation protocol}. \href{https://arxiv.org/abs/quant-ph/0209091}{arXiv:quant-ph/0209091}.
+\bibitem{project} M. A. Ponce Mart\'inez, \emph{Pooling Bell error profiles in two-way optical distillation} and \emph{Basis changes in weak Bell-pair distillation}, research collection (2026). \href{\notebook}{Manuscripts and source files}.
+\end{thebibliography}\endgroup
+\end{document}

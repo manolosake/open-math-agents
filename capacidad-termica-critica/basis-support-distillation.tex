@@ -1,0 +1,357 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.82in,bottom=.80in,left=.92in,right=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,mathtools}
+\definecolor{ink}{HTML}{174B58}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Basis changes in weak Bell-pair distillation},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Two-way optical quantum capacity}
+\rhead{\small Research notebook}\cfoot{\small\thepage}\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{1em}\raggedbottom
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathbb F_2}
+\newcommand{\id}{\mathbb I}\newcommand{\supp}{\operatorname{supp}}\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\notebook}{https://github.com/manolosake/open-math-agents/tree/research/critical-optical-capacity}
+\newtheorem{theorem}{Theorem}\newtheorem{prop}[theorem]{Proposition}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Basis changes in weak\\[3pt]Bell-pair distillation}\\[8pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+\textbf{Abstract.} Starting from isotropic pairs of Bell fidelity \((1+x)/2\), Alice and Bob can obtain positive direct hashing yield for every \(x>0\) by comparing repetitions in one Pauli basis, pooling survivors, then changing to a transverse basis. For a class allowing arbitrary adaptive commuting two-site comparisons, heterogeneous outputs and nonlinear processing in the second basis, the optimal rate obeys \(-x\ln R\to 2(\ln2)^2/3\). With \(J\) successive two-stage routines we construct a rate at least \(\exp[-CJx^{-1/J}]\) for fixed \(J\). A separate converse for any successful separable branch shows that both local filters need input words of affine dimension of order at least \(1/x\) for fixed fidelity above one half, however rare success is. We also determine the leading Bell advantage available with only forward messages after the commuting comparisons and characterize positive coherent information after fixed-basis filtering of two-qubit X states. For overlapping triples around a common pair, we compute the exact exponential suppression of its coherence. The unrestricted quadratic optical rate remains open.
+
+\sect{The size of an individual successful operation}
+Write \(W_x=(1+x)\Phi_2/2+(1-x)(\id-\Phi_2)/6\), where \(\Phi_D\) projects onto \(D^{-1/2}\sum_{i=1}^D\ket{i,i}\). A refined separable outcome on \(n\) copies applies a product of linear maps \(A\otimes B\), including local corrections, to produce two \(D\)-level outputs. Define \(q(A)\) by minimizing, over independent choices of an orthonormal basis on each input qubit, the binary affine dimension of the set of words \(a\) for which \(A\ket a\ne0\). A map to one qubit can have arbitrarily large \(q(A)\).
+
+\begin{theorem}\label{support}
+For every nonzero product branch and \(0<x<1\), its conditional Bell fidelity \(f\) satisfies
+\[
+      (D-1)\frac{f}{1-f}\le
+            \left(\frac{1+5x}{1-x}\right)^{\min\{q(A),q(B)\}} .
+\]
+The statement permits arbitrary local maps, adaptive messages and arbitrary branch probabilities.
+\end{theorem}
+For a two-qubit output of fidelity \(90\%\), each side therefore needs dimension at least \(\ln9/\ln[(1+5x)/(1-x)]\), asymptotic to \(\ln9/(6x)\). At \(x=0.01\) this requires at least 38 independent binary coordinates. Section 3 gives an example using at most 258. For coarse successes of mean fidelity \(f\), at least a fraction \((f-f_0)/(1-f_0)\) of their probability has refined fidelity at least \(f_0\), for \(f_0<f\). The bound applies on that fraction to both laboratories at once.
+
+\newpage
+\sect{A comparison that preserves the diagonal probabilities}
+Use aligned conjugate bases for \(W_x\). Set
+\[
+      s=(2+x)/3,\quad p=(1-x)/3,\quad c=(1+2x)/3,\quad r=p/s,\quad h=c/s .
+\]
+The computational bit discrepancy \(e=a+b\), with binary addition, has independent site probabilities \(s,p\). Write \(\mu(e)=s^{n-|e|}p^{|e|}\). In the sector \(e\), the entry between \((a,a+e)\) and \((a',a'+e)\), for \(g=a+a'\), equals
+\[
+            2^{-n}\mu(e)\,h^{|g|}\mathbf1_{\supp(e)\cap\supp(g)=\varnothing}.
+\]
+Replace \(h\) by \(r\) at each site. This defines a product of separable states with exactly the same computational diagonal. Its single-site Bell probabilities are \(1/2,(s-p)/2,p/2,p/2\), so separability follows from the two-qubit Bell criterion. Conjugate basis rotations leave the physical state invariant.
+
+For an affine code \(a_0+C\) of dimension \(q\), the kernel \(K_t(a,a')=t^{|a+a'|}\) on it is group circulant. If \(G\) is a \(q\)-row generator matrix with independent rows, the eigenvalues are \(2^q\) times the probabilities of the syndromes \(GZ\) for independent bits \(Z_i\) of mean \((1-t)/2\). This follows by Fourier inversion on \(C\). There is another description. Mark each column independently with probability \(1-t\), put a fair bit on marked sites and zero elsewhere. Conditional on the marked span \(V\), \(GZ\) is uniform on \(V\).
+
+To pass from \(r\) to \(h\), retain each mark independently with probability \(\eta=(1-h)/(1-r)=(1-x)/(1+2x)\). For any marked set choose a basis of its span, of size \(j\le q\). If its whole basis is retained the syndrome law is unchanged, giving a pointwise lower factor \(\eta^j\). The new span \(V'\) is contained in \(V\), and \(j-\dim V'\) is at most the number of omitted basis columns. The pointwise upper factor averaged over thinning is at most \(\E 2^{j-\dim V'}\le(2-\eta)^j\). Thus
+\[
+                 \eta^q K_r\ \preceq\ K_h\ \preceq\ (2-\eta)^q K_r .
+\]
+Fixing the values of \(a\) on \(\supp(e)\) takes principal blocks of these matrices, enforcing the indicator above. Restrict further to the actual Alice support. Consequently the same inequalities, in positive operator order, hold between the projected physical input and its projected separable comparator. They survive the arbitrary product map \(A\otimes B\). On the comparator output the Bell weight is at most \(1/D\) of the trace. Apply the upper estimate to a Bell pass and the lower one to its complement. Their ratio gives Theorem~\ref{support}, since \((2-\eta)/\eta=(1+5x)/(1-x)\). Interchanging the laboratories gives the second bound. The argument allows different comparison bases on different records because the conclusion holds for each record separately.
+
+\newpage
+\sect{A construction and an exact answer for two basis words}
+Take \(t\) pairs, put \(N=2^t,\ y=(1+x)^t\), and twirl locally with shared conjugate unitaries in dimension \(N\). The overlap of the input with \(\Phi_N\) is \(H=y/N\). Project each side onto a common \(D\)-dimensional subspace, with \(D\le N\). The subnormalized output is \(m\id_D\otimes\id_D+(H-m)D\Phi_D/N\), where \(m=(1-H)/(N^2-1)\). Its fidelity is
+\[
+ \frac{1+DT}{D^2+DT},\qquad T=\frac{y-1/N}{1-y/N}\ge y .
+\]
+Consequently a positive-probability branch of fidelity at least \(f>1/D\) exists if
+\[
+ t\ \ge\ \max\left\{\log_2D,\
+       \frac{\ln[(fD^2-1)/(D(1-f))]}{\ln(1+x)}\right\}.
+\]
+At least one refined choice of twirling unitary has the required fidelity. The construction uses ordinary local operations~\cite{hor}. For \(D=2,f=0.9,x=0.01\), taking all matching two-dimensional groups on 258 inputs gives success \(3.24485\,10^{-77}\). At fixed \(f>1/2\) the necessary and attainable orders of the support dimension are therefore \(1/x\) for a qubit and \(\ln(D)/x\) for growing \(D\). The success probability in the example is exponentially small in its block length.
+
+\begin{prop}\label{two}
+Suppose Alice's successful map has support on just two words in some orthonormal product basis. Let \(t\) be their Hamming distance. Even allowing arbitrary Bob maps and two-way messages, the greatest conditional qubit advantage is
+\[
+             g_t=\frac{h^t-r^t}{1+r^t}.
+\]
+The bound is attainable by selecting matching repetitions.
+\end{prop}
+\begin{proof}
+Factor Alice's map through the projection onto these two words. On equal coordinates her value is fixed, so the spectator state on Bob factors. On the \(t\) differing coordinates a local change of notation gives Alice the words \(0^t,1^t\). The only off-diagonal term joins \(0^t,0^t\) to \(1^t,1^t\). Bob's matched subspace \(\{0^t,1^t\}\) yields a Bell-diagonal state with bit-error probability \(d_t=r^t/(1+r^t)\) and transverse correlation \(v_t=h^t/(1+r^t)\). Its Bell probabilities are \((1-d_t\pm v_t)/2,d_t/2,d_t/2\); its advantage is \(v_t-d_t\). All other Bob sectors are diagonal and separable.
+
+A further product filter on two qubits cannot increase this state's conditional Bell advantage. For local square filters \(L,M\), each Bell vector passes with probability at least \(|\det L\det M|\) by the arithmetic--geometric mean inequality for its two Schmidt coefficients after filtering. The concurrence of any pure component multiplies, before normalization, by this same determinant factor. Apply this to a minimal average concurrence decomposition. For Bell-diagonal states concurrence is the positive Bell advantage, and bounds that advantage for every output state~\cite{wootters}. The spectator states and Bob's separable sectors can also be refined, so the bound applies to their mixture. Taking identity filters on the matched subspace attains it.
+\end{proof}
+
+\newpage
+\sect{What commuting comparisons between two sites preserve}
+Consider a prefix of bilateral Pauli measurements of weight at most two on the \emph{original} input coordinates. Their physical operators commute along each realized history. Each laboratory measures the appropriate conjugate operator, both signs may be shared, and the choice of the next sites and axes may depend arbitrarily on that history. Product basis frames can be tracked. An entangling change of physical coordinates can turn a later check into a higher-weight operator and is outside this prefix.
+
+Attach an edge to the two sites of a check. Edges sharing exactly one site must use the same Pauli axis there to commute. Two independent checks on the same edge with incompatible axes at both ends fix a one-dimensional local joint eigenspace and prevent any edge to a third site. A single-site check pins an incident component. In every other connected component local rotations reduce the measured checks to \(Z_iZ_j\). The specified signs fix the bit string up to simultaneous complement, including on components containing cycles. Along a recorded adaptive path the joint projector is the product of those fixed commuting projectors. The whole conditional state therefore factors across components. Pinned or fully measured components are separable. In an unpinned component, incompatible Alice and Bob bit patterns, modulo simultaneous complement, leave only a diagonal state. Matching patterns give exactly the state \((d_t,v_t)\) of Section 3 for the component size \(t\), up to local changes of basis. The absolute signs and the choice of graph remain public. This analysis covers exponentially many possible graphs without multiplying a probability estimate by their number.
+
+\begin{theorem}\label{graph}
+For all sufficiently small \(x>0\), after every such transcript the entire register has a symmetric extension to \(k=\lfloor1/g_2(x)\rfloor\) receivers on Bob's side. At \(x=u/\sqrt n\) for fixed \(u>0\), the optimal score \(p_{\rm succ}(2F-1)\) after this prefix and any decoder with further messages only from Alice to Bob is \(6x/5+O(x^2)\). Bob may herald success locally. With at most \(b\) additional bits from Bob the score is at most \(2^b/k\).
+\end{theorem}
+The maximum of \(g_t\) over all positive integers is \(g_2\) for sufficiently small \(x\). Indeed \(g_t/x\to3t/(2^t+1)\), whose strict maximum is \(6/5\) at \(t=2\). The convergence of tails to zero is uniform by \(g_t\le t(h-r)h^{t-1}\), with \(h\) bounded below one and \((h-r)/x=3/(2+x)\). On disjoint pairs of sites perform the two-site comparison and share signs. Select the first match, which exists with probability \(1-(1-s^2-p^2)^{\lfloor n/2\rfloor}\). Its advantage is exactly
+\[
+        g_2(x)=\frac{6x+3x^2}{5+2x+2x^2}.
+\]
+
+For the upper bound, tensor the component extensions built in Section 5 and copy the flags. In any one-way decoder every receiver may perform Bob's operations on the same Alice record. On a subset of \(j\) heralded successes, the operator \(2\sum_{i=1}^j\Phi_{AB_i}-j\id\) has largest eigenvalue at most one. This follows by stacking the Bell-projection isometries, whose distinct Gram blocks have norm \(1/2\)~\cite{mono}. Thus \(k p_{\rm succ}(2F-1)\le1\). To simulate \(b\) feedback bits, Alice guesses the padded transcript and Bob heralds only on a correct guess. This scales the score by \(2^{-b}\). Since \(1/k=g_2+O(x^2)\), the stated optimum follows.
+
+\newpage
+\sect{A symmetric extension for every component size}
+Use the computational convention in which the desired Bell state is \((\ket{00}+\ket{11})/\sqrt2\). Denote by \((d,v)\) the state with the four Bell probabilities of Section 3. The separable state \((d,d)\) exists for \(0\le d\le1/2\). We build parent states by twirling a symmetric pure state on \(A B_1\cdots B_k\) under simultaneous bit flips and conjugate axial phases, which preserve the desired parameters. Let \(\ket{D_1}\) be the normalized superposition of single excitations among the receivers. For \(0\le z\le1\), use
+\[
+       \sqrt{1-z}\ket{0,0^k}+\sqrt z\ket{1,D_1}.
+\]
+Its reduced axial parameters are \(d=z(k-1)/k,\ v=2\sqrt{z(1-z)/k}\). At \(z=1/(k+1)\) these are \(d_0=(k-1)/[k(k+1)],\ v_0=2/(k+1)\), with \(v_0-d_0=1/k\). Rotate the quantization axis to the equator, conjugately at Alice, and twirl again. The Bell overlap is invariant and the new \(d\) is \(d_1=(1-v_0)/2\). Convex mixing realizes the entire line \(v=d+1/k\) between \(d_0\) and \(d_1\). Mixing with \((d,d)\) covers the region in between.
+
+For small \(x\), \(k=\lfloor1/g_2\rfloor\) grows as \(5/(6x)\), \(d_t\le1/3\le d_1\), and \(v_t-d_t\le1/k\). This covers \(d_t\ge d_0\). For smaller \(d\) the pure construction reaches
+\[
+                \frac{v^2}{d}=\frac{4(k-1-kd)}{(k-1)^2}.
+\]
+Let \(t_0\) be the first size with \(d_{t_0}<d_0\). Since \(r\le1/2\), \(t_0=O(\log k)\). Thus \(v_{t_0}/d_{t_0}=(h/r)^{t_0}=1+o(1)\) and \(v_{t_0}^2/d_{t_0}\le(1+o(1))d_0\). Meanwhile \(v_t^2/d_t=(h^2/r)^t/(1+r^t)\) decreases in \(t\) for small \(x\). The ratio at consecutive sizes is at most \(2h^2/[r(1+r)]\to2/3\). The pure construction permits at least \((4+o(1))/k\) for \(d\le d_0\). Mixing down to the target with \((d,d)\) proves the claimed extension for all remaining sizes.
+
+As a finite-margin check, let \(x_*=(3/\sqrt5-1)/2\). For \(0\le x\le x_*\) we have \(h^2\le r\), hence \(v_t^2\le d_t(1-d_t)\). For \(k=2\) the pure construction gives \(v^2=4d(1-2d)\ge d(1-d)\) for \(d\le1/3\). Thus all these complete graph outputs have zero one-way distillable entanglement, including joint one-way processing of independent blocks. Two-receiver extendibility and the corresponding six-state threshold for repetition postselection are established in the quantum-key-distribution literature~\cite{myhr,ranade}. The growing extension above determines a heralded Bell-pair score even when only Bob knows success.
+
+\newpage
+\sect{A bound for arbitrary selections in a fixed basis}
+We now allow more general local filters in one chosen product basis. A strictly incoherent Kraus matrix maps distinct surviving basis vectors to distinct basis vectors, up to arbitrary complex weights. Multiple such outcomes allow projections onto arbitrary sets of words, nonlinear relabeling, diagonal filtering and discarding in that basis. They can be chosen adaptively in both laboratories. We study the coherent information \(I(A\rangle B)=S(B)-S(AB)\) of the retained state, which determines the direct hashing lower bound~\cite{dw}. Coherent processing beyond these operations can change it.
+
+Write \(P_{ab}=\rho_{ab,ab}\). Suppose every nonzero off-diagonal entry \(\rho_{ab,a'b'}\) matches \(b'\) uniquely for each \(a,b,a'\), and has \(a'\ne a,\ b'\ne b\). Include the diagonal entries themselves in this matching rule. Assume
+\[
+           |\rho_{ab,a'b'}|^4\le P_{ab}P_{a'b'}P_{ab'}P_{a'b}.
+           \tag{1}
+\]
+Qubit X states have off-diagonals only at \(00,11\) and \(01,10\), so obey the required matching pattern. For the reverse direction exchange the two laboratories and assume the corresponding uniqueness. Tensor products preserve the matching and (1). For a refined branch the two local strictly incoherent maps delete or relabel matrix rows and columns and multiply them by local scalars. Those scalars cancel on the two sides of (1), even for postselections of very small probability.
+
+\begin{prop}\label{rect}
+On every such normalized branch, \(\Tr[(\sigma^{-1/4}\rho\sigma^{-1/4})^2]\le1\) with \(\sigma=\id_A\otimes\rho_B\). Consequently \(I(A\rangle B)\le0\). Coarse-graining branches preserves this last inequality.
+\end{prop}
+\begin{proof}
+The marginal \(\rho_B\) is diagonal by the matching rule. Denote its diagonal by \(P_b\) and use inverses on its support. For a matched entry the summand in the trace is bounded by
+\[
+ \frac{|\rho_{ab,a'b'}|^2}{\sqrt{P_b P_{b'}}}
+ \ \le\ \sqrt{P_{ab}P(a'|b)\,P_{a'b'}P(a|b')}
+ \ \le\ \frac{P_{ab}P(a'|b)+P_{a'b'}P(a|b')}{2}.
+\]
+The two sums agree by Hermiticity. For each \(a,b,a'\) at most one \(b'\) enters. Summing gives at most \(\sum_{ab}P_{ab}\sum_{a'}P(a'|b)=1\). The ordinary relative entropy is bounded above by the order-two sandwiched divergence, also for a positive reference with arbitrary trace~\cite{beigi}. Its value here is the coherent information. Convexity of coherent information under mixing follows from concavity of conditional entropy.
+\end{proof}
+An arbitrary final channel at Bob preserves the coherent-information upper bound. More generally a Bob-heralded attempt aimed at a maximally entangled state of dimension \(D\) has \(p_{\rm succ}F^2\le1/D\) on a normalized input satisfying the proposition, when Alice's output is the indicated \(D\)-level register. Apply data processing for the order-two divergence, including the flag, and test the successful Bell outcome. Its reference probability is \(p_{\rm succ}/D\) because the reference uses the physical Bob marginal. This yields the stated inequality. Further coherent operations by Alice require a separate argument.
+
+\newpage
+\sect{The boundary for achieving positive coherent information}
+Consider an arbitrary two-qubit X state with positive computational diagonals. Set
+\[
+       L=\sqrt{P_{00}P_{11}},\quad M=\sqrt{P_{01}P_{10}},\quad
+       U=|\rho_{00,11}|,\quad V=|\rho_{01,10}| .
+\]
+\begin{theorem}\label{xstates}
+A tensor power has a positive-probability output of positive coherent information after bidirectional processing by strictly incoherent instruments in this basis if and only if \(\max\{U^2,V^2\}>LM\).
+\end{theorem}
+\begin{proof}
+If both squares are at most \(LM\), (1) gives necessity on every branch, uniformly in the input count. Suppose \(U^2>LM\); a local bit flip reduces the case \(V^2>LM\) to this one. Positivity gives \(U\le L\), so \(L>M\). Invertible diagonal local filters equalize the two even diagonals and separately the two odd diagonals. For example, if their squared-amplitude ratios on bit \(0\) versus \(1\) are \(a,b\), solve \(ab=P_{11}/P_{00}\), \(a/b=P_{10}/P_{01}\). All solutions can be scaled to contractions. Known local phases make both off-diagonal entries nonnegative. The resulting state is Bell diagonal. Its total odd-to-even mass ratio is \(r=M/L<1\), and the conditional phase bias in the even row is \(h=U/L\), with \(h^2>r\).
+
+Project \(t\) copies in each laboratory onto \(\{0^t,1^t\}\). The surviving logical bit-error probability is \(d=r^t/(1+r^t)\); in the more likely row the logical phase has bias \(h^t\). Direct hashing on this two-qubit Bell-diagonal state has coherent information at least
+\[
+  (1-d)\big[1-h_2((1+h^t)/2)\big]-h_2(d).
+\]
+The positive term is at least \((1-d)h^{2t}/(2\ln2)\). The subtracted term is \(O(t r^t)\), so some finite \(t\) has positive coherent information. Every projection and the initial filter have positive probability at fixed input state. Independent attempts followed by hashing yield a positive rate for this class. The resulting rate can depend strongly on the input state.
+\end{proof}
+For \(W_x\) the condition is \((1+2x)^2>(2+x)(1-x)\), equivalently \(x>x_*=(3/\sqrt5-1)/2\). Thus every fixed-basis strictly incoherent protocol followed by direct hashing has zero such lower bound throughout an open interval of entangled inputs. The number \(x_*\) is the established repetition threshold~\cite{ranade,myhr,bae}. The converse in Section 6 treats coherent conditional states for arbitrary nonlinear filters and both parties' adaptive word selections. Work on symmetric extendibility of general codes and on secret-key processing asks additional operational questions~\cite{khatri}. Positivity of unrestricted two-way distillable entanglement for an entangled isotropic qubit pair follows from ordinary recurrence and hashing~\cite{bdsw}.
+
+\newpage
+\sect{An explicit broadcast for nonlinear sets of words}
+There is a finer test when Bob keeps a possibly nonlinear set \(\mathcal B\) of binary words. He can weight each surviving word \(b\) by any positive factor \(\beta_b\) in probability, with local phases absorbed into his basis. For \(W_x^{\otimes n}\), define
+\[
+ J(\mathcal B)=\max_{b\in\mathcal B}
+   \sum_{\substack{b'\in\mathcal B\\ b'\ne b}}\!
+      \frac{(h/\sqrt r)^{|b+b'|}+(h\sqrt r)^{|b+b'|}}2 .
+\]
+If \(kJ(\mathcal B)\le1\), the entire postselected state has an exact \(k\)-receiver extension on Bob. Any filter on Alice on the same refined branch preserves the extension. The test applies separately to each nonlinear code and each actual record, including products of independent passing codes.
+
+To prove it, put \(Q_a(b)=\beta_b\mu(a+b)/\sum_{w\in\mathcal B}\beta_w\mu(a+w)\). After Bob's projection, purify the Alice diagonal into \(\sum_a\sqrt{P_a}\ket{a,a}\) and apply a broadcast to the second register. For \(g=a+a'\) put \(H(a,a')=\sum_b\sqrt{Q_a(b)Q_{a'}(b)}\). The unnormalized likelihood ratio lies between \(r^{|g|}\) and \(r^{-|g|}\), whence
+\[
+ H(a,a')\ge\frac{2r^{|g|/2}}{1+r^{|g|}}.
+\]
+Indeed any positive \(Z\) in \([l,u]\) obeys \(Z^2\le(l+u)Z-lu\) and \((l+u)\E Z-lu\le(l+u)^2(\E Z)^2/(4lu)\). Apply this to the square root of the unnormalized likelihood ratio.
+
+Choose one active receiver uniformly among \(k\). Make a diagonal measurement with amplitudes \(\sqrt{Q_a(w)}\) on computational input \(a\) and give the outcome \(\ket w\) to every passive receiver. The outcome can be kept in the environment even at \(k=1\). On the active system apply Kraus maps indexed by the bit error \(e\), sending \(\ket a\) to \(\sqrt{Q_a(a+e)}\ket{a+e}\) when \(a+e\in\mathcal B\). Within this Kraus map multiply coherences by an additional Gram matrix with unit diagonal and off-diagonals
+\[
+ K_e(a,a')=
+ \frac{k h^{|g|}}{H(a,a')}\,\mathbf1_{\supp(e)\cap\supp(g)=\varnothing}.
+\]
+For fixed \(e\), \(a\mapsto a+e\) is one-to-one onto \(\mathcal B\). The absolute off-diagonal row sums are at most \(kJ(\mathcal B)\), so \(K_e\) is positive semidefinite by diagonal dominance. Its unit diagonal keeps the map trace preserving after the sum over \(e\). A passive receiver has diagonal output \(Q_a\) and zero Alice coherences since tracing the active output kills each off-diagonal within a fixed \(e\). An active receiver has the same diagonal; the passive record multiplies its coherences by \(H(a,a')\). The uniform index cancels the remaining factor \(k\). The resulting marginal is the required physical state from Section 2, with the given Bob weights. This constructs a positive symmetric parent.
+
+For a set of \(M\) words of minimum distance \(d\) with \(h^2<r\), \(J\le(M-1)(h/\sqrt r)^d\). In particular, sufficiently separated words give exponentially many receivers when \(d\) grows linearly and \(\ln M/d\) stays below \(-\ln(h/\sqrt r)\) by a fixed gap. Section 5 covers the threshold equality for repetition components of the isotropic state.
+
+\newpage
+\sect{Exactly one change of Pauli basis}
+Consider the following two-stage protocols on \(n\) raw pairs. Run the adaptive commuting graph comparisons of Section 4 and decode their unpinned components as logical pairs. Measured local ancillas are discarded. Given all records, choose a common conjugate Pauli basis for each logical pair, possibly transverse to its original repetition axis. Now allow arbitrary strictly incoherent operations on these logical registers in the chosen bases, with arbitrary two-way communication and diagonal ancillas. Arbitrary mixtures of component sizes, joint nonlinear operations, retaining or discarding flags, and pooling across independent batches are allowed. Credit the positive coherent information of each final record, achievable by direct one-way hashing. Let \(R_{\rm sw}(x)\) be the supremum of this expected credit in bits divided by \(n\), over all finite \(n\). This definition counts every raw pair and every failure.
+
+\begin{theorem}\label{switch}
+\(R_{\rm sw}(x)>0\) for every \(0<x<1\), and, with natural logarithms,
+\[
+       \lim_{x\downarrow0}-x\ln R_{\rm sw}(x)
+                  =\frac{2(\ln2)^2}{3}=0.320302\ldots .
+\]
+In a block of \(O(x^{-2})\) inputs, the probability of an announced pre-hashing qubit pair of mean fidelity at least \(90\%\) is at most \(\exp[-(2(\ln2)^2/3-o(1))/x]\).
+\end{theorem}
+First we charge the use of arbitrary types of pairs together. If a comparison state \(\sigma\) obeys the collision bound of Proposition~\ref{rect}, every physical state \(\rho\) on its support obeys, in bits,
+\[
+                [I(A\rangle B)_\rho]_+\le2D(\rho\Vert\sigma).
+                \tag{2}
+\]
+Here and below \(D\) uses base-two logarithms. To see this, put \(\omega=\id_A\otimes\sigma_B\). Pinch \(\rho^{\otimes l}\) and \(\sigma^{\otimes l}\) in the spectral projections of \(\omega^{\otimes l}\), obtaining \(\rho',\sigma'\). The pinched reference's collision trace is at most one by Hilbert--Schmidt contraction. It commutes with \(\omega^{\otimes l}\). The Gibbs variational inequality gives
+\[
+ D(\rho'\Vert\omega^{\otimes l})-2D(\rho'\Vert\sigma')
+          \le\log_2\Tr[(\sigma')^2(\omega^{\otimes l})^{-1}]\le0 .
+\]
+Restrict to nonzero supports when needed. Pinching increases entropy by at most the logarithm of its number of projections, \(O(\log l)\) at fixed local dimension, by its uniform unitary representation. Data processing bounds \(D(\rho'\Vert\sigma')\le lD(\rho\Vert\sigma)\). Divide by \(l\); \(D(\rho\Vert\omega)=I(A\rangle B)_\rho+D(\rho_B\Vert\sigma_B)\). This proves (2).
+
+On each first-stage record take the product of the actual component states which obey (1) in the new basis. For every violating Bell-diagonal component substitute a separable Bell-diagonal state with dominant probability \(1/2\) and its original relative proportions among the other labels. Separable Bell-diagonal states satisfy (1) in every conjugate Pauli basis by positivity of their partial transpose. The comparator therefore obeys Proposition~\ref{rect} on every refined second-stage outcome. Apply (2), sum the physical probabilities, and use data processing with all flags included. The total final credit is at most twice the sum of the input replacement costs. A component with advantage \(g\) costs \(1-h_2((1+g)/2)\le g^2/\ln2\). This charges rare high-quality components even when the second stage pools them with many inexpensive ones.
+
+\newpage
+\sect{The cost of producing the useful components}
+At small \(x\), choosing the original axis on a matched component never violates (1), since \(h^2\le r\). In a transverse Pauli basis the larger bit row has mass \((1+v_t)/2\) and within-row phase difference \((1-2d_t+v_t)/2\). Thus the test for violation is exactly
+\[
+                    (1-2d_t+v_t)^2>1-v_t^2 .
+\]
+All mismatched components are separable. Write \(a_0=\ln2/3\). Uniformly over violating sizes \(t\), \(xt\ge a_0-o(1)\). For bounded \(t\), \(v_t=d_t>0\) in the limit \(x=0\), where the inequality is strictly reversed. If \(t\to\infty\) and \(xt\to a<a_0\), then \(d_t\to0\), \(v_t/d_t=(h/r)^t\to e^{3a}<2\). The difference of the two sides divided by \(d_t\) tends to \(2(e^{3a}-2)<0\). This also proves the uniform assertion by subsequences. Each violating component has \(g_t\le h^t\), and there are at most \(n\) components. Equation (2) gives the required lower bound on \(-x\ln R_{\rm sw}\). At \(90\%\) successful mean fidelity, bilateral twirling and convexity give credit at least \(p_{\rm succ}[1-h_2(0.9)-0.1\log_2 3]\), proving the probability bound.
+
+For achievability fix \(a>a_0\), \(t=\lceil a/x\rceil\). Matched components of this size can be produced for at most \(6t\) raw pairs in expectation at fixed noise. For a length \(j\) let \(z_j=(1-r^j)/(1+r^j)\). Merging two independent equal lengths succeeds with probability \((1+z_j^2)/2\), and \(z_{2j}=2z_j/(1+z_j^2)\). Recursively rebuilding failures gives expected cost \(jz_j/z_1\le3j\) at every dyadic length. Build the distinct powers in the binary expansion of \(t\), then merge their representatives. The probability that all virtual bit labels are zero is the product of \(1/(1+r^{2^i})\) over these lengths, at least \(1-r\ge1/2\). These comparisons only use edges between physical representatives in a common basis. They deliver exactly \((d_t,v_t)\) conditioned on matching. Truncation and independent batches realize any smaller asymptotic yield per input using a finite fixed budget.
+
+Put \(d=d_t,\ v=v_t\). Then \(v/d\to\lambda=e^{3a}>2\). Change to a transverse basis. Its bit ratio is \(r'=(1-v)/(1+v)\), and the more likely bit row has phase bias \(h'=1-2d/(1+v)\). Form matched groups of dyadic size \(m\) between \(L/d\) and \(2L/d\), for a sufficiently large fixed \(L\). The second stage retains a fraction \(v/(m z'_m)\ge v/m\) of its inputs, by the same dyadic identity, where \(z'_m=(1-(r')^m)/(1+(r')^m)\). If \(md\to l\in[L,2L]\), the bit-error probability tends to \(e^{-2\lambda l}/(1+e^{-2\lambda l})\) and the good-row phase bias to \(e^{-2l}\). The hashing bound in Section 7 is positive uniformly on this interval for large fixed \(L\), because \(e^{-4l}\) dominates \(O(l e^{-2\lambda l})\). The resulting rate is at least \(c_a d_t^2/t\). As \(x\ln d_t\to-a\ln2\), letting \(a\downarrow a_0\) proves the opposite inequality. At any fixed \(0<x<1\), a finite \(t\) with \((h/r)^t\ge2\) makes the transverse test strict, so Theorem~\ref{xstates} gives positivity. \(\square\)
+
+\newpage
+\sect{A construction with several changes of basis}
+The same operations provide a family of achievable rates between the one-change result and protocols using a growing number of changes. For each fixed positive integer \(J\), at most \(J\) successive two-stage routines, with a bilateral isotropic twirl between them and a fixed terminal distillation at constant fidelity, give
+\[
+            R_J(x)\ \ge\ \exp[-C J x^{-1/J}]
+\]
+for all sufficiently small \(x\). Absolute constants suffice; the small-\(x\) range may depend on \(J\). This is a constructive bound for the specified number of routines. The converse of Theorem~\ref{switch} concerns one change with direct hashing.
+
+To verify the construction, start from isotropic advantage \(y\). Choose any integer \(t\ge2\) with \(ty\le1\), and form a matched first-stage component at cost at most \(6t\). Its \(d=r^t/(1+r^t)\) and \(v=d(h/r)^t\) satisfy
+\[
+     3ty\le v/d-1\le C_1,\qquad d\ge e^{-C_2t}
+\]
+for \(y\) small. The lower estimate uses \(h/r=(1+2y)/(1-y)\ge1+3y\). Choose a transverse comparison of dyadic length \(1/d\le m<2/d\). Its conditional advantage is \(\big[(h')^m-(r')^m\big]/[1+(r')^m]\), with \(h',r'\) as in Section 10. The identity \(h'-r'=2(v-d)/(1+v)\) and the elementary inequality \(u^m-w^m\ge m(u-w)w^{m-1}\) give advantage at least \(c_1ty\). Indeed \(v/d\) is bounded, \(v\) stays away from 1 uniformly, and \((r')^{m-1}\) is bounded below by a positive constant since \(mv\) is bounded. The survival fraction in this stage is at least \(v/m\ge d^2/2\). The two stages together produce one pair of advantage at least \(c_1ty\) for a mean cost at most \(e^{C_3t}\). Twirling and mixing with the separable isotropic boundary can deliver any smaller prescribed advantage.
+
+Fix a small positive target \(y_*\le c_1/4\) also inside these uniform estimates. Starting at \(y_0=x\), prescribe \(y_j=x(y_*/x)^{j/J}\) for \(1\le j\le J\). At step \(j\) use \(t=\lceil y_j/(c_1 y_{j-1})\rceil\). For small \(x\) it is at least two and \(t y_{j-1}\le1\). Each target can therefore be furnished from independent copies of the previous one. Multiplying the physical costs over all \(J\) routines proves the bound after the terminal positive-rate distillation~\cite{bdsw}. In particular, a second routine gives a constructive \(\exp[-C/\sqrt{x}]\) lower bound with a fixed number of basis changes. The polynomial general lower bound from more rounds continues to be stronger near zero~\cite{project}.
+
+In the single-change construction an accepted first-stage block costs order \(1/x\) raw pairs in a large pool. Its two logical correlations are exponentially small, and only a fraction of order \(d_t^2\) survives the transverse comparisons at fixed positive output quality.
+
+\begin{center}
+\begin{tabular}{@{}rcc@{}}\toprule
+Input advantage \(x\)& Smallest transverse-eligible size \(t\)& \(xt\)\\\midrule
+\(0.05\)&5&0.2500\\
+\(0.01\)&24&0.2400\\
+\(0.002\)&116&0.2320\\
+\(0.0001\)&2,311&0.2311\\\bottomrule
+\end{tabular}
+\end{center}
+These sizes are obtained by testing \(\lambda-2+d_t[(\lambda-1)^2+1]>0\), where \(\lambda=(h/r)^t\). The limiting product is \(\ln2/3=0.231049\ldots\).
+
+\newpage
+\sect{How many routines fit in a polynomial input budget?}
+For a tree of \(J\) successive homogeneous routines as in Section 11, assume that the intermediate pairs are isotropic after twirling and discarding the seed. A routine uses a common first repetition length \(t_j\) and transverse repetition length \(m_j\) on its accepted inputs. Failed comparisons can be rebuilt. If any successful run from \(n\) raw pairs has final advantage \(g_*>0\) before the terminal constant-quality distillation, then for an absolute \(C\),
+\[
+             g_*\ \le\ x\,[C\ln(2 n^{1/J})]^J .
+             \tag{3}
+\]
+This applies even to an arbitrarily improbable run. It makes the input cost at fixed \(J\) at least \(\exp[c_J x^{-1/J}]\) for fixed \(g_*\). The preceding construction achieves \(\exp[C_J x^{-1/J}]\) mean cost for a fixed positive \(g_*\). A fixed multiple of that mean budget gives success probability bounded below by Markov's inequality.
+
+For the proof let \(y\) be one routine's input advantage. At its second stage the output \(g'\) satisfies
+\[
+  g'\le\frac{h'-r'}{1-h'}=\frac vd-1,\qquad
+  g'\le 2m(v-d).
+\]
+Indeed the difference of \(m\)-th powers is at most \(m(h'-r')(h')^{m-1}\), and \(m(h')^{m-1}\le1/(1-h')\). For \(y\le1/8\) the first bound is at most \(e^{4ty}-1\). The second is at most \(3mty(3/5)^{t-1}\), since \(h=(1+2y)/(2+y)<3/5\) and \(h-r\le3y/2\). For \(t\ge12\ln(2m)\) the factor \(mt(3/5)^{t-1}\) is absolutely bounded. For smaller \(t\), apply the first estimate when \(ty\le1\) and \(g'\le1\) otherwise. For \(y>1/8\) use \(g'\le1\) directly. In all cases \(g'\le C y\ln(2m)\), including arbitrary admissible dilution before the next routine.
+
+Every delivered pair has at least \(\prod_{j=1}^J t_jm_j\) distinct raw leaves. Multiplying the single-routine bounds and using the arithmetic--geometric mean inequality for \(\ln(2m_j)\) gives (3). If \(n\le x^{-p}\) for fixed \(p\), write \(\ell=\ln(1/x)\). When \(J/\ell\to0\), the logarithm of the amplification in (3), divided by \(\ell\), is at most
+\[
+       \frac{J}{\ell}\ln\!\big[C(\ln2+p\ell/J)\big]\ \longrightarrow\ 0 .
+\]
+This contradicts a fixed positive \(g_*\). Consequently a polynomial input budget in this family requires \(J=\Omega_p(\ln(1/x))\) routines. To attain order \(\ln(1/x)\) at a polynomial cost, choose a fixed \(t\) with \(c_1t\ge2\) in Section 11, double the excess after each routine by dilution, and stop at a small fixed positive excess. Each routine then costs a bounded number of inputs in expectation. The argument leaves open the achievable polynomial power for unrestricted two-way protocols and, in particular, power two.
+
+\newpage
+\sect{A test with two overlapping three-site checks}
+To examine a choice outside the physical two-site graph model, take five independent weak pairs. Compare \(Z_1Z_2Z_3\) and \(Z_3Z_4Z_5\) in both laboratories. Keep the full three-logical-qubit register on every record. Follow with two bilateral logical Pauli comparisons and choose the best Bell correction on the last qubit. For this finite experiment let
+\[
+     J=\lim_{x\downarrow0} x^{-2}\sum_y p_y(x)[2F_y(x)-1]_+^2 .
+\]
+The value measures both the quality and the frequency of the retained outputs on one five-input block.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Permitted choice of the last two comparisons& Maximum \(J\)\\\midrule
+Both fixed in the successive quotient frames & \(4/5\)\\
+Third fixed, fourth depends on all preceding results & \(736/585\)\\
+Third and fourth both depend on preceding results & \(42532/33345\)\\\bottomrule
+\end{tabular}
+\end{center}
+Thus choosing comparisons from their records increases the score by about \(59.4\%\) over the two fixed comparisons. Allowing the third choice to vary improves on the optimized fourth choice alone by about \(1.4\%\). The result is a finite decoding gain. A positive limiting score per physical input in a growing construction is a separate requirement.
+
+Here is how to reproduce the exhaustive calculation. Label physical errors by \(e\in\F^{10}\), with the usual binary symplectic pairing. A word of Pauli weight \(w\) has boundary mass \(3^{5-w}/6^5\) and derivative \(5-2w\) times this mass. A check separates words by their symplectic sign and identifies the two remaining words differing by the checked operator. Thus both the mass and its derivative add along the corresponding cosets. At a final leaf of mass \(p\) whose largest label has weight \(a\), only \(2a=p\) can contribute to \(J\). That leaf contributes \([2\dot a-\dot p]_+^2/p\), choosing the largest derivative in a tie. Compare every nonidentity one of the 63 third checks and every nonidentity one of the 15 fourth checks in each two-logical-qubit child. A fixed choice in the table uses the same quotient coordinate across all records on that step. The adaptive optimum has conditional coefficients \(294/209,36/25,36/25,192/247\) on records \(00,01,10,11\), respectively. Their probabilities are \(22/81,20/81,20/81,19/81\). A second evaluation of the selected tree sums all 1,024 original physical error words and gives the same score.
+
+The shared third site makes the first two comparisons commute in the original basis. The surviving register has more than one logical bit, so its subsequent conditional Pauli measurements can probe coherences outside the repetition-component model. An extension to more sites must balance this gain against the number of interactions and the rank of the remaining quantum register.
+
+\newpage
+\sect{Several triples sharing one pair}
+Measure \(Z_0Z_{a_i}Z_{b_i}\) bilaterally for \(1\le i\le m\), where the \(2m\) sites other than the center \(0\) are distinct. Keep all signs and the entire surviving quantum state. Let \(\Omega_m\) include separate classical registers for the signs. Write \(\mathcal D_0\) for dephasing Alice's central qubit in the computational basis, without recording the result. For this input it also removes every matrix element off-diagonal on Bob's central qubit. The trace norm, without the conventional factor \(1/2\) for trace distance, is exactly
+\[
+       \|\Omega_m-\mathcal D_0\Omega_m\|_1
+            =c\,\kappa^m,\qquad
+       \kappa=c(s+2p)=\frac{(1+2x)(4-x)}9 .
+       \tag{4}
+\]
+In particular \(\kappa\to4/9\) as \(x\downarrow0\). This identity includes every outcome at its physical probability.
+
+To compute it, let \(P_{uv}\) be the projector onto local parities \(u,v\) of the two outer sites at Alice and Bob. Put \(C_{uv}=P_{uv} W_x^{\otimes2}P_{1-u,1-v}\). On a joint record of sign bits \((u_i,v_i)_i\), the off-diagonal central block between \(00\) and \(11\) is \((c/2)\bigotimes_i C_{u_i v_i}\). The trace norm of this block and its adjoint together is twice its trace norm. Summing over the public signs factorizes.
+
+When \(u=v\), only discrepancy \(00\) on the two outer sites contributes. Between the two parity classes the matrix is two by two with every entry equal to \(sc/4\), of trace norm \(sc/2\). Discrepancy \(11\) has zero off-diagonal entries. When \(u\ne v\), discrepancies \(01\) and \(10\) give orthogonal blocks. Each is a permutation matrix times \(pc/4\), of trace norm \(pc/2\). Consequently \(\sum_{u,v}\|C_{uv}\|_1=sc+2pc=\kappa\), proving (4).
+
+There is a matching leading-order decoder for a single large star. At critical scaling \(x=u/\sqrt{2m+1}\) with \(u>0\) fixed, the optimum success-weighted Bell advantage after the checks with only Alice-to-Bob messages is \(6x/5+O(x^2)\). For the lower bound let \(E_0\) be the bit disagreement on the central pair after a local computational measurement. Each public difference of signs equals \(E_0\) with probability \(s^2+p^2=(1+c^2)/2\ge5/9\), independently given \(E_0\). Alice chooses a spoke with the majority sign difference and sends her central bit. Bob heralds only when this majority equals the actual \(E_0\). A majority error, counting ties as failures, has probability at most \(\exp(-m/162)\) by Hoeffding's bound. After correcting the known local parity signs, a selected matched spoke has advantage exactly \(g_2(x)\). The upper bound follows on the next page.
+
+\newpage
+\sect{Overlapping triples with a common set of measured sites}
+Take a fixed family of three-site computational parity checks on independent raw pairs. A vertex cover \(H\) is a set of sites meeting every triple. For each \(u\in H\), suppose \(m_u\ge2\) checks containing \(u\) have mutually disjoint pairs of other sites. Different centers can share sites and checks. After measuring all triples, allow an arbitrary adaptive prefix of commuting Pauli checks on at most two original sites, each commuting also with the triples. All signs may be exchanged. Run an arbitrary decoder with at most \(b\) further bits from Bob.
+
+\begin{theorem}\label{hubs}
+For sufficiently small \(x>0\), let \(k=\lfloor1/g_2(x)\rfloor\). The success probability and mean successful Bell fidelity obey
+\[
+          p_{\rm succ}(2F-1)\le
+            \frac{2^b}{k}+c\sum_{u\in H}\kappa^{m_u}.
+            \tag{5}
+\]
+\end{theorem}
+\begin{proof}
+The triple measurements commute. For any one center \(u\), perform its \(m_u\) disjoint-spoke checks first. Equation (4) holds tensored with all unused pairs. The other triple comparisons commute with this dephasing and cannot increase the trace norm of the difference, including their records. The dephasings of different centers commute and contract trace norm. A telescoping sum therefore bounds the norm difference between the full record state and its jointly dephased version by the sum in (5).
+
+One can realize the dephased experiment by measuring both laboratories' central bits first, giving those values to both parties, and forgetting the extra classical records when desired. Indeed the original state has no off-diagonal entries at a site unless both laboratories' bits change there. The triple projections commute with these measurements. Every subsequent one- or two-site Pauli check commutes with the local \(Z_u\) at every center: if it anticommutes at \(u\), a second site in each of two disjoint spokes would be needed. Conditional on the central values, each triple is thus a check of weight at most two on the remaining independent input pairs. The extra adaptive checks are still mutually commuting on those pairs. Theorem~\ref{graph} applies on each resulting graph record, even when the decoder is given the central values. It gives score at most \(2^b/k\). Any actual decoding procedure with failure flags tests a final observable of norm at most one, equal to \(2\Phi_2-\id\) on successes and zero on failures. Contractivity bounds the change of score by the original norm difference.
+\end{proof}
+For one star, \(H=\{0\}\), so the correction is exponentially small in \(m\), giving the claimed leading coefficient. More generally at \(x=u/\sqrt n\), if every \(m_v\ge(1+\varepsilon)\ln n/\ln(9/4)\) for some fixed \(\varepsilon>0\), then \(|H|\le n\) gives a vanishing correction. Thus a forward-only decoder after this prefix cannot deliver a fixed fidelity excess with success bounded below. Bounded-degree connected networks and further incompatible collective comparisons remain candidates. Two-way stabilizer distillation and adaptive recurrence are established frameworks~\cite{mats,adaptive}; (4)--(5) concern the stated families of physical checks.
+
+\textbf{Checks.} The companion program enumerates syndrome kernels and constructs projected physical and separable matrices. It tests the four-entry inequality on nonlinear word selections, constructs finite broadcast matrices, checks the endpoint and probabilities of the two-site comparisons, and independently evaluates (4) and (5) on finite overlapping triples. The Lean file checks scalar steps. The operator and asymptotic theorems are analytic arguments in this private manuscript. Independent review and priority assessment remain pending.
+
+\newpage
+\sect{What remains at the optical threshold}
+The target is \(Q_2(\mathcal Z_{1-\delta})\ge c_0\delta^2\) for all sufficiently small \(\delta>0\), with ordinary local operations, two-way classical communication and no preshared entanglement. The optical source in this project produces weak isotropic pairs at a positive limiting frequency, with \(x\) proportional to \(\delta\). Thus one usable pair of fixed Bell fidelity above \(1/2\) with success bounded below on \(O(x^{-2})\) inputs would suffice~\cite{project}. The certified constructive exponent is \(7397/2048\). The results here give necessary structural conditions and optimal performance for the specified classes.
+
+For the weak-pair route, Theorem~\ref{support} requires an affine dimension of order \(\sqrt n\) on both sides on a positive fraction of successful records in the critical window. The successful repetition graphs of Section 4 retain large quantum registers as products of small logical systems; their information from a single choice of commuting physical checks is insufficient for a forward-only decoder. The explicit conditions in Sections 6 and 8 can be evaluated even when the subsets of words are nonlinear. A next candidate is a bounded-degree connected network of overlapping triples followed by an incompatible logical comparison chosen from the first records. Its analysis would have to exhibit the two effective supports on the same record and bound the probability that the indicated comparison delivers fixed positive advantage. A one-shot possibility with exponentially small probability falls short of that requirement.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{10}\setlength{\itemsep}{1.5pt}
+\bibitem{hor} M. Horodecki and P. Horodecki, \emph{Reduction criterion of separability and limits for a class of protocols of entanglement distillation}. \href{https://arxiv.org/abs/quant-ph/9708015}{arXiv:quant-ph/9708015}.
+\bibitem{wootters} W. K. Wootters, \emph{Entanglement of formation of an arbitrary state of two qubits}. \href{https://arxiv.org/abs/quant-ph/9709029}{arXiv:quant-ph/9709029}.
+\bibitem{mono} A. Kay, D. Kaszlikowski and R. Ramanathan, \emph{Optimal cloning and singlet monogamy}. \href{https://arxiv.org/abs/0901.3626}{arXiv:0901.3626}.
+\bibitem{ranade} K. S. Ranade and G. Alber, \emph{Asymptotic correctability of Bell-diagonal quantum states and maximum tolerable bit error rates}. \href{https://arxiv.org/abs/quant-ph/0510041}{arXiv:quant-ph/0510041}.
+\bibitem{myhr} G. O. Myhr, J. M. Renes, A. C. Doherty and N. L\"utkenhaus, \emph{Symmetric extension in two-way quantum key distribution}. \href{https://arxiv.org/abs/0812.3607}{arXiv:0812.3607}.
+\bibitem{dw} I. Devetak and A. Winter, \emph{Distillation of secret key and entanglement from quantum states}. \href{https://arxiv.org/abs/quant-ph/0306078}{arXiv:quant-ph/0306078}.
+\bibitem{beigi} S. Beigi, \emph{Sandwiched R\'enyi divergence satisfies data processing inequality}. \href{https://arxiv.org/abs/1306.5920}{arXiv:1306.5920}.
+\bibitem{bae} J. Bae and A. Ac\'in, \emph{Key distillation from quantum channels using two-way communication protocols}. \href{https://arxiv.org/abs/quant-ph/0610048}{arXiv:quant-ph/0610048}.
+\bibitem{khatri} S. Khatri and N. L\"utkenhaus, \emph{Numerical evidence for bound secrecy from two-way postprocessing in quantum key distribution}. \href{https://arxiv.org/abs/1612.07734}{arXiv:1612.07734}.
+\bibitem{bdsw} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin and W. K. Wootters, \emph{Mixed-state entanglement and quantum error correction}. \href{https://arxiv.org/abs/quant-ph/9604024}{arXiv:quant-ph/9604024}.
+\bibitem{mats} R. Matsumoto, \emph{Conversion of a general quantum stabilizer code to an entanglement distillation protocol}. \href{https://arxiv.org/abs/quant-ph/0209091}{arXiv:quant-ph/0209091}.
+\bibitem{adaptive} D. Abdelhadi, T. Jochym-O'Connor, V. Siddhu and J. Smolin, \emph{Adaptive channel reshaping for improved entanglement distillation}. \href{https://doi.org/10.1103/8kdf-37gp}{Phys. Rev. Research 8, 013018 (2026)}.
+\bibitem{project} M. A. Ponce Mart\'inez, \emph{Pooling Bell error profiles in two-way optical distillation} and \emph{Feedback costs for distilling weak Bell pairs}, research collection (2026). \href{\notebook}{Manuscripts and source files}.
+\end{thebibliography}\endgroup
+\end{document}
