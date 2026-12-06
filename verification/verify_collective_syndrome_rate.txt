@@ -1,0 +1,14 @@
+{
+  "exponent": "181/50",
+  "decimal": 3.62,
+  "types": 412,
+  "programs": 4,
+  "rules": 412,
+  "split_rules": 271,
+  "optional_probe_histories": 0,
+  "retained_output_classes": 3154,
+  "scale_comparisons": 12616,
+  "least_advance": "340296659703/340148000000",
+  "combined_rule_frequency": 10000000000000003,
+  "floor_of_least_balance": 3103849671
+}

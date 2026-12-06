@@ -1,0 +1,197 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.78in,bottom=.77in,left=.92in,right=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{174B58}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Pooling unequal Bell fidelities in optical distillation},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Two-way optical quantum capacity}\rhead{\small Research notebook}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\sectiontitle}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ER}{E_{\mathrm R}}\newcommand{\id}{\mathbb I}
+\newcommand{\Db}{D_{\mathrm{bin}}}\newcommand{\Q}{Q_2}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Pooling unequal Bell fidelities\\[3pt] in optical distillation}\\[8pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+\textbf{Abstract.}
+Measurement records from an entanglement distiller identify pairs with different Bell fidelities. Combining weak and strong records at their original fidelities lets them supply a common input for the next round. For a Gaussian channel adding $1-\delta$ photons of noise, an integer certificate gives an ordinary two-way quantum capacity lower bound of order $\delta^{118337/32768}$. The previous project exponent was $7397/2048$. A separate calculation finds exactly how much relative entropy of entanglement survives measuring the two local exchange symmetries of two isotropic qutrit pairs. At the separability threshold the measured state retains $271/495$ of the original quadratic coefficient. On the records where the signs disagree, tracing one more particle halves the surviving coefficient.
+
+\sectiontitle{The optical rate}
+Let $\mathcal Z_n$ add independent complex Gaussian displacements of variance $n$ to each mode. The capacity $\Q$ counts reliable qubits per use with local quantum operations, unlimited classical communication in both directions, and a separable initial state. The conjecture asks whether $\Q(\mathcal Z_{1-\delta})\ge c_0\delta^2$ for every sufficiently small $\delta>0$. The published upper bound is $[-\delta-\ln(1-\delta)]/\ln2$. Ordinary two-way quantum capacity is positive throughout the region below this threshold~\cite{plob,mele}.
+\begin{theorem}\label{th:rate}
+There exist $c,\delta_0>0$ such that, for $0<\delta<\delta_0$,
+\[
+            \Q(\mathcal Z_{1-\delta})\ge c\delta^s,\qquad
+            s=\frac{118337}{32768}=3.611358642578125 .
+\]
+\end{theorem}
+One photon entangled across two modes, conditioned on Bob receiving exactly one photon, produces an isotropic qubit pair of Bell fidelity $(1+x)/2$. The success probability and the advantage $x$ are
+\[
+        p(n)=\frac{1+2n^2}{(1+n)^4},\qquad
+        x=\frac{1-n^2}{1+2n^2}\sim\frac{2\delta}{3},\qquad n=1-\delta .
+\]
+Indeed the trace-decreasing map on the one-photon qubit is $(\rho+n^2\Tr(\rho)\id_2)/(1+n)^4$~\cite{optical}. There are two transmissions per attempt and $p(n)\to3/16$. It suffices to distill the qubits at rate $\Omega(x^s)$. The asymptotic block length is taken at fixed $\delta$.
+
+\newpage
+\sectiontitle{Combining weak and strong records}
+A Bell-diagonal qubit pair with advantage $x$ and profile $w$ has probabilities
+\[
+           \big((1+x)/2,\ (1-x)w_1/2,\ (1-x)w_2/2,\ (1-x)w_3/2\big).
+\]
+Choose local frames with $w_1\le w_2\le w_3$ and write $w_{[h]}=\sum_{i=1}^h w_i$. Bilateral local Clifford gates permute the three error labels. The boundary pair of ideal weight $1/2$ and largest-error weight $1/2$ is separable. The parties can prepare it at will~\cite{bdsw}.
+
+For example, take equally large independent supplies with advantages $u/2$ and $2u$. For each output, draw the weaker supply with probability $2/5$, the stronger supply with probability $2/5$, and the separable pair with probability $1/5$. Erasing this choice and randomizing the three error labels gives an isotropic pair of advantage $u$. Two units of supplied pairs yield asymptotically $5/2$ units at that intermediate advantage. This example tracks the number of physical pairs and their errors separately.
+
+\begin{lemma}\label{lem:mix}
+Let $n_a$ denote source quotas per unit batch, with advantages $x_a>0$ and sorted profiles $w_a$. Fix target advantage $u\in(0,1)$ and sorted profile $z$. Put $T=\sum_a n_ax_a/u$. If $T\ge\sum_a n_a$ and
+\[
+       \sum_a n_a(1-x_a)w_{a,[h]}\ \le\ T(1-u)z_{[h]},\qquad h=1,2,
+\]
+every rate strictly below $T$ of independent target pairs per batch is attainable in trace distance from independent input lists of the stated types.
+\end{lemma}
+\begin{proof}
+Select source $a$ with probability $n_a/T$ and otherwise prepare the boundary pair with all its error in the largest coordinate. The ideal Bell probability of the mixture is $(1+u)/2$. All three error coordinates remain in increasing order. Their first two cumulative sums obey the inequalities in the lemma. Majorization therefore realizes $z$ by a convex combination of label permutations~\cite{rado}. Sample a fresh permutation and source independently at each output and erase both labels. For $\lfloor L(T-\epsilon)\rfloor$ requests each real source receives fewer than $Ln_a$ requests in expectation by a fixed fraction for fixed $\epsilon>0$. A binomial tail bound makes the probability of any overflow exponentially small in $L$. Couple the finite protocol to the ideal independent output until the first overflow. Taking $L\to\infty$ and then $\epsilon\downarrow0$ proves the claim.
+\end{proof}
+
+\sectiontitle{Four balances at every target type}
+A physical rule $r$ at small scale $t$ consumes $q$ pairs of type $i$ at advantage $at$, counted per starting input. A retained record $\ell$ has limiting count $p_\ell$, advantage $g_\ell t+O(t^2)$ and profile $w_\ell+O(t)$. All data retain the rule index implicitly. Raw inputs have positive amplitudes. Conditional purchases and postselection are included in the counts. Split quantum outputs used below factor after their full subgroup signs are known.
+
+\newpage
+Use frequency $f_r$ for a rule. Assign a weight $f_{r\ell jk}\ge0$ to destination $j$ at \emph{nominal} advantage $k g_\ell t$, with $k>0$ and $\sum_{j,k} f_{r\ell jk}\le f_r$ per leaf. Set
+\[
+ Y_{r\ell jk}=\frac{f_{r\ell jk}p_\ell(kg_\ell)^s}{k},
+ \qquad D_j=\sum_{r}\ \sum_{\text{inputs }(j,q,a)} f_rqa^s .
+\]
+For each target $j$, the following sums run over its allocations:
+\begin{align}
+ \sum Y &>D_j,                  & \sum Y(1-k)&>0,\label{eq:count}\\
+ \sum Y(z_{j,[h]}-k w_{\ell,[h]})&>0 &&(h=1,2).\label{eq:shape}
+\end{align}
+Here $Y$ counts the target pairs credited by their fidelity. The source contributes $kY$ physical pairs. The second inequality allows the remaining slots to use the free separable pair. Some assigned sources have $k>1$ and supply less advantage per pair than the destination.
+\begin{prop}\label{prop:flow}
+Suppose a finite set of rules with product outputs conditional on their full records satisfies \eqref{eq:count}--\eqref{eq:shape}. Suppose there are positive units $u_i$ such that $kg_\ell/u_j>a/u_i$ for every assignment and every input $(i,q,a)$ of its rule. With the Bell-diagonal inputs and physical rules above, the distillation rate from isotropic qubits of advantage $x$ is $\Omega(x^s)$.
+\end{prop}
+\begin{proof}
+Normalize rule $r$ by $H_r=\max a/u_i$ over its input sites. At level $m$ its physical parameter is $t=x_0 B^m/H_r$, where $B>1$ is fixed and close to one. Run it with intensities proportional to $Lf_rH_r^sB^{-sm}$. An input requests type $i$ at level $m+\lceil\log_B(a/(H_r u_i))\rceil\le m$. Dilute the supplied pair to the precise input advantage by mixing in its own boundary profile. Send a nominal output to level $m+h$ where $h$ rounds $\log_B(kg_\ell/(H_r u_j))$ down. Choose $B$ sufficiently close to one that $h\ge1$ for every assignment.
+
+At destination level $l$ the source that was run at $l-h$ contributes a physical count proportional to $LB^{-sl} u_j^{-s} kY$ up to a multiplicative factor tending uniformly to one as $B\downarrow1$. This follows by substitution of $B^{sh}$ in the rule intensity. Its actual advantage divided by the destination advantage $u_jx_0B^l$ tends uniformly to $1/k$ as $B\downarrow1$ and the maximum physical scale tends to zero. The analogous ceiling for inputs gives demand proportional to $LB^{-sl}u_j^{-s}D_j$ with the same rounding control.
+Thus the four strict margins give enough target pairs by Lemma~\ref{lem:mix}, including its physical count condition and both error conditions. The factors $1-x_a$ and $1-u$ tend uniformly to one. Choose the mesh first, then a sufficiently small fixed terminal scale, retaining slack for independent quotas and physical-record fluctuations.
+
+\newpage
+Only finitely many starting levels have incomplete incoming supplies. Take $x_0$ a sufficiently small fixed multiple of $x$. Those stocks can then be made with $O(L)$ raw pairs. Indeed one may dilute an isotropic pair with the largest-error boundary pair and permute its errors to obtain any of the finitely many strictly positive target profiles at a sufficiently small fraction of $x$. Stock the input offsets below the first producing level by the same construction. Increasing levels now supply each required stock before consumption. Conditional records of independent rule invocations give independent native lists. Where equal syndromes must be paired, form disjoint groups from independent lists. For split outputs use the full subgroup records for which the joint state factors. For a fixed margin there are finitely many levels. Sampling below each quota and coupling until the first shortfall gives vanishing trace error as $L\to\infty$.
+
+At the last complete level, where $x_0B^l$ lies in a fixed positive interval, inputs can be taken from the surplus of order $LB^{-sl}=\Theta(Lx^s)$. Randomizing their errors gives isotropic pairs of fixed positive advantage. A finite number of recurrence rounds followed by hashing has positive yield uniformly on this interval~\cite{bdsw}. This proves the proposition. Applying the two-mode preparation on page 1 gives Theorem~\ref{th:rate}.
+\end{proof}
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Certificate quantity & Exact value or certified bound\\\midrule
+Active Bell profiles / physical rules & 271 / 147\\
+Retained rule--output classes / assignments & 1,147 / 1,791\\
+Assignments using $k>1$ & 220\\
+Strict balances (four per type) & 1,084\\
+Minimum advance in type units & $53426837335811/53424162500000$\\
+\bottomrule\end{tabular}
+\end{center}
+The source archive includes the integer flows and two independent evaluations of the physical rules by Bell-word probabilities and by Pauli characters. Integer square roots enclose rational powers on a $10^{-24}$ grid. The lower endpoint is used for positive margins and the upper one for negative margins. The smallest of the 1,084 resulting lower bounds exceeds $626192687$ in the certificate's integer units. A numerical optimizer located the allocations. The proof uses their exact values.
+
+\textbf{Why the strict test stops above two.} For these rules, testing the output ideal Bell label against its own separable-boundary law gives $\sum_\ell p_\ell g_\ell^2\le\sum_{\rm inputs}qa^2$. Indeed the raw input divergence is $a^2t^2/2+O(t^4)$ in nats. Monotonicity and the chain rule for the full record bound the sum of the conditional output divergences. On a retained pair its ideal-label test costs $g_\ell^2t^2/2+O(t^3)$. Product outputs add conditional divergences. Splitting on a flag takes a probability-weighted average, and combining two independent flagged registers doubles their divergence for one joint invocation. These operations give the stated accounting throughout the trees. At $s=2$ put $d=f_{r\ell jk}p_\ell g_\ell^2$ at a destination. Its credit is $\sum dk$, while the second strict balance gives $\sum dk^2<\sum dk$. Cauchy--Schwarz forces $\sum dk<\sum d$. Summing over destinations contradicts the first strict balance and the physical inequality. An equality case or a different protocol with uniform control of losses is needed at exponent two.
+
+\newpage
+\sectiontitle{A limit on the entire measurement catalogue}
+How much can be gained by changing only the frequencies of the existing rules, the destinations of their records, or the fidelities at which they are pooled? The following bound permits arbitrary choices of all three in the four-balance construction.
+\begin{prop}\label{prop:gap}
+For the 412 physical rules in the original catalogue and the 17 additional rules in the new certificate, no allocation can meet the count and physical supply conditions in \eqref{eq:count} for $2\le s\le55/16=3.4375$. For the 147 active rules alone, the same obstruction holds up to $111/32=3.46875$.
+\end{prop}
+\begin{proof}
+At a destination put $d=f_{r\ell jk}p_\ell g_\ell^s$. The physical supply condition, even in its non-strict form, says $\sum dk^s\le\sum dk^{s-1}$. Hölder's inequality gives
+\[
+    \left(\sum dk^{s-1}\right)^{s/(s-1)}
+         \le \left(\sum d\right)^{1/(s-1)}\sum dk^s .
+\]
+Consequently the total credited target count $\sum Y=\sum dk^{s-1}$ is at most $\sum d$. This holds for every $s>1$, regardless of the error constraints or the choice of nominal advantages. Summing over destinations and applying the per-leaf allocation caps shows that a necessary condition for a strictly positive net count is
+\[
+       \sum_{\ell}p_\ell g_\ell^s>\sum_{\text{inputs }(i,q,a)}q a^s
+             \quad\text{for at least one used rule.}
+\]
+The rational check gives, throughout the intervals in the statement, the opposite inequality with factor $99/100$ on the right for \emph{every} physical rule. It includes all 3,282 native output classes with positive first derivative, including those discarded by the constructive certificate.
+
+Here are the details of the continuous-interval check. Divide every input amplitude and output gain by the smallest input amplitude in that rule. All rescaled inputs $\alpha$ are at least one. For an interval $[l,h]$ the incoming moment has lower bound $\sum q\alpha^l$. A rescaled output gain $\gamma\ge1$ contributes at most $p\gamma^h$, and a gain $\gamma<1$ contributes at most $p\gamma^l$. Enclose each power by outward-rounded rational endpoints. Accept the whole interval if the upper sum is at most $99/100$ times the lower one. Otherwise bisect and test both closed subintervals. The included verifier covers all 429 rules in 1,116 accepted subintervals, using at most six bisections along any path. The strict count condition is impossible.
+\end{proof}
+Randomizing over source labels cannot raise the sum of the $s$th powers of positive Bell advantages for $s>1$, by convexity. The limitation here is the set of native gains and their physical probabilities at the specified input profiles and amplitude ratios. Measurements on larger registers, other profiles or amplitude ratios, and decoders that keep quantum outputs jointly fall outside the proposition. In particular it gives no upper bound on unrestricted optical capacity.
+
+\newpage
+\sectiontitle{What a local swap measurement retains}
+A separate calculation treats two isotropic qutrit pairs of Bell fidelity $F=(1+y)/3$. Let $\Phi_d$ denote the normalized Bell projector, and write each input as $A\id+3B\Phi_3$, where $A=(2-y)/24$ and $B=(2+3y)/24$. Alice and Bob separately measure whether their local pair is symmetric or antisymmetric. Their respective signs are public and they keep the full quantum state in each record. Use natural logarithms and let $\Db(p\|q)$ denote binary relative entropy.
+\begin{prop}\label{prop:swap}
+For $0\le y\le2/5$, the relative entropy of entanglement in the two equal-sign branches is $\Db(F_+\|1/6)$ and $\Db(F_-\|1/3)$, where $F_\pm$ are their conditional Bell fidelities. Each opposite-sign branch has $\ER=\Db((1+2f)/3\|1/3)$, where $f=-4y/(10+3y)$. After one particle is traced from the symmetric laboratory this becomes $\Db((1+f)/2\|1/2)$. The latter two formulas hold for $0\le y<2$.
+\end{prop}
+\begin{proof}
+Twirling both the state and a candidate separable comparison by the local symmetry reduces relative entropy to an optimization over invariant states~\cite{vw}. On an opposite record identify $\bigwedge^2\overline{\mathbb C^3}$ with $\mathbb C^3$ using the alternating tensor. The joint representation, up to a scalar phase, is $\Sym^2 V\otimes V$ for $V=\mathbb C^3$. Its fully symmetric and mixed-symmetry spaces have dimensions ten and eight, each with multiplicity one. The fully symmetric projector compresses to $(\id+S_{13}+S_{23})/3$ on this space. Tracing one symmetric slot leaves a Werner state with swap mean $f$~\cite{opposite}. Thus the invariant weights of the original record are $(1+2f)/3$ and its complement. Every separable comparison has nonnegative reduced swap mean since $\Tr(\rho_A\rho_B)\ge0$. The product $|11\rangle\otimes|2\rangle$ and its twirl realize zero. The binary optimum follows for both the full record and the reduced Werner state. The two-antisymmetric record is isotropic by the same alternating-tensor identification on both sides. Its separable isotropic boundary has Bell weight $1/3$.
+
+For $++$, put $W=\Sym^2 V$. Under conjugation $\mathrm{End}(W)$ decomposes as scalar, adjoint and $(2,2)$ representations of dimensions $1,8,27$. Indeed the scalar and the traceless one-body generators furnish the first two, and the highest weight $(2,2)$ in $W\otimes\bar W$ supplies the remaining 27 dimensions by the $SU(3)$ dimension formula. The unnormalized eigenvalues, in this order, are
+\[
+       A^2+4AB+6B^2,\qquad A^2+\tfrac52 AB,\qquad A^2 .
+\]
+To compute these, identify vectors with operators on $W$. The cross term in the product state is the sum of the two squared partial-trace maps. It vanishes on the 27-dimensional component. Its scalar expectation on $\id_W/\sqrt6$ is $4$, and its total trace is $24$ since each site reduction of the symmetric projector is $2\id_3$. The term proportional to $B^2$ is $6\Phi_6$.
+
+\newpage
+Any separable comparison has Bell weight at most $1/6$. Keeping this mass at $1/6$ and maintaining the ratio of the other two masses in the conditional state would attain the binary lower bound. Its required adjoint mass is
+\[
+ q_8=\frac56\,\frac{8(A^2+\tfrac52 AB)}{8(A^2+\tfrac52 AB)+27A^2}.
+\]
+Twirled aligned products $|v,\bar v\rangle$ have Bell mass $1/6$ and adjoint mass $\tfrac45(\Tr\rho_1^2-1/3)$, where $\rho_1$ is the one-site reduction of $v\in W$. For a Hilbert--Schmidt orthonormal traceless generator $H$, its lift $H\otimes\id+\id\otimes H$ on $W$ has squared norm 5, and its expectation is $2\Tr(H\rho_1)$. Summing the squared coefficients gives the adjoint mass. The vectors $|11\rangle$ and $(|12\rangle+|21\rangle)/\sqrt2$ attain $8/15$ and $2/15$. For $1\le B/A\le2$, the required $q_8$ lies in their closed interval. A mixture of their twirls therefore supplies the separable optimizer throughout $0\le y\le2/5$.
+\end{proof}
+The limiting probabilities of $++$, $--$, and either opposite record combined are $11/24,1/8,5/12$. In the two equal records the derivatives of $6F_+-1$ and $3F_--1$ are $20/11$ and $4/3$~\cite{opposite}. In an opposite record the full and reduced divergences are $(4/25)y^2+O(y^3)$ and $(2/25)y^2+O(y^3)$. Hence the total flagged state has
+\[
+ \ER=\left(\frac5{33}+\frac1{18}+\frac1{15}\right)y^2+O(y^3)
+     =\frac{271}{990}y^2+O(y^3)\quad\text{nats per two-qutrit attempt}.
+\]
+For public flags the relative entropy of entanglement is the weighted sum of the conditional values, by dephasing the flags and matching their probabilities. For two independent incoming isotropic qutrits the single-input coefficients sum to $1/2$ nats. Thus $271/495$ of this budget remains. Subadditivity bounds the asymptotic yield after this measurement by $271y^2/(1980\ln2)+O(y^3)$ Bell pairs per input qutrit, even under subsequent collective processing.
+
+The incoming coefficient $1/2$ nats also equals that of the joint relative entropy of entanglement. To see additivity here, let $\sigma$ be the single-qutrit isotropic pair with Bell weight $1/3$, and let $R=\rho_F\sigma^{-1}=\alpha\id+\beta\Phi_3$ with $\alpha,\beta\ge0$ and $\alpha+\beta/3=1$. For a separable comparison $\eta$, the expectation of the product of $m$ Bell projectors on any subset of the pairs is at most $3^{-m}$, by its overlap with a rank-$3^m$ Bell state on that subset. Expansion gives $\Tr(R^{\otimes2}\eta)\le1$. Independent isotropic twirls on both pairs make all states commute. Jensen's inequality then gives $D(\rho_F^{\otimes2}\|\eta)\ge D(\rho_F^{\otimes2}\|\sigma^{\otimes2})-\ln\Tr(R^{\otimes2}\eta)$. The product comparison attains equality.
+
+\sectiontitle{Extracting a qubit from matched outcomes}
+Choose a rank-$k$ local plane $P$ of the two-qutrit space and its conjugate on Bob. Write $P_1,P_2$ for its two site reductions, $p$ for the raw probability of both projections, and $F_{\rm out}$ for their conditional fidelity with the aligned rank-$k$ Bell state. Expanding the product state gives
+\[
+ p=A^2k^2+AB\sum_{i=1}^2\Tr(P_i^2)+B^2k,\qquad
+ p(kF_{\rm out}-1)=k(k-1)(B^2-A^2).
+\]
+Indeed the unnormalized Bell vector corresponds to the matrix $P$. Its quadratic form exchanges the factors $k^2$ and $k$ in the first and last terms of $p$ and preserves both cross terms. Thus maximizing conditional fidelity reduces to minimizing the two marginal purities in this family.
+
+\newpage
+For $k=2$ in the symmetric space, each $\Tr(P_i^2)\ge4/3$. Equality holds for the plane spanned by $\sum_{j=0}^2\omega^{hj}|jj\rangle/\sqrt3$ for $h=0,1$, where $\omega=e^{2\pi i/3}$. On the antisymmetric side all rank-two planes are unitarily conjugate under the alternating-tensor representation. For the span of two standard alternating basis vectors the reduced eigenvalues are $1,1/2,1/2$. Either sign admits a covariant measurement on Alice's side. Averaging the orbit of $P$ in its irreducible sign space of dimension $r$ gives $(k/r)\id_r$, so the POVM density is $(r/k)P_U$. Alice sends the sampled rotation to Bob, who projects onto the conjugate plane. A finite weighted orbit with the same average also exists by convexity.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Output & Probability per raw two-qutrit attempt at $y=0$ &
+$\displaystyle\left.\frac{d(2F_{\rm out}-1)}{dy}\right|_0$\\\midrule
+Symmetric Fourier plane & $13/72$ & $12/13$\\
+Antisymmetric plane & $3/32$ & $8/9$\\\bottomrule
+\end{tabular}
+\end{center}
+If isotropic qubit distillation has $\liminf_{x\downarrow0}D_{\leftrightarrow}(W_x)/x^2\ge L$, using these two planes separately and twirling the qubits gives at least $(1/13+1/27)L=(40/351)L$ as the qutrit coefficient per input. This conditional lower bound leaves the opposite records available. It applies to matched conjugate-plane extraction. The unrestricted quadratic optical lower bound remains open.
+
+\textbf{Reproduction.} In the extracted source directory, run
+\begin{quote}\small\ttfamily
+python3 verify\_joint\_fidelity.py --characters\\
+python3 verify\_rule\_moment\_bound.py\\
+python3 verify\_swap\_information.py
+\end{quote}
+The first two commands need only standard Python. The third uses NumPy and tests ten input fidelities with explicit four-qutrit matrices, including both sides of the $y=2/5$ cutoff. The analytic sector and separability arguments establish the qutrit interval statements.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{0pt}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani and L. Banchi, \emph{Fundamental limits of repeaterless quantum communications}, Nat. Commun. 8, 15043 (2017). \href{https://arxiv.org/abs/1510.08863}{Preprint}.
+\bibitem{mele} F. A. Mele, L. Lami and V. Giovannetti, \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}, Nat. Photonics (2025). \href{https://arxiv.org/abs/2303.12867}{Preprint}.
+\bibitem{bdsw} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin and W. K. Wootters, \emph{Mixed-state entanglement and quantum error correction}, Phys. Rev. A 54, 3824 (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{Preprint}.
+\bibitem{rado} R. Rado, \emph{An inequality}, J. London Math. Soc. 27, 1--6 (1952). \href{https://doi.org/10.1112/jlms/s1-27.1.1}{Article}.
+\bibitem{vw} K. G. H. Vollbrecht and R. F. Werner, \emph{Entanglement measures under symmetry}, Phys. Rev. A 64, 062307 (2001). \href{https://arxiv.org/abs/quant-ph/0010095}{Preprint}.
+\bibitem{optical} M. A. Ponce Martínez, \emph{Optimal two-copy purification and a collective optical rate} and \emph{Pooling Bell error profiles in two-way optical distillation}, private research notes (2026).
+\bibitem{opposite} M. A. Ponce Martínez, \emph{Entanglement retained by opposite swap outcomes}, private research note (2026). Source included in the archive.
+\end{thebibliography}
+\end{document}
