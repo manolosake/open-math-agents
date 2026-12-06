@@ -1,0 +1,212 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.91in,top=.82in,bottom=.80in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{174B58}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Decoding parity records near the optical noise threshold},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Two-way optical quantum capacity}
+\rhead{\small Research notebook}\cfoot{\small\thepage}\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.6pt}\setlength{\emergencystretch}{1.5em}\raggedbottom
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\id}{\mathbb I}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\E}{\mathbb E}
+\newcommand{\wt}{\operatorname{wt}}\newcommand{\F}{\mathbb F_2}\newcommand{\LO}{D_{\leftrightarrow}}
+\newcommand{\Ga}{\Phi_{\mathrm N}}\newcommand{\Prob}{\mathbb P}
+\newtheorem{theorem}{Theorem}\newtheorem{prop}[theorem]{Proposition}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Decoding parity records near the optical noise threshold}\\[8pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+\textbf{Abstract.} A local optical measurement assigns overlapping pairs of adjacent position levels to different outcomes. At packet spacing $3/2$ it prepares the same weak Bell pair as a fixed partition on more than 19\% more channel uses near threshold. For the subsequent distillation problem we express a quantum stabilizer measurement as classical decoding with three possible noise axes at each site. A fixed dense code conceals its logical Bell labels from the laboratories. In a model where an observer knows the axes, two classical bits per recovered Bell pair are sufficient and necessary to attain the complete weak dephasing rate after such measurements. On a finite critical block one bit returned after the checks already suffices for a high-fidelity heralded pair. We also bound ordinary adaptive protocols choosing among many dense codes and give a finite example of a decision that helps using only public outcomes.
+
+\sect{Which step would prove the conjecture?}
+The channel $\mathcal Z_{1-\delta}$ independently adds Gaussian noise of variance $t=1-\delta$ in both quadratures, with vacuum variance $1/2$. The unknown bound is $Q_2(\mathcal Z_{1-\delta})\ge c_0\delta^2$ under local operations and two-way classical communication (LOCC), for all sufficiently small $\delta>0$. The published upper rate is quadratic, and ordinary capacity is positive at each fixed margin~\cite{plob,mele}. The project's guaranteed lower exponent is $7397/2048=3.61181640625$~\cite{project}.
+
+Let $\Phi$ be the ideal two-qubit Bell projector and let $W_x=(1+x)\Phi/2+(1-x)(\id-\Phi)/6$. Denote Bell fidelity by $F=\Tr(\Phi\rho)$ and advantage by $2F-1$. Section~2 improves the physical supply of pairs with advantage proportional to $\delta$. If ordinary LOCC can produce a pair of fidelity $1/2+\eta$ with probability at least $p>0$ on at most $C/x^2$ copies of $W_x$, with fixed $C,p,\eta$, repetition and distillation would give the optical lower bound~\cite{bdsw}. The assisted construction in Sections~5 and 7 locates information that the optical channel does not supply as a classical output.
+
+\newpage
+\sect{An optical measurement with overlapping branches}
+Alice encodes a qubit in two translated narrow position packets separated by $z$. Bob reads position modulo $z$, obtaining $s\in[-z/2,z/2)$ and keeping the integer level. Write $y_j=s+jz$, $g(y)=(2\pi t)^{-1/2}e^{-y^2/(2t)}$, $l=e^{-z^2/(2t)}$, $c=e^{-tz^2/2}$. In the limit of narrow packets, selecting levels $j,j+1$ gives the unnormalized block, per unit $s$,
+\[
+ \frac12
+ \begin{pmatrix}
+ g(y_j)&0&0&c\,g(y_j)\\0&g(y_j+z)&0&0\\
+ 0&0&g(y_j-z)&0\\c\,g(y_j)&0&0&g(y_j)
+ \end{pmatrix}.
+\]
+Indeed the position displacement chooses a translated packet, and averaging the momentum phase over the two positions multiplies the coherence by $c$. Finite-width normalized disjoint packets replace $g$ by its convolution with the packet density, which converges in $L^1$. Any finite instrument and finite block converge in trace norm. At fixed noise margin one may approximate an arbitrarily long but finite distiller to its required accuracy before repeating and hashing~\cite{project}.
+
+Put $E_j=e^{zy_j/t}$ and $C_j=g(y_j-z/2)$. Choose nonnegative $f_j$ with $f_{j-1}+f_j\le C_j$ for every level. Bob's successful Kraus operator for edge $j$ sends $j,j+1$ to a qubit with squared amplitudes $q_j=f_j/C_j$ and $E_jq_j$. All his effects sum to at most the identity because $C_j/C_{j+1}=E_j$. A failure operator completes the instrument. After Bob announces $j$, Alice applies a diagonal filter with squared amplitudes $\min(1,E_j),\min(1,1/E_j)$. Every success returns the same Bell-diagonal state with four probabilities
+\[
+ \frac{(1+c,\,1-c,\,l,\,l)}{2(1+l)} .
+\]
+Its advantage is $x_z=(c-l)/(1+l)$. Its success density from edge $j$ is $(1+l) w_j f_j$, where $w_j=\exp(z^2/(8t)-|y_j|z/(2t))$. Hence the success optimum for these filters at fixed $s$ is a linear program on a path,
+\[
+      \max_{f\ge0}\sum_j w_j f_j,\qquad f_{j-1}+f_j\le C_j.                 \tag{1}
+\]
+The old fixed partition uses only even edges. Equation (1) is an ordinary local measurement even if adjacent edges both have positive weight.
+
+For $t<1$ this optimum also covers arbitrary two-by-two edge filters by Bob followed by an Alice filter, when each retained refined outcome attains the maximum possible fidelity of its individual edge. To see this, invert the diagonal balancing filters algebraically and write the selected input as a local filtering of the full-rank Bell-diagonal normal form above. On that form a product filter $A\otimes B$ transforms concurrence by $|\det A\,\det B|/P$, with $P$ its success probability~\cite{filter,wootters}. Each Bell component contributes probability at least $|\det A\,\det B|$ by the two-dimensional arithmetic--geometric mean inequality. Equality on all four components forces $A^\dagger A,B^\dagger B$ both scalar, since their normalized factors must match inversely under every Pauli conjugation. The normal form attains $2F-1$ equal to its concurrence. Thus maximal fidelity fixes both original filter ratios up to scale and output unitaries. For each Bob message the combined Alice scale is bounded by her local completeness. Equation (1) then counts all such branches.
+
+\newpage
+\sect{Optimal allocation and the optical rate}
+For $s\ge0$ allocate $f_0=\min(C_0,C_1)$ at the central edge. Walk outward separately on the two sides, giving each next edge the lesser of the remaining inner capacity and its outer capacity. Reflect for $s<0$.
+\begin{prop}
+If $l\le2/5$, this rule solves (1). At $z=3/2$ its threshold success probability is about $0.53264$. The fixed partition gives about $0.44614$ for the identical output state.
+\end{prop}
+\begin{proof}
+Here $1\le E_0\le1/l$, $C_1/C_0=1/E_0$, $C_{-1}/C_0=E_0 l^2$, $w_1/w_0=l$, and $w_{-1}/w_0=lE_0$. If $E_0\le3/2$, $w_{-1}+w_1\le w_0$. Filling the central edge can displace at most the same amount on each neighboring edge and preserves or increases the value. For $E_0\ge3/2$, $1/E_0+l^2E_0\le2/3+3l^2/2<1$ by monotonicity up to $1/l$. The central vertex then has capacity for both adjacent edges even if the outer vertices are saturated. Filling edge zero can displace only the lighter right edge. Once it is filled, on either tail increasing its first available edge can displace at most the same weight of flow on a single lighter edge. Induction proves the finite path result. The omitted success is bounded by $(1+l)$ times the Gaussian measure of the omitted center intervals and tends to zero. Reflection interchanges the two qubit levels in both laboratories.
+\end{proof}
+Independent trials and a local isotropic twirl imply $Q_2(\mathcal Z_t)\ge P_z(t)\LO(W_{x_z(t)})$. The same success factor applies to any decoder on the full native Bell-diagonal state. Write $\kappa_z=z^2/(1+e^{z^2/2})$, so $x_z=\kappa_z\delta+O_z(\delta^2)$. The verified finite-path enclosures below are at $t=1$. The omitted Gaussian tail is less than $10^{-15}$ at both spacings for the six-edge cutoff on each side.
+\begin{center}\small
+\begin{tabular}{@{}llcc@{}}\toprule
+Spacing & Measurement & Success probability & $P_z(1)\kappa_z^2$\\\midrule
+$3/2$ & Fixed partition & $(.44598,.44630)$ & $(.13561,.13572)$\\
+$3/2$ & Overlapping edges & $(.53244,.53293)$ & $(.16190,.16206)$\\
+$57/40$ & Overlapping edges & $(.56004,.56052)$ & $(.16332,.16347)$\\\bottomrule
+\end{tabular}
+\end{center}
+Thus the same-spacing improvement exceeds 19\% even with truncation, for all sufficiently small positive margins by continuity. At $z=57/40$ the lower limit of $Q_2/\delta^2$ is at least $0.16332$ times the lower limit of $\LO(W_x)/x^2$. Positivity of the latter limit is the missing qubit result. Enlarging or shrinking $z$ without bound loses the per-use quadratic signal for this two-packet source, by comparison with the separable channel having position variance $t$ and momentum variance $1/t$~\cite{project}.
+
+\newpage
+\sect{Three possible axes and an ordinary decoding formula}
+There is an exact classical description of the Pauli errors. Independently at each site choose a uniform unobserved axis $C_i\in\{X,Y,Z\}$. Apply its Pauli with probability $q=(1-x)/2$, otherwise apply the identity. Averaging gives exactly $W_x$. Even if an observer knows every axis, at $x=0$ the conditional two-qubit state is separable, being complete dephasing in a known basis. The description alone gives the laboratories no measurement of the $C_i$.
+
+Use binary Paulis $V=\F^{2n}$ with symplectic commutator $[\cdot,\cdot]$. The axes span the $n$-dimensional maximal commuting space $L_C$. The physical error is $e=\sum_i b_i C_i$ with independent Bernoulli-$q$ bits. A rank-$n-k$ stabilizer space $S$ describes commuting local Pauli measurements in conjugate frames~\cite{mats}. The difference of the two local sign records gives $s=([h,e])_{h\in\mathrm{basis}(S)}$. Alice's individual signs are uniform independently of $e$. Having corrected the local code sectors, the surviving $k$ qubit pairs are a mixture of Bell states with classical labels given by commutators with $2k$ chosen logical Paulis. Denote the vector of logical labels by $a$. The combined linear map $e\mapsto(s,a)$ has kernel $S$.
+
+If $j=\dim(S\cap L_C)$, the rank of the syndrome on $L_C$ is $n-k-j$, and $\dim(L_C\cap S^\perp)=k+j$. The possible logical errors at known $C,s$ thus form an affine translate of a $k$-dimensional commuting space. For $k=1$ it is a line with two labels. Weigh each compatible $b$ by $q^{|b|}(1-q)^{n-|b|}$ and add within the two logical classes. This is a classical likelihood calculation. With no axis information, one must sum the \emph{unnormalized} likelihoods over $C$ before choosing a correction.
+
+Equivalently write $p_s=\Pr(s)$ and let $D_i(s)$, $1\le i\le3$, be the three unnormalized nonconstant binary character means of the logical Bell label. The best ordinary final correction and herald has weighted advantage
+\[
+       W=\frac12\sum_s\bigl(|D_1(s)|+|D_2(s)|+|D_3(s)|-p_s\bigr)_+.    \tag{2}
+\]
+Indeed the four Bell masses are the inverse Fourier transform. If the product of the three mean signs is negative, the opposite sign triple is an allowed character row, so positivity of that mass forces $\sum_i|D_i|\le p_s$. For the other sign the three moduli occur together in the largest mass. At a tie the same formula holds by continuity.
+
+On five sites measure $YIYII$, $XXZIZ$ and $XYZIX$ in that order and retain two logical qubits. From their 15 possible last logical Paulis, choose one using the public record. At $x=1/5$ the best fixed last choice scores $1/5$ and the record-dependent choice scores $12001/50625$. Their right derivatives at threshold are $1$ and $92/81$. A second prefix consisting of $YXXYZ$, $XXXYX$ and $ZYIXY$ uses all five physical sites and has slopes $4/9$ and $56/81$. For each prefix the verifier tests all last choices and all outcomes. These are advantages per five-input attempt.
+
+\newpage
+\sect{How one late bit can select a useful pair}
+Choose a uniform rank-$(n-1)$ isotropic space $S$ by shared randomness and fix any logical frame. Suppose an additional observer sees the independent axes $C$ and the syndrome $s$. The observer receives no hidden flip bits. Choose a public uniform Bell label $a_0$. The observer can send one bit telling the laboratories to keep and correct to $a_0$ precisely when this label is the more likely of the two candidates and $j=0$. Break equal likelihoods by a fixed order.
+\begin{theorem}
+For $x=u/\sqrt n$ with fixed $u>0$, this assisted protocol has limiting success probability $p_*=\tfrac14\prod_{h=2}^{\infty}(1+2^{-h})^{-1}$ and limiting conditional fidelity $\Ga(u/\sqrt2)$. At $u=2$ these are $0.1572834$ and $0.9213504$. Here $\Ga$ denotes the standard normal distribution function.
+\end{theorem}
+\begin{proof}
+Choose independent commuting generators successively. Given an $i$-dimensional space disjoint from $L_C$, its orthogonal space contains $2^{2n-i}-2^i$ available generators. Exactly $2^n-2^i$ create an intersection, by counting $S_i+(L_C\cap S_i^\perp)$ outside $S_i$. Multiplying the complementary probabilities gives the finite product through $n$. On disjointness, there is one nonzero $d\in L_C\cap S^\perp$, uniformly distributed among the nonzero elements of $L_C$ by symplectic invariance under all basis changes of $L_C$. Thus its physical weight $w$ has the $\mathrm{Bin}(n,1/2)$ law conditioned to be nonzero. The candidates differ on precisely these $w$ bits. Maximum likelihood selects the lower weight word. Its average success is the probability a $\mathrm{Bin}(w,q)$ variable is below $w/2$, plus half the tie probability. The binomial central limit theorem and $w/n\to1/2$ prove the formula. The public target agrees with the decoder's chosen label with probability $1/4$ for every underlying realization.
+\end{proof}
+One may accept all intersection dimensions. Compute a least-weight flip string compatible with $C,s$ and target its label, breaking ties with independent continuous priorities. Success is then exactly $1/4$. A competitor in the wrong logical class differs by some nonzero $d\in L_C$ in $S^\perp\setminus S$. For each such $d$ its incidence probability over $S$ is $(2^{n+1}-2^{n-1})/(4^n-1)$. The probability it beats the true candidate by weight and priority is the upper binomial tail on its support with half a tie. Sum over $d$ and use the same central limit theorem to obtain
+\[
+      \liminf F_{\rm out}\ \ge\ 1-\tfrac32\Ga(-u/\sqrt2).
+\]
+At $u=5/2$ the bound exceeds $0.94217$. Both results average an independently drawn public code per block. They use only information about the axes and the measured syndrome at the additional observer. Knowing the physical errors themselves would be a different resource.
+
+\newpage
+\sect{What survives an ordinary adaptive choice?}
+Set $\lambda=(1+2x)/3$ and write
+\[
+ \Xi(S)=\sum_{P\in S^\perp\setminus\{0\}}\lambda^{2\wt(P)},\qquad
+ \theta(x)=1-\log_2(1+3\lambda^2).
+\]
+Every nontrivial single-site Pauli character has mean $\lambda$. Thus the Fourier coefficients of the probability vector $p(s,a)$ in Section~4 are $\lambda^{\wt(P)}$ for $P\in S^\perp$. Parseval gives $\sum_{s,a}(p(s,a)-2^{-(n+k)})^2=2^{-(n+k)}\Xi(S)$. With random $S$,
+\[
+ \E\Xi(S)=\frac{2^{n+k}-1}{4^n-1}\big[(1+3\lambda^2)^n-1\big].       \tag{3}
+\]
+This follows by transitivity on nonzero Paulis. For $k/n<\theta(x)$ by a fixed margin, the register including all public records is exponentially close to uniform in expectation and with high probability. At threshold $\theta(0)=\log_2(3/2)$.
+
+More generally let a physical decision tree measure conjugate commuting logical Paulis chosen from previous signs. Suppose its complete spaces lie in a library $\mathcal L$, and subsequent decoding is arbitrary. Conditional on Alice's independent sign tape, each $S$ is used on a subset $A_S$ of its syndromes. Reaching a leaf fixes an affine coset of Pauli errors, and every error in that coset reaches the same leaf. Two paths to the same $S$ cannot select the same syndrome. Hence $\alpha_S=|A_S|2^{-\dim S}$ sums to one over spaces under uniform raw errors. Correct local frames record by record. On the selected events replace the logical pairs by independent completely mixed pairs and give the uniform record weights. Cauchy--Schwarz on each set of records and the Parseval identity give the trace distance bound
+\[
+  \tfrac12\sum_{S\in\mathcal L}\sqrt{\alpha_S\Xi(S)}
+       \ \le\ \tfrac12\sqrt{\sum_{S\in\mathcal L}\Xi(S)}.                \tag{4}
+\]
+This separable comparison includes the chosen code, both sets of measurement signs and the remaining quantum state. Averaging the tape preserves the bound. For a random library of at most $2^{bn}$ spaces of the same rank, each uniform, (3)--(4) rule out fixed-fidelity success of nonvanishing probability when $b+k/n<\theta(x)$ by a fixed gap. Independence between library elements is unnecessary. The conclusion holds simultaneously for all such routings through a realized good library.
+
+There is also a timing restriction on external advice. Suppose only $d$ classical bits about the syndrome go to the observer before an answer of at most $b$ bits about $C$. For a fixed query $v$ and reply $m$, the unnormalized coefficient at $P$ is
+\[
+ A_{vm}(P)=\E_C\big[\Pr(m\mid C,v)\, x^{N(P,C)}\big],
+\]
+where $N(P,C)$ counts sites at which $P$ anticommutes with $C_i$. These numbers are nonnegative and sum over $m$ to $\lambda^{\wt(P)}$. For each $v,m$ subtract the uniform $(s,a)$ law with mass $A_{vm}(0)$. Summing Parseval, using $\sum_m A_{vm}(P)^2\le\lambda^{2\wt(P)}$, then restricting to the query actually issued on $s$, gives trace distance at most $\frac12\sqrt{2^{b+d}\Xi(S)}$ from the corresponding separable comparison. It is normalized since $\sum_m A_{vm}(0)=1$ at every query. Thus a single good typical code with one logical pair needs a query of at least $(\log_2(3/2)-o(1))n$ bits in the critical regime if one reply bit is to suffice with nonvanishing advantage. This concerns advice about the hidden axes.
+
+\newpage
+\sect{Two classical bits per distilled pair after a dense measurement}
+The critical-block effect has an asymptotic rate version. Here $x>0$ is fixed first. Define $h_2$ as binary entropy in bits and $R_{\rm ph}=1-h_2(q)$. We allow a choice of stabilizer prefixes with $\log_2(1+\Xi(S))=o(n)$ and any ordinary subsequent LOCC. An external observer may send $b$ bits based on the axes and the entire syndrome after the fixed prefix.
+\begin{theorem}
+For $0<x\le1/10$ and an advice budget of at most $r$ bits per input, the supremum of achievable reliable Bell rates in this model is
+\[
+                            \min\{r/2,\ 1-h_2((1-x)/2)\}.                \tag{5}
+\]
+Random fixed stabilizer prefixes suffice. The second quantity is $x^2/(2\ln2)+O(x^4)$.
+\end{theorem}
+\begin{proof}
+Let $D=2^k$ and $N_s=2^{n-k}$. Write $\rho_s$ for the unnormalized state on the $D$-dimensional laboratory registers after correcting to standard code sectors, with Bell spectrum $p(s,a)$. The advice gives positive substates $\rho_{sm}$ with $\sum_m\rho_{sm}=\rho_s$ and at most $M=2^b$ replies per record. Partial transposition $\Gamma$ preserves the Hilbert--Schmidt norm. Cauchy--Schwarz, positivity of cross traces, and Parseval give
+\[
+ \sum_{s,m}\|\rho_{sm}^{\Gamma}\|_1
+ \le D\sqrt{N_sM\sum_{s,m}\Tr\rho_{sm}^2}
+ \le D\sqrt{N_sM\sum_s\Tr\rho_s^2}
+ =\sqrt{M(1+\Xi(S))}.                                                  \tag{6}
+\]
+The individual Alice signs can be conditioned on as independent public randomness. The left side is the partial transpose norm with the shared flags. This norm is nonincreasing under deterministic LOCC, multiplies on independent blocks and bounds fidelity $F$ to $j$ perfect pairs by $2^j F\le\|\rho^\Gamma\|_1$ (the partially transposed target is a swap divided by $2^j$)~\cite{vidal}. Thus $j\le b/2+o(n)$ for reliable output, even if later decoding is unrestricted.
+
+Giving every axis to both laboratories from the outset yields known dephasing states. Their relative entropy to their separable diagonal parts is $1-h_2(q)$ bits per pair, and the same flagged comparison tensors. The relative-entropy upper bound~\cite{vedral} applies also to the proposed helper, whose messages can be generated from those classical flags and the public syndrome. This gives the second converse.
+
+For any $0<R<\min(r/2,R_{\rm ph})$ keep $k=\lfloor nR\rfloor$ logical pairs. For each $C$ the observer decodes a typical binary flip string from $s$. A typical set has at most $2^{n(h_2(q)+\epsilon)}$ elements and probability tending to one. For a fixed nonzero difference the probability of equal syndromes is $(2^{n+k}-1)/(4^n-1)$. A union bound gives mean decoding error tending to zero if $R+h_2(q)+\epsilon<1$. The observer sends exactly $2k$ bits naming the predicted logical Pauli error. With probability tending to one the complete $k$-pair output is correct. In this range $R_{\rm ph}<\theta(x)$ (at $x\le1/10$, $R_{\rm ph}<0.008$ and $\theta>0.43$), so (3) also gives exponentially small $\Xi$ on typical codes. One can choose deterministic codes satisfying both bounds. Limits from below include the endpoints of (5).
+\end{proof}
+
+\newpage
+\sect{What a public record with one small Bell error would deliver}
+The laboratories can also use unequal Bell error probabilities without knowing the underlying axes. Suppose a physical record gives a known Bell-diagonal state $\rho$ with target mass $(1+x)/2$ and smallest of the three other masses $v/2$. Set $z_0=x+v$. For $0<x\le1/10$ one has $z_0\le1/2$. The following interpolation connects full-rank outputs to the known quadratic order when $v=O(x)$~\cite{project}.
+\begin{prop}
+There is an absolute constant $a>0$ such that
+\[
+ \LO(\rho)\ \ge\ \tfrac12 z_0^2\,\LO(W_{ax/z_0})
+ \ \ge\ A x^2(x/z_0)^{s_0-2},\qquad s_0=7397/2048,                    \tag{7}
+\]
+for a fixed $A>0$. In particular $v=O(\sqrt{x})$ would already give an ordinary lower bound of order $x^{2.805908203125}$.
+\end{prop}
+\begin{proof}
+Pair the least frequent error with the target in a bilateral parity check. Retain matches and regroup independent survivors at each round. Put $r=(1-z_0)/(1+z_0)$ and $d=(1+x-v)/(1+z_0)=r+2x/(1+z_0)$. After $\log_2 L$ rounds, for $L$ a power of two, the two competing bit masses have odds $r^L$ and the phase sign in the target group has bias $d^L$. This follows by squaring the group's masses and its unnormalized phase difference on a match. The output advantage is $(d^L-r^L)/(1+r^L)$. If $z_j$ is the current bit bias, then $z_{j+1}=2z_j/(1+z_j^2)$, and the output count per parent is $(1+z_j^2)/4=z_j/(2z_{j+1})$. Thus the total yield is $z_0/(Lz_{\log_2L})$. At fixed $x$ each finite sequence is realized by large independent batches.
+
+Choose $1/z_0\le L<2/z_0$. The yield is at least $z_0^2/2$ and the advantage at least $Lxr^{L-1}/(1+z_0)$. Since $-\ln r\le8z_0/3$ on this interval, one may take $a=(2/3)e^{-16/3}$. Isotropic twirling and dilution give the first inequality. Apply the existing ordinary qubit rate bound~\cite{project}, diluting by a further fixed factor if needed for its small-margin interval, to obtain the second.
+\end{proof}
+For independent flagged outputs, orient the target and the smallest error using the public flags. Equation (7) gives a guarantee proportional to the mean of $x^2[x/(x+v)]^{s_0-2}$, counting rejected inputs as zero. For continuous flags, bin $(x,v)$ in a finite mesh and forget the sublabel within each bin. The means remain the target and chosen error parameters. The expression extends continuously by zero at $x=0$, so the bounds converge by bounded convergence. Outputs of the stated form at a positive frequency with $x\asymp\delta$ and $v=O(\sqrt{\delta})$ would improve the current optical exponent. The case $v=O(\delta)$ would give the conjectured exponent.
+
+For the optical state in Section 2, optimizing this particular guarantee over spacing still gives order $\delta^{s_0}$. Indeed write $b=z^2/(2t)$, $\gamma=t^2$, $\epsilon=1-\gamma$, so $l=e^{-b}$, $c=e^{-\gamma b}$ and $v=\min(1-c,l)/(1+l)$. If $1-c\le l$, then $x/(x+v)\le(c-l)/(1-c)\le\epsilon/\gamma$ and $x\le\epsilon b e^{-\gamma b}=O(\epsilon)$. Otherwise $x/(x+v)=1-e^{-\epsilon b}\le\epsilon b$. The expression in (7) before its fixed multiplier is then at most $(\epsilon b)^{s_0}e^{-2\gamma b}=O(\epsilon^{s_0})$ uniformly. A fixed positive spacing gives the matching order for this expression and a positive success probability. The actual joint distillable rate of these states can be higher.
+
+\newpage
+\sect{How many raw pairs can produce a small Bell error?}
+Equation (7) can be combined with the single-error branch bound in the project's earlier study of Bell-error suppression~\cite{project}. If $m$ inputs are $W_x$ and the output advantage is $y>0$, with $v'$ twice the least output Bell error, the sharp inequality for an arbitrarily rare separable or LOCC branch is
+\[
+      \frac{y}{v'}\le
+     \left(\frac{1+2x}{1-x}\right)^m-1 .                                \tag{8}
+\]
+For clarity, decompose each input as $(1-x)W_0+x\Phi$. In a term with $k$ perfect sites, resolve the other, separable sites into product vectors. Each refined local filter on the perfect sites now factors as a coisometry onto a qubit followed by a square positive matrix. Put $K=\sqrt{\det(AA^\dagger)\det(BB^\dagger)}$ for the two rectangular filters $A,B$. The compressed maximally entangled vector has amplitude matrix $UV^{\mathsf T}/\sqrt{2^k}$ for coisometries $U,V$. Its homogeneous concurrence is at most $2/2^k$ by the determinant formula, and the remaining square filters multiply this bound by $K$. Replacing the $k$ perfect sites by $W_0$ gives unnormalized probability at least $6^{-k}K$ for any specified output Bell error, by the trace--determinant bound. A locally rank-one branch has nonpositive advantage. Averaging and summing the positive-component bounds for $k\ge1$ gives unnormalized advantage at most $2[(1+2x)^m-(1-x)^m]$ times the all-boundary probability of that error. Its physical probability is at least $(1-x)^m$ times the same boundary probability. This proves (8), also after combining refinements. For one general Bell-diagonal input with advantage $x$ and twice least error $v$, the analogous bound is $y/v'\le x/v$ directly from homogeneous concurrence and $\rho\ge(v/2)\id$.
+
+For matched repetition on all $m$ positions put $s=(2+x)/3$, $p=(1-x)/3$ and $c=(1+2x)/3$. The probability is $s^m+p^m$, advantage is $(c^m-p^m)/(s^m+p^m)$, and twice the least error is $p^m/(s^m+p^m)$. This attains (8). The total success-weighted advantage of all extremal records of any one instrument is at most $c^m-p^m$. Indeed equality for a record forces equality also in the all-perfect term above. For its rank-two Kraus operators the boundary error probability is then $6^{-m}\sum K$ and the success on $\Phi_{2^m}$ is at least $2^{1-m}\sum K$. Trace preservation bounds the latter quantity summed over the records by one. Rank-one refinements with zero advantage and zero selected error do not affect the sum.
+
+For the intermediate resource in (7), asking for $y\ge a_0 x$ and $v'\le Bx^\alpha$, $0<\alpha\le1$, requires
+\[
+ m\ \ge\ \frac{\ln(1+(a_0/B)x^{1-\alpha})}
+                 {\ln((1+2x)/(1-x))}.
+\]
+For $0<\alpha<1$ this grows as $(a_0/(3B))x^{-\alpha}$, and for $\alpha=1$ it grows as $\ln(1+a_0/B)/(3x)$. At $x=0.01$ with $v'\le y$, at least 24 raw pairs are required even for a single exceptional record. On this length scale accepting only extreme-ratio records with $y\ge a_0 x$ has probability at most $(c^m-p^m)/(a_0x)$. Producing a positive density of useful pairs therefore calls for the interior of the achievable probability--fidelity region. A construction may also keep many correlated qubits within a block and decode them jointly.
+
+\newpage
+\sect{Implications for a construction under ordinary LOCC}
+The two laboratories now have a larger supply of exactly the same input state for any subsequent distiller. Equation (4) rules out routing through a modest library of dense codes as a way to turn those pairs into frequent high-fidelity outputs. Equation (2) can instead be evaluated using the true public record of a structured tree while the laboratories still have a large quantum register. In that calculation a correction must work for the posterior mixture of noise axes. Selecting it independently in each unresolved component gives the assisted experiment of Section~5.
+
+For a quantitative benchmark, the one-bit construction at $u=2$ has limiting success-weighted advantage $p_*[2\Ga(\sqrt2)-1]=0.13254286\ldots$. On the same joint distribution of axes, true error and public target, changing only the accept bit with probability $\varepsilon$ changes the score by at most $\varepsilon$. More generally trace distance $\tau$ between flagged output states can change this score by at most $2\tau$. A genuine two-laboratory implementation with a fixed gap below the corresponding tolerance on $O(x^{-2})$ inputs would therefore suffice for the conjecture. A predictor operating only on the already measured dense register faces (3). Capturing the needed information through earlier local operations while preserving the pair remains unresolved.
+
+\textbf{Verification.} The optical program checks positive joint Kraus branches directly and integrates finite path bounds with outward-rounded decimal intervals. The record program verifies the transverse-space count for all 315 three-site codes, compares the hidden-axis, Fourier and direct Pauli descriptions, and evaluates 64 full quantum projection probabilities. It independently enumerates the finite examples at threshold and positive margin. The Lean companion checks elementary scalar identities. The channel, stabilizer, coding and asymptotic arguments in this note are analytic. Independent review and assessment of priority are pending.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani and L. Banchi, \emph{Fundamental limits of repeaterless quantum communications}. \href{https://arxiv.org/abs/1510.08863}{arXiv:1510.08863}.
+\bibitem{mele} F. A. Mele, L. Lami and V. Giovannetti, \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}. \href{https://arxiv.org/abs/2303.12867}{arXiv:2303.12867}.
+\bibitem{bdsw} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin and W. K. Wootters, \emph{Mixed-state entanglement and quantum error correction}. \href{https://arxiv.org/abs/quant-ph/9604024}{arXiv:quant-ph/9604024}.
+\bibitem{mats} R. Matsumoto, \emph{Conversion of a general quantum stabilizer code to an entanglement distillation protocol}. \href{https://arxiv.org/abs/quant-ph/0209091}{arXiv:quant-ph/0209091}.
+\bibitem{filter} F. Verstraete, J. Dehaene and B. De Moor, \emph{Local filtering operations on two qubits}. \href{https://arxiv.org/abs/quant-ph/0011111}{arXiv:quant-ph/0011111}.
+\bibitem{wootters} W. K. Wootters, \emph{Entanglement of formation of an arbitrary state of two qubits}. \href{https://arxiv.org/abs/quant-ph/9709029}{arXiv:quant-ph/9709029}.
+\bibitem{vidal} G. Vidal and R. F. Werner, \emph{Computable measure of entanglement}. \href{https://arxiv.org/abs/quant-ph/0102117}{arXiv:quant-ph/0102117}.
+\bibitem{vedral} V. Vedral and M. B. Plenio, \emph{Entanglement measures and purification procedures}. \href{https://arxiv.org/abs/quant-ph/9707035}{arXiv:quant-ph/9707035}. For general environment assistance, see F. Buscemi and N. Datta, \href{https://arxiv.org/abs/1009.4464}{arXiv:1009.4464}.
+\bibitem{project} M. A. Ponce Martínez, \emph{The general quadratic capacity conjecture}, \emph{Bell-error suppression and recovery after parity measurements}, \emph{Choosing a logical pair after observing the errors}, \emph{Pooling Bell error profiles in two-way optical distillation}, and \emph{Cycles and weak Bell-pair distillation}. \href{https://github.com/manolosake/open-math-agents/tree/research/critical-optical-capacity}{Research collection and source files} (2026).
+\end{thebibliography}\endgroup
+\end{document}

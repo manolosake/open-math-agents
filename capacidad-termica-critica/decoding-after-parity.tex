@@ -1,0 +1,292 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.79in,bottom=.78in,left=.90in,right=.90in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,graphicx}
+\definecolor{ink}{HTML}{174B58}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Feedback costs for distilling weak Bell pairs},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Two-way optical quantum capacity}\rhead{\small Research notebook}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}\newcommand{\id}{\mathbb I}\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\F}{\mathbb F_2}\newcommand{\D}{\mathcal D}
+\newcommand{\bookurl}{https://github.com/manolosake/open-math-agents/tree/research/critical-optical-capacity}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Feedback costs for distilling\\[3pt]weak Bell pairs}\\[8pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+\textbf{Abstract.}
+A feedback message can tell Alice which of her weakly entangled pairs to keep. How many bits does Bob need? We study local protocols whose successful outputs have Bell fidelity exactly \(1/2\) when the input lies at the separability threshold. Write \(x=2F_{\rm in}-1\) for the initial Bell advantage. If Bob can send \(b\) bits with \(bx\to a>0\), the optimal success-weighted advantage tends to \((e^a-1)/(e^a+2)\), allowing an arbitrary number of independent isotropic pairs. Reaching \(90\%\) fidelity with success probability bounded away from zero costs asymptotically \(\ln(13)/x\) bits. A matching construction consumes \(O(b2^b)\) pairs. With only \(n=O(x^{-2})\) pairs at \(x=u/\sqrt n\) and at most \(\lceil\log_2 n\rceil\) feedback bits, the optimum in this class is asymptotic to \(x\log_2 n/3\). A separate bound allows arbitrary outputs after one long bilateral parity comparison. With only Alice sending further messages, the optimum is \(x+O(x^2)\); a random commuting comparison of any rank obeys the same upper bound with high probability. The quadratic optical rate under unrestricted two-way operations remains open.
+
+\sect{The optical target and the resource being counted}
+The unknown inequality is \(Q_2(\mathcal Z_{1-\delta})\ge c\delta^2\) for all sufficiently small positive noise margins \(\delta\), with ordinary two-way classical messages and no preshared entanglement. A constant number of optical uses per trial can prepare the isotropic qubit pair \(W_x\), with \(x\) proportional to \(\delta\) and success bounded below~\cite{rates}. At \(n=O(x^{-2})\) a fixed positive probability of a pair of fixed fidelity above \(1/2\) would therefore suffice. Repeated successful blocks admit ordinary recurrence and hashing~\cite{bdsw}. The current project rate certificate has exponent \(7397/2048\).
+
+For a decoder that announces success with probability \(p\) and outputs mean Bell fidelity \(F\) on success, write \(W=p(2F-1)\). On failure the score is zero. A constant positive \(W\) suffices for the target. At fixed \(u>0\) we instead find the following achievable and converse bounds after a single full parity.
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Communication after the parity & Success-weighted Bell advantage\\\midrule
+Alice to Bob, Bob may herald & optimum \(=x+O(x^2)\)\\
+At most \(b\) more bits from Bob & at most \(2^b/\lfloor1/x\rfloor+e^{-c n}\)\\
+One message naming a group & at least \((1-o(1))x\log_2 n/3\)\\\bottomrule
+\end{tabular}
+\end{center}
+The last row uses \(\log_2 n-\log_2\log_2 n+O(1)\) bits from Bob. The one-way upper bound allows both parties to use all the measurements and messages already exchanged. The full feedback tradeoff for boundary-saturating outputs appears in Theorem~\ref{feedback}.
+
+\newpage
+\sect{Several possible receivers for the same state}
+Call a bipartite state \(k\)-extendible on Bob when it has a permutation-invariant positive parent on \(A B_1\cdots B_k\) with the specified \(AB_j\) marginal. We use the singlet convention, related to the usual Bell pair by a fixed local unitary. Thus \(W_x=(1+x)\Phi/2+(1-x)(\id-\Phi)/6\). Let \(\rho_v\) denote a pure qubit of Bloch direction \(v\). Choose \(v\) uniformly from the eight unit vectors \((\pm1,\pm1,\pm1)/\sqrt3\). In the basis \(0_v,1_v\) along \(v,-v\), set
+\[
+ |\psi_v\rangle =
+ \frac{k\,|1_v\rangle_A|0_v^k\rangle
+       - |0_v\rangle_A\sum_{j=1}^k |0_v\cdots1_{v,j}\cdots0_v\rangle}
+      {\sqrt{k(k+1)}} .
+\]
+The two terms have the same overall phase under a change of the phases of the local basis. Average \(|\psi_v\rangle\langle\psi_v|\) to obtain the endpoint parent. It is symmetric in the \(k\) outputs. Its singlet overlap on \(AB_1\) is \((k+1)/(2k)\), as is seen from the amplitudes \(k,-1\) on the two opposite spins with all other spins in \(0_v\). The cube's proper rotations permute its vertices. Their simultaneous actions on two qubits preserve the average and force zero local vectors and a scalar spin correlation matrix. The marginal is thus \(W_{1/k}\). The analogous average of \(|1_v\rangle_A|0_v^k\rangle\) gives \(W_0\). Mix the two parents with endpoint weight \(kx\) to obtain \(\Omega_{x,k}\) for \(0\le x\le1/k\). This construction uses the symmetric cloning states and singlet monogamy of~\cite{clone,mono}.
+
+For one site, insert a Pauli on each of \(l\) distinct receivers among \(B_2,\ldots,B_k\). Trace out those \(k-1\) receivers, leaving a Hermitian operator \(T\) on \(AB_1\). The inserted operators may use different Pauli axes. With no insertion \(T=W_x\).
+\begin{prop}\label{local}
+For \(l\ge1\), \(\|T\|_1\le s_k^l\), where \(s_k=(1+2\sqrt2/k)/\sqrt3\).
+\end{prop}
+\begin{proof}
+At a cube vertex, every diagonal Pauli matrix element has modulus \(c=1/\sqrt3\) and every off-diagonal element has modulus \(\sqrt{2/3}\). Expand the coherent vector by the possible excitation on \(B_2,\ldots,B_k\). Its ground vector on \(AB_1\) has norm \(g\le1\), and each single-excitation vector has norm \(h=1/\sqrt{k(k+1)}\). The diagonal terms contribute at most \(c^l[g^2+(k-1)h^2]=c^l\). Transitions from the ground sector to a marked site and back contribute at most \(2\sqrt2\,l gh\,c^l\). Distinct marked positions contribute at most \(2l(l-1)h^2c^l\). Summing and using the first three terms in the binomial expansion of \((1+2\sqrt2/k)^l\) proves the claim. The boundary product vector obeys the bound \(c^l\). Convexity handles both mixtures.
+\end{proof}
+The exponent \(l\) counts marked receivers separately even when all interrogate the same physical site. This count will permit \(k\) to grow as fast as \(1/x\).
+
+\newpage
+\sect{A bound from the weights of the measured operators}
+Let \(S\subset\F^{2n}\) be a rank-\(m\) commuting Pauli subspace. The laboratories measure its generators locally in the conjugate frames, then share both \(m\)-bit records. They retain every quantum output. Write \(\Pi_a,\Pi_b\) for their respective local projectors. The known singlet signs can be incorporated into the labels. Define
+\[
+ A_k(S)=\sum_{h\in S\setminus\{0\}}s_k^{\wt(h)},\qquad
+ \epsilon_k(S)=(1+A_k(S))^{k-1}-1 .
+\]
+\begin{theorem}\label{screen}
+If \(\epsilon_k(S)<1\), the complete state, including copies of both records on both sides, is within trace distance \(\epsilon_k(S)\) of a \(k\)-extendible state. Any subsequent LOCC decoder sending at most \(b\) bits from Bob has
+\[
+                   W\le 2^b/k+2\epsilon_k(S).
+\]
+A final success flag may be kept by Bob. All earlier comparisons used to produce the shared records are already included.
+\end{theorem}
+\begin{proof}
+Use \(n\) independent copies of \(\Omega_{x,k}\). For record \((a,b')\), project Alice onto \(\Pi_a\) and \emph{every} receiver onto the same \(\Pi_{b'}\). Multiply the resulting positive operator by \(2^{m(k-1)}\). Give all parties the two labels and sum. This defines a positive symmetric parent with possibly nonunit total trace. Expand each additional receiver's \(2^m\Pi_{b'}\) as the signed sum of the Paulis in \(S\). The all-identity term gives the true recorded state. Each remaining tuple \(h_2,\ldots,h_k\) leaves a tensor product on \(AB_1\) of norm at most \(s_k^{\sum_j\wt(h_j)}\) before projecting \(A,B_1\), by Proposition~\ref{local}. The record multiplies this tensor by a sign. For fixed tuple, summing the norms of its orthogonal compressions over both labels is bounded by the uncompressed norm, by trace-norm contraction of pinching. The sum over nonidentity tuples is \(\epsilon_k(S)\). Normalizing the parent costs at most this much again in trace norm. Trace distance includes the factor \(1/2\).
+
+For forward communication alone, all receivers can run Bob's operations on the same Alice record. Condition on their final success flags. For \(j\) successes the largest eigenvalue of \(2\sum_{i=1}^j\Phi_{AB_i}-j\id\) is one when \(j>0\)~\cite{mono}. For example, stacking the Bell-projection isometries gives a Gram matrix with identity diagonal blocks and off-diagonal block norms \(1/2\). Its norm is at most \(1+(j-1)/2\), which suffices. Hence \(kW\le1\) on the symmetric parent. To handle feedback, Alice guesses a uniformly random padded \(b\)-bit transcript. In the forward-only simulation Bob accepts only if it matches and the real rule succeeds. Its score is \(2^{-b}W\). The Bell witness on successes, zero on failures, has norm one, so transferring the actual decoder costs at most twice the trace distance.
+\end{proof}
+For a fixed full-support parity \(A_k=s_k^n\). At \(x=u/\sqrt n\) and \(k=\lfloor1/x\rfloor\) the comparison error decays exponentially. A commuting split \(S=L\oplus J\) permits the same bound with \(A_k(L)\) and \(\dim J+b\) feedback bits: measure \(L\) first, broadcast Alice's signs freely, then transmit Bob's signs on \(J\).
+
+\newpage
+\sect{Random checks at every rank}
+Choose \(S\) uniformly among all rank-\(m\) isotropic subspaces, or uniformly among the rank-\(m\) subspaces made up of \(Z\)-only words. The block size is \(n\) and \(x=u/\sqrt n\).
+\begin{theorem}\label{random}
+In either ensemble, uniformly in \(0\le m\le n\), with probability at least \(1-e^{-c n}\) the complete state after the comparison is within \(e^{-c n}\) of a \(\lfloor1/x\rfloor\)-extendible state, for some \(c>0\) and all sufficiently large \(n\). The claim also holds for a random extension of a prescribed full-support parity in the respective ensemble, even if its first signs select among separate random continuations.
+\end{theorem}
+\begin{proof}
+By transitivity, for \(0<s<1\) the expected nonidentity-weight sum is
+\[
+ \frac{2^m-1}{4^n-1}[(1+3s)^n-1]\quad\text{or}\quad
+ \frac{2^m-1}{2^n-1}[(1+s)^n-1],
+\]
+respectively. With \(s=s_k\to1/\sqrt3\) these decay exponentially below \(m/n=0.55001\ldots\) and \(0.34249\ldots\). Markov's inequality and Theorem~\ref{screen} apply with a fixed gap, including \(m/n\le1/4\) in the first ensemble and \(m/n\le1/5\) in the second.
+
+At higher ranks compare to a separable state directly. In the Bell basis, dephasing the local checks adds a uniform mask from \(S\) to the error word. Local projectors can copy both sets of signs from this dephased state and distribute the records. In the first ensemble, distinct words collide in the quotient with probability \((2^m-1)/(4^n-1)\le1/K\), \(K=4^n/2^m\). At the boundary a word has entropy \(nH_0\), \(H_0=1+(\log_2 3)/2\). At the stated margins the mean changes by \(O(\sqrt n)\). Trimming atoms above \(2^{-n(H_0-\eta)}\) loses exponentially small mass for fixed \(\eta>0\), by bounded independent information increments. For trimmed mass \(v\) of total \(b\), the expected squared \(\ell_2\) distance to \(bU_K\) is at most \(\sum v_e^2\). Cauchy--Schwarz gives exponential trace distance when \(m/n>2-H_0=0.20751\ldots\) by a fixed gap~\cite{register}. The uniform word is separable.
+
+In the binary ensemble the bit errors stay visible. Condition on them, and hash the phase word modulo the random binary subspace into \(2^{n-m}\) buckets. The conditional information density is a sum of bounded independent site contributions under the joint law. Its mean is \(n[H_0-h_2(1/3)]+O(\sqrt n)\). Trim on the joint typical event, apply the same collision estimate row by row, and average the square-root bound. The comparator retains the actual bit distribution and replaces all phases by uniform independent signs. Each bit row is then diagonal in a product basis, hence separable. This works above \(m/n=1-H_0+h_2(1/3)=0.12581\ldots\). Both high-rank estimates overlap the first part by fixed gaps.
+
+For a prescribed first word \(P\), the low-rank sum includes \(s_k^n\). Each other nonzero word is uniform on \(P^\perp\setminus\langle P\rangle\) in the isotropic case, or on the binary space outside \(\langle P\rangle\). This increases the expectation bound by at most a fixed factor. In the first high-rank calculation condition on the first syndrome, whose two probabilities are \((1\pm[(1+2x)/3]^n)/2\). Merge pairs of words modulo \(P\); trimming bounds change by a constant factor. The rest is a uniform quotient in \(P^\perp/\langle P\rangle\). In the binary case merge phase words modulo \(P\) inside each bit row before the second hash. A union bound handles the four first local records.
+\end{proof}
+
+\newpage
+\sect{Several choices of code and many independent blocks}
+The conclusion about \(W\) survives selection from a subexponential catalogue of such codes. Suppose that on each path the successive local tests are commuting and the final projector is that of a member of the catalogue. The choice can depend on all earlier signs. For each design, keep only its realized final records in the subnormalized comparison of Section 3, or in the separable comparison of Section 4. Sums of errors over retained records can only decrease. Given a code and its joint absolute signs, the adaptive choices can be replayed, so a terminal record is charged once, conditional on any shared random seed. Summing the positive symmetric parents is valid. The errors and the exceptional probabilities increase by at most the catalogue size up to constant normalization factors. This includes a random nested list of codes with a record-dependent stopping rank. The entries need only have the stipulated individual laws. This argument concerns a specified catalogue and supplies no bound for arbitrary adaptive choice over all codes.
+
+There is also an asymptotic one-way capacity implication. Let a finite-dimensional \(\rho_{AB}\) be within trace distance \(\epsilon\) of a two-extendible state. There is an extension \(\rho_{ABC}\), \(\dim C=\dim B=d\), with \(T(\rho_{AB},\rho_{AC})\le\eta=\min\{1,\epsilon+\sqrt{2\epsilon}\}\). Indeed choose nearby purifications by Uhlmann's theorem, then trace out the excess environment of the symmetric parent. The one-way distillable entanglement in bits obeys
+\[
+ D_\to(\rho)\le 2\eta\log_2 d+
+       (1+\eta)h_2\!\left(\frac{\eta}{1+\eta}\right).
+\]
+To see this, apply any instrument on \(A^N\) to the tensor-power extension, with residual register \(R\) and public classical record \(X\). Weak monotonicity gives \(I(R\rangle B^N X)+I(R\rangle C^N X)\le0\) by conditioning on \(X\). Upper bound twice the first term by the difference of the conditional mutual informations \(I(R:B^N|X)-I(R:C^N|X)\). Replace receivers one position at a time. The outside registers have identical marginals in each replacement, and the differing states are at trace distance at most \(\eta\). Expanding the difference into two conditional entropies of that one receiver and using Winter's bound~\cite{winter} proves the inequality after division by \(2N\). The regularized one-way formula~\cite{dw} permits all Alice instruments. The estimate includes any classical labels already copied to both parties in \(\rho\).
+
+For Theorem~\ref{random}, the retained quantum dimension is at most \(2^n\) per laboratory, with at most \(2n\) bits of shared outcomes for a fixed design. Thus \(D_\to\) of the full flagged state is exponentially small per block for a typical code, even with joint one-way processing of arbitrarily many independent blocks. A subexponential catalogue adds \(o(n)\) label bits when the path is determined by the label and signs. Subsequent unbounded two-way communication is the unresolved setting. In the low-rank regime, statistical evidence about the noise may still be jointly visible on the entire register~\cite{rates,register}.
+
+\newpage
+\sect{Recovering weak pairs and using one return message}
+For one full parity, ignoring the signs yields the original product subjected with equal probabilities to the identity or a common Pauli word \(P\) on Bob. This follows by dephasing locally; simultaneous bilateral \(P\)'s leave a Bell-diagonal input invariant. On \(h\) pilots the laboratories measure an axis anticommuting with each \(P_i\). After Alice sends her readings, Bob observes \(h\) independent binary reports on the common mask with error probability \(q=(1-x)/3\). A majority estimate has error at most \(\exp[-h(1-2q)^2/2]\). On a correct guess all other pairs are restored. Keeping one pair and taking \(h=n-1\) attains \(W\ge x-O(e^{-cn})\). Theorem~\ref{screen} gives the matching first-order optimum \(x+O(x^2)\), including arbitrary postselection with a Bob success flag.
+
+For a uniform random code of rank \(m/n< C_Z=1-h_2(1/3)=0.081704\ldots\) by a fixed gap, a fixed positive fraction of the original weak pairs can be recovered with exponentially small joint error using only forward messages after the recorded comparison. On \(h=(1-\alpha)n+O(1)\) pilots, take one fixed axis per site. The binary readings give the restriction of the uniform Pauli mask's label plus independent bit noise of crossover \(q\). In the one-axis ensemble read a conjugate axis. For a nonzero coefficient vector of a uniform ordered code frame, its mask is a uniform nonzero word, and the probability of each pilot string is at most \(C2^{-h}\). Typical additive noise has a list of at most \(2^{h[h_2(q)+\eta]}\) strings with exponentially small complement. A union bound over \(2^m-1\) competitors gives exponential decoding accuracy for sufficiently small fixed \(\alpha,\eta>0\). Markov's inequality gives this accuracy on typical designs. With a first prescribed \(P\), choose conjugate pilots on its support. Its own pilot pattern flips every bit, taking a typical error outside the typical list; every other competitor incurs only a constant change to the same bound. Correction uses one-way messages and protects all surviving states jointly.
+
+\begin{prop}\label{index}
+After the single full parity, or after such a typical low-density code with \(m/n<C_Z\) by a fixed gap, an additional message from Bob with \(\log_2 n-\log_2\log_2 n+O(1)\) bits attains \(W\ge(1-o(1))x\log_2 n/3\), for \(x=u/\sqrt n\).
+\end{prop}
+\begin{proof}
+After one parity use \(h=\lceil144\ln n\rceil\) pilots, giving error at most \(n^{-8}\). In the random-code case use the recovered fixed fraction above. Write \(N\) for the remaining count. Divide it into \(J=\lfloor N/t\rfloor\) independent groups of size \(t=\lfloor\log_2 N-3\log_2\log_2 N\rfloor\). Twirl each group bilaterally in dimension \(D=2^t\) and project locally onto a fixed partition into two-dimensional subspaces. These operations are known~\cite{short,hor}. Alice sends all her local labels. Bob sends back the index of the first match or a failure symbol. With \(h_0=(1+x)^t/D\), each group's success and success-weighted advantage are exactly
+\[
+ p_t=h_0+(1-h_0)\frac{2D-1}{D^2-1},\qquad
+ w_t=\frac{Dh_0-1}{D-1}.
+\]
+Here \(p_t\sim3/D,\ w_t/p_t\sim tx/3\), and \(Jp_t\) grows at least as a positive constant times \((\log N)^2\). The first successful group has the single-match conditional state, with overall success \(1-(1-p_t)^J\to1\). The initial recovery error changes \(W\) by \(o(x)\). The index needs \(\lceil\log_2(J+1)\rceil\) bits.
+\end{proof}
+
+\newpage
+\sect{The cost of attaining the largest conditional fidelity}
+In the shorter window \(n x_n\to a\in(0,\infty)\) put \(G(a)=(e^a-1)/(e^a+2)\). Our earlier note obtained \(G(a)\) as the maximal limiting qubit advantage for matched local filters and for adaptive Pauli branches~\cite{short}. The following result concerns the total probability obtainable at that endpoint.
+
+\begin{theorem}\label{rarity}
+Suppose the successful two-qubit branches of a separable instrument have exactly \(F=1/2\) on \(W_0^{\otimes n}\), for their declared Bell frames. If their mean success-conditioned advantage on \(W_{x_n}^{\otimes n}\) tends to \(G(a)\), their total success probability satisfies \(p_n\le 2^{-n+o(n)}\). There are ordinary LOCC protocols with this limiting advantage and \(p_n\sim(e^a+2)2^{-n}\). Thus the optimal exponential cost within the stated class is exactly one bit per input.
+\end{theorem}
+\emph{Proof of Theorem~\ref{rarity}.} First consider a conjugate pair of filters \(\bar K\otimes K\) on \(t\) sites, normalized by \(H=K^\dagger K/\Tr(K^\dagger K)\), of rank at most two. Put \(v_T=\Tr[(\Tr_{T^c}H)^2]\) and \(A_H(s)=\sum_P s^{\wt(P)}|\Tr(HP)|^2\), summing over the unsigned Pauli basis. The purity formula~\cite{short,sl} gives
+\[
+  2F=\frac{\sum_T z^{|T|}v_{T^c}}{\sum_T z^{|T|}v_T},\quad
+  z=\frac{1+2x}{1-x},\qquad
+  p_{\rm unit}=4^{-t}A_H((1+2x)/3).
+\]
+Here \(p_{\rm unit}\) is the probability when \(\Tr K^\dagger K=1\). The ratio \(v_T/v_{T^c}\) lies between \(1/2\) and \(2\). For example decompose \(H\) into at most two weighted pure states, whose opposite reductions have equal purities; positivity and Cauchy--Schwarz give the factor two.
+
+The law \(\pi(T)=v_T/\sum_U v_U\) has an independent sampling description. Draw a Pauli with mass \(3^{-\wt(P)}|\Tr HP|^2/A_H(1/3)\), include its support and include each other site with probability \(1/3\). Indeed, Parseval on the subset gives \(\sum_{\operatorname{supp}P\subset T}|\Tr HP|^2=2^{|T|}v_T\). Consequently \(\pi\{|T|<t/3-\eta t\}\) is exponentially small for fixed \(\eta>0\), and the complementary tail above \(2t/3+\eta t\) is at most twice as large. In the denominator the tilt \(z^{|T|}\) changes masses by a bounded factor if \(tx\) stays bounded.
+
+Pair \(T,T^c\), writing \(j=\min(|T|,t-|T|)\). At that pair the ratio \(2F\) is at most \((1+2R)/(2+R)\), \(R=z^{t-2j}\), by the purity ratio. The tail bounds imply the upper limit \(1+G(a')\) if \(tx\to a'\). Moreover, attaining it at \(a'>0\) forces, for every fixed small \(\eta>0\), a positive lower bound on \(\pi\{|T|\le t/3+\eta t\}\). Otherwise both outer tails at that cutoff vanish, and the paired ratio is bounded by its strictly smaller value at \(R=\exp[(1-6\eta)a'+o(1)]\). This supplies the rigidity needed to count the branches.
+The qualification about boundary fidelity allows a precise reduction to matched filters. General branches whose boundary fidelity approaches \(1/2\) from below require a separate analysis.
+
+\begin{center}
+\includegraphics[width=5.1in]{feedback-fidelity-curve.pdf}\\[-2pt]
+\begin{minipage}{.94\linewidth}\small The curve is the optimal limiting fidelity on matched branches with \(nx\to a\). It is also attainable with success tending to one at \(bx\to a\) in Theorem~\ref{feedback}, which permits exponentially many inputs.\end{minipage}
+\end{center}
+
+\newpage
+\sect{Counting the near-optimal branches}
+\emph{Completion of the proof.}
+In the sampling description a Pauli of weight greater than \(3\eta t\) gives mean subset size greater than \(t/3+2\eta t\). Hoeffding's bound makes its probability of landing below \(t/3+\eta t\) exponentially small. A positive fraction of the Pauli measure must therefore have weight at most \(3\eta t\). Each squared coefficient is at most one. The sum of the unnormalized weights of these Paulis is at most \(\sum_{j\le3\eta t}\binom tj\), since each of the \(3^j\) label choices carries a factor \(3^{-j}\). Taking \(\eta\downarrow0\) proves
+\[
+                      \log_2 A_H(1/3)=o(t).
+\]
+Also \(A_H((1+2x)/3)\le(1+2x)^t A_H(1/3)=2^{o(t)}\). Both statements hold uniformly along near-optimal sequences with \(tx\to a'>0\); a violating sequence would contradict the preceding argument.
+
+For completeness, refine a successful separable map into product Kraus operators. At the boundary the input is an average of products \(|\bar v_i\rangle|v_i\rangle\) with independent directions. Every refined contribution has fidelity at most \(1/2\), so equality of a coarse branch forces equality on its nonzero contributions. For a rank-two branch, represent the local maps on product spinors by pairs of multiaffine polynomials \((a_0,a_1)\) and \((b_0,b_1)\), with local conjugation absorbed. Equality in the Bell overlap gives \(a_0b_1-a_1b_0=0\) identically. Divide the first pair by its greatest common divisor; the reduced pair is coprime, so the second pair is also a scalar polynomial times it. Homogeneity of degree one in each site's spinor forces each site's degree into either the common active pair or the scalar factors. This gives a matched filter on one support \(T\), multiplied by local scalar functionals on its complement~\cite{short}. A rank-one local output contributes nonpositive advantage. The full-rank boundary input gives positive probability to every nonzero Kraus operator.
+
+Uniformity of the fidelity bound and strict increase of \(G\) force \(t=|T|=n-o(n)\) on the branches approaching \(G(a)\). A bounded \(t\) gives vanishing advantage. Since every branch is bounded above by \(G(a)+o(1)\), a success sample whose mean tends to \(G(a)\) has a fraction \(1-o(1)\) of its mass on such branches, allowing a sufficiently slowly vanishing tolerance. For one fixed active \(T\), contract each spectator effect against the actual product input on \(T^c\). The resulting effects for the selected outcomes have the form \(c_i\bar H_i\otimes H_i\) and sum to at most the identity. Their expectation on \(\Phi_{2^t}\) gives \(\sum_i c_i\Tr H_i^2\le2^t\). Since \(\Tr H_i^2\ge1/2\), their total probability is at most
+\[
+                4^{-t}\sum_i c_i A_{H_i}((1+2x)/3)
+                         \le 2^{1-t+o(n)} .
+\]
+There are \(2^{o(n)}\) possible supports of size \(n-o(n)\). These bounds cover integrals over refined outcomes as well as finite sums. The constructive formulas in Proposition~\ref{index}, with a single group \(t=n\), have \(2^n p_n\to e^a+2\) and advantage tending to \(G(a)\). This completes the proof. \(\square\)
+
+\textbf{At 90\% fidelity.} At \(a=\ln13\), \(G(a)=0.8\). The threshold-saturating protocol attains 90\% limiting fidelity with probability asymptotic to \(15\cdot2^{-n}\). Even optimizing the full successful instrument in this class cannot improve the leading exponential rate at that fidelity. This is a short-block result. The quadratic question allows the longer scale \(n=O(x^{-2})\).
+
+\newpage
+\sect{An exact feedback law for boundary-saturating protocols}
+Count \emph{all} bits from Bob for the rest of this argument. Let \(V_b(x)\) be the supremum of \(p(2F-1)\) over LOCC instruments on any finite number of \(W_x\)'s with at most \(b\) reverse bits. Impose exact \(F=1/2\) on the successful outcomes when that same instrument is run at the separable boundary. The local memories, forward communication and number of rounds are unrestricted. The earlier study left a gap in the leading feedback coefficient~\cite{short}.
+\begin{theorem}\label{feedback}
+For every \(a\in(0,\infty)\), if \(x\downarrow0,\ bx\to a\), then
+\[
+                V_b(x)\longrightarrow G(a)=\frac{e^a-1}{e^a+2}.
+\]
+For \(b\to\infty,\ bx\to0\), \(V_b(x)=(1/3+o(1))bx\). Reaching mean success fidelity at least \(f\in(1/2,1)\) with success probability bounded away from zero requires
+\[
+             \liminf_{x\downarrow0}xb\ \ge\ \ln\frac{4f-1}{2(1-f)} .
+\]
+This coefficient is attainable with success tending to one, allowing exponentially many input pairs.
+\end{theorem}
+For the upper bound let \(H\) be the matched active density of a refined success as in Section 8, \(t\) its support size, \(A=A_H(1/3)\), \(L=\log_2 A\) and \(B_H=t-L\). The probability law \(\pi\) of Section 7 tilts the Pauli weights by \(3^{-\wt(P)}|\Tr HP|^2\); let \(J\) be the weight before adjoining the random sites. We use the following inequality:
+\[
+                   \Pr(J\le j)\le 2^{j} A^{-1/3}.
+\]
+Indeed, put \(g=2^t\D_{1/\sqrt3}^{\otimes t}(H)\ge0\). In normalized Schatten norms, \(\|g\|_1=1\) and \(\|g\|_2^2=A\). The product depolarizing channel at parameter \(1/\sqrt2\) contracts \(L^{3/2}\) into \(L^2\) by King's hypercontractivity theorem~\cite{king}. Log-convexity of the norms gives
+\[
+ A_H(1/6)=\|\D_{1/\sqrt2}^{\otimes t}(g)\|_2^2
+       \le \|g\|_{3/2}^2
+       \le\|g\|_1^{2/3}\|g\|_2^{4/3}=A^{2/3}.
+\]
+For \(J\le j\), replacing \(1/3\) by \(1/6\) loses a factor at most \(2^j\). Division by \(A\) proves the tail bound. Also \(1\le A_H(s)\le(1+s)^t\) for \(0\le s\le1\), since
+\(A_H(s)=\sum_T(2s)^{|T|}(1-s)^{t-|T|}v_T\) and \(v_T\le1\). In particular \(B_H\ge t\log_2(3/2)\).
+
+This bound controls the whole distribution of subset sizes. Write \(U=|T|\) and \(v=t/3+2L/9\le t/2\). Conditional on \(J\), \(U=J+\operatorname{Bin}(t-J,1/3)\). Thus
+\[
+ \E_\pi(v-U)_+\le C_t:=\frac{2}{3\ln 2}+\frac{\sqrt{2t}}3 .
+\]
+Here \(\E(L/3-J)_+\le1/\ln 2\) follows by integrating the tail, and the binomial has standard deviation at most \(\sqrt{2t}/3\). Complementarity gives \(\E_\pi(U-t+v)_+\le2 C_t\). Since \(t-2v=B_H/3-L/9\), it follows that
+\[
+ \E_\pi\bigl(\,|t-2U|-B_H/3\,\bigr)_+\le6 C_t,\qquad
+ [g'_H(0)]_+\le B_H/3+6C_t .
+\]
+For the second inequality differentiate the purity ratio to get \(g'_H(0)=3\E_\pi(t-2U)\); in each complementary pair the relative weight imbalance is at most \(1/3\). Here \(g_H=2F_H-1\).
+
+\newpage
+\sect{Charging the feedback at the physical margin}
+The paired ratio in Section 7 bounds \(g_H(x)\) by the expectation of \(G(\ln z\cdot|t-2U|)\) under the denominator tilt \(z^U/\E_\pi z^U\), \(z=(1+2x)/(1-x)\). The tilt is at most \(z^t\). The function \(G\) is increasing and \(3/8\)-Lipschitz on the nonnegative axis. As \(\ln z=3x+O(x^2)\), the previous excess-distance bound implies
+\[
+  g_H(x)\le G(x B_H)+O_D(x\sqrt{t}+x+x^2t)
+      \quad\text{uniformly whenever }tx\le D .
+\]
+Define \(B_{H,x}=t-\log_2 A_H((1+2x)/3)\). Fix a hypothetical reverse transcript and run Alice's resulting forward-only instrument first. Conditional on her refined rank-two outcome, the coprime row pair fixes the minimal active \(K\) and \(T\) for every saturating continuation, as in Section 8. Bob's normalized state on the active sites is \(\D_{\lambda_x}^{\otimes t}(H)\) with \(\lambda_x=(1+2x)/3\); the spectator state is a separate normalized factor. His successful effects there are proportional to \(H\). By completeness the spectator factors sum to at most \(\id/\|H\|_\infty\). Their conditional probability is therefore at most
+\[
+ \frac{\Tr[H\D_{\lambda_x}^{\otimes t}(H)]}{\|H\|_\infty}
+                      \le 2^{1-B_{H,x}} .
+\]
+Averaging Alice's outcomes and summing the \(2^b\) padded reverse transcripts yields
+\[
+ \Pr_x(\text{rank-two saturating success with } B_{H,x}\ge h)
+                                  \le \min\{1,2^{b+1-h}\}.
+\]
+Set the active size and cost to zero on other outcomes. Then \(\E_xB_{H,x}\le b+1+1/\ln2\), \(\E_xB_{H,x}^2=O((b+1)^2)\), \(B_{H,x}\ge t\log_2(3/(2+x))\), and \(B_H\le B_{H,x}+t\log_2(1+2x)\). For \(bx\to a>0\), outside probability \(2^{1-x^{-1/2}}\) the cost is at most \(b+x^{-1/2}\). There \(tx=O_a(1)\), \(x B_H\le a+o(1)\), and every such success has advantage at most \(G(a)+o(1)\). This proves both the score bound and the necessity for success probability bounded below.
+
+For \(tx\le1,\ x\le1/2\), Taylor expansion of the purity ratio gives \(g_H(x)=xg'_H(0)+O(t^2x^2)\) uniformly. Its normalized sums are expectations of \(z^U\) under probability laws, with first two derivatives bounded by \(Ct,Ct^2\) and denominator at least one. For \(tx>1\), \(g_H(x)\le1\le t^2x^2\). Averaging proves
+\[
+             W\le bx/3+O\!\left(x\sqrt{b+1}+x^2(b+1)^2\right).
+\]
+Rank-one successes have nonpositive score. Coarse equality at the boundary forces equality on every nonzero refinement.
+
+For achievability use \(2^b-1\) groups of \(t=\lfloor b-2\log_2 b\rfloor\) raw pairs and the index protocol of Section 6~\cite{short}. Its successes have exact boundary fidelity \(1/2\). Overall success tends to one; the conditional advantage tends to \(G(a)\) for \(bx\to a>0\), and is asymptotic to \(bx/3\) for \(bx\to0,\ b\to\infty\). For a fixed target \(f\), take \(b=\lceil G^{-1}(2f-1)/x+x^{-1/2}\rceil\). The vanishing overshoot in \(xb\) dominates the rounding in \(t\) and achieves \(F\ge f\) for all sufficiently small \(x\). At 90\% the coefficient is \(\ln13\). This completes Theorem~\ref{feedback}. \(\square\)
+
+\newpage
+\sect{How quickly the chance of success falls}
+Let \(P_b(x,f)\) be the largest success probability at mean successful fidelity at least \(f\in(1/2,1)\), under the same exact boundary condition and feedback budget as Theorem~\ref{feedback}. Here and throughout, Bob may keep the final success flag. Communicating the flag to Alice costs at most one extra bit. Write \(a_f=\ln[(4f-1)/(2(1-f))]\). Previous work bounds fidelity at a specified success probability by finite-copy optimization~\cite{opt}. Here we count the reverse communication in the limit \(x\downarrow0\).
+
+\begin{theorem}\label{strong}
+For \(xb\to\beta\in[0,\infty)\), allowing any finite number of raw pairs,
+\[
+              \lim_{x\downarrow0}-x\log_2 P_b(x,f)=(a_f-\beta)_+ .
+\]
+If \(xb\to0\), the same exponent \(a_f\) holds with any input budget \(n\) satisfying \(\liminf nx>a_f\). In particular it holds at \(x=u/\sqrt n\) for every fixed \(u>0\), even with a single group and zero reverse bits in the construction.
+\end{theorem}
+\begin{proof}
+Write \(g=2f-1\). Fix \(0<g_0<g\). Among successes with mean advantage at least \(g\), a fraction at least \((g-g_0)/(1-g_0)\) has advantage at least \(g_0\). Every such refined branch has
+\[
+       x B_{H,x}\ge G^{-1}(g_0)-o(1)
+\]
+uniformly. Indeed a violating sequence would have bounded \(xB_{H,x}\), hence bounded \(tx\) by Section 10. On that sequence \(xB_H=xB_{H,x}+o(1)\) and the uniform branch bound gives \(g_H(x)\le G(xB_{H,x})+o(1)\). Applying the transcript tail of Section 10 thus bounds the success exponent from below by \(G^{-1}(g_0)-\beta\). Let \(g_0\uparrow g\) and use \(P_b\le1\).
+
+For a matching construction take \(M=2^b\) independent groups of size \(t=\lceil a_f/\ln(1+x)\rceil\). Let \(d=2^{-t}\), \(y=(1+x)^t\). From Section 6 the conditional advantage of a match is
+\[
+         \frac{(y-1)(1+d)}{(1-2d)y+2-d}
+                   \ge\frac{y-1}{y+2}\ge g .
+\]
+The first inequality follows from \((1+d)(y+2)-[(1-2d)y+2-d]=3d(y+1)\). The second follows from \(y\ge e^{a_f}\). Each group matches with probability \(p_t\sim (e^{a_f}+2)2^{-t}\). Bob sends the index of the first match, sending a default index on failure and marking that event locally. The chance of any match lies between \((1-e^{-1})\min\{1,Mp_t\}\) and \(\min\{1,Mp_t\}\). Its exponent gives the asserted limit. For \(xb\to0\) one group already fits the stipulated input budget and attains the exponent.
+\end{proof}
+At \(90\%\) fidelity and \(b=o(1/x)\), every protocol in this class succeeds with probability at most \(2^{-(\ln13-o(1))/x}\), even with arbitrarily many inputs. A block of \(\lceil\ln(13)/\ln(1+x)\rceil\) raw pairs attains that leading exponent. This counts failures even when one only asks to transmit a single qubit.
+
+\newpage
+\sect{Consequences for a two-way optical construction}
+The comparison with many symmetric receivers explains why adding a random measurement transcript of order \(n\) bits can leave the parties with essentially the same one-way Bell advantage as a single weak pair. To beat this test, the dependence on Bob's messages must survive conditioning the other receivers. A concrete unresolved option is to use low-weight comparisons to choose between incompatible checks on overlapping parts of the same surviving register. A quantitative condition for such a decoder is a positive limiting \(\sum_y p_y(2F_y-1)_+\) on a block of order \(x^{-2}\). The subscript \(+\) means that a branch of negative score can be discarded. The number of different choices, their physical probabilities and the surviving output must be counted together.
+
+\textbf{The critical transmission budget with logarithmic feedback.} At \(x=u/\sqrt n\), restrict to \(n\) raw pairs and allow at most \(\lceil\log_2 n\rceil\) bits from Bob in total. Among all interactive protocols whose successes saturate the boundary, the optimal score is asymptotic to \(x\log_2 n/3\). Theorem~\ref{feedback} gives the upper bound even with unlimited input. For the lower bound run the group construction of Section 6 directly on the \(n\) raw pairs, so that every match saturates the boundary exactly. Thus at this feedback budget the remaining gap to a constant score holds for the entire stated class.
+
+\textbf{Reproduction.} The accompanying program builds positive matrices for the cloning construction, checks its marked Pauli operators, and compares physical syndrome projections with their Fourier expansion. Independent finite calculations enumerate random code weights, reconstruct the filter formula from complementary reductions, and evaluate the message-index protocol. The Lean file checks scalar identities used in these proofs. The large-block and operational results are analytic. This material is a working note pending independent review.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{10}\setlength{\itemsep}{2pt}
+\bibitem{bdsw} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin and W. K. Wootters, \emph{Mixed-state entanglement and quantum error correction}, Phys. Rev. A 54, 3824 (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{Preprint}.
+\bibitem{clone} N. Gisin and S. Massar, \emph{Optimal quantum cloning machines}, Phys. Rev. Lett. 79, 2153 (1997). \href{https://arxiv.org/abs/quant-ph/9705046}{Preprint}.
+\bibitem{mono} A. Kay, D. Kaszlikowski and R. Ramanathan, \emph{Optimal cloning and singlet monogamy}, Phys. Rev. Lett. 103, 050501 (2009). \href{https://arxiv.org/abs/0901.3626}{Preprint}.
+\bibitem{dw} I. Devetak and A. Winter, \emph{Distillation of secret key and entanglement from quantum states}, Proc. R. Soc. A 461, 207--235 (2005). \href{https://arxiv.org/abs/quant-ph/0306078}{Preprint}.
+\bibitem{king} C. King, \emph{Hypercontractivity for semigroups of unital qubit channels}, Commun. Math. Phys. 328, 285--301 (2014). \href{https://arxiv.org/abs/1210.8412}{Preprint}.
+\bibitem{opt} F. Rozp\k{e}dek, T. Schiet, L. P. Thinh, D. Elkouss, A. C. Doherty and S. Wehner, \emph{Optimizing practical entanglement distillation}, Phys. Rev. A 97, 062333 (2018). \href{https://arxiv.org/abs/1803.10111}{Preprint}.
+\bibitem{winter} A. Winter, \emph{Tight uniform continuity bounds for quantum entropies: conditional entropy, relative entropy distance and energy constraints}, Commun. Math. Phys. 347, 291--313 (2016). \href{https://arxiv.org/abs/1507.07775}{Preprint}.
+\bibitem{sl} P. W. Shor and R. Laflamme, \emph{Quantum analog of the MacWilliams identities for classical coding theory}, Phys. Rev. Lett. 78, 1600 (1997). \href{https://arxiv.org/abs/quant-ph/9610040}{Preprint}.
+\bibitem{hor} M. Horodecki and P. Horodecki, \emph{Reduction criterion of separability and limits for a class of protocols of entanglement distillation}, Phys. Rev. A 59, 4206 (1999). \href{https://arxiv.org/abs/quant-ph/9708015}{Preprint}.
+\bibitem{rates} M. A. Ponce Martínez, \emph{Pooling Bell error profiles in two-way optical distillation}, research collection (2026). \href{\bookurl}{Manuscript and sources}.
+\bibitem{register} M. A. Ponce Martínez, \emph{Which syndrome registers can the two parties use?}, research collection (2026). \href{\bookurl}{Manuscript and sources}.
+\bibitem{short} M. A. Ponce Martínez, \emph{Syndromes, optimal fidelity and the critical distillation window} (English title), research collection (2026). \href{\bookurl}{Manuscript and sources}.
+\end{thebibliography}\endgroup
+\end{document}

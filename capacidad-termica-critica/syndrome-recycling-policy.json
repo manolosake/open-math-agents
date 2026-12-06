@@ -1,0 +1,70 @@
+{
+  "00": [
+    80,
+    [
+      8,
+      [
+        2,
+        "advance",
+        "discard"
+      ],
+      [
+        4,
+        "return",
+        "discard"
+      ]
+    ],
+    [
+      16,
+      [
+        1,
+        "return",
+        "return"
+      ],
+      [
+        2,
+        "return",
+        "return"
+      ]
+    ]
+  ],
+  "01": [
+    20,
+    [
+      4,
+      [
+        2,
+        "return",
+        "discard"
+      ],
+      [
+        12,
+        "advance",
+        "discard"
+      ]
+    ],
+    [
+      2,
+      "discard",
+      [
+        12,
+        "advance",
+        "discard"
+      ]
+    ]
+  ],
+  "11": {
+    "separate": [
+      [
+        1,
+        "discard",
+        "return"
+      ],
+      [
+        1,
+        "discard",
+        "return"
+      ]
+    ]
+  }
+}

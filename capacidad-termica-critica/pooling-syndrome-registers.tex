@@ -1,0 +1,210 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.81in,bottom=.78in,left=.91in,right=.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{184B58}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Which syndrome registers can the two parties use?},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Two-way optical quantum capacity}\rhead{\small Research notebook}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\id}{\mathbb I}
+\newcommand{\F}{\mathbb F_2}\newcommand{\E}{\mathbb E}\newcommand{\Prob}{\mathbb P}
+\newcommand{\dist}{D_{\leftrightarrow}}\newcommand{\ER}{E_{\mathrm R}}
+\newcommand{\N}{\Phi_{\mathrm N}}\newcommand{\dens}{\phi_{\mathrm N}}
+\newcommand{\refurl}{https://github.com/manolosake/open-math-agents/tree/research/critical-optical-capacity}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Which syndrome registers can the two parties use?}\\[8pt]
+Manuel Alejandro Ponce Martínez\\Independent researcher\\[2pt]December 2, 2026
+\end{center}
+\textbf{Abstract.}
+After a local parity measurement, Alice and Bob have both a classical error indication and a smaller quantum register. For triples of weak isotropic qubit pairs, opposite-sign pairing gives \(85/42\) times the equal-sign yield for nearly doubling the Bell advantage. Recycling weaker outputs increases the net yield to \(35/904\) per fresh input. For the two global checks of the four-qubit detection code, all three mismatch registers are separable on an exchangeable Bell-error source. On six inputs those same three indications supply \(1073/1307\) of the optimal squared-advantage coefficient in an adaptive Pauli decoder. For growing random stabilizers we derive the limiting statistical experiment of the entire flagged register, a quantitative upper bound on its distillable yield, and the distinct transition in its partial-transpose trace norm.
+
+\sect{Distillation close to the noise threshold}
+Let \(W_x\) have Bell probabilities \(((1+x)/2,(1-x)/6,(1-x)/6,(1-x)/6)\), with \(x>0\). A qubit pair's Bell advantage means \(2F-1\), where \(F\) is its fidelity with a prescribed maximally entangled state. Independent uses of the Gaussian random-displacement channel with noise \(1-\delta\) supply independent \(W_x\)'s with \(x\sim 2\delta/3\) and a probability tending to \(3/16\) per two-mode attempt. For example, one may project onto the one-photon output of a dual-rail input~\cite{previous}. An ordinary two-way qubit distillation rate of order \(x^2\) would therefore suffice for the optical conjecture \(Q_2(\mathcal Z_{1-\delta})\ge c\delta^2\). The project's current constructive exponent is \(181/50=3.62\). The known optical upper bound is quadratic~\cite{plob,mele}. All protocols here start without shared entanglement.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.29\linewidth}p{.64\linewidth}@{}}
+\toprule
+Experiment & Quantity determined here\\\midrule
+Two independent triples & Near-doubling yields \(85/2268\) pairs per input with opposite signs first, \(1/54\) with equal signs only, and \(35/904\) per fresh input when weaker pairs are recycled.\\
+Two global checks & With four inputs, a mismatch can be read locally as a classical register. With six, every syndrome can contribute useful entanglement.\\
+\(m\) random checks on \(n\) inputs & At \(m/n=0.30\) and \(x=u/\sqrt n\), the whole register has exponentially small distillable entanglement although it retains asymptotically all of its partial-transpose trace norm.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first comparison concerns a specified six-input procedure and includes discarded inputs. Recycling improves its yield by about \(4.5\%\) over the optimal four-site extraction at the near-doubling target. The unrestricted capacity exponent remains open.
+
+\newpage
+\sect{An ordinary protocol that pools opposite signs}
+On each independent triple, both parties measure \(X\otimes X\otimes X\) locally, exchange their signs, and retain the two logical pairs. Their comparison is a bit \(b\), equal to zero when the signs match. Local Clifford corrections put all copies with the same comparison into the same known frame. Since the three nonidentity one-site Pauli characters of \(W_x\) have expectation \(\lambda=(1+2x)/3\), the two record probabilities are \(p_0=(1+\lambda^3)/2\) and \(p_1=1-p_0\). They tend to \(14/27\) and \(13/27\).
+
+The parties next take two such registers and make three further bilateral logical Pauli measurements. A measurement may depend on both incoming records and on all earlier comparisons. They can keep the final pair, correct its most likely Bell label, and twirl it to isotropic form. The following optima are over these adaptive Pauli continuations. Each row conditions on the observed pair of records.
+\begin{theorem}\label{th:pool}
+For target output advantage at least \(1.99x\), the largest conditional success probabilities tend, as \(x\downarrow0\), to
+\[
+          A_{00}=\frac{3}{14},\qquad A_{01}=\frac{41}{182},\qquad A_{11}=0.
+\]
+The same table holds if the target is \(2x-Cx^2\) for a sufficiently large fixed \(C\). The optimal pooling of the two record types produces \(85/2268+O(x)\) retained pairs per input \(W_x\), in the limit of many triples at each fixed \(x\). Pooling only equal signs gives \(1/54+O(x)\).
+\end{theorem}
+\textit{Enumeration and implementation.}
+Write a Pauli label as \((a,z)\in\F^{2q}\) on \(q\) remaining pairs and let \([e,h]\) be its binary symplectic product with a check \(h\). Choose \(k\) satisfying \([h,k]=1\). The unmeasured labels have representatives \(l\) in the complement of \(\langle h,k\rangle\). On sign \(b\) their unnormalized masses are
+\[
+              m'_l=m_{l+bk}+m_{l+bk+h}.
+\]
+The same equation holds for the derivatives \(d_l=m_l'(0)\). For a raw word of weight \(w\) on \(q_0\) physical sites, use integer masses \(3^{q_0-w}\) with common denominator \(6^{q_0}\) and derivatives \((q_0-2w)3^{q_0-w}\). Multiply independent records using the product rule. On a final record let \(M=\sum_l m_l,\ D=\sum_l d_l\), and let \(i\) be the most likely label. A contributing record has \(2m_i=M\) and gain \(g=(2d_i-D)/M\). For a cutoff on \(g\), assign value \(M\) to a qualifying leaf and zero to the others. At an internal node maximize the sum of its two children over all \(4^q-1\) nonzero logical checks. Divide by the incoming mass. This recursion exhausts the allowed choices by induction~\cite{bdsw,previous}. Section~\ref{sec:verify} describes two verifications.
+
+The rational recursion gives the displayed optima for \(g\ge2\) and \(g\ge1.99\). The finite verification also checks that no possible leaf has \(g=1.99\). A fixed positive boundary deficit persists near zero; a saturating leaf is analytic and equals \(gx+O(x^2)\). Finitely many leaves give a common remainder bound. Decoding the two triple registers separately gives zero yield at this cutoff. For \(L\) triples, use all opposite-sign pairs and pair the surplus zero signs together. The limiting yield per raw pair is \([p_1 A_{01}+(p_0-p_1) A_{00}/2]/3\). Equal-sign pooling gives \((p_0 A_{00}+p_1 A_{11})/6\). The inequality \(2A_{01}>A_{00}+A_{11}\) makes the former optimal within this pairing problem. Independent trials and the law of large numbers account for unmatched leftovers. \hfill\(\square\)
+
+\newpage
+\sect{When four inputs make every mismatch classical}
+The \([[4,2,2]]\) detection code measures \(X^{\otimes4}\) and \(Z^{\otimes4}\) in each laboratory~\cite{grassl}. Represent each Pauli letter by \(\F^2\). The comparison syndrome is identified with the sum \(t=e_1+e_2+e_3+e_4\), up to ordering the two bits. At fixed \(t\), two error words have the same logical label if they differ by adding a common letter to all four sites. There are 16 logical Bell labels.
+\begin{theorem}\label{th:klein}
+Suppose a Bell-diagonal four-site law is invariant under the double transpositions \((12)(34),(13)(24),(14)(23)\). For \(t\ne0\) its entire logical register is separable and diagonal in locally known product bases. The statement holds jointly with a side register if its unnormalized conditional states are invariant under those same permutations of the four Bell-error labels.
+\end{theorem}
+\begin{proof}
+The change under \((12)(34)\) is \((u,u,v,v)\), where \(u+v=t\). Modulo common letters it is \((t,t,0,0)\). The other two permutations give \((t,0,t,0)\) and \((t,0,0,t)\). These three translations, together with zero, form a group \(L_t\) of order four in the logical labels. They commute, since their nonzero physical letters are all \(t\). Thus they are a maximal commuting subgroup for the two logical pairs. The invariant distribution is uniform inside each of its four cosets.
+
+In a shared logical Clifford frame \(L_t\) consists of the phase Paulis. A uniform mixture of Bell labels in one coset is then the uniform mixture of \(\lvert a\rangle\lvert a+d\rangle\) over the four binary strings \(a\), for a fixed two-bit shift \(d\). Both parties can measure that basis to learn \(d\). Conditional side-register states are constant within the coset by the stated invariance. Hence these measurements preserve all correlations with the side register and allow local replacement of the measured qubits.
+\end{proof}
+For independent, identically distributed input pairs, the three failed comparisons can be simulated locally even when subsequent decoding pools arbitrarily many independent blocks. Writing \(P_0,\tau_0\) for the matching probability and its conditional state, the distillable rate per four-input block after this fixed prefix is exactly \(P_0\dist(\tau_0)\). For the upper bound, simulate \(L\) flagged blocks with \(\lceil L(P_0+\epsilon)\rceil\) copies of \(\tau_0\), independent sampled flags and free preparations. The chance of running out tends to zero. Let \(\epsilon\) decrease after \(L\) grows. The lower bound follows by collecting the matching blocks.
+
+For isotropic inputs the matching-sector extraction in~\cite{tworeg} has total success \(p_*=(2+x)^2(1+2x^2)/27\), advantage \(g_*=(2x+x^2)/(1+2x^2)\), and total weighted advantage \(w_*=x(2+x)^3/27\). That proof bounds both conditional advantage and sum of positive weighted advantages for every separable decoder of the matching sector. Theorem~\ref{th:klein} extends its optimal fidelity--success curve to the entire four-input measurement. At prescribed total success \(0<p\le1\), the best excess is \(\min\{g_*,w_*/p\}\). Randomly thinning successes or supplying a product pair at fidelity one half on additional records realizes the whole curve.
+
+\newpage
+\sect{Why the six-input answer differs}
+For even \(n\ge6\), measure \(X^{\otimes n}\) and \(Z^{\otimes n}\). The total Pauli label modulo addition over the sites has distribution \(P_n(0)=(1+3\lambda^n)/4\), \(P_n(t)=(1-\lambda^n)/4\) for each nonzero \(t\). These follow by inverting its four characters. All four syndromes now permit entanglement extraction. Indeed, refine both checks on a fixed four-site subset, then use its matching-sector decoder. Since the two subsets are independent before the total syndrome is read and the finer parity measurements commute with it, the conditional success on total syndrome \(t\) is exactly
+\[
+                   p_*(x)\,\frac{P_{n-4}(t)}{P_n(t)} .
+\]
+At \(n=6,x\downarrow0\) this tends to \(12/61\) on a match and \(12/91\) on each mismatch. The accepted pair has advantage \(g_*(x)\) from Section 3. Six is the least even size permitting this on every global syndrome: two checks consume the whole two-site register, and Theorem~\ref{th:klein} covers four.
+
+One can do better by using all four surviving logical pairs at \(n=6\). For each final branch with probability \(p_b(x)\) and corrected fidelity \(F_b(x)\), take the score \(J(x)=\sum_b p_b(x)(2F_b(x)-1)_+^2\). For a fixed initial syndrome, optimize over adaptive logical Pauli measurements until one pair survives. This score counts success probabilities and how much each successful branch improves its output. It is a measure of one decoding step.
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Initial syndrome & Boundary probability & \(\displaystyle\lim_{x\downarrow0}J(x)/x^2\), conditional & \(J(1/6)\), conditional\\
+\midrule
+Both signs match & \(61/243\) & \(1728/1769\) & \(0.0412240\ldots\)\\
+Each of three mismatches & \(182/729\) & \(1776/1183\) & \(0.049447\ldots\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Replace the terminal value in Section 2 by \(M(g_+)^2\) on saturating leaves and zero elsewhere. The exact total tangent score is \(41824/30537\). The three mismatches together supply \(1073/1307\), about \(82.1\%\), of that score. The finite-noise verifier performs the recursion with integer masses at \(x=1/6\); the full fractions are in its output. The different first-check arrangement in Section 2 and the two global checks in this section are separate physical experiments.
+
+If the opposite-sign procedure of Section 2 is iterated by itself, locally mixing each output down to common advantage \(2x-Cx^2\) gives successive gains \(2+O(x)\) and yields \(85/2268+O(x)\) per raw input. The accumulated logarithmic errors are bounded up to a fixed small target, because the intermediate advantages increase geometrically. Finite recurrence and hashing at that target give an achievable exponent \(\log_2(2268/85)=4.73781\ldots\). The improvement over equal-sign pairing in this procedure leaves the stronger project bound of \(3.62\) in place. A quadratic protocol would have to preserve the advantage over an increasing range of scales after accounting for all preparations and failures.
+
+\newpage
+\sect{Returning weak pairs to the input pool}
+A final pair below the advancing target may still have at least its original advantage \(x\). Alice and Bob can use it as another input. At the boundary call a leaf advancing if its gain is at least two, and returning if its gain is at least \(10001/10000\) and below two. This small strict margin above one guarantees exact conversion of returns to \(W_x\) for all sufficiently small \(x>0\). The advancing target is \(2x-Cx^2\) as before.
+
+For each pair of triple registers, allow either three adaptive logical Pauli comparisons yielding one output, or a separate one-comparison decoder on each triple register yielding up to two outputs. Pair opposite signs first, then pair the surplus zero signs. The following table gives conditional numbers of output pairs in the limit \(x\downarrow0\).
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Comparison flags & \(00\) & \(01\) & \(11\)\\\midrule
+Advance to the higher target & \(3/14\) & \(41/182\) & \(0\)\\
+Return to the input pool & \(30/49\) & \(16/91\) & \(10/13\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{theorem}\label{th:recycle}
+For this family of decoders and these tangent cutoffs, the optimal limiting net number of advancing pairs per fresh input is \(\eta=35/904\), including repeated returns to the pool. Iterating this protocol across scales attains optical exponent \(\log_2(904/35)=4.6908959\ldots\).
+\end{theorem}
+\begin{proof}
+Give an advancing pair value one and a returning pair value \(\eta\). The finite recursion in Section 2 adds the values on the two sign branches and maximizes their total at each check. Its exact rational verifier and its exported trees give the table. The alternative of separate decoding returns \(5/7\) pairs in expectation from flag zero and \(5/13\) from flag one. The second implementation checks all six entries directly from physical words.
+
+Write \(H,R\) for expected advances and returns per raw input. At the endpoint that pairs opposite signs first, \(H=85/2268,\ R=127/3969\), and \(H+\eta R=\eta\). At the equal-sign endpoint, \(H=1/54,\ R=65/567\), and \(H+\eta R=1681/73224<\eta\). At the boundary, every feasible pairing has an opposite-sign frequency between these two endpoints. The value is affine in that frequency when each type uses its best continuation. This gives \(H+\eta R\le\eta\) for every allowed choice. Summing the inequality over repeated batches cancels intermediate returns and gives the upper bound per fresh input.
+
+At each fixed small \(x\), twirl and dilute the two outputs to their exact target qualities. The opposite-sign endpoint uses the separate two-output option with limiting frequency zero. Its \(00\) and \(01\) blocks produce at most one pair each. Their selected outputs therefore give independent copies conditional on the flags and outcomes. In large batches the empirical counts converge. Feeding the returns into the next batch at the same scale gives net yield \(H(x)/(1-R(x))=\eta+O(x)\). Finite truncations approach the geometric series, and the number of passes may depend on \(x\). The bounded logarithmic-error argument in Section 4 gives the exponent.
+\end{proof}
+For comparison, the four-site protocol of Section 3 obeys \(2H+R\le2/27\) at first order per raw pair, even for arbitrary separable one-output decoders. This follows from its exact weighted-advantage bound \(w_*/4\). Its net advancing yield is at most \(1/27\), attained by its optimal extraction. Reusing the six-site outputs improves this benchmark by the factor \(945/904\), approximately \(1.0454\).
+
+\newpage
+\sect{What a growing random register remembers}
+Let \(S\) be a uniformly random \(m\)-dimensional totally isotropic subspace of the \(2n\)-bit Pauli space \(V\). Both sides measure the same commuting generators and retain all syndrome flags and all logical qubits. For a Bell-diagonal input, the complete syndrome and logical Bell label together identify \(e+S\). In a Clifford frame sending \(S\) to \(m\) standard phase directions, the missing bits are precisely the conjugate error bits on the measured sites. Equivalently, the resulting state \(\omega_{S,x}\), up to local reversible re-encoding of both flags, is the input with a uniformly random Pauli from \(S\) applied on Alice. Indeed, dephasing in Alice's commuting generators implements this average. The input commutes with each bilateral generator, so the resulting state is also dephased in Bob's local syndromes. The individual sign bits on Alice are uniform at fixed coset. An unrestricted joint spectral measurement sees the classical distribution of \(e+S\). It need not be locally implementable.
+
+Let \(K=4^n/2^m,\ H_0=1+\tfrac12\log_2 3,\ b=\tfrac12\log_2 3\), and \(r_{\mathrm p}=2-H_0=0.20751875\ldots\). Set \(x=u/\sqrt n\), \(u\ge0\) fixed. Write \(\N,\dens\) for the standard normal distribution function and density. The natural-log convention below gives divergences in nats.
+\begin{theorem}\label{th:physical}
+Suppose \(a_n=(m-r_{\mathrm p}n)/(b\sqrt n)\to a\in\mathbb R\). The joint spectral observation of the flagged register is asymptotically equivalent, for distinguishing fixed bounded \(u\), to observing \(Z\sim N(u,1)\) above \(a\) and a single erasure symbol below \(a\). The normalized threshold count and the spectral observation can simulate each other with total variation error tending to zero in probability over \(S\). In particular,
+\[
+  D(\omega_{S,u/\sqrt n}\Vert\omega_{S,0})\ \longrightarrow\
+  \N(a-u)\ln\frac{\N(a-u)}{\N(a)}
+   +\tfrac12 u^2[1-\N(a-u)]+u\dens(a-u).
+\]
+If \(a_n\to+\infty\) this divergence tends to zero; if \(a_n\to-\infty\) it tends to \(u^2/2\).
+\end{theorem}
+Since \(\omega_{S,0}\) is separable, the displayed value divided by \(\ln2\) bounds distillable ebits per block in the limit, including joint ordinary distillation from many independent flagged blocks at each fixed \(n\). A one-block protocol with success probability \(p\) and conditional fidelity \(f>1/2\) obeys \(p\,d(f\Vert1/2)\le D(\omega_{S,x}\Vert\omega_{S,0})\), where \(d\) is binary relative entropy in nats. Apply data processing to the success flag and a Bell test. In the reference every success has fidelity at most \(1/2\). For instance, at \(u=1\) the divergence retains approximately \(96.1\%\), \(77.7\%\), and \(39.1\%\) of the initial \(1/2\) nat at \(a=0,1,2\). A necessary condition for a positive limiting yield with typical random checks is \(m\le r_{\mathrm p} n+O(\sqrt n)\). This concerns this prefix and allows arbitrary processing of its different outcomes.
+
+\newpage
+\sect{Proof of the censored Gaussian law}
+Under the boundary distribution \(P_0\), \(J=\#\{i:e_i=I\}\) is binomial with parameters \(n,1/2\). Write \(Z_n=(2J-n)/\sqrt n\). For a particular word, exactly
+\[
+ -\log_2 P_0(e)=nH_0-b\sqrt n\,Z_n,\qquad
+ L_u(e)=\frac{P_u(e)}{P_0(e)}
+      =(1+u/\sqrt n)^J(1-u/\sqrt n)^{n-J},
+\]
+where in this section \(P_u\) denotes the law at margin \(u/\sqrt n\). The conditional word given \(J\) is uniform and independent of \(u\).
+
+For the quotient map \(Q_S\), two different labels collide with probability \(c_S=(2^m-1)/(4^n-1)\le1/K\) over the random design. This follows by transitivity of the symplectic group on nonzero vectors. For any real signed array \(v\) on \(V\), expanding the square gives
+\[
+ \E_S\|Q_{S*}v-(\textstyle\sum v)U_K\|_2^2
+ =(1-c_S)\sum_e v_e^2+(c_S-1/K)(\textstyle\sum v)^2
+ \le\sum_e v_e^2 .
+\]
+Here \(U_K\) is uniform on the labelled quotient. Take \(b_n=n^{1/4}\). Call words heavy if \(I_0=-\log_2P_0(e)\le\log_2K-b_n\) and light if \(I_0\ge\log_2K+b_n\). The middle strip has probability \(o(1)\) by the binomial central limit theorem. There are at most \(K2^{-b_n}\) heavy words. A fixed heavy word collides with another heavy word with probability at most \(2^{-b_n}\). A nonheavy word lands in any heavy bucket with probability at most \(2^{-b_n}\). These bounds apply to the expected misclassified mass for every input distribution.
+
+On the light list, \(Z_n\) is bounded above when \(a\) is finite. Thus \(L_u\) is bounded there for \(u\) in a fixed bounded nonnegative interval. The square inequality and Cauchy--Schwarz show that the light subdistribution hashes to its total mass times \(U_K\) with expected \(\ell_1\) error \(O(2^{-b_n/2})\). Decode a quotient by reporting the count of its unique heavy word, or the erasure symbol. Conversely, from a heavy count draw a word uniformly with that count and output its quotient; upon erasure draw a uniform quotient. These kernels are parameter-independent. Moving the cutoff to \(Z_n\ge a_n\) changes only a vanishing mass. Markov's inequality proves convergence in probability for the two kernels. A finite net gives uniformity on bounded parameter intervals, since the binomial product family has uniformly bounded total variation derivative in \(u\) by the score variance. The local central limit theorem, with rounding or uniform jitter over one lattice cell and truncation of the tails, identifies the limiting normal observation. The spectrum method is related to second-order source coding~\cite{hayashi}.
+
+For relative entropy, \(\E_0 L_u^2=(1+u^2/n)^n\le e^{u^2}\); conditional expectation preserves this bound for every processed likelihood ratio. Replacing \(t\ln t\) by its tangent-line extensions outside \([1/M,M]\) costs \(o_M(1)\) uniformly under this second-moment bound. The perspective of the truncated function is Lipschitz in the two densities, since both slopes are bounded at fixed \(M\). Thus the two approximate simulations and data processing also transfer the divergence. Integrating \(uz-u^2/2\) on the revealed Gaussian tail and adding the single erasure contribution gives Theorem~\ref{th:physical}. For infinite \(a\), couple nested uniform subspaces by extending a random isotropic flag. Additional pinching decreases divergence. Sandwiching with fixed finite cutoffs, zero, and the input divergence proves both end limits.
+
+\newpage
+\sect{A different threshold for the partial transpose}
+The partial transpose on Bob of \(W_x\) is diagonal in the Bell basis, with the three triplet eigenvalues \((2+x)/6\) and the singlet eigenvalue \(-x/2\). One may verify this using \(\Phi_2^\Gamma=\mathrm{SWAP}/2\). On \(n\) sites the absolute eigenvalues sum to \(L_n=(1+x)^n\). Under their normalized law \(\mu\), a singlet appears with probability \(h=x/[2(1+x)]\); the other letters have equal probabilities. Let \(T\) count singlets. On the recorded state,
+\[
+ \frac{\|\omega_{S,x}^{\Gamma}\|_1}{L_n}
+  = \sum_y\left|\sum_{e:Q_S(e)=y}(-1)^{T(e)}\mu(e)\right|.
+\]
+The equality follows by applying the same uniform Pauli mask to the partially transposed input. The sum is the expected absolute conditional bias of the sign under \(\mu\). This distribution weights words by their absolute partially transposed eigenvalues.
+
+\begin{theorem}\label{th:pt}
+Fix \(u>0,\ x=u/\sqrt n\). Define
+\[
+ H_\Gamma=n[h_2(h)+(1-h)\log_2 3],\qquad
+ s_\Gamma=\sqrt{nh(1-h)}\,\log_2[(1-h)/(3h)] .
+\]
+If \((\log_2K-H_\Gamma)/s_\Gamma\to w\in\mathbb R\), the displayed trace-norm ratio converges in probability to \(\N(w)\). For fixed check density strictly below \(r_\Gamma=2-\log_2 3=0.4150375\ldots\), that ratio is \(1-O(e^{-cn})\) with probability \(1-O(e^{-cn})\). Strictly above \(r_\Gamma\), the unnormalized norm is \(1+O(e^{-cn})\) with the same form of probability guarantee.
+\end{theorem}
+\begin{proof}
+The absolute information of a word is \(n\log_2[3/(1-h)]+T\log_2[(1-h)/(3h)]\). Its normalized limit is normal because \(nh(1-h)\to\infty\). Use heavy and light cutoffs as above, now with \(b_n\to\infty\), \(b_n=o(s_\Gamma)\). The heavy signed mass retains its full absolute mass except for the collisions and light spillover already bounded. For the light signed mass the square inequality controls its distance from a constant signed array by \(2^{-b_n/2}\). Its total signed mass is \(o(1)\): it is an alternating binomial tail whose absolute value is at most twice the largest atom by unimodality. That atom is \(O((nh(1-h))^{-1/2})\). The middle strip has vanishing mass. This gives the stated Gaussian limit.
+
+Below \(r_\Gamma\), the list \(T\le\epsilon n\) has size \(\sum_{j\le\epsilon n}\binom nj3^{n-j}\le 2^{n(\log_2 3+h_2(\epsilon))+O(\log n)}\), exponentially smaller than \(K\) for small fixed \(\epsilon\). The remaining mass is exponentially small, giving the first bound by collision counting. Above \(r_\Gamma\), apply the square inequality directly to the unnormalized signed eigenvalues, of total one and sum of squares \([(1+x+x^2)/3]^n\). Then \(\E_S(\|\omega^\Gamma\|_1-1)\le\sqrt{K[(1+x+x^2)/3]^n}\), exponentially small. Markov's inequality completes the proof.
+\end{proof}
+Here \(H_\Gamma-n\log_2 3\) is of order \(\sqrt n\log n\) and \(s_\Gamma\) of order \(n^{1/4}\log n\). These scales differ from the physical window in Theorem~\ref{th:physical}.
+
+\newpage
+\sect{What can survive all the syndrome measurements?}\label{sec:verify}
+For any fixed density \(r_{\mathrm p}<m/n<r_\Gamma\) bounded away from both endpoints, almost every random prefix retains partial-transpose trace norm \((1+x)^n[1-O(e^{-cn})]\). At the same time its complete flagged physical state is exponentially close to a separable state. To see this, apply the quotient square inequality to the physical word law on its typical set. Its one-site information has bounded range and mean tending to \(H_0\). With exponentially small exceptions the word probability is at most \(2^{-n(H_0-\epsilon)}\), while \(K\) is exponentially smaller than \(2^{n(H_0-\epsilon)}\). The total variation distance of the quotient law to uniform therefore falls exponentially. Uniform corresponds to the maximally mixed physical state. The relative entropy to it is at most \(2n\epsilon_n+h_2(\epsilon_n)\) bits when the trace distance is \(\epsilon_n\), by entropy continuity. This also bounds the distillable yield of independent registers processed together. At \(m/n=0.30\), the logarithmic negativity grows as \(u\sqrt n/\ln2\) while this yield bound tends to zero exponentially. Logarithmic negativity is a standard entanglement bound~\cite{vidal}; the two transitions here concern this particular physical experiment.
+
+\textbf{Reproduction.}
+The package supplies decision trees for advancing and recycling, exact integer and fraction verifiers, a separate matrix calculation, and a Lean file for scalar identities. The logical tables are compared with a second implementation starting from all \(4^6\) physical words and evaluating the exported trees with Pauli characters. The matrix check diagonalizes physically pinched states and their partial transposes for small blocks. The growing-block results are proved analytically. In the capacity calculation, the number of groups grows at fixed noise before the margin tends to zero.
+
+\textbf{Next mathematical question.}
+Recycling weak pairs brings the yield to \(35/904\) per fresh input. A pure doubling protocol that preserved squared advantage would yield one pair per four inputs. Can a decoder keep several entangled outputs on the unused branches and pool their quantum registers again to achieve nonvanishing fixed-fidelity success on \(O(x^{-2})\) raw pairs? For random extensive parity checks, Theorem~\ref{th:physical} quantifies the available relative entropy even when the decoder receives every outcome.
+
+\begingroup\small
+\begin{thebibliography}{10}\raggedright\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{bdsw} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin and W. K. Wootters, \emph{Mixed-state entanglement and quantum error correction}, Phys. Rev. A 54, 3824 (1996). \href{https://arxiv.org/abs/quant-ph/9604024}{Preprint}.
+\bibitem{grassl} M. Grassl, T. Beth and T. Pellizzari, \emph{Codes for the quantum erasure channel}, Phys. Rev. A 56, 33 (1997). \href{https://arxiv.org/abs/quant-ph/9610042}{Preprint}.
+\bibitem{plob} S. Pirandola, R. Laurenza, C. Ottaviani and L. Banchi, \emph{Fundamental limits of repeaterless quantum communications}, Nat. Commun. 8, 15043 (2017). \href{https://arxiv.org/abs/1510.08863}{Preprint}.
+\bibitem{mele} F. A. Mele, L. Lami and V. Giovannetti, \emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}, Nat. Photonics 19, 329 (2025). \href{https://arxiv.org/abs/2303.12867}{Preprint}.
+\bibitem{hayashi} M. Hayashi, \emph{Second order asymptotics in fixed-length source coding and intrinsic randomness}, IEEE Trans. Inf. Theory 54, 4619 (2008). \href{https://arxiv.org/abs/cs/0503089}{Preprint}.
+\bibitem{vidal} G. Vidal and R. F. Werner, \emph{A computable measure of entanglement}, Phys. Rev. A 65, 032314 (2002). \href{https://arxiv.org/abs/quant-ph/0102117}{Preprint}.
+\bibitem{previous} M. A. Ponce Martínez, \emph{Optimal two-copy purification and a collective optical rate} and \emph{Finite entanglement amplification in the critical block}, research collection (2026). \href{\refurl}{Manuscripts and verification}.
+\bibitem{tworeg} M. A. Ponce Martínez, \emph{Two correlated logical pairs and successive parities} (English title), research collection (2026). \href{\refurl}{Matching-sector proof}.
+\end{thebibliography}
+\endgroup
+\end{document}
