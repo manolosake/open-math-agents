@@ -1,0 +1,14 @@
+288 exact Bell-word checks, 32 list moment checks and 32 binary-test marginals
+Three exact random-marker experiments and 224 Bell probe contractions
+12 joint two-challenge measurements with position-dependent guesses
+Six exact direct Pauli-word checks of the graph transform
+path   y=0.02  maximum=0.7764320  density=0.00000000
+path   y=0.05  maximum=0.8130351  density=0.00103097
+star   y=0.02  maximum=0.7574360  density=0.00000000
+star   y=0.05  maximum=0.7683205  density=0.00000000
+square y=0.02  maximum=0.7861378  density=0.00000000
+square y=0.05  maximum=0.8348344  density=0.00005946
+6291456 integer marginal-confidence comparisons
+SEP example: density/y, precision, marker fidelity, qubit coefficient, optical coefficient
+0.1504598100 0.9941963418 0.9827888012 0.0322387637 0.0032238764
+Distinguished test: target=0.093491683, other=0.000545761, gap=0.091854399
