@@ -1,0 +1,36 @@
+Destilación desde pares crudos con un presupuesto finito
+Cuaderno de Manuel Alejandro Ponce Martínez
+
+Compruebe primero la integridad de los archivos del expediente.
+En macOS, ejecute shasum -a 256 -c SHA256SUMS.
+En GNU/Linux, ejecute sha256sum -c SHA256SUMS.
+
+Con Python 3.10 o posterior, en esta misma carpeta:
+    python3 certificar-arranque.py
+
+El verificador usa sólo la biblioteca estándar. Reconstruye las ganancias,
+probabilidades límite, diluciones y multiplicidades desde las reglas de
+Pauli. Compara exactamente las 17 220 razones de avance y redondea las
+potencias diádicas por exceso o por defecto según la desigualdad. La
+verificación cubre 412 tipos, 664 reglas y 4 305 clases de salida retenidas.
+El mínimo de avance es 101/100, la parte entera del saldo de producción
+mínimo es 1041 y el margen dual mínimo es aproximadamente 3,3504493e-6.
+
+El intervalo para el catálogo es [7642347/2097152, 61138877/16777216].
+En el mismo corte intermedio y con presupuesto de orden x^(-2), los
+exponentes de las dos cotas de probabilidad son 27584445/44361661 para la
+construcción y 27584344/44361661 para el límite de ese preprocesamiento.
+
+La búsqueda de precios y frecuencias usó programación lineal numérica
+seguida de conversión a enteros. Las unidades por tipo se obtuvieron por
+relajación multiplicativa con cocientes de Bell exactos. Los archivos
+JSON contienen los resultados de esas búsquedas; el verificador no usa
+el algoritmo de búsqueda ni depende de SciPy.
+
+Para compilar la nota, ejecute tectonic arranque-desde-crudos.tex.
+Las cuatro notas citadas están incluidas en PDF en el mismo directorio.
+ArranqueDesdeCrudos.lean se comprobó con Lean 4.20.0 y Mathlib del
+proyecto umbral-fotonico-lean. Para repetir la comprobación desde una
+configuración Mathlib compatible, ejecute lake env lean seguido de la ruta
+absoluta al archivo. Lean verifica el cambio de escala y las identidades
+de los exponentes. La demostración física y probabilística está en la nota.

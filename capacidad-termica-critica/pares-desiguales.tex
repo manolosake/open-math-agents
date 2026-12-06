@@ -1,0 +1,582 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.70in,bottom=.72in,left=.84in,right=.84in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Pares desiguales y ramas separables},
+ pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar}Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{teo}{Teorema}
+\newtheorem{cor}[teo]{Corolario}
+\renewcommand{\proofname}{Demostración}
+\renewcommand{\refname}{Referencias}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Pares desiguales y ramas separables}\\[8pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[3pt]
+30 de noviembre de 2026
+\end{center}
+
+Un bloque pequeño puede combinar pares de Bell cuyas fidelidades
+están a distancias muy distintas del umbral separable. Fijados el
+tamaño máximo y una cota positiva para las tres proporciones de
+error, demostramos que una cantidad suficientemente pequeña de
+entrelazamiento auxiliar no permite aumentar la fidelidad del
+mejor par en ninguna rama separable, por rara que sea. Como
+consecuencia, las recurrencias de bloques acotados que sólo
+devuelven un par y conservan esas proporciones de error tienen
+rendimiento \(O(x^{2+\eta})\) al cruzar un umbral fijo, incluso
+cuando la razón entre los excesos de los pares de entrada es
+arbitraria. Aquí \(x\) es el exceso inicial de fidelidad y
+\(\eta>0\) depende de los límites de la recurrencia.
+Para la clase más amplia de instrumentos que preservan PPT de
+forma completa calculamos la mejor fidelidad condicional de
+entradas isotrópicas. La diferencia es estricta en el régimen
+de pares desiguales.
+
+\tit{Estados y operaciones}
+
+Sea \(\Phi\) el proyector de rango uno del vector de Bell
+\((|00\rangle+|11\rangle)/\sqrt2\), con los tres proyectores
+restantes denotados por \(\Phi_j\). Para un vector de probabilidades
+\(z=(z_1,z_2,z_3)\) y un exceso \(x\in[0,1]\) se escribe
+\begin{align*}
+ \sigma_z &=\frac12\Phi+\frac12\sum_{j=1}^3 z_j\Phi_j,\\
+ \rho_{x,z}&=x\Phi+(1-x)\sigma_z,\qquad W=2\Phi-\Id.
+\end{align*}
+El exceso respecto al objetivo es \(\tr W\rho_{x,z}=x\).
+Cada \(\sigma_z\) es separable. En efecto,
+\((\Phi+\Phi_j)/2\) es una mezcla de dos proyectores producto
+\(|\bar u,u\rangle\!\langle\bar u,u|\), tomando una base de
+autovectores del Pauli asociado a \(\Phi_j\). Si \(z_j\ge m>0\)
+para los tres errores entonces se puede elegir una
+descomposición de \(\sigma_z\) con peso \(3m\) de la medida Haar
+de proyectores \(|\bar u,u\rangle\!\langle\bar u,u|\).
+La integral Haar es \((\Id+2\Phi)/6=\sigma_{(1/3,1/3,1/3)}\).
+El resto viene de restar \(m\) a cada \(z_j\) y renormalizar
+si \(3m<1\).
+
+Una rama separable es una operación completamente positiva
+que no aumenta la traza y admite operadores de Kraus producto
+entre los laboratorios. Toda rama LOCC es separable
+\cite{rains}. El objetivo de Bell puede depender de la rama.
+Una corrección local lo lleva a \(\Phi\).
+La fidelidad condicional de una salida \(\omega\) sin normalizar
+y de traza positiva es \(\tr(\Phi\omega)/\tr\omega\).
+
+\begin{teo}[Un par dominante]\label{thm:dominante}
+Fíjense \(N\ge2\) y \(0<m\le1/3\). Existe una constante
+\(C_{N,m}>0\) con la siguiente propiedad. Supóngase que
+\(2\le n\le N\), \(0<x\le1/2\), \(z_{ij}\ge m\), y que la
+entrada es
+\[
+ \rho_{x,z_1}\otimes\big((1-\epsilon)\Sigma+\epsilon\tau\big),
+ \qquad
+ \Sigma=\bigotimes_{i=2}^n\sigma_{z_i},\qquad
+ 0\le\epsilon\le\frac{x}{C_{N,m}+x}.
+\]
+El estado auxiliar \(\tau\) en los dos laboratorios es arbitrario.
+Cada rama separable hacia un par de qubits tiene fidelidad
+condicional a lo sumo \((1+x)/2\). Puede trazarse todo otro
+registro de salida antes de evaluar la fidelidad de ese par.
+\end{teo}
+
+Para \(n\) entradas independientes \(\rho_{x_i,z_i}\) con
+\(x_1=\max_i x_i\le1/2\), basta que
+\(\sum_{i>1} x_i\le c_{N,m}x_1\). Se toma
+\(\epsilon=1-\prod_{i>1}(1-x_i)\le\sum_{i>1}x_i\), y sirve
+\(c_{N,m}=1/(C_{N,m}+1)\). Para \(N\) fijo, se puede
+tomar \(c_{N,m}=k_Nm^N\) para una constante \(k_N>0\). Para \(n=1\), el primer paso de la prueba
+da directamente la misma fidelidad máxima.
+
+\begin{proof}
+Basta demostrar el signo de \(W-x\Id\) para un solo operador
+de Kraus producto \(\bar A\otimes B\), pues el signo se
+conserva al sumar. Ponemos \(D=2^{n-1}\) y
+\(A,B:\mathbb C^2\otimes\mathbb C^D\to\mathbb C^2\).
+Excluidos los operadores cero, se normalizan ambos en norma
+de Hilbert--Schmidt, lo que sólo multiplica el signo por un
+factor positivo. En una descomposición producto de \(\Sigma\)
+como arriba se integran \(|\bar v,v\rangle\), con
+\(v=v_2\otimes\cdots\otimes v_n\). La medida \(\nu\) contiene
+\((3m)^{n-1}\) veces la medida producto Haar \(\mu\).
+Escribimos \(A_vu=A(u\otimes v)\) y análogamente \(B_v\).
+
+\emph{Déficit en la entrada de referencia.}
+Para la entrada principal \(\rho_{x,z_1}\) y los filtros
+\(\bar A_v,B_v\) llamamos \(P_v\) a la traza de salida y
+\(d_v=|\det A_v\det B_v|\). Para cada entrada de Bell y, por
+linealidad, para \(\rho_{x,z_1}\), la traza vale por lo menos
+\(d_v\). En un vector de Bell la traza es
+\(\tr(G_A U_e^\dagger G_B U_e)/2\) para un unitario \(U_e\),
+donde \(G_A=A_v^\dagger A_v\) y \(G_B=B_v^\dagger B_v\).
+La desigualdad aritmético-geométrica sobre los dos autovalores
+da el resultado, también cuando alguno está en cero.
+En la entrada \(\Phi\), el coeficiente matricial del vector
+filtrado es \(B_vA_v^\dagger/\sqrt2\). Con valores singulares
+\(s_1,s_2\), el valor de \(W\) está acotado por
+\((s_1+s_2)^2-s_1^2-s_2^2=2s_1s_2=d_v\).
+La contribución de \(\sigma_{z_1}\) tiene \(W\le0\),
+por separabilidad. Introducimos
+\[
+ D_0=\int(P_v-d_v)\,d\nu(v),\qquad
+ E_0=-\tr W(\bar A\otimes B)(\sigma_{z_1}\otimes\Sigma)
+                              (\bar A\otimes B)^\dagger .
+\]
+Ambos son no negativos. Para la entrada
+\(\rho_{x,z_1}\otimes\Sigma\), el valor de \(W-x\Id\) satisface
+\begin{equation}
+ J_0\le-xD_0-(1-x)E_0\le-x(D_0+E_0). \label{eq:deficit}
+\end{equation}
+El mismo cálculo sin auxiliares demuestra el límite
+de fidelidad para cualquier filtro local de un solo par
+y para cualquier suma de tales ramas.
+
+\emph{Forma del filtro cuando el déficit es pequeño.}
+Escribimos \(G_A=a\Id+K\) y \(G_B=b\Id+L\), de traza
+\(2a\) y \(2b\) respectivamente, con \(K,L\) sin traza.
+Tenemos \(0\le a,b\le1/2\). Cada masa de Bell de
+\(\rho_{x,z_1}\) es al menos \(m/4\). Por tanto contiene
+la mezcla \(\Id/4\) con peso \(m\), cuya traza filtrada es
+\(ab\). El resto tiene traza al menos \(d_v\). Así,
+\begin{align*}
+ P_v-d_v &\ge m(ab-d_v),\\
+ ab-d_v &\ge b\left(a-\sqrt{a^2-\|K\|_2^2/2}\right)
+                 \ge \frac{b}{2}\|K\|_2^2 .
+\end{align*}
+La última desigualdad usa \(2a\le1\) al racionalizar la
+diferencia. Si \(a=0\), \(K=0\) y se lee directamente.
+También se tiene la cota simétrica con \(a,L\).
+
+Para operadores \(B\) de norma \(1\), existe
+\(\kappa>0\) uniforme tal que
+\(\int b\|K\|_2^2\,d\mu\ge\kappa\int\|K\|_2^2\,d\mu\).
+Para probarlo se puede dejar que \(K\) recorra todo el espacio
+finito de funciones matriciales de \(vv^\dagger\),
+normalizadas en \(L^2(\mu)\). Los dos conjuntos normalizados
+son compactos y la integral es continua. Si el mínimo fuera
+cero, \(K\) se anularía en el abierto donde \(b>0\). Ese
+abierto existe porque los vectores producto generan el
+espacio y \(B\ne0\). Las entradas de \(K\) son analíticas
+reales en el producto conexo de esferas unitarias, de modo
+que \(K\) sería idénticamente cero. La misma demostración
+controla \(L\).
+
+Para una base producto (\(\mu,\nu\) son índices en la
+siguiente fórmula), sea \(A_\mu\) la rebanada de \(A\)
+en el vector de base de índice \(\mu\). El mapa lineal de
+las matrices \((A_\mu^\dagger A_\nu)_0\) a las funciones
+\(K(v)\) es inyectivo. En efecto, los proyectores puros
+de cada qubit generan su espacio de matrices, y sus
+productos generan las matrices de los auxiliares.
+El subíndice \(0\) denota la parte de traza cero.
+Por equivalencia de normas en dimensión fija se obtiene
+\[
+ \sum_{\mu,\nu}\Big(\|(A_\mu^\dagger A_\nu)_0\|_2^2+
+                    \|(B_\mu^\dagger B_\nu)_0\|_2^2\Big)
+ \le C D_0 .
+\]
+Aquí y en el resto de la prueba \(C\) puede cambiar y depende
+sólo de \(N,m\).
+
+Se elige \(\mu_0\) con \(\|A_{\mu_0}\|_2^2\ge1/D\) y se
+toma su descomposición polar \(A_{\mu_0}=UR\). Para \(D_0\)
+suficientemente pequeño, \(A_{\mu_0}^\dagger A_{\mu_0}\)
+está a \(O(\sqrt{D_0})\) de \(r^2\Id\), donde
+\(r^2=\|A_{\mu_0}\|_2^2/2\ge1/(2D)\). El teorema
+espectral da \(R^{-1}=r^{-1}\Id+O(\sqrt{D_0})\) y \(U\)
+unitario. Para cada \(\nu\) se escribe
+\(A_{\mu_0}^\dagger A_\nu=c_\nu\Id+K_{\mu_0\nu}\).
+Se acota \(\sum_\nu|c_\nu|^2\) por Cauchy--Schwarz y
+\(\sum_\nu\|A_\nu\|_2^2=1\). Al multiplicar por \(R^{-1}\)
+se ve que \(U^\dagger A_\nu\) está, conjuntamente en norma
+cuadrática, a distancia \(O(\sqrt{D_0})\) de matrices
+escalares. Escogiendo la proyección de Hilbert--Schmidt en
+cada \(\nu\) resulta
+\[
+ \|A-U\otimes f\|_2^2+\|B-V\otimes g\|_2^2\le C D_0 ,
+\]
+donde \(V\) es unitario, \(f,g\) son formas lineales de los
+auxiliares y los dos operadores aproximantes tienen norma
+de Hilbert--Schmidt a lo sumo \(1\). Para \(D_0\) pequeño,
+las normas de \(f,g\) están también acotadas inferiormente.
+
+\emph{Alineación de los dos unitarios.}
+El valor de \(-W\) en un producto filtrado
+\(|\bar a,b\rangle\!\langle\bar a,b|\) es
+\(\|a\|^2\|b\|^2-|\langle a,b\rangle|^2=|\det(a,b)|^2\).
+Por tanto \(E_0\) controla, con la componente Haar de todos
+los sitios, la integral de
+\(|\det(A(u\otimes v),B(u\otimes v))|^2\).
+La bilinealidad del determinante y la cota \(1\) en norma
+operadora de filtros y aproximantes dan
+\[
+ \int |f(v)g(v)|^2\,d\mu(v)
+ \int|\det(Uu,Vu)|^2\,du \le C(E_0+D_0).
+\]
+Las dos integrales usan las medidas Haar normalizadas
+correspondientes. La primera está acotada inferiormente
+por una constante positiva. El conjunto de formas de norma acotada superior e
+inferiormente es compacto. Por analiticidad, el producto
+de dos funciones no idénticamente cero es distinto de
+cero en algún abierto y su integral cuadrática es positiva.
+La segunda integral vale
+\((4-|\tr(U^\dagger V)|^2)/6\), por el segundo momento Haar
+de un qubit. La distancia cuadrática mínima entre \(V\) y
+\(e^{i\phi}U\) es \(4-2|\tr(U^\dagger V)|\), que está
+acotada por seis veces esa integral. Absorbiendo la fase
+en \(g\), hallamos
+\begin{equation}\label{eq:aligned}
+ A_\circ=U\otimes f,\qquad B_\circ=U\otimes\tilde g,\qquad
+ \|A-A_\circ\|_2^2+\|B-B_\circ\|_2^2\le C(E_0+D_0).
+\end{equation}
+
+\emph{Perturbación por cualquier estado \(\tau\).}
+Sea \(J(A,B)\) el valor de \(W-x\Id\) para la entrada
+\(\rho_{x,z_1}\otimes\tau\). Se tiene
+\(J(A_\circ,B_\circ)=0\), pues la pareja principal sólo se
+rota por \(\bar U\otimes U\), además de multiplicarse por
+un peso escalar. También
+\(J(A_\circ,B)\le0\) y \(J(A,B_\circ)\le0\).
+Cuando un laboratorio factoriza su filtro, la contracción
+de \(\tau\) por su forma lineal induce un auxiliar local
+positivo en el otro laboratorio. A éste se le aplica el
+límite de un solo par demostrado arriba, descomponiendo
+el auxiliar local en vectores puros.
+
+La diferencia mixta \(J(A,B)-J(A_\circ,B)-J(A,B_\circ)+
+J(A_\circ,B_\circ)\) está acotada en valor absoluto por
+\(8\|A-A_\circ\|_2\|B-B_\circ\|_2\). Se factoriza como
+el producto tensorial de dos diferencias de mapas de
+Kraus simple. Cada diferencia, incluso extendida por
+una identidad, tiene norma traza inducida como máximo
+dos veces la distancia entre los operadores, por
+\(\|M X N^\dagger\|_1\le\|M\|_\infty\|X\|_1\|N\|_\infty\).
+Además \(\|W-x\Id\|_\infty\le2\). Por \eqref{eq:aligned},
+\(J(A,B)\le C(E_0+D_0)\). Si \(D_0\) supera el umbral
+usado para la forma del filtro, basta \(J(A,B)\le2\)
+y aumentar \(C\). Así, para la mezcla del teorema
+se tiene, por \eqref{eq:deficit},
+\[
+  (1-\epsilon)J_0+\epsilon J(A,B)
+          \le [-x(1-\epsilon)+C\epsilon](D_0+E_0)\le0 .
+\]
+Se puede tomar \(C\le K_n m^{-n}\). El control inicial de
+\(K,L\) utiliza el peso \(m(3m)^{n-1}\) y el de
+alineación el peso \((3m)^n\). Por tanto el umbral
+suficiente para \(D_0\) puede ser un múltiplo de \(m^n\),
+y tanto la aproximación como la cota trivial fuera de
+ese intervalo cuestan a lo sumo \(K_n m^{-n}\).
+Las otras constantes proceden de espacios finitos
+fijados por \(n\). Tomar el máximo de los \(K_n\),
+y usar \(m\le1/3\), da \(C_{N,m}=K_N' m^{-N}\) para todo \(n\le N\).
+\end{proof}
+
+\newpage
+\tit{Consecuencia para las recurrencias}
+
+\begin{cor}[Excesos de entrada sin restricción de razón]\label{thm:tasa}
+Fíjense \(N\ge2\) y \(m>0\). Existe \(\eta>0\) tal que
+una recurrencia separable que consume como máximo \(N\)
+pares de Bell diagonales por etapa y conserva como máximo
+un par por etapa tiene rendimiento \(O(x^{2+\eta})\) desde
+pares con exceso inicial \(x\) hasta pares con un exceso
+fijo positivo. Se exige que las entradas de cada etapa sean
+independientes al condicionar en la historia clásica, y que
+todas sus formas de error satisfagan \(z_{ij}\ge m\).
+La elección del instrumento, las correcciones y el
+agrupamiento pueden depender de esa historia. El
+rendimiento es el número esperado de primeros cruces
+del umbral por par inicial.
+\end{cor}
+
+\begin{proof}
+Basta una desigualdad uniforme para etapas con todos los
+excesos pequeños. Sea \(t=\max_i x_i>0\) y
+\(\alpha_i=x_i/t\), en orden decreciente. La salida
+etiquetada por \(b\) tiene peso \(p_t(b)\) y exceso positivo
+\(u_b=(2F_b-1)_+\), que se toma cero en los fallos.
+Si \(\sum_{i>1}x_i\le c_{N,m}t\), el Teorema
+\ref{thm:dominante} da \(u_b\le t\) en toda rama y por
+tanto \(\sum_b p_t(b)u_b^{2+\eta}\le\sum_i x_i^{2+\eta}\)
+para cualquier \(\eta\ge0\). Lo mismo vale para \(n=1\).
+
+En los demás casos \(n\ge2\) y \(\alpha_2\ge h\) con
+\(h=c_{N,m}/(N-1)>0\). La referencia \(t=0\) es
+\(\bigotimes_i \sigma_{z_i}\), con palabras de Bell
+independientes \(e\). Definimos
+\[
+ S(e)=\sum_i\alpha_i(2\mathbf1_{\{e_i=0\}}-1).
+\]
+Tiene media cero y \(\|S\|_{L^2}^2=\sum_i\alpha_i^2\).
+Detrás de cada salida se mide teóricamente \(T=W\), de
+valores \(\pm1\). Se registra en \(O\) tanto el resultado
+\(T\) como la rama \(b\). Los fallos llevan su propia
+etiqueta. Para un prefijo de \(r\ge2\) sitios, podemos
+preparar separablemente el estado de referencia de los
+sitios restantes antes de aplicar este instrumento. La
+ley conjunta del prefijo y \(O\) es la misma. Todo efecto
+de \(O\) sobre el prefijo tiene número de Schmidt
+\(\le2\), esto es, una descomposición positiva en vectores
+de rango de Schmidt a lo sumo \(2\) \cite{terhal}. Cada
+Kraus producto retropropaga el test de un par a vectores
+de ese rango, incluidos los tres proyectores de Bell de
+la salida \(T=-1\). En los fallos sin par el efecto es
+separable. La preparación local con azar compartido y
+el descarte preservan la cota. El argumento se aplica
+por densidades si la historia se registra en un espacio
+de resultados continuo.
+
+Sea \(e_0\) la palabra de referencia con \(r\) objetivos
+perfectos, y \(v_o=\Prb(e_0\mid O=o)\). El vector de
+\(e_0\) es máximo entrelazado en dimensión \(2^r\).
+Por Cauchy--Schwarz en los valores de Schmidt,
+\(\langle e_0|E|e_0\rangle\le2^{1-r}\tr E\) para
+cada efecto de número de Schmidt \(\le2\). La probabilidad
+de \(e_0\) es \(2^{-r}\) y cada otra palabra tiene
+probabilidad al menos \((m/2)^r\). Al sumar los elementos
+diagonales en palabras distintas de \(e_0\) obtenemos
+\[
+ 1-v_o\ge \lambda_r v_o,\qquad
+ \lambda_r=(2^{r-1}-1)m^r .
+\]
+La puntuación del prefijo \(S_r\) difiere de la de
+\(e_0\) en al menos \(2\alpha_r\) para cualquier otra
+palabra. La fórmula de varianza con dos muestras
+condicionales independientes implica
+\[
+ \|S_r-\E[S_r|O]\|_{L^2}^2
+ \ge 4\alpha_r^2\,\E[v_O(1-v_O)]
+ \ge 4\,2^{-r}\frac{\lambda_r}{1+\lambda_r}\alpha_r^2 .
+\]
+Denotamos por \(\gamma>0\) el mínimo de los coeficientes
+a la derecha para \(2\le r\le N\). Escogemos
+\(\theta=\min(1/2,\sqrt\gamma/(2\sqrt N))\) y el primer
+\(r\ge2\) para el que \(\alpha_{r+1}\le\theta\alpha_r\),
+poniendo \(\alpha_{n+1}=0\).
+Entonces \(\alpha_r\ge h\theta^{N-2}\).
+La norma de la cola \(S-S_r\) es a lo sumo
+\(\sqrt N\,\alpha_{r+1}\), y restarle su esperanza
+condicional es una contracción en \(L^2\). La desigualdad
+triangular da un déficit uniforme
+\begin{equation}
+ \|\E[S|O]\|_{L^2}^2
+ \le \sum_i\alpha_i^2-\Delta,\qquad
+ \Delta=\gamma h^2\theta^{2(N-2)}/4>0. \label{eq:fisher}
+\end{equation}
+
+La razón de verosimilitudes frente a la referencia es
+\(1+tS+O_N(t^2)\), uniformemente en las palabras de Bell.
+La referencia es separable, de modo que
+\(\E_0[T|b]\le0\) en cada rama. Aplicar la razón a la
+traza y a la traza con \(T\) da
+\[
+ \frac{u_b}{t}\le|\E_0[ST|b]|+O_N(t),
+ \qquad p_t(b)=p_0(b)(1+O_N(t)).
+\]
+Las estimaciones no requieren una cota inferior sobre
+\(p_0(b)\). Si \(p_0(b)=0\), la referencia de rango
+completo implica \(p_t(b)=0\). Como \(T\) forma parte
+de \(O\), Cauchy--Schwarz condicional da
+\(\sum_b p_0(b)|\E_0[ST|b]|^2\le\|\E[S|O]\|_{L^2}^2\).
+Para \(t\) pequeño, \(u_b/t\le 2N+1\).
+Por \eqref{eq:fisher}, reduciendo el máximo \(t_0>0\)
+sólo en función de \(N,m\),
+\[
+ \sum_b p_t(b)(u_b/t)^{2+\eta}
+       \le (2N+1)^\eta\big(\textstyle\sum_i\alpha_i^2-\Delta/2\big)
+       \le \sum_i\alpha_i^{2+\eta}.
+\]
+La última desigualdad vale para \(\eta>0\) uniforme
+suficientemente pequeño porque \(\sum_i\alpha_i^2\le N\)
+y \(0\le a^2-a^{2+\eta}\le\eta/(2e)\) para \(a\in[0,1]\).
+
+Se marca cada salida que alcanza \(t_0\) desde entradas
+todavía sin marca. Si alguna de las entradas tiene marca,
+la única salida que se conserva, cuando existe, hereda
+esa marca con cualquier exceso. El estado inicial
+de los pares con \(x<t_0\) carece de marcas.
+La suma de \(x_i^{2+\eta}\) sobre los pares sin marca
+más \(t_0^{2+\eta}\) por cada marca creada tiene
+esperanza que no aumenta. Una etapa con una
+entrada marcada no crea marcas nuevas y sólo consume
+potencial. Una etapa sin entradas marcadas satisface
+la desigualdad anterior. Para un umbral deseado menor
+que \(t_0\) usamos ese valor como umbral de marca. Para
+uno mayor, cada par entregado lleva necesariamente una
+marca, y cada marca tiene a lo sumo un descendiente
+entregado. Iterar a tiempo finito y usar convergencia
+monótona en el número de marcas completa la prueba.
+\end{proof}
+
+\tit{Fidelidad óptima condicional bajo PPT}
+
+Sea \(\Gamma\) la transposición parcial en Bob.
+Una rama es completamente preservadora de PPT si es
+completamente positiva y, al componer con \(\Gamma\)
+antes y después de la rama, el mapa obtenido es también
+completamente positivo \cite{rains}. La siguiente
+comparación usa esa clase. La fórmula incluye la
+probabilidad del óptimo, que es relevante para la tasa.
+
+\begin{teo}[Entradas isotrópicas]\label{thm:ppt}
+Para \(n\ge1\), supónganse \(n\) pares isotrópicos
+independientes de excesos \(0<x_i<1\) y un objetivo
+máximo entrelazado en dimensión local \(d\ge2\).
+La máxima fidelidad condicional de una rama PPT es
+\[
+ F_{\rm PPT}=
+ \frac{\prod_i(1+x_i)}
+      {\prod_i(1+x_i)+(d-1)\prod_i(1-x_i)}.
+\]
+Entre ramas que logran esa fidelidad y forman parte de un
+instrumento PPT completo, la máxima probabilidad es
+\[
+ p_{\rm PPT}=
+ \frac{\prod_i(1+x_i)+(d-1)\prod_i(1-x_i)}
+      {(d-1)3^n+(-1)^n}.
+\]
+\end{teo}
+
+\begin{proof}
+Podemos isotropizar independientemente cada entrada y
+también la salida mediante simetrías locales que
+preservan la fidelidad y la probabilidad. La rama toma
+la forma
+\(\tr(A\rho)\Phi_d+\tr(B\rho)(\Id-\Phi_d)/(d^2-1)\).
+La positividad y la traza exigen \(A,B\ge0\) y \(A+B\le\Id\).
+La condición PPT completa sobre la rama exige
+\[
+ B^\Gamma+(d+1)A^\Gamma\ge0,\qquad
+ B^\Gamma-(d-1)A^\Gamma\ge0 .
+\]
+Se obtienen al diagonalizar la trasposición de la salida
+en los subespacios simétrico y antisimétrico del
+intercambio. Para un instrumento completo se exige
+además \((A+B)^\Gamma\le\Id\). Recíprocamente esta última
+condición permite efectuar el complemento y preparar
+un estado producto en el fallo. El efecto
+\(\Id-A-B\) y su traspuesto son positivos.
+
+Cada pareja de operadores de entrada \(A,B\) es diagonal
+por sectores con proyectores
+\(P_e=\bigotimes_i P_{e_i}\), \(P_0=\Phi\), \(P_1=\Id-\Phi\)
+en cada sitio. Escribimos sus coeficientes \(a_e,b_e\ge0\).
+La segunda condición PPT sobre el subespacio simétrico
+de todos los sitios da \(\sum_e b_e\ge(d-1)\sum_e a_e\),
+pues \(P_0^\Gamma\) y \(P_1^\Gamma\) tienen ambos autovalor
+\(1/2\) en el subespacio simétrico. Los pesos \(q_e\) de
+los sectores en la entrada se sitúan entre
+\(q_{-}=2^{-n}\prod_i(1-x_i)\) y
+\(q_{+}=2^{-n}\prod_i(1+x_i)\). Así
+\(\tr(B\rho)\ge q_-\sum_e b_e
+ \ge(d-1)(q_-/q_+)\tr(A\rho)\).
+Esto acota la fidelidad como se afirma.
+
+La igualdad, dado que los extremos de \(q_e\) son
+únicos, obliga a
+\(A=c\Phi^{\otimes n}\), \(B=c(d-1)(\Id-\Phi)^{\otimes n}\).
+Si \(j\) sitios están en el subespacio antisimétrico,
+los autovalores de los dos proyectores traspuestos son
+\(2^{-n}(-1)^j\) y \(2^{-n}3^j\).
+Para todo \(j\), las dos desigualdades PPT se cumplen:
+para \(j\) impar basta \((d-1)3^j\ge d+1\), y para \(j\)
+par basta \(3^j\ge1\). La restricción del efecto completo
+deja \(c\le2^n/[(d-1)3^n+(-1)^n]\), evaluando el
+autovalor máximo en \(j=n\). El límite permite además
+\(A+B\le\Id\), pues \(c(d-1)\le1\) y \(c\le1\).
+Para \(n=1\) se usa \(3(d-1)-1\ge2(d-1)\), y para
+\(n\ge2\) se usa \(3^n-1\ge2^n\).
+El mayor \(c\) da el éxito afirmado.
+\end{proof}
+
+Para \(n=d=2\), y excesos \(x\ge y>0\), el exceso óptimo
+PPT es \((x+y)/(1+xy)>x\) y el éxito es \((1+xy)/5\).
+El Teorema \ref{thm:dominante} excluye esta mejora incluso
+en una rama separable de pequeña probabilidad cuando
+\(y\le c_{2,1/3}x\) y \(x\le1/2\). Para entradas de rango
+dos con el único error de fase, la comparación bilateral
+de paridad alcanza por LOCC el mismo exceso con éxito
+\((1+xy)/2\). De ahí que el control uniforme de las tres
+proporciones de error sea una hipótesis sustantiva.
+Para dos entradas isotrópicas, la comparación bilateral
+elemental \cite{bdsw} conserva excedente
+\(3(x+y+xy)/(5+x+y+2xy)\), con probabilidad
+\((5+x+y+2xy)/9\). Cruza el exceso \(x\) si
+\(y>x(2+x)/(3+2x-2x^2)\).
+
+\tit{Relación con la conjetura óptica}
+
+Las recurrencias estudiadas en \cite{reag,flujos} ya
+mostraban una pérdida de información al resumir un
+bloque pequeño en un solo par. La estimación
+\eqref{eq:deficit} y su control por \eqref{eq:aligned}
+permiten eliminar la hipótesis de excesos comparables
+sin exigir una ganancia mínima en las etapas.
+La cota de tasa del Corolario \ref{thm:tasa} requiere
+independencia condicional y una sola salida por
+etapa. Quedan fuera las reservas de varios pares
+correlacionados, los bloques sin cota uniforme de tamaño
+y las formas de error que se acercan al borde del
+simplejo. El siguiente paso es determinar si un bloque
+de tamaño creciente puede generar una proporción de
+salidas con errores muy sesgados y saldos de producción
+suficientes para una tasa cuadrática. La fórmula del
+Teorema \ref{thm:ppt} optimiza la fidelidad en una rama
+PPT y su éxito decae exponencialmente con \(n\) para
+excesos pequeños y \(d\) fijo.
+
+La conjetura
+\(Q_2(\mathcal Z_{1-\delta})\ge c\delta^2\) bajo LOCC
+general permanece abierta. La mejor cota inferior
+certificada del cuaderno sigue teniendo exponente
+\(61057689/16777216=3{,}639321863651\ldots\)
+\cite{amplitud}. Los archivos adjuntos comprueban por
+enumeración racional los rayos PPT para dos entradas
+y formalizan tres desigualdades escalares. La
+demostración operatorial está escrita arriba.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{rains}
+E. M. Rains, \emph{Entanglement purification via separable
+superoperators}, 1997.
+\href{https://arxiv.org/abs/quant-ph/9707002}{arXiv:quant-ph/9707002}.
+Véase también \emph{A semidefinite program for distillable
+entanglement}, 2000.
+\href{https://arxiv.org/abs/quant-ph/0008047}{arXiv:quant-ph/0008047}.
+\bibitem{terhal}
+B. M. Terhal y P. Horodecki, \emph{A Schmidt number for density
+matrices}, 2000.
+\href{https://arxiv.org/abs/quant-ph/9911117}{arXiv:quant-ph/9911117}.
+\bibitem{bdsw}
+C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters,
+\emph{Mixed-state entanglement and quantum error correction},
+1996. \href{https://arxiv.org/abs/quant-ph/9604024}{arXiv:quant-ph/9604024}.
+\bibitem{reag}
+Cuaderno del proyecto, \emph{Reagrupación de pares de Bell
+cerca del umbral gaussiano}, 2026.
+\bibitem{flujos}
+Cuaderno del proyecto, \emph{Flujos de pares de Bell y
+señal óptica en el umbral}, 2026.
+\bibitem{amplitud}
+Cuaderno del proyecto, \emph{Amplitudes desiguales y elección
+por síndrome}, 2026.
+\end{thebibliography}
+\end{document}

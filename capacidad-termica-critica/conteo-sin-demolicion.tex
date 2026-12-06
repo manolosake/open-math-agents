@@ -1,0 +1,437 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.76in,bottom=.77in,left=.90in,right=.90in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Costo de leer la bandera conservando los pares de Bell},
+ pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar}Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{teo}{Teorema}
+\newtheorem{lem}{Lema}
+\renewcommand{\proofname}{Demostración}
+\renewcommand{\refname}{Referencias}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Ncdf}{\mathcal N}
+\newcommand{\EF}{E_{\mathrm F}}
+\newcommand{\CF}{C_{\mathrm f}}
+\newcommand{\SN}{\operatorname{SN}}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Costo de leer la bandera conservando\\[2pt] los pares de Bell}\\[8pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[3pt]
+30 de noviembre de 2026
+\end{center}
+
+El instrumento separable de \cite{sep} alcanza una tasa cuadrática
+cerca del umbral gaussiano. Su probabilidad de éxito se puede reproducir
+mediante mediciones locales que consumen el bloque. Una vía para
+conservarlo era leer la misma bandera y devolver el patrón de entradas,
+permitiendo incluso borrar todas las fases entre palabras de Bell.
+Demostramos que esta vía requiere al menos un múltiplo de $\log_2 n$
+ebits netos por bloque de $n$ pares. La prueba anterior de \cite{luders}
+específica a la lectura de Lüders usaba la pureza de la salida
+condicionada. Aquí se permiten operaciones mixtas, lotes colectivos
+y devolución aproximada de un banco de pares de Bell sin cota para su
+tamaño. La conjetura LOCC general sigue abierta.
+
+\tit{Fuente, bandera y criterio de simulación}
+
+Denotemos por $\Phi$ el proyector sobre $(|00\rangle+|11\rangle)/\sqrt2$
+y escribamos
+\[
+  \rho_x=\tfrac{1+x}{2}\Phi+\tfrac{1-x}{6}(\Id-\Phi),
+  \qquad n=m^2,\qquad Z=\frac{k-n/2}{m}.
+\]
+En una palabra de Bell de longitud $n$, $k$ cuenta las posiciones en
+uno de los tres estados distintos de $\Phi$. Una lectura tiene dos
+resultados con bandera pública $b\in\{0,1\}$. Exigimos que, para cada
+palabra de Bell, su estado en el registro de salida de $n$ pares sea
+la misma palabra cuando se olvida $b$. La positividad obliga a que
+cada rama conserve también la palabra, con su probabilidad
+correspondiente. Cada Kraus en el registro de pares resulta diagonal
+en esa base. El instrumento puede aplicar fases, desfasar por completo
+y tener resultados privados. Escribimos $a_m(k)$ para la probabilidad
+de $b=1$.
+
+La prueba se refiere a simular el instrumento sobre
+$\xi_m=\rho_{x_m}^{\otimes n}$ \emph{con su referencia purificadora}.
+Se pueden procesar juntos $N$ bloques a $m$ fijo. La entrada incluye
+$A_N$ ebits perfectos y la salida ideal incluye $B_N$ ebits perfectos
+independientes de los datos y banderas. Pedimos distancia de traza
+conjunta $o_N(1)$ respecto a las $N$ salidas ideales, su referencia y
+el banco ideal devuelto. El costo por bloque es
+$\liminf_{N\to\infty}(A_N-B_N)/N$. La simulación puede usar operaciones
+LOCC arbitrarias y auxiliares locales. En el siguiente límite hacemos
+crecer $m$.
+
+\begin{teo}\label{thm:main}
+Supongamos $|m x_m|\le M$ y que, uniformemente para $Z$ en cada
+compacto, $a_m(k)\to a(Z)$, donde $a\colon\mathbb R\to[0,1]$ es
+Lipschitz y no constante. Existe $c>0$, que sólo depende de $a$ y $M$,
+tal que toda simulación en el sentido anterior tiene costo
+$\ge c\log_2 n-O(1)$. Esto vale para la bandera de \cite{sep}
+sobre la fuente concreta $x_m=3/m$.
+\end{teo}
+
+\tit{Una cota para salidas desfasadas}
+
+En el subespacio de posiciones correlacionadas, usemos la isometría
+$V|u\rangle=|u,u\rangle$ para $u\in\{0,1\}^n$. Para un estado $\eta$
+del registro formal de $u$, $\EF(V\eta V^\dagger)=\CF(\eta)$, el
+ínfimo del promedio de las entropías de posición de sus
+descomposiciones puras. Todo vector de una descomposición cae
+en el soporte máximamente correlacionado, donde la entropía
+de posición es la entropía de Schmidt \cite{wy}.
+
+Sean $e\in\{0,1\}^n$ uniforme, $Z_e=(|e|-n/2)/m$, y
+$f(e)=a(Z_e)-\E_e a(Z_e)$. En este apartado $m,n$ están fijos.
+Denotemos por $H_n$ la transformada de Walsh unitaria y por
+$T=H_n\operatorname{diag}(f)H_n$ el operador que actúa en posición.
+Se tiene $\|T\|\le1$, $T_{uu}=0$ y
+\[
+ |T_{uv}|=|\widehat f(u\oplus v)|\le \frac{\operatorname{Lip}(a)}{2m}
+ \quad (u\ne v).
+ \tag{1}\label{eq:fourier}
+\]
+En efecto, para cada máscara no vacía se aparea cada $e$ con su
+volteo en una coordenada de la máscara. La mitad de la diferencia
+de valores de $f$ queda acotada por $\operatorname{Lip}(a)/(2m)$.
+
+\begin{lem}\label{lem:fourier}
+Si $\Tr(T\eta)\ge\gamma>0$ con $\gamma$ independiente de $m$, para
+todo $m$ suficientemente grande se tiene
+$\EF(V\eta V^\dagger)\ge (\gamma^2/80)\log_2 n$.
+\end{lem}
+
+\begin{proof}
+Para un vector unitario $v$, proyectemos sobre sus $s=\lfloor n^{1/4}\rfloor$
+mayores coeficientes en módulo, con proyector $P$.
+Si $r=\|(1-P)v\|^2$, cada probabilidad de posición fuera de
+$P$ es a lo sumo $1/s$, así que su entropía total satisface
+$H(v)\ge r\log_2 s$. Por \eqref{eq:fourier}, el valor absoluto
+de la forma cuadrática sobre $Pv$ es
+$\le \operatorname{Lip}(a)s/(2m)$. Al volver a $v$, el cambio es
+$\le2\sqrt r$ por $\|T\|\le1$. Promediar sobre cualquier
+descomposición y usar concavidad de la raíz da
+\[
+ \Tr(T\eta)\le \frac{\operatorname{Lip}(a)s}{2m}
+            +2\sqrt{\frac{\sum_j p_j H(v_j)}{\log_2 s}} .
+\]
+Tomamos el ínfimo. Para $n$ suficientemente grande, el primer
+término es a lo sumo $\gamma/2$ y $\log_2 s\ge(\log_2 n)/5$.
+\end{proof}
+
+\tit{Una entrada de costo bajo dentro de la propia fuente}
+
+En la orientación binaria de fase, $|\Phi_e\rangle$ significa
+usar $\Phi^+$ en las posiciones cero y $\Phi^-$ en las posiciones
+uno. Se cumple $|\Phi_e\rangle=VH_n|e\rangle$.
+Para $A\ge2$, sea $w=w_A$ la función igual a uno en $[-A,A]$,
+lineal hasta cero al crecer $|z|$ de $A$ a $A+1$, y cero fuera.
+Consideremos la sonda pura y su normalización
+\[
+ |v_A\rangle=t_m^{-1/2}\,2^{-n/2}\sum_e w(Z_e)|\Phi_e\rangle,
+ \qquad t_m=\E_e w(Z_e)^2\longrightarrow
+ t_A=\int w(z)^2\,d\nu(z),
+ \quad \nu=\mathrm N(0,1/4).
+ \tag{2}\label{eq:probe}
+\]
+En posición su distribución de Schmidt es
+$|\widehat w(u)|^2/t_m$, con $\widehat w$ la transformada de
+$e\mapsto w(Z_e)$ para la medida uniforme. Parseval, aplicado a las
+diferencias por coordenada, da
+\[
+ \sum_u |u|\,|\widehat w(u)|^2
+  =\frac14\sum_{i=1}^n \E_e |w(Z_e)-w(Z_{e\oplus e_i})|^2.
+ \tag{3}\label{eq:dirichlet}
+\]
+Cada diferencia tiene módulo $\le1/m$ y sólo puede ser distinta de
+cero cuando $|Z_e|\ge A-1/m$. La cota de Hoeffding
+$\PP(|Z_e|\ge y)\le2e^{-2y^2}$ da $\E|u|\le
+D_A=e^{-2(A-1)^2}/t_A$ para $m$ suficientemente grande, usando
+$t_m\ge t_A/2$. Subaditividad de la entropía y concavidad de
+la entropía binaria dan
+\[
+ \EF(v_A)\le n h_2(D_A/n)\le D_A\log_2 n+O_A(1).
+ \tag{4}\label{eq:input}
+\]
+En particular, el coeficiente de $\log_2 n$ tiende a cero con $A$.
+
+Tras la lectura ideal desfasamos por completo los patrones de fase
+con la operación local aleatoria $X^t\otimes X^t$, con bits
+independientes de $t$. La rama aceptada resulta máximamente
+correlacionada, diagonal en los $|\Phi_e\rangle$, con probabilidades
+proporcionales a $2^{-n}w(Z_e)^2 a_m(|e|)$. Esto depende solamente
+de los efectos diagonales y de la conservación de cada palabra.
+El paso local elimina todos los términos entre palabras distintas y
+cada Kraus aporta el peso diagonal correspondiente.
+
+Definamos $\mu=\int a\,d\nu>0$ y $v=\int(a-\mu)^2\,d\nu>0$.
+Para $A$ fijo y $m\to\infty$, la probabilidad de aceptación
+converge a $\int w^2a\,d\nu/t_A$. En esa rama, el valor esperado
+de $T$ en la representación formal de $u$ converge a
+\[
+  \frac{\int w^2(z)a(z)(a(z)-\mu)\,d\nu(z)}
+       {\int w^2(z)a(z)\,d\nu(z)}.
+ \tag{5}\label{eq:gain}
+\]
+Para obtener los límites se usa el teorema central del límite bajo
+$e$ uniforme, la convergencia uniforme de $a_m$ donde vive $w$ y
+la acotación de $a$. Al crecer $A$, los dos límites tienden a
+$\mu$ y $v/\mu$, respectivamente. Fijemos
+$u_*=\mu/4$ y $\gamma_*=v/(4\mu)$. Elegimos $A$ lo bastante grande
+para que ambos límites superen $2u_*$ y $2\gamma_*$ y
+$D_A<u_*\gamma_*^2/160$. Entonces, para todo $m$ suficientemente
+grande, el entrelazamiento de formación medio a la salida, conservando
+la bandera, excede al de \eqref{eq:probe} en al menos
+\[
+  \beta\log_2 n-O_A(1),\qquad \beta=u_*\gamma_*^2/160>0.
+ \tag{6}\label{eq:bet}
+\]
+
+Para situar este experimento dentro de $\xi_m$, promediamos
+rotaciones locales cuya elección se conserva como etiqueta.
+Promediar $X^t\otimes X^t$ elimina la interferencia entre los
+$|\Phi_e\rangle$ al promediar $t$. Luego, en cada posición
+elegimos un Clifford conjugado bilateral que transporta $\Phi^-$
+uniformemente a uno de los tres errores de Bell y deja $\Phi^+$
+fija. La mezcla resultante tiene densidad
+$w(Z)^2\rho_0^{\otimes n}/t_m$, donde $w(Z)^2$ actúa en diagonal.
+Todos los vectores del ensamble tienen el mismo entrelazamiento de
+entrada. Las rotaciones conservan $k$ y se pueden deshacer después
+de la lectura. Por tanto permiten aplicar \eqref{eq:bet} en cada
+componente.
+
+La verosimilitud de $\xi_m$ frente al estado de borde, en cada
+palabra, es
+\[
+ L_m(k)=(1+x_m)^{n-k}(1-x_m)^k,\qquad
+ \ln L_m(k)=-2(m x_m)Z-\tfrac12(m x_m)^2+O_{A,M}(1/m).
+ \tag{7}\label{eq:ratio}
+\]
+La última estimación es uniforme en $|Z|\le A+1$.
+Existe $\lambda\in(0,1/2)$ fija con
+$L_m(k)\ge \lambda w(Z)^2/t_m$ para todo $k$ cuando $m$ es grande.
+Así, $\xi_m$ contiene el ensamble anterior con peso $\lambda$.
+El resto se obtiene mezclando las mismas orientaciones de un
+estado diagonal en $|\Phi_e\rangle$. En esa orientación, los
+pesos de fase del resto son
+\[
+ \frac{2^{-n}}{1-\lambda}
+       \bigl[L_m(|e|)-\lambda w(Z_e)^2/t_m\bigr].
+\]
+Suman uno porque $\xi_m$ tiene traza uno y $L_m$ depende sólo de
+$k$. Para cada orientación del resto, tras corregirla y olvidar
+la bandera, el estado se mantiene exactamente. Guardar la
+bandera y revelarla a ambos laboratorios da entrelazamiento
+de formación medio al menos igual al de esa entrada.
+
+Este ensamble es un experimento que se puede inducir midiendo
+sólo la referencia de $\xi_m$. En la purificación canónica, para
+cada componente subnormalizada $S_j$ el efecto transpuesto es
+$\xi_m^{-1/2}S_j\xi_m^{-1/2}$. La suma de los efectos es la
+identidad y el estado no normalizado preparado es $S_j$
+\cite{hjw}. Como la lectura no recibe la etiqueta, medir la
+referencia y copiar esa etiqueta a ambos lados antes de la
+lectura equivale, para esta prueba, a medir la referencia después.
+Denotemos por $\sigma_{\mathrm{in}}$ la mezcla con etiquetas
+compartidas que alimenta la lectura y por $\sigma_{\mathrm{out}}$
+la salida ideal tras corrección y desfasado locales, conservando
+las etiquetas y la bandera. Por el balance anterior,
+\[
+ e_{\mathrm{out}}-e_{\mathrm{in}}
+ := \EF(\sigma_{\mathrm{out}})-\EF(\sigma_{\mathrm{in}})
+ \ge \lambda\bigl(\beta\log_2 n-O_A(1)\bigr).
+ \tag{8}\label{eq:adv}
+\]
+
+\tit{Lotes y devolución de los ebits}
+
+En un estado con banderas ortogonales y compartidas, $\EF$ vale
+el promedio de los valores de $\EF$ de las ramas. Convexidad da
+una desigualdad y monotonicidad media bajo lectura local de las
+banderas da la otra. Después de corregir las orientaciones
+controladas por las etiquetas, todas las ramas aquí son
+máximamente correlacionadas. Las etiquetas se pueden incorporar al
+índice de posición de la isometría $V$.
+
+Para estos estados, $\EF$ es aditivo por tensorización. Para
+verlo, en la representación de un registro formal basta la
+superaditividad de $\CF$ y usar ensambles producto para la
+desigualdad inversa \cite{wy}. Para un vector puro en posiciones
+$I,J$, $H(I,J)=H(I)+H(J|I)$. El primer término acota por arriba
+$\CF$ de la marginal $I$ por concavidad de la entropía
+de posición. Medir $I$ induce un ensamble puro de la marginal
+$J$ con promedio $H(J|I)$. Al tomar promedios en un ensamble
+cualquiera y usar convexidad de $\CF$ se obtiene superaditividad.
+
+Para manejar un banco devuelto de dimensión arbitraria, usamos
+el siguiente argumento de rango. La fidelidad $\mathcal F$ se
+usa sin elevarla al cuadrado, y $\SN$ es el menor máximo rango
+de Schmidt en un ensamble puro.
+
+\begin{lem}\label{lem:bank}
+Si un estado $\omega$ con $\SN(\omega)\le R$ tiene fidelidad
+$\mathcal F>0$ con $\Phi_D\otimes\sigma$, existe $\sigma'$
+en el registro de datos con
+$\mathcal F(\sigma',\sigma)\ge\mathcal F$ y
+\[
+ \EF(\sigma')\le \log_2 R-\log_2 D+1-2\log_2\mathcal F .
+ \tag{9}\label{eq:rank}
+\]
+Aquí $\Phi_D$ es un par máximamente entrelazado de dimensión $D$.
+\end{lem}
+
+\begin{proof}
+Purifiquemos un ensamble de $\omega$ con pesos $q_j$ y vectores
+de rango de Schmidt a lo sumo $R$. Elijamos una purificación de
+$\Phi_D\otimes\sigma$ que alcance la fidelidad por Uhlmann \cite{uhlmann}.
+Sus componentes en la misma base auxiliar son los vectores
+$\Phi_D\otimes|\varphi_j\rangle$ con pesos $p_j$. Se permite
+añadir índices de peso cero.
+El máximo solapamiento de un vector con rango $\le R$ con
+$\Phi_D\otimes|\varphi_j\rangle$ es la raíz de la suma de sus
+$R$ mayores probabilidades de Schmidt. La proyección sobre
+cualquier espacio de rango $R$ del primer laboratorio retiene a
+lo sumo esa suma por el principio variacional. La proyección
+sobre el soporte de Schmidt de un vector de rango $R$ deja
+intacto ese vector, lo que da la cota de solapamiento.
+Para el producto con $\Phi_D$ cada probabilidad de Schmidt del
+dato se divide por $D$ y aparece $D$ veces. Por tanto esa suma
+está acotada por la masa de las
+$K=\max(1,\lceil R/D\rceil)$ mayores probabilidades del dato.
+
+Tomemos como $\sigma'$ la mezcla de pesos $q_j$ de las
+truncaciones puras normalizadas de $|\varphi_j\rangle$ a los
+$K$ primeros términos. Se completan arbitrariamente los índices
+con $p_j=0$ usando estados producto. El solapamiento de estas
+purificaciones del dato es la suma de $\sqrt{p_jq_j}$
+multiplicada en cada índice por la raíz de la masa retenida.
+Por las cotas anteriores es al menos $\mathcal F$.
+Cada vector truncado tiene entropía de Schmidt $\le\log_2 K$.
+Para $R\ge D$, $K\le2R/D$. Si $R<D$, todas las probabilidades
+de Schmidt de cada vector objetivo con el banco son $\le1/D$.
+Así, $\mathcal F\le\sqrt{R/D}\sum_j\sqrt{p_j q_j}\le\sqrt{R/D}$.
+En ese caso $K=1$ y $0\le\log_2(R/D)-2\log_2\mathcal F$.
+Ambos casos implican \eqref{eq:rank}.
+\end{proof}
+
+Para completar el teorema, a $m$ fijo preparamos
+$\sigma_{\mathrm{in}}^{\otimes N}$ con error $o_N(1)$,
+comunicación clásica y $\lceil N(e_{\mathrm{in}}+\zeta)\rceil$
+ebits perfectos, para cualquier $\zeta>0$. Una construcción
+directa elige independientemente componentes de un ensamble
+puro casi óptimo. En el producto se guardan las probabilidades
+de Schmidt al menos $2^{-N(e_{\mathrm{in}}+\zeta/2)}$.
+Se elige el promedio del ensamble menor que
+$e_{\mathrm{in}}+\zeta/2$, por lo cual la masa descartada media
+tiende a cero por la ley de los grandes números para
+$-\log_2$ de esas probabilidades. Si una selección carece de
+soporte retenido se puede usar un estado producto. La salida
+truncada se prepara localmente y se teletransporta en su soporte
+de Schmidt con el número indicado de ebits.
+
+Ejecutamos el simulador ignorando las etiquetas, luego aplicamos
+las correcciones y el desfasado. Por la prueba sobre la referencia y
+contractividad, la salida queda a distancia $o_N(1)$ de
+$\Phi_{2^{B_N}}\otimes\sigma_{\mathrm{out}}^{\otimes N}$.
+Como LOCC no aumenta el número de Schmidt, esta salida tiene
+número de Schmidt $\le R_N=2^{A_N+\lceil N(e_{\mathrm{in}}+\zeta)\rceil}$.
+El Lema \ref{lem:bank} permite aproximar sólo los datos, que tienen
+dimensión local $d_m^N$ con $d_m$ finita, y entrelazamiento de
+formación $\le A_N+\lceil N(e_{\mathrm{in}}+\zeta)\rceil-B_N+O(1)$.
+La continuidad asintótica de $\EF$ en esa dimensión
+\cite{nielsen} y su aditividad dan
+\[
+  N e_{\mathrm{out}}\le
+  A_N+N(e_{\mathrm{in}}+\zeta)-B_N+o_N(N).
+\]
+Tomamos $N\to\infty$, luego $\zeta\downarrow0$, y aplicamos
+\eqref{eq:adv} al hacer crecer $m$. La dimensión usada en
+continuidad pertenece sólo a los datos. Así, la cota vale
+incluso si $A_N,B_N$ crecen más rápido que $N$.
+
+\tit{Cálculo para la bandera del instrumento separable}
+
+En \cite{sep}, con $p=1/m$, $L=\lceil n/3-m\rceil$, el efecto
+de aceptación es el promedio de $e_n(D)/24$, donde
+$D\sim\Bin(k,2/3)$ y
+\[
+ e_n(d)=\tfrac72\PP\{\Bin(d,1-2p)\ge L\}
+          +(1+p)^{n-d}(1-2p)^d\mathbf1_{\{d\ge L\}} .
+\]
+La composición de ensayos de Bernoulli en el primer término y
+la identidad
+$\E[t^D\mathbf1_{\{D\ge L\}}]=(1-b+bt)^k
+\PP\{\Bin(k,bt/(1-b+bt))\ge L\}$ con $b=2/3$ en el segundo
+dan
+\begin{align*}
+ 24a_m(k)={}&
+ \tfrac72\PP\!\left\{\Bin\!\left(k,\tfrac23(1-2p)\right)\ge L\right\}\\
+ &+(1+p)^{n-k}(1-p)^k
+ \PP\!\left\{\Bin\!\left(k,\tfrac23\tfrac{1-2p}{1-p}\right)\ge L\right\}.
+\end{align*}
+Sobre cualquier compacto de $Z$, las medias menos $L$
+son respectivamente $m(2Z+1)/3+O(1)$ y $m(2Z+2)/3+O(1)$,
+y las desviaciones estándar son $m/3+O(1)$. El límite central
+binomial, uniforme por Berry--Esseen en ese compacto, y \eqref{eq:ratio} con
+$x_m=1/m$ dan
+\[
+ a(z)=\frac{\tfrac72\Ncdf(2z+1)
+       + e^{-2z-1/2}\Ncdf(2z+2)}{24},
+ \qquad \Ncdf(y)=\PP\{\mathrm N(0,1)\le y\}.
+\]
+La derivada queda acotada por las colas gaussianas. La función
+tiene límites $0$ y $7/48$ en los extremos de la recta, y
+hereda $0\le a\le1$ de los efectos a tamaño finito. Se aplican
+las hipótesis del Teorema \ref{thm:main} a $x_m=3/m$.
+
+El instrumento separable entrega aproximadamente $0{,}03050$
+ebits por bloque tras destilar \cite{sep}. Aun si un decodificador
+con la misma bandera entregara un ebit completo por bloque, la
+lectura que conserva cada palabra sobre la fuente y su referencia
+tendría costo neto creciente. Para la conjetura sigue abierta la
+construcción de un instrumento LOCC que produzca directamente
+la bandera y un par destilable en $O(\delta^{-2})$ usos,
+con rendimiento neto uniforme.
+
+\begin{thebibliography}{9}
+\bibitem{sep}
+Cuaderno de investigación,
+\emph{Destilación cuadrática con operaciones separables y pérdida por conteo},
+2026.
+\bibitem{luders}
+Cuaderno de investigación,
+\emph{Costo de conservar la coherencia al leer el conteo}, 2026.
+\bibitem{wy} A. Winter y D. Yang,
+\emph{Operational Resource Theory of Coherence},
+Phys. Rev. Lett. \textbf{116}, 120404 (2016).
+\href{https://arxiv.org/abs/1506.07975}{arXiv:1506.07975}.
+\bibitem{hjw} L. P. Hughston, R. Jozsa y W. K. Wootters,
+\emph{A complete classification of quantum ensembles having a given density matrix},
+Phys. Lett. A \textbf{183}, 14--18 (1993).
+\href{https://doi.org/10.1016/0375-9601(93)90880-9}{DOI}.
+\bibitem{uhlmann} A. Uhlmann,
+\emph{The transition probability in the state space of a $*$-algebra},
+Rep. Math. Phys. \textbf{9}, 273--279 (1976).
+\href{https://doi.org/10.1016/0034-4877(76)90060-4}{DOI}.
+\bibitem{nielsen} M. A. Nielsen,
+\emph{Continuity bounds for entanglement},
+Phys. Rev. A \textbf{61}, 064301 (2000).
+\href{https://arxiv.org/abs/quant-ph/9908086}{arXiv:quant-ph/9908086}.
+\end{thebibliography}
+\end{document}

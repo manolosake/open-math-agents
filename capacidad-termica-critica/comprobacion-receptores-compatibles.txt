@@ -1,0 +1,10 @@
+Factor esperado 1/3; promedio 1/M 3/4
+Grams d=2, receptores=2, dimensión por columna=2
+Grams d=2, receptores=3, dimensión por columna=4
+Grams d=2, receptores=4, dimensión por columna=8
+Grams d=3, receptores=3, dimensión por columna=9
+Grams d=3, receptores=4, dimensión por columna=27
+Etiquetas k=6, memoria=2, grupos=3
+Etiquetas k=8, memoria=2, grupos=4
+Etiquetas k=8, memoria=4, grupos=2
+Etiquetas k=9, memoria=3, grupos=3

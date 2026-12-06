@@ -1,0 +1,414 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.75in,bottom=.77in,left=.89in,right=.89in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Intensidad necesaria para destilar con controles locales},
+ pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar}Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{teo}{Teorema}
+\newtheorem{lem}{Lema}
+\renewcommand{\proofname}{Demostración}
+\renewcommand{\refname}{Referencias}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Fis}{\mathcal F}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Intensidad necesaria para destilar\\[2pt] con controles locales}\\[8pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[3pt]
+30 de noviembre de 2026
+\end{center}
+
+En el bloque crítico de $O(x^{-2})$ pares débiles, se puede intentar
+acumular el efecto de muchos acoplamientos débiles en una memoria y
+anunciar un solo par. Demostramos que, para un control unitario por
+laboratorio y por sonda, la intensidad media por entrada debe quedar
+separada de cero si se busca ventaja de Bell y probabilidad fijas.
+La cota conserva coherencias, admite realimentación y cuenta los
+fracasos. En \cite{memorias}, la comparación paso a paso por distancia
+de traza para controles de Pauli daba una intensidad media de
+orden al menos $x$.
+
+\tit{Instrumento y presupuesto}
+
+Cada sonda independiente es
+\[
+ \rho_x=\zeta_x\Phi_2+(1-\zeta_x)\Id/4,\qquad
+ \zeta_x=(1+2x)/3,\qquad 0<x\le1/4 .
+\]
+Su fidelidad de Bell es $(1+x)/2$. Cada qubit de la sonda controla
+un unitario en su memoria local y se mide en la base $X$. Denotemos
+los unitarios por $e^{-iL}$ y $e^{iR}$, donde $L$ y $R$ son
+generadores autoadjuntos en laboratorios distintos. Podemos elegir
+logaritmos acotados. Definamos
+\[
+ t=\frac{\|L\|+\|R\|}{2},\qquad
+ w=\min(1,t^2).
+ \tag{1}\label{eq:intensity}
+\]
+Para $L=\theta\bar P$, $R=\theta P$, con $P$ Pauli hermítico y
+$0\le\theta\le\pi/2$, podemos usar exactamente la intensidad
+$w=\sin^2\theta$ de \cite{memorias}. Las normas son de operador.
+
+Entre sondas se permiten LOCC arbitrarias sobre la memoria,
+incluyendo cualquier dimensión local, conservación de registros,
+azar, divisiones, descartes y correcciones dependientes de todo el
+historial. También se permite medir primero un qubit de la sonda
+y elegir el control del otro lado según ese signo entre los dos
+controles locales. Toda sonda se consume en el instrumento
+indicado. La memoria inicial es separable. Se puede anunciar
+un par en tiempo finito, con una o varias banderas públicas de
+éxito. La esperanza del presupuesto se toma en el protocolo real
+sobre todos los historiales, incluso los que no entregan par.
+
+\begin{teo}\label{thm:intensity}
+Existe una constante universal $C$ tal que, si las banderas de
+éxito tienen probabilidades $p_s$ y fidelidades $F_s$ con el objetivo
+de Bell corregido, entonces
+\[
+ J:=\sum_{s\ {\rm de\ éxito}} p_s(2F_s-1)_+^2
+      \ \le\ C x^2\,\E_{\rm real}\sum_{i\le T} w_i .
+ \tag{2}\label{eq:main}
+\]
+El tiempo $T$ puede ser aleatorio. En particular, para un éxito
+agregado con probabilidad $p$ y fidelidad $F>1/2$,
+$p(2F-1)^2\le C x^2\E_{\rm real}\sum_i w_i$.
+\end{teo}
+
+\tit{Comparación separable con la misma ley en ángulo cero}
+
+Escribamos $C_\pm=\cos((R\pm L)/2)$ y $D_\pm=\sin((R\pm L)/2)$.
+Corregimos localmente las memorias por $e^{-i(R-L)/2}$ y usamos
+el producto de signos $\epsilon\in\{+,-\}$. La salida
+subnormalizada de cada signo tiene la forma
+\[
+ \mathcal M_{\epsilon}(\tau)=
+ u_\epsilon C_-\tau C_- + b_\epsilon C_+\tau C_+
+      + v_\epsilon D_-\tau D_-+b_\epsilon D_+\tau D_+ .
+ \tag{3}\label{eq:map}
+\]
+Los dos pares de signos individuales con el mismo producto
+dan salidas idénticas antes de sumarlos. Para comprobarlo,
+la parte $\Phi_2$ de la sonda produce la amplitud en la memoria
+\[
+ \frac{e^{-i(R-L)/2}+\epsilon e^{i(R-L)/2}}{2\sqrt2}
+\]
+por cada par de signos individuales. Al sumar ambos pares,
+esta parte contribuye $C_-\tau C_-$ o $D_-\tau D_-$.
+La parte mezclada uniforme aporta los dos pares de rotaciones
+opuestas con argumentos $(R-L)/2$ y $(R+L)/2$. Al promediar
+las rotaciones de signo opuesto sólo quedan los cuadrados de
+coseno y de seno de \eqref{eq:map}. Las dos correcciones de
+medio ángulo son locales.
+
+En el comparador, usamos una sonda separable $\rho_0$ y, tras
+leer $\epsilon=-$, cambiamos ese signo a $+$ con probabilidad
+$x$. Este cambio puede implementarse dejando intacto el primer
+bit de signo y, si corresponde, cambiando el segundo. Sean
+$A_x=(1+x)/2$, $B_x=(1-x)/6$. Los coeficientes reales
+y los de comparación son
+\[
+ \begin{array}{c|r|ccc}
+ &\epsilon& u_\epsilon & v_\epsilon & b_\epsilon\\ \hline
+ \text{real}&+& A_x & B_x & B_x\\
+ \text{real}&-& B_x & A_x & B_x\\
+ \text{comparación}&+&1/2+x/6&1/6+x/2&(1+x)/6\\
+ \text{comparación}&-&(1-x)/6&(1-x)/2&(1-x)/6 .
+ \end{array}
+ \tag{4}\label{eq:weights}
+\]
+Se cumple $u_\epsilon+b_\epsilon=\widetilde u_\epsilon+
+\widetilde b_\epsilon$ para cada signo. Esto iguala toda la
+ley de la lectura trivial $L=R=0$. El protocolo de comparación
+implementa con LOCC el mismo árbol de decisiones. Como utiliza
+sondas separables y parte sin entrelazamiento, cada salida
+condicionada es separable.
+
+El caso con control adaptado al primer bit usa la misma tabla
+condicionada a ese bit. El primer resultado solo es una moneda
+uniforme, por la marginal máximamente mezclada de la sonda.
+Al fijar el primer resultado y los dos operadores $L,R$,
+la identidad de amplitudes anterior da exactamente la mitad de
+\eqref{eq:map} por cada valor de $\epsilon$. Esto justifica
+representar ese paso, para el cálculo, como una moneda común
+seguida del instrumento correspondiente. La comparación física
+puede conservar el mismo orden de medidas.
+
+\tit{Una pérdida de fidelidad cuadrática por sonda}
+
+Usamos dilataciones de canales y fidelidad para comparar instrumentos en varias rondas \cite{ksw,grs}. Sea $V$ una isometría de Stinespring del instrumento real,
+incluido su signo público, y sea $\widetilde V$ una del
+comparador. Copiamos cada signo a un entorno para que la salida
+entregada lo trate como clásico. Las cuatro entradas de
+Kraus para cada signo se obtienen tomando las raíces de
+\eqref{eq:weights} y los operadores de \eqref{eq:map}.
+
+\begin{lem}\label{lem:step}
+Para un $\kappa>0$ universal se pueden elegir las dos
+isometrías de modo que
+\[
+ 0\le \Id-V^\dagger\widetilde V
+       \le \kappa x^2 w\,\Id.
+ \tag{5}\label{eq:cross}
+\]
+La desigualdad vale tensorizada con cualquier referencia.
+\end{lem}
+
+\begin{proof}
+Para cada signo, los vectores
+$q=(\sqrt{u_\epsilon},\sqrt{b_\epsilon})$ y
+$\widetilde q=(\sqrt{\widetilde u_\epsilon},\sqrt{\widetilde b_\epsilon})$
+tienen igual norma, de al menos $1/2$. Todos los coeficientes
+de \eqref{eq:weights} quedan por encima de $1/8$ y cada
+diferencia de coeficientes es a lo sumo $x$ en módulo. Por ello
+$\|q-\widetilde q\|\le2x$, y la rotación real $O_\epsilon$ de
+$\widetilde q$ a $q$ satisface $\|O_\epsilon-\Id\|\le4x$.
+La aplicamos en el entorno del comparador solamente al par de
+Kraus con coseno de ese signo.
+
+Se tiene $\|C_\pm-\Id\|\le2\sqrt w$ y $\|D_\pm\|\le\sqrt w$.
+Para \eqref{eq:intensity} se usan las desigualdades de
+seno y coseno en $[-t,t]$. En el caso Pauli, los argumentos
+de las funciones tienen espectro en $\{0,\theta,-\theta\}$
+y $1-\cos\theta\le\sin\theta$. Tras la rotación, la parte
+proporcional a la identidad de los cosenos coincide.
+Si $B$ es la matriz diagonal de operadores
+$C_- -\Id,C_+-\Id$, la diferencia de las columnas de cosenos es
+$B(q-\widetilde q)+(\Id-O_\epsilon)B\widetilde q$, entendiendo
+cada coeficiente escalar multiplicado por la identidad.
+Su norma es $\le12x\sqrt w$. Los dos senos, sin rotación,
+aportan una diferencia de norma $\le2x\sqrt w$. Al incluir
+ambos signos, $\|V-\widetilde V\|^2\le296 x^2 w$.
+
+El operador $V^\dagger\widetilde V$ es autoadjunto.
+Sus sumandos son productos de cosenos con coeficientes
+reales, y cuadrados de senos con coeficientes reales.
+Todas las funciones de $L,R$ en el cálculo conmutan.
+Al ser $V,\widetilde V$ isometrías,
+\[
+ \Id-V^\dagger\widetilde V
+     =\tfrac12(V-\widetilde V)^\dagger(V-\widetilde V).
+\]
+Esto da \eqref{eq:cross}, por ejemplo con $\kappa=150$.
+La rotación del entorno es una elección de purificación para la
+prueba. El comparador físico sigue siendo el árbol LOCC de la
+sección anterior.
+\end{proof}
+
+\tit{Presupuestos adaptativos y fallos}
+
+Primero consideremos un número máximo finito de sondas.
+Purificamos una entrada común y usamos las mismas isometrías
+para operaciones intermedias idénticas. Cada historial clásico,
+incluidos los parámetros de esas operaciones, puede conservarse
+en un registro de la purificación. Las ramas terminadas reciben
+peso $w=0$ y se mantienen hasta el último paso.
+En instrumentos con resultados continuos se pueden reemplazar
+las sumas sobre historiales por las integrales en la medida
+dominante de ambos protocolos.
+
+Para un historial, denotemos por $a,b$ los vectores
+subnormalizados de las purificaciones real y de comparación
+antes de una sonda, y escribamos $d=a-b$. Si
+$K=\Id-V^\dagger\widetilde V$ como en \eqref{eq:cross}, se cumple
+\[
+ \|Va-\widetilde V b\|^2
+ =\|d\|^2+2\operatorname{Re}\langle a,Kb\rangle
+ \le (1+\kappa x^2 w)\|d\|^2+3\kappa x^2 w\|a\|^2 .
+ \tag{6}\label{eq:step}
+\]
+La desigualdad usa $2|\langle a,Kd\rangle|\le
+\langle a,Ka\rangle+\langle d,Kd\rangle$ y el límite sobre $K$.
+Los historiales distintos son ortogonales. Si el segundo control
+depende del primer signo, se divide primero el historial con
+la moneda común descrita antes y se aplica \eqref{eq:step} en
+cada hijo.
+
+Dividimos la contribución de un historial a la distancia
+cuadrada por el producto de sus factores
+$1+\kappa x^2 w_i$. En cada paso la división cancela el
+factor que multiplica el término previo de \eqref{eq:step}.
+Lo que queda al sumar es a lo sumo $3\kappa x^2$ por la
+intensidad acumulada esperada en el árbol real. Si el circuito
+impone $\sum_i w_i\le W$ en todos los historiales, el producto
+de factores nunca supera $e^{\kappa x^2 W}$. Por tanto, con
+purificaciones terminales normalizadas $\psi,\widetilde\psi$,
+\[
+ \|\psi-\widetilde\psi\|^2
+ \le 3\kappa e^{\kappa x^2 W}x^2\,\E_{\rm real}\sum_i w_i.
+ \tag{7}\label{eq:cap}
+\]
+Cada decisión intermedia idéntica en ambos protocolos
+preserva la norma conjunta de las purificaciones antes de
+repartirla entre sus historiales. El mismo cálculo permite
+reemplazar las sondas sólo en pasos designados por el historial.
+En ese caso $w_i=0$ en \eqref{eq:cap} para los pasos que se
+mantienen iguales en los dos protocolos.
+
+Para obtener el observable de salida, imaginemos una lectura
+conjunta del proyector de Bell $\,\Phi_2$ y su complemento sobre
+cada éxito. Es una prueba matemática del rendimiento, después
+del instrumento LOCC. Si las probabilidades de bandera son
+$p_s,q_s$, el solapamiento clásico de las distribuciones
+resultantes es $\sum_s\sqrt{p_s q_s}\,b_s$, donde en éxito
+\[
+ b_s=\sqrt{F_s\,\widetilde F_s}+
+          \sqrt{(1-F_s)(1-\widetilde F_s)},\qquad
+ \widetilde F_s\le1/2.
+\]
+Tomamos $b_s=1$ en fracaso. Cuando $q_s=0$ se puede usar
+cualquier $\widetilde F_s\le1/2$. Para $F_s>1/2$, el valor
+máximo de $b_s$ bajo esta restricción se alcanza en
+$\widetilde F_s=1/2$ y satisface
+$1-b_s^2\ge(2F_s-1)^2/4$.
+Por Cauchy--Schwarz, el cuadrado del solapamiento clásico
+es a lo sumo $\sum_s p_s b_s^2\le1-J/4$.
+Por monotonía de la fidelidad bajo la lectura, el solapamiento
+clásico es al menos $|\langle\psi,\widetilde\psi\rangle|$,
+así que $J\le4\|\psi-\widetilde\psi\|^2$. El solapamiento de las distribuciones es la fidelidad de estados $\Fis$ sin cuadrar. Para el rendimiento, $F_s$ es la esperanza del proyector de Bell.
+
+En un protocolo sin tope de intensidad, abortamos justo antes
+del primer paso que excedería $W=(\kappa x^2)^{-1}$ y anunciamos
+fracaso. El protocolo truncado coincide con el real en todas las
+salidas previas al aborto. En el real la probabilidad de las
+ramas que excederían $W$ es a lo sumo
+$\E_{\rm real}\sum_i w_i/W$. Al refinar cada éxito según si
+excedía el presupuesto, convexidad de $y\mapsto(y_+)^2$ da
+$J_{\rm real}\le J_{\rm truncado}+\E_{\rm real}\sum_i w_i/W$.
+La intensidad media del truncado tampoco supera la real.
+Por \eqref{eq:cap} con el valor elegido de $W$, se obtiene
+\eqref{eq:main} con $C=(12e+1)\kappa$. Para una duración
+aleatoria sin horizonte fijo se trunca también el número de
+sondas y se pasa al límite sobre los éxitos anunciados en tiempo
+finito. Las probabilidades y las salidas subnormalizadas
+convergen. El presupuesto esperado siempre cuenta las ramas
+fracasadas. Esto completa la prueba del Teorema
+\ref{thm:intensity}.
+
+
+\tit{Sondas con errores de Bell desiguales}
+
+La comparación se puede adaptar a la distribución de cada sonda,
+supuestas sondas independientes de la memoria al condicionar su
+historial. Sean $p=(p_{\Phi^+},p_{\Phi^-},p_{\Psi^+},p_{\Psi^-})$
+sus masas de Bell. Si $p_j>1/2$, escribamos $x_p=2p_j-1$ y
+sea $b_p$ la masa de la otra etiqueta con el mismo signo de
+$X\otimes X$ en la sonda. Definimos $\widehat p$ moviendo
+$x_p/2$ de la etiqueta $j$ a esa otra etiqueta. Si la sonda es
+separable ponemos $\widehat p=p$. Así $\widehat p$ es separable
+y preserva las dos probabilidades de signo a intensidad cero.
+Escribamos
+\[
+  H^2(p,\widehat p)=\sum_j(\sqrt{p_j}-\sqrt{\widehat p_j})^2
+  \le \frac{x_p^2}{8}+\frac{x_p^2}{2(b_p+x_p)}
+  \quad(p_j>1/2).
+ \tag{8}\label{eq:aniso}
+\]
+La desigualdad sigue de racionalizar cada diferencia de raíces.
+La corrección de signo del comparador isotrópico puede
+reemplazarse por esta elección directa de la sonda separable.
+
+En \eqref{eq:map}, los dos cosenos llevan los pesos
+$p_{\Phi^\epsilon},p_{\Psi^\epsilon}$ y los dos senos llevan
+$p_{\Phi^{-\epsilon}},p_{\Psi^{-\epsilon}}$.
+Así, para cada signo, sigue habiendo dos vectores de coeficientes
+de coseno de igual norma. Si esa norma es cero se usa la
+rotación identidad. En otro caso la rotación de $\widetilde q$
+a $q$ satisface
+$\|O_\epsilon-\Id\|\|\widetilde q\|=\|q-\widetilde q\|$.
+El mismo argumento del Lema \ref{lem:step} da
+\[
+ 0\le\Id-V^\dagger\widetilde V
+       \le 16w\,H^2(p,\widehat p)\,\Id .
+\]
+En efecto, los cosenos aportan a $\|V-\widetilde V\|^2$, por
+cada signo, a lo sumo $16w\|q-\widetilde q\|^2$. Los senos
+aportan a lo sumo $w$ por la suma de cuadrados de sus
+diferencias de coeficientes. Cada peso entra una vez en
+los cosenos y una vez en los senos al recorrer ambos signos.
+El factor $1/2$ en \eqref{eq:cross} permite la constante $16$.
+
+Para una sucesión de sondas de perfiles $p_i$ conocidos dado
+el historial, se sustituye $\kappa x^2 w_i$ en \eqref{eq:step}
+por $16w_i H^2(p_i,\widehat p_i)$. Se corta justo antes de que
+la suma de estos nuevos precios exceda uno. El mismo descuento
+y el mismo recuento de las ramas cortadas dan
+\[
+ J\le 16(12e+1)\,\E_{\rm real}
+                     \sum_i w_i H^2(p_i,\widehat p_i).
+ \tag{9}\label{eq:aniso-budget}
+\]
+Se admite que las cuatro masas cambien y que alguna sea cero.
+Cuando $b_p$ tiene una cota inferior positiva, el costo en
+\eqref{eq:aniso} es de orden a lo sumo $x_p^2$. Si $b_p$
+es comparable a $x_p$, la estimación sólo da orden $x_p$.
+Para usar sondas de este último tipo en una construcción hay
+que contar la frecuencia y el costo de prepararlas con las
+entradas permitidas.
+
+\tit{Consecuencia en la ventana crítica}
+
+Con a lo sumo $N\le A x^{-2}$ sondas, un éxito agregado con
+$p\ge p_*>0$ y $F\ge f_*>1/2$ obliga a
+\[
+ \frac1N\,\E_{\rm real}\sum_{i\le T} w_i
+       \ \ge\ \frac{p_*(2f_*-1)^2}{CA}.
+\]
+Con $0\le w_i\le1$, esto requiere del orden de $x^{-2}$
+sondas de intensidad separada de cero en promedio. En el
+modelo de qubits que se prepara con un número acotado de
+usos ópticos por ensayo, $x$ es proporcional a $\delta$.
+Las cuentas anteriores conservan la escala crítica.
+
+Hay además una reducción para ensayar protocolos mixtos
+de controles fuertes y débiles. Si $N\le Ax^{-2}$, se pueden
+reemplazar por el comparador sólo los controles de intensidad
+$w_i\le\eta$. En \eqref{eq:cap} la intensidad de estos reemplazos
+está acotada por $\eta N$ en cada rama. La distancia de traza de
+las salidas completas, incluidas sus banderas, queda a lo sumo
+\[
+ \sqrt{3\kappa A\eta\,e^{\kappa A\eta}} .
+\]
+Esta parte compara las dos ejecuciones incluso si ambas
+incluyen sondas entrelazadas en los otros pasos.
+
+El esquema de control a intensidad uno puede transferir la
+sonda a una memoria nueva mediante una CNOT local en cada lado,
+medición en $X$ y corrección local conocida. Todavía se puede
+usar LOCC colectiva sobre todos esos registros. Para probar
+la conjetura general falta obtener un par destilable con
+probabilidad uniforme en el mismo presupuesto, usando esos
+grados de libertad o interactuando directamente con los modos
+ópticos.
+
+\begin{thebibliography}{9}
+\bibitem{memorias}
+Cuaderno de investigación,
+\emph{Capacidad cerca del umbral y memorias de destilación}, 2026,
+secciones 9 y 11--13.
+\bibitem{ksw}
+D. Kretschmann, D. Schlingemann y R. F. Werner,
+\emph{The Information-Disturbance Tradeoff and the Continuity of
+Stinespring's Representation}, IEEE Trans. Inf. Theory
+\textbf{54}, 1708--1717 (2008).
+\href{https://arxiv.org/abs/quant-ph/0605009}{arXiv:quant-ph/0605009}.
+\bibitem{grs}
+G. Gutoski, A. Rosmanis y J. Sikora,
+\emph{Fidelity of quantum strategies with applications to cryptography}.
+\href{https://arxiv.org/abs/1704.04033}{arXiv:1704.04033}.
+\end{thebibliography}
+\end{document}

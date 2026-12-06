@@ -1,0 +1,629 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.77in,bottom=.76in,left=.90in,right=.90in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Reservas mixtas y balance de destilación},
+  pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar}Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\I}{\mathbb I}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\fin}{\hfill\(\square\)}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\renewcommand{\refname}{Referencias}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Reservas mixtas y balance de destilación}\\[8pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[3pt]
+30 de noviembre de 2026
+\end{center}
+
+El instrumento separable del cuaderno produce pares de Bell
+a escala cuadrática cerca del umbral gaussiano \cite{sep}.
+La conjetura pide esa tasa mediante operaciones locales y
+comunicación clásica en dos sentidos (LOCC), partiendo sin
+entrelazamiento. Estudiamos la vía de una reserva mixta que
+puede conservar correlaciones con los pares entregados.
+
+Demostramos dos criterios de suficiencia. Con un máximo de
+\(n\) usos por paso, una ventaja de Bell fija y un error marginal
+de devolución \(\varepsilon\), se obtiene una tasa de orden
+\(1/n\) si \(\varepsilon(1+\log_2 d)\) es suficientemente pequeño.
+Aquí \(d\) es la dimensión local menor de la reserva y
+el error se calcula contando también los fracasos.
+Con dominación separable de peso \(\lambda\) y un error
+de devolución suficientemente bajo, también podemos
+empezar sin préstamo, usar \(O(1+\log(1/\lambda))\) pasos
+y anunciar un par al \(90\,\%\).
+La devolución exacta sólo en el éxito requiere una condición
+adicional. Construimos un contraejemplo que extrae un par con
+probabilidad \(1/5\) y fidelidad \(9/10\) de una entrada separable
+cuando se ignora lo que ocurre con la reserva en el fracaso.
+
+\tit{La ventaja que se debe medir en cada paso}
+
+Sea \(\Phi_D\) el proyector sobre el Bell de dimensión local \(D\).
+Denotamos por \(\rho_x\) el isotrópico de dos qubits con
+\(\Tr(\Phi_2\rho_x)=(1+x)/2\).
+Para un estado de dos qubits \(\xi\) usamos el exceso
+\[
+ B(\xi)=\Tr[(2\Phi_2-\I)\xi].
+\]
+En cada uso del instrumento del préstamo se emplean a lo sumo
+\(n\) llamadas al canal y se entrega un par \(Q\), junto con una
+nueva memoria \(C\) del mismo tamaño que la inicial.
+En los fracasos se prepara \(\rho_0\) como salida de datos.
+Si el éxito tiene probabilidad \(p\) y fidelidad media \(F\),
+el par de datos al olvidar la bandera tiene
+\(B=p(2F-1)\). Cualquier corrección local indicada por la
+bandera se realiza antes de calcular \(B\).
+
+A ruido fijo, un paso con todas sus ramas induce un canal
+\(\mathcal T:C\to Q C\). Denotamos por \(\mathcal T_C\) su
+marginal de memoria. Los bloques de entradas frescas son
+independientes. Se permite que \(Q\) y \(C\) queden
+correlacionados y que \(C\) guarde etiquetas clásicas.
+La hipótesis de balance es
+\begin{equation}\label{eq:balance}
+    B\!\left(\mathcal T_Q(\mu)\right)\ge g>0,\qquad
+    T\!\left(\mathcal T_C(\mu),\mu\right)\le\varepsilon,\qquad
+    T(a,b)=\frac12\|a-b\|_1 .
+\end{equation}
+Tras \(j\) pasos, la marginal de memoria es
+\(\mathcal T_C^j(\mu)\), aunque esté correlacionada con
+los datos ya entregados. Por contractividad y la desigualdad
+triangular, \(T(\mathcal T_C^j(\mu),\mu)\le j\varepsilon\).
+Como \(2\Phi_2-\I\) tiene amplitud espectral dos, el par
+de datos de la posición \(j+1\) tiene
+\begin{equation}\label{eq:drift}
+   B(Q_{j+1})\ge g-2j\varepsilon .
+\end{equation}
+
+\clearpage
+\tit{Reponer una reserva mixta y conservar un saldo positivo}
+
+Recordemos un hecho estándar. Para cada \(h>0\), hay una
+tasa \(Y(h)>0\) que se puede garantizar mediante LOCC sobre
+pares isotrópicos independientes de exceso al menos \(h\).
+Se itera un número fijo de veces la recurrencia de
+Bennett y colaboradores y después se aplica \emph{hashing}
+\cite{rec,hash}. El número de rondas depende de \(h\).
+Para constantes uniformes, cada comparación tiene éxito
+con probabilidad al menos \(5/9\) y aumenta el exceso
+mediante
+\[
+ R(x)=\frac{3x(2+x)}{5+2x+2x^2}.
+\]
+La función \(R\) es creciente y \(R(x)>x\) para
+\(0<x<1\). Más abajo damos también una realización
+con error exponencial a esa fidelidad mínima.
+
+\textbf{Teorema 1.}
+Sea \(m=\lceil\log_2\min(\dim C_A,\dim C_B)\rceil\).
+Para una fuente que a ruido fijo ya admite alguna tasa LOCC
+positiva, si \eqref{eq:balance} se cumple y \(K\varepsilon\le
+g/4\), la tasa sin préstamo satisface
+\begin{equation}\label{eq:net}
+       Q_2\ \ge\ \frac1n
+         \left[Y(g/2)-\frac{m}{K}\right]_+ .
+\end{equation}
+En particular, existe \(c_g>0\) tal que la condición
+\(\varepsilon(1+m)\le c_g\) basta para obtener una
+tasa al menos \(Y(g/2)/(2n)\).
+La dimensión puede crecer al acercarse al umbral,
+siempre que sea finita a cada ruido fijo.
+
+\textit{Prueba.}
+Cada cadena de \(K\) pasos se inicia con una copia de \(\mu\).
+Se puede preparar con \(m\) ebits por teleportación del lado
+menor. Con \(K\varepsilon\le g/4\), cada posición de la
+cadena tiene exceso al menos \(g/2\) por \eqref{eq:drift}.
+Ejecutemos \(L\) cadenas independientes. En una posición
+dada se tienen \(L\) copias independientes de su marginal.
+Tras isotropizar y destilar, se obtienen al menos
+\(L(Y(g/2)-o(1))\) ebits de esa posición.
+Se hacen las operaciones por separado en todas las posiciones.
+Aunque las salidas de posiciones diferentes puedan seguir
+correlacionadas, los proyectores de Bell sobre sus blancos
+son de registros disjuntos. La probabilidad de fallar al
+menos un test es a lo sumo la suma de sus probabilidades
+de fallo. A \(K\) fijo, al crecer \(L\) la salida conjunta
+converge en distancia de traza al producto de los blancos
+puros. Así, por cadena se han producido \(K Y(g/2)\) ebits
+a partir de \(m\) prestados y \(Kn\) usos.
+
+Para iniciar sin entrelazamiento, se preparan \(Lm\) ebits
+con la tasa positiva a ruido fijo.
+Si el saldo es positivo, cada lote de \(L\) cadenas
+devuelve \(Lm\) ebits aproximados para ejecutar el
+lote siguiente, además de los que se entregan.
+Para un número fijo de lotes, sus errores de preparación
+y destilación se suman por contractividad y tienden a
+cero al crecer \(L\). Se aumenta después el número de
+lotes para amortizar la preparación inicial.
+Esto prueba \eqref{eq:net}, en línea con la cota
+para distilación asistida por ebits \cite[lema 2.2]{schmitt}.
+Elegir
+\(K=\lceil 2(m+1)/Y(g/2)\rceil\) da la afirmación
+con, por ejemplo, \(c_g=gY(g/2)/12\) si \(Y(g/2)\le1\).
+\fin
+
+Para el canal aditivo, la positividad puntual que permite
+arrancar este balance se conoce \cite{mele}.
+Con \(n=O(\delta^{-2})\), \(g\) uniforme y
+\(\varepsilon(1+m)\le c_g\), \eqref{eq:net} probaría
+la cota cuadrática. El criterio estacionario del cuaderno
+\cite{reticulas} y la invariancia asintótica para
+devoluciones correlacionadas \cite{ao,masajada}
+cubren el caso de retorno marginal exacto.
+Aquí la comparación tolera un error marginal por
+paso y paga una reserva nueva al terminar cada cadena.
+
+\tit{Leer una secuencia correlacionada con fidelidad media}
+
+\textbf{Lema.}
+Para \(0<g\le1\) existen \(b_g>0\), \(K_g<\infty\) y
+canales LOCC deterministas \(\mathcal H_K\) que a partir de
+\(K\ge K_g\) pares, con posibles correlaciones y con
+\(\frac1K\sum_i B(Q_i)\ge g/2\), entregan un estado de
+dimensión \(D=2^{\lfloor b_gK\rfloor}\) con solapamiento
+al menos \(g/8\) con \(\Phi_D\).
+
+\textit{Distilación uniforme de entradas independientes.}
+Supongamos primero que los pares son isotrópicos, independientes
+e idénticos, de exceso \(x\ge g/4\).
+Por la monotonía de \(R\), un número fijo \(r=r(g)\) de rondas
+lleva su fidelidad a por lo menos \(49/50\).
+Cada ronda compara pares disjuntos y conserva un cuarto de la
+población anterior, redondeando hacia abajo.
+Se seleccionan éxitos por sus banderas. Si faltan se
+declara fracaso y se entrega un estado producto.
+La media condicional de éxitos por entrada de esa ronda
+es al menos \(5/18-O(1/M)\) cuando hay \(M\) entradas.
+Una cota de Chernoff y una unión sobre \(r\) rondas dan
+probabilidad de fracaso \(O_g(e^{-c_g'K})\).
+Condicionados a las banderas, los pares retenidos de
+igual historial son independientes tras isotropizar.
+
+Quedan \(M\ge c_g''K\) pares con tasa de errores de Bell
+a lo sumo \(1/50\). La probabilidad de que haya más de
+\(M/20\) errores es \(e^{-\Omega(M)}\).
+El conjunto de palabras con hasta \(M/20\) errores
+tiene tamaño a lo sumo
+\[
+ (M+1)2^{M[h_2(1/20)+(\log_2 3)/20]},
+\]
+y el exponente entre corchetes es menor que \(2/5\).
+Se mide bilateralmente un código estabilizador aleatorio
+con \(\lceil M/2\rceil\) comprobaciones independientes
+\cite{hash}. Para dos palabras de Pauli distintas,
+su diferencia pertenece al ortogonal simpléctico del
+estabilizador con probabilidad a lo sumo \(2^{1-\lceil M/2\rceil}\).
+Esto se sigue de la transitividad de las transformaciones
+simplécticas en los vectores no nulos y de que el ortogonal
+tiene \(2^{2M-\lceil M/2\rceil}\) elementos.
+Una unión sobre las palabras de peso bajo permite corregir
+con error \(e^{-\Omega(M)}\) uniformemente en \(x\).
+Las mediciones se realizan por un Clifford común y
+lecturas locales con intercambio clásico del síndrome.
+Así se obtienen \(\lfloor b_g K\rfloor\) pares con
+fidelidad conjunta al menos \(1-C_g e^{-a_gK}\)
+para ciertas constantes positivas \(b_g,C_g,a_g\).
+Tras rellenar fracasos, el procedimiento es determinista.
+
+\textit{Condicionar al número empírico de identidades.}
+Para una entrada conjunta arbitraria, isotropizamos
+cada par por separado con azar independiente y permutamos
+los pares con azar común. El estado resultante es una mezcla
+de los estados \(\Xi_{K,j}\), \(0\le j\le K\), que colocan
+\(j\) factores \(\Phi_2\) y \(K-j\) factores
+\((\I-\Phi_2)/3\) en posiciones uniformes.
+La fracción empírica \(j/K\) tiene media igual a la
+fidelidad media original. En particular,
+\(\E(2j/K-1)\ge g/2\).
+Como esta variable está acotada superiormente por uno,
+la masa de los tipos con \(2j/K-1\ge g/4\) es
+al menos \(g/4\).
+
+Para cada uno de esos tipos tomemos \(f=j/K\).
+La entrada isotrópica independiente de fidelidad \(f\)
+es una mezcla de \(\Xi_{K,k}\) con pesos binomiales
+\(\operatorname{Bin}(K,f)\). El peso del tipo \(j\)
+es al menos \(1/(K+1)\), pues \(j\) es una moda.
+Como el efecto de fallo de la prueba de Bell de
+dimensión \(D\) es positivo, su probabilidad sobre
+\(\Xi_{K,j}\) es a lo sumo \((K+1)C_g e^{-a_gK}\).
+Para \(K\ge K_g\) el término es a lo sumo \(1/2\).
+Se aplica el mismo procedimiento a todos los tipos,
+contribuyendo una masa por lo menos \(g/8\) de
+solapamiento. Esto prueba el lema. \fin
+
+
+\tit{Empezar sin preparar una reserva entrelazada}
+
+Supongamos que hay un estado separable preparable \(\tau\)
+tal que \(\tau\ge\lambda\mu\), con \(0<\lambda\le1\).
+Siempre se puede tomar \(\lambda=1/d\) con
+\(d=\min(\dim C_A,\dim C_B)\).
+En efecto, se descompone \(\mu\) en estados puros.
+Para cada vector, el estado separable que conserva
+las probabilidades de Schmidt y borra sus coherencias
+domina el proyector del vector dividido por \(d\),
+por Cauchy--Schwarz en sus a lo sumo \(d\) términos.
+Se mezclan esos estados separables con los mismos
+pesos para obtener \(\tau\).
+
+\textbf{Teorema 2.}
+En las condiciones de \eqref{eq:balance},
+se puede elegir
+\(K=O_g(1+\ln(1/\lambda))\) tal que, si
+\(K\varepsilon\le g/4\), se obtiene por LOCC
+un par al \(90\,\%\) con probabilidad al menos
+\(\lambda g/8\) usando como máximo \(Kn\) llamadas al canal.
+El procedimiento comienza sólo con la reserva separable.
+
+\textit{Prueba.}
+En la secuencia que empieza con \(\mu\), la media de los
+excesos de los \(K\) pares es al menos \(g/2\) por
+\eqref{eq:drift}. Se les puede aplicar el lema anterior
+para obtener solapamiento al menos \(g/8\)
+en \(D=2^{\lfloor b_gK\rfloor}\).
+Toda la secuencia seguida del lector \(\mathcal H_K\)
+es un mapa positivo de la reserva inicial a los datos.
+Al empezar con \(\tau\), el solapamiento resultante es
+al menos \(a=\lambda g/8\).
+
+Isotropizamos la salida en dimensión \(D\), dividimos de
+la misma manera los espacios locales en subespacios
+de dimensión dos y conservamos el caso de etiquetas
+iguales. Sobre el componente \(\Phi_D\) siempre
+coinciden y queda el par de Bell lógico.
+En el complemento isotrópico se retiene la salida con
+probabilidad \((2D-1)/(D^2-1)\le3/D\).
+Por tanto la probabilidad total es al menos \(a\)
+y la fidelidad condicionada es al menos
+\(a/(a+3/D)\). Elegir \(K\ge K_g\) con \(D\ge27/a\)
+prueba el resultado. \fin
+
+Si el peso \(\lambda\) y el exceso \(g\) están separados
+de cero, el sobrecosto de usos es uniforme. Esto es una
+condición suficiente de bloque finito para la conjetura.
+Por ejemplo, para una memoria de dimensión local acotada
+basta, junto a una ventaja uniforme, que
+\(\varepsilon\to0\). El teorema 1 permite dimensiones
+crecientes bajo un control distinto del error.
+
+\tit{Devolver la reserva sólo si se anuncia éxito}
+
+A ruido fijo, sea \(\mathcal S:C\to QC\)
+el mapa de éxito con la fuente física fijada.
+Escogemos \(p=\Tr\mathcal S(\mu)>0\).
+El resultado normalizado sobre \(\mu\) tiene exceso
+\(g>0\) en los datos. Su marginal de memoria dista
+de \(\mu\) a lo sumo \(\varepsilon\).
+Ese retorno por sí solo no cuenta los fracasos.
+Podemos usarlo si la bandera de éxito es casi
+insensible al estado de la memoria.
+
+\textbf{Teorema 3.}
+Supongamos que \(\tau\ge\lambda\mu\) es separable y
+\begin{equation}\label{eq:flat}
+ (1-\eta)p\I\ \le\ \mathcal S^\dagger(\I)\
+      \le\ (1+\eta)p\I,\qquad 0\le\eta\le1/8 .
+\end{equation}
+Se puede elegir
+\(K=O_g(1+\ln(1/\lambda))\) tal que, si
+\(K\varepsilon\le g/4\) y \(K\eta\le g/32\),
+un procedimiento LOCC sin préstamo entrega un
+par al \(90\,\%\) con probabilidad al menos
+\(\lambda p^K g/16\) en a lo sumo \(Kn\) usos.
+Se permiten correlaciones entre datos y memoria
+en el éxito.
+
+\textit{Prueba.}
+Pongamos \(q=\min(1,(1+\eta)p)\).
+El mapa \(\mathcal S/q\) es subnormalizado.
+Sólo para analizarlo, completamos este mapa con una rama
+que repone \(\rho_0\otimes\mu\) con el efecto
+\(\I-\mathcal S^\dagger(\I)/q\).
+El canal completado aplicado a \(\mu\) tiene
+exceso de datos \(gp/q\ge g/(1+\eta)\)
+y error marginal a lo sumo \(\varepsilon\).
+Así, la media de los \(K\) excesos en la secuencia
+completada es al menos \(g/(1+\eta)-(K-1)\varepsilon
+\ge g/2\).
+La probabilidad condicionada de entrar en la rama
+añadida de cualquier paso es a lo sumo \(2\eta\)
+por la parte inferior de \eqref{eq:flat}.
+La unión de esos eventos tiene probabilidad
+a lo sumo \(2K\eta\).
+
+Aplicamos \(\mathcal H_K\) a la secuencia completada
+como prueba matemática. Tiene solapamiento de Bell
+al menos \(g/8\). Al restringir a la parte que nunca
+usa la rama añadida se pierde a lo sumo \(2K\eta\).
+Así queda masa de Bell al menos \(g/16\) en
+esa parte de la ley. Esta parte es el resultado
+de ejecutar los \(K\) éxitos genuinos consecutivos,
+con su peso físico dividido por \(q^K\).
+El protocolo físico empieza con \(\tau\), aborta
+al primer fracaso y aplica \(\mathcal H_K\) si
+pasa las \(K\) banderas. La masa de Bell antes de
+la compresión final es al menos \(\lambda q^K g/16\),
+por dominación positiva. La probabilidad de
+pasar las banderas es a lo sumo \(q^K\).
+Condicionada a esas banderas, la fidelidad de
+dimensión \(D\) es al menos \(\lambda g/16\).
+La misma proyección del teorema 2, con
+\(D\ge432/(\lambda g)\), entrega la salida prescrita.
+La probabilidad total cubre por lo menos la masa
+de Bell, y \(q\ge p\). \fin
+
+\textbf{Una condición alternativa para retorno en producto.}
+Supongamos que \(\mathcal S(\mu)=p\,\omega_Q\otimes\mu\)
+exactamente, con \(B(\omega_Q)\ge g>0\).
+Si la reserva separable satisface
+\(\lambda\mu\le\tau\le L\mu\) con \(L\ge1\),
+se obtiene la misma conclusión de bloque finito para
+\(K=O_g(1+\ln(L/\lambda))\), sin \eqref{eq:flat}.
+En efecto, la salida física de los \(K\) éxitos sobre
+\(\mu\) tiene peso \(p^K\) y los datos son
+\(\omega_Q^{\otimes K}\).
+Sobre \(\tau\), su peso es a lo sumo \(Lp^K\)
+y su estado subnormalizado domina
+\(\lambda p^K\omega_Q^{\otimes K}\).
+Después del lector, el solapamiento condicionado es
+al menos \(\lambda g/(8L)\). Se toma
+\(D\ge216L/(\lambda g)\).
+La probabilidad final es al menos \(\lambda p^K g/8\).
+La comparación bilateral de estados iniciales es
+uniforme, por ejemplo, si la dimensión de la reserva
+está acotada y su espectro se mantiene separado de cero.
+
+\clearpage
+\tit{Un fracaso puede pagar toda la ventaja anunciada}
+
+La reserva tiene una bandera clásica compartida.
+Con probabilidad \(a\in(0,1)\) la bandera dice
+«disponible» y hay un Bell perfecto. Con probabilidad
+\(1-a\) dice «vacía» y hay un estado producto.
+Se ignora cualquier entrada de datos. Si la reserva
+está vacía, se declara fracaso y se conserva vacía.
+Si está disponible, se declara éxito. En esa rama
+se conserva el Bell de reserva y se entrega \(\rho_0\)
+con probabilidad \(a\). Con probabilidad \(1-a\)
+se entrega ese Bell como dato y se repone la
+rama vacía de la reserva.
+
+El éxito tiene probabilidad \(a\).
+Condicionada al éxito, la marginal devuelta
+es exactamente la reserva inicial y la fidelidad
+de datos es \(1-a/2\).
+El promedio que incluye el fracaso contiene un Bell
+disponible con probabilidad \(a^2\), frente a \(a\)
+al principio. Como las banderas son ortogonales,
+el error medio de devolución es \(a(1-a)\).
+Coincide con el exceso de Bell ponderado de los datos.
+Para \(a=1/5\) resulta un par al \(90\,\%\)
+con probabilidad \(1/5\), aunque nunca hubo una
+entrada de datos entrelazada.
+La dependencia del éxito respecto de la bandera
+viola \eqref{eq:flat} para \(\eta<1\).
+
+Este ejemplo usa la correlación entre los datos y la
+reserva, y forma parte de la razón para distinguir
+devolución por éxito y devolución media.
+El resultado anterior del cuaderno para una reserva
+pura devuelta en el éxito usa una factorización
+por ramas que este ejemplo mixto elude \cite{puro}.
+
+Si en cambio el retorno exacto es en producto y la
+fuente física es separable, un \(\omega_Q\) destilable
+sería imposible con una reserva finita. Tras \(K\)
+éxitos un protocolo así entregaría
+\(\omega_Q^{\otimes K}\) con probabilidad positiva.
+Su número de Schmidt estaría acotado por la dimensión
+local menor de \(\mu\), pues un operador producto
+no aumenta el rango de Schmidt y las componentes
+separables de la fuente se pueden preparar localmente.
+La destilación de \(\omega_Q^{\otimes K}\) a un Bell de
+dimensión \(D\) arbitrariamente grande contradice
+la cota de solapamiento \(d/D\) para número de
+Schmidt a lo sumo \(d\).
+
+
+\tit{Qué puede retener una lectura del conteo con una reserva mixta}
+
+La transposición parcial en Bob se denota por \(\Gamma\).
+Un instrumento completamente PPT es completamente
+positivo y sigue siéndolo al conjugar con las
+transposiciones parciales de entrada y salida.
+Todo instrumento LOCC lo es.
+
+\textbf{Teorema 4.}
+Sea \(\Lambda_b\) un instrumento completamente PPT
+sobre los datos y una reserva \(\mu\), con devolución
+media exacta de \(\mu\) en alguna entrada de referencia
+\(\zeta\) tal que \(\zeta>0\) y \(\zeta^\Gamma>0\).
+Escribamos \(\mu^\Gamma=P-N\) como diferencia de sus
+partes positivas ortogonales.
+Sea \(A\) un efecto sobre la reserva devuelta que
+satisface \(A^\Gamma\ge0\) y \(A^\Gamma N=0\).
+El instrumento de datos obtenido al filtrar la
+devolución con \(A\) y olvidarla es completamente PPT.
+Si además \(\Tr A\mu=1\), el filtro deja intacto todo el
+instrumento de datos, aun en presencia de correlaciones.
+
+\textit{Prueba.}
+Apliquemos el canal \(\sum_b\Lambda_b^\Gamma\) a
+\(\zeta^\Gamma\otimes P\) y a \(\zeta^\Gamma\otimes N\),
+y tracemos los datos para obtener \(P'\) y \(N'\).
+Por la devolución y por preservación de traza,
+\[
+   P'-N'=\mu^\Gamma,\qquad
+   \Tr P'=\Tr P,\qquad \Tr N'=\Tr N.
+\]
+La norma de traza de la diferencia es por tanto la
+suma de las trazas de \(P'\) y \(N'\).
+Hay igualdad sólo si los soportes son ortogonales;
+se ve tomando la esperanza del signo de \(\mu^\Gamma\)
+en los dos términos positivos.
+Por unicidad de las partes positivas, \(P'=P\) y \(N'=N\).
+
+Para cualquier \(X\ge0\) en los datos transpuestos,
+\(X\le c\zeta^\Gamma\) con algún \(c\), por fidelidad
+de la referencia. La memoria conjunta con los datos
+en \(\Lambda_b^\Gamma(X\otimes N)\) está soportada
+en el soporte de \(N\) del lado de la memoria.
+En efecto, su marginal positiva de memoria está
+dominada por \(cN\).
+El efecto \(A^\Gamma\) anula ese término.
+La transposición parcial del instrumento filtrado es,
+por tanto,
+\[
+ X\longmapsto \Tr_C\!\left[(\I\otimes A^\Gamma)
+                   \Lambda_b^\Gamma(X\otimes P)\right].
+\]
+Se puede insertar la raíz de \(A^\Gamma\) a ambos lados
+antes de la traza parcial. Esto prueba que el mapa
+transpuesto es completamente positivo.
+
+En el lado físico se hace la misma comparación de
+soporte con \(\zeta>0\) y la devolución exacta de
+\(\mu\). Para cualquier entrada, la memoria final
+está soportada en el soporte de \(\mu\).
+Si \(\Tr A\mu=1\), \(A\) es la identidad allí,
+lo que prueba la segunda parte. \fin
+
+\textbf{Reservas antisimétricas.}
+Sea \(S\) el intercambio en dos sistemas de dimensión \(d\)
+y \(\mu=(\I-S)/(d(d-1))\).
+La parte negativa de \(\mu^\Gamma\) está sobre \(\Phi_d\).
+El efecto \(A=(d\I-S)/(d+1)\) vale uno en el soporte de
+\(\mu\) y satisface
+\(A^\Gamma=d(\I-\Phi_d)/(d+1)\).
+Se puede realizar midiendo ambos lados en la misma base
+aleatoria y aceptando lecturas distintas.
+El argumento admite productos de tales reservas,
+pues el efecto tensorial anula cualquier componente
+negativa de la transposición. En particular, un
+instrumento con estas reservas que devuelva su
+marginal en una referencia isotrópica con
+\(-1<x_0<0\) tiene un instrumento efectivo
+completamente PPT sobre los datos.
+
+Para una lectura exacta del número de discrepancias,
+la factorización polinómica del cuaderno \cite[teorema 2]{sep}
+hace que la salida de datos condicionada al conteo sea
+independiente del margen y, por tanto, PPT.
+El argumento incluye procesamiento LOCC posterior
+dentro del instrumento, si la reserva se devuelve
+en la referencia al terminar.
+Una operación que conserve información cuántica
+sin revelar ese conteo queda fuera de esta limitación.
+
+\textbf{Una reserva isotrópica ruidosa.}
+Para una reserva isotrópica de dimensión \(d\) y
+fidelidad \(u>1/d\), la parte negativa transpuesta
+está sobre el subespacio antisimétrico.
+El efecto \(A=(\I+d\Phi_d)/(d+1)\) satisface
+\(A^\Gamma=(\I+S)/(d+1)\) y pasa con probabilidad
+\(v=(1+du)/(d+1)\) en la reserva inicial.
+Supongamos que se devuelve esa marginal
+condicionada a cada conteo, para todos los márgenes
+de la prueba, incluida la referencia PPT fiel.
+Tras filtrar, la ley clásica es \(v\) veces la
+ley del conteo. El mismo argumento polinómico
+da salida de datos PPT condicionada al conteo
+y a pasar el filtro.
+En la parte rechazada, el exceso de Bell
+ponderado de cualquier par anunciado está
+acotado por su probabilidad. Omitir todo lo demás
+da, para el protocolo original,
+\[
+   p(2F-1)\le 1-v=\frac{d}{d+1}(1-u).
+\]
+Esta comparación conserva las correlaciones
+entre memoria y datos antes del filtro.
+Para una reserva de dos qubits con \(u=0.95\),
+el límite es \(1/30\). Es menor que el exceso
+ponderado del instrumento separable de referencia
+del cuaderno, que es aproximadamente \(0.06254\)
+en el límite de su bloque crítico \cite{sep}.
+
+\tit{Estado de la conjetura}
+
+La condición de saldo del teorema 1 y la reducción
+sin préstamo de los teoremas 2 y 3 dan objetivos
+para un instrumento óptico de tamaño crítico.
+Para usar la primera basta exhibir una ventaja
+\(g>0\) uniforme y controlar el error marginal
+de devolución en la escala \(1/(1+\log_2 d)\),
+contando todos los resultados. Para usar la segunda
+se necesita también una comparación separable
+uniforme de la reserva, o un efecto de éxito que
+cumpla la condición del teorema 3.
+El teorema 4 descarta usar las reservas indicadas
+para reproducir la ley exacta del conteo y
+conservar un qubit útil bajo esas hipótesis.
+Falta construir un instrumento con suficiente saldo,
+o obtener una cota para LOCC sin esas restricciones.
+La cota inferior cuadrática general sigue abierta.
+
+El programa adjunto comprueba con fracciones
+129 excesos de entrada de la recurrencia,
+3\,320 modos binomiales, 63 versiones del
+contraejemplo y los efectos de reserva en
+dimensiones dos a seis.
+Lean comprueba las identidades escalares del
+balance y del ejemplo.
+La lectura de secuencias correlacionadas,
+la eliminación de la reserva y los casos ópticos
+se demuestran en el texto. La prioridad de las
+afirmaciones particulares requiere revisión
+bibliográfica independiente.
+
+\begin{thebibliography}{11}
+\bibitem{sep} Cuaderno de Manuel Alejandro Ponce Martínez.
+\emph{Destilación cuadrática con operaciones separables y pérdida de entrelazamiento al contar} (2026).
+\href{instrumento-separable-y-conteo.pdf}{Construcción y teorema del conteo}.
+\bibitem{rec} C. H. Bennett y colaboradores.
+\emph{Purification of Noisy Entanglement and Faithful Teleportation via Noisy Channels}.
+Phys. Rev. Lett. 76, 722 (1996).
+\href{https://arxiv.org/abs/quant-ph/9511027}{Prepublicación}.
+\bibitem{hash} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin y W. K. Wootters.
+\emph{Mixed State Entanglement and Quantum Error Correction}.
+Phys. Rev. A 54, 3824 (1996).
+\href{https://arxiv.org/abs/quant-ph/9604024}{Prepublicación}.
+\bibitem{schmitt} L. Schmitt y D. Sutter.
+\emph{Distillable entanglement is continuous} (2026).
+\href{https://arxiv.org/html/2610.35722v1}{Prepublicación}.
+\bibitem{mele} F. A. Mele, L. Lami y V. Giovannetti.
+\emph{Maximum tolerable excess noise in continuous-variable quantum key distribution and improved lower bound on two-way capacities}.
+Nature Photonics (2025).
+\href{https://arxiv.org/abs/2303.12867}{Prepublicación}.
+\bibitem{reticulas} Cuaderno de Manuel Alejandro Ponce Martínez.
+\emph{Dilución exacta de pares y códigos de retícula en el canal gaussiano} (2026).
+\href{dilucion-y-reticulas.pdf}{Criterio estacionario, sección 17}.
+\bibitem{ao} J. Ao, A. Philip y A. Streltsov.
+\emph{Equivalence of Correlated Catalytic and Marginal Asymptotic Transformations in Quantum Resource Theories} (2026).
+\href{https://arxiv.org/abs/2611.06573}{Prepublicación}.
+\bibitem{masajada} P. Masajada, A. Philip y A. Streltsov.
+\emph{Correlated Catalysis Removes the Strong Converse for Entanglement Distillation} (2026).
+\href{https://arxiv.org/abs/2611.03148}{Prepublicación}.
+\bibitem{puro} Cuaderno de Manuel Alejandro Ponce Martínez.
+\emph{Devolución de una reserva pura en la destilación óptica} (2026).
+\href{retorno-puro-y-capacidad.pdf}{Eliminación por rama}.
+\end{thebibliography}
+\end{document}

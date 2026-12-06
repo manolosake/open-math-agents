@@ -1,0 +1,23 @@
+Devolución de una reserva pura en la destilación óptica
+Cuaderno de Manuel Alejandro Ponce Martínez
+
+Compruebe la integridad con shasum -a 256 -c SHA256SUMS en macOS
+o sha256sum -c SHA256SUMS en GNU/Linux.
+
+Ejecute python3 verificar-retorno-puro.py en esta carpeta.
+Sólo requiere Python 3.8 o posterior y su biblioteca estándar.
+El programa verifica 18 ramas matriciales con reservas de rango
+2 a 4, el ejemplo explícito de muestreo 16/25 y 19 520 listas de
+coeficientes de Schmidt de rango hasta 6. Compara potencias enteras
+con fracciones para evitar extraer raíces aproximadas.
+Las desigualdades generales se demuestran en la nota.
+
+Para verificar las identidades escalares en Lean 4.20.0 y Mathlib,
+desde el proyecto umbral-fotonico-lean o un proyecto compatible,
+ejecute lake env lean seguido de la ruta absoluta a RetornoPuro.lean.
+Lean comprueba el muestreo, el descuento de la fidelidad ponderada
+y la fórmula escalar para una reserva de dos qubits.
+
+Para compilar la nota, ejecute tectonic retorno-puro-y-capacidad.tex.
+Las dos notas internas citadas están incluidas como PDF. Las fuentes
+externas enlazan a las prepublicaciones de sus autores.

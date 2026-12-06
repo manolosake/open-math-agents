@@ -1,0 +1,21 @@
+Reservas mixtas y balance de destilación
+Cuaderno de Manuel Alejandro Ponce Martínez
+
+Compruebe la integridad con shasum -a 256 -c SHA256SUMS en macOS
+o sha256sum -c SHA256SUMS en GNU/Linux.
+
+Ejecute python3 verificar-reservas-mixtas.py en esta carpeta.
+El programa requiere Python 3.8 o posterior y la biblioteca estándar.
+Comprueba la recurrencia de Pauli en 129 puntos, 3320 masas modales
+binomiales, 63 casos del contraejemplo de devolución en el éxito,
+15 efectos de reserva y 359 contrastes de balance y proyección.
+Los controles usan aritmética racional.
+
+Para repetir la comprobación auxiliar en Lean 4.20.0 y Mathlib,
+desde umbral-fotonico-lean o un proyecto compatible ejecute lake env lean
+seguido de la ruta absoluta a ReservasMixtas.lean. Lean verifica cinco
+identidades y desigualdades escalares. Las demostraciones operacionales
+y de operadores están en la nota.
+
+Para compilar la nota, ejecute tectonic reservas-mixtas-y-balance.tex.
+Las tres notas internas citadas están incluidas en PDF.

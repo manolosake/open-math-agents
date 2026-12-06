@@ -1,0 +1,281 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.76in,bottom=.77in,left=.89in,right=.89in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Amplitudes desiguales y elección por síndrome},
+ pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar}Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{teo}{Teorema}
+\renewcommand{\proofname}{Demostración}
+\renewcommand{\refname}{Referencias}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\newcommand{\Id}{\mathbb I}
+\input{datos-amplitudes}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Amplitudes desiguales y elección por síndrome}\\[8pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[3pt]
+30 de noviembre de 2026
+\end{center}
+
+Demostramos para el canal gaussiano aditivo de ruido
+$1-\delta$ que su capacidad cuántica con comunicación clásica
+bidireccional verifica
+\[
+ Q_2(\mathcal Z_{1-\delta})\ \ge\ c\,\delta^{s},
+ \qquad s=\ExpoExacto=\ExpoDecimal\ldots
+\]
+con una constante $c>0$ uniforme cuando $\delta$ tiende a cero.
+La búsqueda ajusta los excesos de entrada de bloques de dos y
+cuatro pares, y permite elegir después de cada síndrome el
+par lógico que se conserva. Un certificado adicional usa
+paridades iniciales de dos sitios en bloques de cuatro y
+alcanza el exponente $\ExpoPrefijo$. Los saldos se verifican
+con aritmética
+racional, incluidos los fracasos y el costo de volver a
+preparar los pares intermedios. La mejor cota anterior del
+cuaderno tenía exponente $3{,}644161045551\ldots$ \cite{arranque}.
+La cota inferior de orden $\delta^2$ para LOCC general
+permanece abierta.
+
+\tit{Instrumentos y forma de las salidas}
+
+Un tipo $i$ tiene una terna de formas positivas y ordenadas
+$z_i=(z_{i1},z_{i2},z_{i3})$ de suma uno. El estado con exceso
+$u$ es diagonal en Bell y tiene masas $(1+u)/2$ en su objetivo
+y $(1-u)z_{ia}/2$ en cada error. Una regla $R$ consume
+$n_R\in\{2,4\}$ pares de tipos $i_d$ y excesos
+$\alpha_d\tau$, con $\tau$ pequeño. Elige de antemano un
+marco por sitio y aplica una secuencia de comparaciones de
+Pauli entre ambos laboratorios. En cada historia se fija
+el siguiente operador, se pueden descartar registros y se
+decide si conservar un par. Las ramas adaptativas de las
+reglas heredadas también pueden dividir un registro o reunir
+dos resultados compatibles de intentos independientes
+\cite{flujos,arranque}. Las frecuencias de esas operaciones
+incluyen ambos signos de cada lectura y todos los registros
+consumidos en la reunión.
+
+Para una entrada independiente y una palabra Bell $e$,
+la masa de referencia y su derivada en cero satisfacen
+\[
+ \dot p(e)=p(e)\sum_{d=1}^{n_R}
+                 \alpha_d(2\mathbf 1_{\{e_d=I\}}-1).
+ \tag{1}\label{eq:score}
+\]
+Al medir una paridad $g$, el signo relativo es
+$[e,g]\in\mathbb F_2$ en la representación simpléctica.
+Se completa $g$ con un operador que anticonmuta con él y
+una base simpléctica del complemento. Sus productos
+simplécticos con $e$ determinan el error lógico de los
+pares que quedan. Para cada signo y etiqueta sobreviviente
+se suman las dos masas físicas que difieren por $g$.
+Se suman de la misma manera las derivadas de \eqref{eq:score}.
+El Clifford local que pone $g$ en un único eje permite
+medir ese eje, comparar los dos signos y conservar el
+registro lógico \cite{bdsw}.
+
+El prefijo de soporte propio en un bloque de cuatro usa un
+producto de $X$ sobre dos o tres sitios, tras fijar los
+marcos. A continuación se mide un Pauli lógico que depende
+del signo inicial y se escoge la última comprobación según
+los dos signos. El verificador enumera los ocho resultados,
+incluidas las ramas sin salida útil. La selección de las
+paridades y del tipo de destino se hizo buscando un saldo
+positivo para el repertorio completo. La comparación de
+síndromes es LOCC y mantiene coherencias en el registro
+lógico que se conserva.
+
+Sea $P_\ell$ el peso no normalizado de una hoja cuando
+$\tau=0$, y $q_\ell$ la masa de su etiqueta objetivo.
+Sólo se retienen hojas con $2q_\ell=P_\ell$ y
+$g_\ell=(2\dot q_\ell-\dot P_\ell)/P_\ell>0$.
+Su forma de error es la terna ordenada $w_\ell$ que se
+obtiene al dividir por $P_\ell/2$ sus otras masas de Bell.
+Se escribe $c_\ell$ para su frecuencia límite por par
+de entrada. En una regla sin reagrupaciones,
+$c_\ell=P_\ell/n_R$. Para convertirla al destino $j$ usamos
+la ganancia declarada
+\[
+ \beta_\ell=\frac{999999}{1000000}\,g_\ell
+ \min\!\left(1,\frac{z_{j1}}{w_{\ell1}},
+             \frac{z_{j1}+z_{j2}}{w_{\ell1}+w_{\ell2}}\right).
+ \tag{2}\label{eq:beta}
+\]
+La salida tiene exceso al menos $\beta_\ell\tau$ con forma
+$z_j$ para todo $\tau$ suficientemente pequeño. En efecto,
+una mezcla de permutaciones de los errores reduce la
+concentración de sus tres masas por mayoración. Mezclar
+también con una fuente separable del borde ajusta el
+exceso. Las desigualdades entre las dos sumas menores
+de la forma resultante y el objetivo tienen margen por
+el factor $999999/1000000$. La continuidad permite
+absorber los cambios de forma de orden $O(\tau)$
+\cite{flujos}. Sólo hay un número finito de hojas.
+
+\tit{Lo que comprueba el certificado}
+
+El certificado especifica frecuencias enteras $f_R>0$,
+tipos de entrada y de salida, amplitudes racionales y
+la elección de cada comprobación. El verificador reconstruye
+las masas en cada historia con \eqref{eq:score}, aplica
+\eqref{eq:beta} y comprueba
+\begin{align}
+  \frac{\beta_\ell/d_{j_\ell}}{\alpha_d/d_{i_d}}
+    &\ge \frac{101}{100}
+    &&\text{para cada entrada y salida retenida de la regla},
+    \tag{3}\label{eq:forward}\\
+  \sum_R f_R
+    \left(\sum_{\ell:j_\ell=i}c_\ell\beta_\ell^s
+    -\frac1{n_R}\sum_{d:i_d=i}\alpha_d^s\right)
+    &>0
+    &&\text{para cada tipo }i.
+    \tag{4}\label{eq:balance}
+\end{align}
+Las $d_i>0$ son unidades racionales para comparar excesos
+de formas distintas. Al expresarlos en esas unidades,
+toda salida retenida queda por delante de todas sus
+entradas. La condición permite que una salida tenga menor
+exceso físico que la mayor de sus entradas.
+
+Para $s=k/2^b$, se calculan cuadrados, raíces cuadradas
+enteras y productos con redondeo dirigido en una malla
+racional. Cada consumo se redondea por arriba. Cada
+producción se redondea por abajo. Por tanto el menor saldo
+que arroja el cálculo certifica la desigualdad exacta.
+Para el exponente $s$ se reconstruyen \Tipos\ tipos, \Reglas\ reglas activas,
+\Salidas\ salidas retenidas y \Relaciones\ comparaciones
+de niveles. Hay \Retornos\ salidas con exceso físico
+menor que alguna de sus entradas. El saldo inferior mínimo
+supera \Saldo\ en la escala entera del certificado. El
+certificado de exponente $\ExpoPrefijo$ contiene
+\ReglasPrefijo\ reglas activas, incluidas \ParcialesPrefijo\
+reglas que empiezan con una paridad de soporte propio.
+
+La búsqueda explora cambios de amplitudes y de tipos
+vecinos en las plantillas, y compara continuaciones que
+eligen la lectura siguiente según los síndromes. Para
+cada plantilla y término de salida, $g_\ell$ es lineal
+en las amplitudes de las entradas. Ello permite proponer
+proporciones de entrada mediante una optimización
+continua y luego redondearlas a enteros de un denominador
+común. Las frecuencias se proponen mediante programación
+lineal. La prueba usa el certificado racional y las
+reglas físicamente realizables. Los valores de la
+optimización numérica sólo intervienen en la búsqueda.
+
+\tit{De las reglas a una tasa óptica}
+
+\begin{teo}
+Para $0<x\le y\le y_0$ y $M\ge1$, existen constantes
+uniformes $c_0,K,\gamma,y_0>0$ tales que con
+$N\ge K(M+1)(y/x)^s$ pares crudos de exceso $x$ se pueden
+preparar $M$ pares isotrópicos independientes de exceso
+$\gamma y$ al éxito, con probabilidad al menos
+$1-e^{-c_0 N(x/y)^s}$. Todas las operaciones son LOCC.
+\end{teo}
+
+\begin{proof}
+Aplicamos el programa geométrico de \cite{arranque} al
+nuevo repertorio. Cada tipo se prepara mezclando con un
+estado separable apropiado un par isotrópico con exceso $x$.
+La fracción de mezcla del par isotrópico se fija pequeña
+y positiva, de modo que el objetivo tenga exceso
+proporcional a $x$ y las tres masas de error del estado
+separable residual sean positivas. Se puede diluir
+después al nivel requerido.
+
+En las unidades $u/d_i$, renormalizamos cada regla para
+que su mayor entrada tenga amplitud uno. Al hacer esa
+renormalización se multiplican sus frecuencias por la
+potencia $s$ de la amplitud retirada. Así se preserva
+el saldo \eqref{eq:balance}. Redondeamos en una malla
+$a^m\tau_0$ con $a>1$ suficientemente próximo a uno.
+Cada entrada se redondea hacia arriba y cada salida
+hacia abajo. Por \eqref{eq:forward}, todo consumidor
+opera en una ronda posterior a la de los productores
+de sus entradas. El saldo de cada tipo sigue siendo
+positivo tras redondear y cubrir las variaciones
+$O(\tau)$ de las frecuencias.
+
+Se programa de antemano un número de ensayos de cada
+regla en cada escala, proporcional a $L f_R a^{-sm}$.
+Se abastece un número fijo de niveles iniciales con
+pares crudos y se toma $\tau_0$ proporcional a $x$.
+El costo total es $O(L)$ por suma geométrica. La última
+escala $J$, con $a^J\tau_0$ comparable a $y$, deja una
+reserva proporcional a $La^{-sJ}$ de cada tipo. En cada
+ronda las cuentas condicionadas al historial tienen
+colas de fallo $O(e^{-c_1La^{-sm}})$ por Chernoff, con
+holguras para los redondeos y las clases de historiales.
+Cuando se dividen registros, se refinan ambos signos
+para conservar la independencia condicionada. Las
+reuniones sólo usan registros de intentos independientes.
+La suma de las colas está controlada por la última
+ronda, pues $La^{-sm}$ crece geométricamente hacia las
+rondas anteriores. Esto da la probabilidad indicada
+tomando $L$ proporcional a $N$ e isotropizando los pares
+de la última escala.
+\end{proof}
+
+Dos usos ópticos proporcionan un par crudo con
+probabilidad que tiende a $8/27$ y exceso proporcional
+a $\delta$ \cite{flujos}. Se abastecen los lotes a
+presupuesto fijo por concentración binomial, contando
+las ramas de fracaso. Para $y$ fijo se obtienen pares
+con ventaja uniforme a tasa $\Omega(\delta^s)$.
+Un número fijo de rondas de recurrencia y destilación
+sobre los éxitos convierte esos pares en ebits
+\cite{bdsw,greedy}. El límite de muchos usos se toma
+a ruido fijo y la constante del exponente es uniforme
+al acercarse al umbral.
+
+En un bloque crítico, con $N$ de orden $\delta^{-2}$,
+se escoge $y$ de orden $\delta^{(s-2)/(s-1)}$, con
+constante suficientemente pequeña, para reunir
+$M=O(1/y)$ pares. Una isotropización conjunta y un
+filtro local en subespacios coincidentes de dimensión
+dos anuncian un par al $90\,\%$ con probabilidad al menos
+$\exp(-C/y)$ \cite{arranque}. En detalle, el peso de
+Bell conjunto antes de filtrar es
+$h=[(1+\gamma y)/2]^M$. Si $D=2^M$, la probabilidad
+de aceptar es a lo sumo $h+2/D$ y al menos $h$.
+El peso de Bell de la rama aceptada es al menos $h$.
+Tomar $M=\lceil\ln(32)/\ln(1+\gamma y)\rceil$ da
+$Dh\ge32$ y por tanto fidelidad al menos $32/34$.
+Con ello los intentos críticos satisfacen
+\[
+ p_{0.9}(\delta)\ \ge\ \exp[-C'\delta^{-\nu}],
+ \qquad \nu=\frac{s-2}{s-1}=\NuExacto=\NuDecimal\ldots
+\]
+para constantes positivas. Alcanzar una probabilidad
+uniformemente positiva en el presupuesto crítico
+bastaría para resolver la conjetura cuadrática.
+
+\begin{thebibliography}{9}
+\bibitem{arranque} Cuaderno de investigación,
+\emph{Arranque desde pares crudos}, 2026, Teorema 1.
+\bibitem{flujos} Cuaderno de investigación,
+\emph{Flujos de pares y señal óptica cerca del umbral}, 2026,
+secciones 2, 3 y 7.
+\bibitem{greedy} D. Abdelhadi, T. Jochym-O'Connor,
+V. Siddhu y J. Smolin, \emph{Adaptive channel reshaping
+for improved entanglement distillation},
+Phys. Rev. Research \textbf{8}, 013018 (2026).
+\href{https://arxiv.org/abs/2410.22295}{arXiv:2410.22295}.
+\bibitem{bdsw} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin
+y W. K. Wootters, \emph{Mixed-state entanglement and quantum
+error correction}, Phys. Rev. A \textbf{54}, 3824--3851 (1996).
+\href{https://arxiv.org/abs/quant-ph/9604024}{arXiv:quant-ph/9604024}.
+\end{thebibliography}
+\end{document}

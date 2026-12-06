@@ -1,0 +1,722 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.72in,bottom=.74in,left=.86in,right=.86in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Una memoria de dos qubits y bloques de sondas},
+ pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar}Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{teo}{Teorema}
+\newtheorem{lem}[teo]{Lema}
+\newtheorem{cor}[teo]{Corolario}
+\renewcommand{\proofname}{Demostración}
+\renewcommand{\refname}{Referencias}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\atanh}{\operatorname{atanh}}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Una memoria de dos qubits y bloques de sondas}\\[8pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[3pt]
+30 de noviembre de 2026
+\end{center}
+
+Supóngase que dos laboratorios conservan un qubit cada uno
+entre etapas de un protocolo de destilación. Durante una
+etapa pueden procesar conjuntamente esa memoria y hasta
+\(\ell\) pares isotrópicos nuevos de exceso \(x\), guardar
+resultados clásicos y postseleccionar. Demostramos que, si
+\(\ell x\to0\), la mejor fidelidad de Bell de la memoria
+sigue tendiendo a \(1/2\) en toda rama, aun con un número
+arbitrario de etapas. Se permiten operaciones separables,
+por tanto toda LOCC, y memorias generales de dos qubits.
+El orden \(1/x\) en el tamaño del bloque es alcanzable
+para obtener una rama de fidelidad fija, con éxito
+exponencialmente pequeño. Una cota complementaria
+cubre varios pares correlacionados cuando el
+controlador clásico tiene un número finito de estados.
+
+\tit{Estados y convenio}
+
+Sea \(\Phi\) el proyector sobre
+\((|00\rangle+|11\rangle)/\sqrt2\), y sean \(\Phi_j\) para
+\(j=1,2,3\) las otras tres etiquetas de Bell.
+Ponemos \(W=2\Phi-\Id\).
+Para una matriz subnormalizada \(\omega\), con peso
+\(P=\tr\omega>0\), el exceso de fidelidad es
+\(\tr W\omega/P=2F-1\). Se puede cambiar el objetivo
+de Bell por rama mediante una corrección local.
+
+Para un vector de probabilidades \(z\) se escribe
+\[
+ \sigma_z=\tfrac12\Phi+\tfrac12\sum_jz_j\Phi_j,\qquad
+ \rho_{y,z}=y\Phi+(1-y)\sigma_z .
+\]
+Aquí \(y\in[0,1]\) es el exceso de la etiqueta ideal,
+y \(\sigma_z\) es separable. Cada punto medio
+\((\Phi+\Phi_j)/2\) tiene una descomposición en dos
+proyectores \(|\bar v,v\rangle\langle\bar v,v|\)
+usando el eje de Pauli correspondiente. Si
+\(z_j\ge m>0\) para los tres errores, \(\sigma_z\)
+posee una descomposición con peso \(3m\) de la
+medida Haar de esos proyectores, cuya integral es
+\((\Id+2\Phi)/6\). En la memoria principal no se
+exigirá ninguna cota positiva para \(z_j\).
+
+Una rama separable es completamente positiva, no
+aumenta la traza y admite operadores de Kraus producto
+\cite{rains}. Toda rama LOCC tiene esa propiedad.
+Si queda otro registro terminal se puede trazar.
+Para probar una desigualdad lineal en la salida
+basta un solo Kraus producto.
+
+\begin{teo}[El par dominante con cualquier forma de error]
+\label{thm:principal}
+Sea \(0<m\le1/3\) y \(\mathcal K_m=40/m^2\).
+La entrada de una rama separable a dos qubits es un
+par \(\rho_{y,z}\), \(0<y<1\), y \(n\) sondas
+independientes \(\rho_{x_i,z_i}\), con todos los
+errores de las sondas \(z_{ij}\ge m\) y \(0\le x_i<1\).
+Si
+\begin{equation}
+ 4(1+y)\left[
+  \prod_{i=1}^n\left(1+\mathcal K_m\frac{x_i}{1-x_i}\right)-1
+ \right]\ \le\ y, \label{eq:criterion}
+\end{equation}
+la fidelidad de toda salida de probabilidad positiva
+es a lo sumo \((1+y)/2\).
+Las proporciones \(z_j\) del par dominante pueden
+anularse. La constante de \eqref{eq:criterion} es
+independiente de \(n\).
+\end{teo}
+
+\tit{Una integración local y su producto}
+
+Denotamos por \(\|M\|_{\hs}^2=\tr(M^\dagger M)\).
+El lema que sigue da una estimación de coercividad
+para mapas locales de los auxiliares. Su constante
+no crece con la dimensión total dentro de un sitio.
+El producto sólo agrega un factor por qubit.
+
+\begin{lem}\label{lem:haar}
+Sean \(T_0,T_1\ge0\) y \(M\) arbitrario sobre
+\(k\) qubits. Si \(v\) es un producto de \(k\)
+vectores Haar de un qubit,
+\[
+ \E_v[(v^\dagger T_0 v)(v^\dagger T_1 v)|v^\dagger M v|^2]
+ \ \ge\ 60^{-k}(\tr T_0)(\tr T_1)\|M\|_{\hs}^2 .
+\]
+\end{lem}
+
+\begin{proof}
+Para un qubit y trazas uno, basta \(T_i\) puro por
+bilinealidad y descomposición espectral. Sean \(n,w\)
+sus vectores unitarios de Bloch, \(t=n\cdot w\), y
+\(r\) el vector de Bloch uniforme de \(v\). Escribimos
+\(v^\dagger Mv=a+b\cdot r\), donde \(a,b\) pueden ser
+complejos y \(\|M\|_{\hs}^2=2(|a|^2+\|b\|^2)\).
+Se escogen ejes \(s,d,j\) a lo largo de \(n+w\),
+\(n-w\) y el complemento, con extremos definidos
+por continuidad. Cuatro veces la esperanza es la
+forma hermitiana en \(a,b_s,b_d,b_j\) con bloque
+en \(a,b_s\)
+\[
+ \begin{pmatrix}
+      1+t/3 & \sqrt{2(1+t)}/3\\
+      \sqrt{2(1+t)}/3 & (6+2t)/15
+ \end{pmatrix},
+\]
+y coeficientes \((4+2t)/15\) y \((5+t)/15\) en
+\(b_d,b_j\). Se obtiene expandiendo
+\((1+n\cdot r)(1+w\cdot r)|a+b\cdot r|^2\)
+y usando los segundos y cuartos momentos de la
+esfera. Los momentos impares se anulan.
+Al restar \(2\Id/15\) al bloque de orden dos,
+el determinante es \((10t^2-4t+2)/225>0\)
+y la diagonal es positiva. Los otros dos
+coeficientes son al menos \(2/15\). Esto da
+\(1/60\) en el enunciado. Es óptimo para un qubit
+con \(w=-n\) y \(M\) proporcional a \(n\cdot\sigma\).
+
+Para varios qubits se condiciona en todos salvo
+el primero, con vector producto exterior \(v'\).
+La contracción de \(T_i\) es una matriz positiva
+de orden dos cuya traza es
+\((v')^\dagger(\tr_1 T_i)v'\).
+La norma cuadrática de la contracción de \(M\) es
+\(\sum_{a,b}|(v')^\dagger M_{ab}v'|^2\), usando
+los bloques de \(M\) según el primer qubit.
+Se aplica la desigualdad de un qubit y luego la
+hipótesis inductiva a cada \(M_{ab}\), con
+\(\tr_1 T_0,\tr_1 T_1\).
+La suma de las normas cuadráticas de los bloques
+es \(\|M\|_{\hs}^2\), lo que prueba la afirmación.
+\end{proof}
+
+\tit{Déficit en la referencia separable}
+
+El par dominante es combinación convexa de
+\(\tau_y^{(j)}=y\Phi+(1-y)(\Phi+\Phi_j)/2\).
+Conjugaciones locales que conservan \(\Phi\) llevan
+cualquiera de las tres \(\Phi_j\) a la etiqueta de
+error de fase. Por linealidad de \(W-y\Id\)
+se estudia sólo
+\[
+ \tau_y=y\Phi+(1-y)\tau_0,\qquad
+ \tau_0=\tfrac12(|00\rangle\langle00|+|11\rangle\langle11|).
+\]
+Eliminar esta reducción y exigir directamente que
+el par dominante contenga un peso uniforme de
+\(\Id/4\) dejaría fuera las formas de error en el
+borde. La referencia \(\tau_0\) tiene rango dos.
+
+Los operadores de Kraus son \(\bar A\otimes B\);
+la barra denota conjugación de las entradas en la
+base elegida. En la memoria de valor \(|i\rangle\),
+\(i=0,1\), los mapas se escriben
+\(A_i:v\mapsto A(|i\rangle\otimes v)\), y
+análogamente \(B_i\). Sobre auxiliares producto
+\(|\bar v,v\rangle\), los dos filtros de memoria son
+las matrices \(A_v=(A_0v,A_1v)\) y \(B_v=(B_0v,B_1v)\).
+Sea
+\[
+ P_d(v)=\tfrac12\sum_{i=0}^1\|A_i v\|^2\|B_i v\|^2,
+ \quad d(v)=|\det A_v\det B_v|,
+ \quad D=\int(P_d(v)-d(v))\,d\nu(v).
+\]
+Aquí \(P_d\) es el éxito para la memoria diagonal
+\(\tau_0\) y \(\nu\) el conjunto de medidas producto
+fijadas para la referencia
+\(\Sigma=\bigotimes_i\sigma_{z_i}\) de los auxiliares.
+AM--GM \(P_d\ge\prod_i\|A_i v\|\|B_i v\|\) y
+Hadamard dan \(D\ge0\).
+
+En la entrada \(\Phi\), después de los filtros
+\(A_v,B_v\), la matriz del vector es
+\(B_v A_v^\dagger/\sqrt2\), con valores singulares
+\(s_1,s_2\). Su traza de salida es al menos
+\(2s_1s_2=d(v)\). Su valor de \(W\) es a lo sumo
+\(2s_1s_2\), por
+\(|\tr M|\le s_1+s_2\) en una matriz de orden dos.
+Para \(\tau_0\) con esas entradas de referencia,
+el valor de \(W\) es no positivo por separabilidad.
+Llamando \(J_\eta=\tr[(W-y\Id)\Lambda(\tau_y\otimes\eta)]\)
+para una rama \(\Lambda\), se obtiene
+\begin{equation}
+             J_\Sigma\ \le\ -y(1-y)D .             \label{eq:base}
+\end{equation}
+Esta estimación se refiere al resultado sin normalizar.
+
+Para cualquier otro estado auxiliar \(\eta\) tenemos
+además
+\begin{equation}
+ J_\eta\ \le\ (1-y^2)W_d(\eta),\qquad
+ W_d(\eta)=\tr[W\Lambda(\tau_0\otimes\eta)] .
+ \label{eq:twoeffects}
+\end{equation}
+En efecto, \((1-y)\tau_0\le\tau_y\le(1+y)\tau_0\).
+El resultado es
+\((1-y)\) veces la probabilidad sin normalizar del
+test \(\Phi\), menos \((1+y)\) veces la del test
+\(\Id-\Phi\). Se aplica la cota superior de estado
+al primer efecto, y la cota inferior al segundo.
+El razonamiento es una comparación de orden del
+tipo que interviene en la robustez proyectiva
+\cite{regula}. Para nuestro propósito deja medir
+cuánto aporta el auxiliar a la salida tras borrar
+la coherencia de la memoria.
+
+\begin{lem}[Control por el déficit]\label{lem:def}
+Para un bloque de \(k\ge1\) auxiliares de referencia
+con proporciones al menos \(m\), y cualquier estado
+auxiliar \(\eta\) en esa dimensión,
+\[
+           W_d(\eta)\ \le\ 4\mathcal K_m^k D .
+\]
+\end{lem}
+
+\begin{proof}
+Escribimos \(r_i=\|A_i\|_{\hs}\|B_i\|_{\hs}\).
+Sobre el espacio de soporte de la memoria
+\(\operatorname{span}\{|00\rangle,|11\rangle\}\)
+sólo actúan los dos productos del mismo índice.
+Se puede reescalar cada \(A_i\) y \(B_i\)
+recíprocamente, conservando ese producto,
+y después comúnmente para normalizar
+\(r_0^2+r_1^2=1\). Si ambos son cero la rama
+es nula en ese soporte. Ponemos
+\(A_i=\sqrt{r_i}\widehat A_i,\ B_i=\sqrt{r_i}\widehat B_i\) con los mapas con
+sombrero de norma Hilbert--Schmidt uno.
+Si \(r_i=0\), su producto actúa como cero y
+se pueden escoger mapas unitarios en norma.
+
+Sean \(\lambda=(m/2)^k\) y \(\kappa=(m/20)^k\).
+La referencia satisface \(\Sigma\ge\lambda\Id\).
+Por tanto \(\int P_d\,d\nu\ge\lambda/2\),
+mientras \(d(v)\le r_0r_1\) por las normas de los
+mapas con sombrero. Si \(r_0r_1\le\lambda/4\),
+\(D\ge\lambda/4\). En este caso
+\(W_d(\eta)\le\tr\Lambda(\tau_0\otimes\eta)\le1/2\),
+ya que cada producto actúa con norma a lo sumo
+\(r_i\).
+
+En el otro caso, se usa la desigualdad de Hadamard
+con su término de error. Sean
+\(p_A=\|\widehat A_0v\|\|\widehat A_1v\|\),
+\(p_B=\|\widehat B_0v\|\|\widehat B_1v\|\).
+Entonces
+\[
+ P_d-d\ \ge\ r_0r_1 p_B
+  \big[p_A-\sqrt{p_A^2-|
+              v^\dagger\widehat A_0^\dagger\widehat A_1 v|^2}\big]
+ \ \ge\ \tfrac12 r_0r_1 p_B
+               |v^\dagger\widehat A_0^\dagger\widehat A_1 v|^2 .
+\]
+Se racionaliza la diferencia usando \(p_A\le1\).
+También vale con \(A,B\) intercambiados.
+Podemos sustituir \(p_B\ge
+\|\widehat B_0v\|^2\|\widehat B_1v\|^2\).
+La medida producto de la referencia contiene peso
+\((3m)^k\) de la medida Haar producto. Aplicar
+el Lema \ref{lem:haar} da
+\begin{equation}\label{eq:cross}
+ \|\widehat A_0^\dagger\widehat A_1\|_{\hs}
+ \|\widehat B_0^\dagger\widehat B_1\|_{\hs}
+ \ \le\frac{2D}{r_0r_1\kappa}.
+\end{equation}
+
+Queda traducir el producto a ventaja de Bell.
+Para cualquier vector auxiliar puro, su matriz
+de coeficientes \(T\) tiene \(\|T\|_{\hs}=1\).
+Con memoria fija en \(i\), la matriz de salida
+tiene la forma \(B_i T A_i^\dagger\).
+La norma de la segunda potencia exterior de \(T\)
+es a lo sumo \(1/2\). Se sigue que el contraste de
+Bell de esta salida está acotado por
+\[
+ 2|\det(B_i T A_i^\dagger)|
+ \ \le\ \sqrt{\det(A_i A_i^\dagger)\det(B_i B_i^\dagger)} .
+\]
+La cota vale para un estado mixto por suma.
+Por otro lado, si \(C_0,C_1\) son dos mapas de
+norma Hilbert--Schmidt uno con salida de dimensión
+dos, el menor valor singular de cualquiera de
+ellos es a lo sumo \(\|C_0^\dagger C_1\|_{\hs}\).
+En efecto,
+\(\|C_0^\dagger C_1\|_{\hs}^2=
+ \tr(C_0 C_0^\dagger)(C_1 C_1^\dagger)\)
+y ambos operadores de orden dos tienen traza uno.
+El mayor valor singular es a lo sumo uno.
+Por tanto el promedio de los dos contrastes al
+poner la memoria en \(\tau_0\) satisface
+\[
+ W_d(\eta)\le \tfrac12(r_0^2+r_1^2)
+  \|\widehat A_0^\dagger\widehat A_1\|_{\hs}
+  \|\widehat B_0^\dagger\widehat B_1\|_{\hs}.
+\]
+Por \eqref{eq:cross} y \(r_0r_1>\lambda/4\)
+resulta \(W_d(\eta)\le4D/(\lambda\kappa)\), que
+también cubre el caso anterior. Finalmente
+\(1/(\lambda\kappa)=\mathcal K_m^k\).
+\end{proof}
+
+\tit{Insertar sondas perfectas en el bloque}
+
+\begin{proof}[Demostración del Teorema \ref{thm:principal}]
+En la expansión producto de las sondas,
+el conjunto \(T\subseteq[n]\) de posiciones que
+reciben \(\Phi\) tiene peso
+\[
+ p_T=\prod_{i\in T}x_i\prod_{i\notin T}(1-x_i)
+\]
+y en los demás sitios se prepara \(\sigma_{z_i}\).
+Para \(T\ne\varnothing\), integramos las parejas
+producto \(|\bar v,v\rangle\) de los sitios fuera
+de \(T\) antes de evaluar el contraste.
+Dado ese vector de espectadores, se aplica el
+Lema \ref{lem:def} sólo a las \(|T|\) posiciones
+activas. Su déficit, promediado después sobre los
+espectadores, es exactamente \(D\), porque volver
+a poner la referencia en \(T\) completa la misma
+descomposición producto de \(\Sigma\).
+Por \eqref{eq:twoeffects}, la contribución
+de la entrada con ese \(T\) cumple
+\(J_T\le4(1-y^2)\mathcal K_m^{|T|}D\).
+El término vacío obedece \eqref{eq:base}.
+Así, el valor total es a lo sumo
+\[
+ (1-y)p_\varnothing D
+ \left[-y+4(1+y)
+    \left(\prod_i(1+\mathcal K_m x_i/(1-x_i))-1\right)\right].
+\]
+Se obtiene la fórmula del producto al sumar los
+pesos de todos los subconjuntos, contando cada
+factor \(\mathcal K_m\) sólo en las posiciones
+activas. Por \eqref{eq:criterion}, el signo es
+no positivo. Si la memoria tiene forma general
+\(z\), se suma la misma cota de signo para sus tres
+componentes de error único, con rotaciones locales.
+\end{proof}
+
+Esta separación de posiciones evita una constante
+exponencial en el número total de sondas. Basta
+que \(\sum_i x_i/(1-x_i)\) sea menor que un
+múltiplo de \(y\) dependiente de \(m\).
+La condición anterior con un bloque prefijado de
+tamaño acotado y formas interiores utilizaba una
+constante para la dimensión completa del bloque
+\cite{desiguales}.
+
+\tit{Memoria general de dos qubits}
+
+Para un estado de dos qubits \(\rho\) sea \(r(\rho)\)
+el supremo del exceso de Bell tras un filtro
+producto anunciado con peso positivo y una elección
+local del objetivo. Siempre \(r(\rho)\ge0\) porque
+separar un soporte de rango uno en cada lado
+puede producir un par producto con \(F=1/2\).
+Un filtro producto invertible, tras normalizar,
+conserva \(r\), pues se puede absorber el filtro
+o su inverso en los mapas que definen el supremo.
+Se escalan los operadores individualmente si es
+necesario para que sean efectos físicamente admisibles.
+
+Un estado de rango pleno tiene una forma normal
+diagonal en Bell bajo filtros producto invertibles
+\cite{verstraete}. Para recordarlo, se minimiza
+\(\tr[\rho(A\otimes B)]\) sobre positivas de
+determinante uno. La cota inferior
+\(\lambda_{\min}(\rho)(\tr A)(\tr B)\) asegura
+un mínimo: en cada subnivel las trazas y las
+inversas están acotadas. Variar \(A\) como
+\(A^{1/2}e^{tH}A^{1/2}\) con \(H\) hermitiana
+sin traza, y hacer lo mismo en \(B\), muestra que
+los marginales filtrados son máximamente mezclados.
+Una descomposición singular del tensor real de
+correlaciones, usando rotaciones propias y
+absorbiendo signos en los elementos diagonales,
+lo lleva a una diagonal de Pauli por unitarias
+locales. Estos son estados diagonales en Bell.
+
+En esa forma normal, \(r\) es el exceso de la
+etiqueta más probable, truncado por cero.
+Para ver la cota superior en el caso entrelazado
+se usa \(\rho=y\Phi+(1-y)\sigma_z\) de nuevo.
+Cualquier filtro local tiene traza al menos
+\(|\det A\det B|\) en cada palabra de Bell.
+La parte perfecta tiene \(W\) a lo sumo ese mismo
+determinante y la parte separable tiene \(W\le0\).
+De ahí \(W-yP\le0\), e identidad alcanza \(y\).
+Para rango deficiente usamos
+\(\rho_\alpha=(1-\alpha)\rho+\alpha\Id/4\).
+Para todo \(\alpha\), \(r(\rho_\alpha)\le r(\rho)\)
+por la convexidad del valor condicional ponderado
+en el éxito. El exceso de cada filtro con éxito
+positivo en \(\rho\) converge al suyo en \(\rho\),
+de modo que \(r(\rho_\alpha)\to r(\rho)\).
+Las desigualdades de signo pasan al límite
+fijando un filtro de salida por vez.
+Así se permite incluso una memoria que sólo tiene
+una forma normal en el límite.
+
+Por lo tanto, para memoria general con \(r=r(\rho)>0\)
+y con margen estricto en \eqref{eq:criterion} a
+\(y=r\), ninguna etapa aumenta \(r\).
+Para rango pleno se absorben los filtros normales
+en el instrumento. Para rango deficiente se
+aplica el argumento anterior por aproximación.
+Que la salida se filtre de nuevo para medir su \(r\)
+no modifica el teorema: ese filtro se compone con
+la etapa y sigue siendo una rama separable.
+
+Una cota universal de un solo paso, útil para
+los excesos pequeños de memoria, es
+\begin{equation}
+ r(\rho_{\rm salida})
+ \ \le\ \tanh\!\left(\atanh r(\rho)+
+                         \sum_i\atanh x_i \right),
+ \qquad r(\rho)<1. \label{eq:crude}
+\end{equation}
+Para la forma normal entrelazada, se compara el
+producto de entradas con su referencia separable
+producto. El producto queda entre los múltiplos
+\(\prod_i(1-x_i)(1-r)\) y
+\(\prod_i(1+x_i)(1+r)\) de esa referencia.
+El cociente entre el éxito de \(\Phi\) y el de
+\(\Id-\Phi\) en la referencia es a lo sumo uno.
+En consecuencia el cociente real está acotado por
+el cociente entre los dos múltiplos. Para memoria
+separable se usa directamente esa memoria como su
+propia referencia con \(r=0\). Las ramas de salida
+filtradas y los rangos deficientes se tratan como
+para \eqref{eq:criterion}.
+
+\begin{cor}[Número de sondas por etapa]\label{cor:scale}
+Entre etapas sólo se conserva un qubit por laboratorio
+y memoria clásica arbitraria. Se empieza sin
+entrelazamiento. En una etapa se incorporan a lo
+sumo \(\ell\) pares isotrópicos independientes de
+exceso \(x\), incluyendo los sistemas que se
+descartan durante el paso. Se permiten operaciones
+separables y selección adaptativa. Sea
+\[
+  u=\left(1+360\,\frac{x}{1-x}\right)^\ell-1 .
+\]
+Si \(u\le1/16\), todas las ramas de todas las etapas
+satisfacen
+\[
+  r(\rho_{\rm retenida})\le
+  \tanh\!\left(\atanh(8u)+\ell\atanh x\right).
+\]
+El mismo límite se mantiene para un par anunciado,
+con o sin postselección ulterior.
+En particular, con \(\ell x\to0\) se tiene una cota
+uniforme \(O(\ell x)\), incluso para un número
+de etapas sin cota prefijada.
+\end{cor}
+
+\begin{proof}
+Se condiciona en la historia clásica completa, y
+se pueden añadir sondas que se trazan para que el
+bloque tenga \(\ell\) entradas. La constante para
+las formas isotrópicas es \(\mathcal K_{1/3}=360\).
+Si el exceso filtrable de la memoria es al menos
+\(8u>0\), se tiene \(4(1+r)u<r\) para \(r<1\)
+en el régimen \(u\le1/16\). Por tanto no aumenta.
+Si \(r<8u\), se aplica \eqref{eq:crude}.
+La cota resulta por inducción y sigue siendo válida
+al refinar, mezclar o detener las ramas.
+Para \(x=0\) todas las sondas son separables y el
+enunciado se cumple por LOCC desde entrada separable.
+Los casos terminales con preparación de productos
+pueden incluirse como pasos de exceso cero.
+\end{proof}
+
+\tit{Una rama física a escala inversa}
+
+El tamaño necesario por etapa para una fidelidad
+fija de éxito es \(\Omega(1/x)\) en la arquitectura
+del Corolario \ref{cor:scale}.
+La escala es alcanzable para una rama sin prometer
+una probabilidad uniforme. Se toman \(n\) pares,
+se isotropiza el bloque completo de dimensión
+\(D=2^n\) por azar bilateral conjugado, y se aplica
+la proyección local a una partición común en
+subespacios de dimensión dos. Se conserva el
+resultado si coinciden las etiquetas de los
+subespacios \cite{sindromes}.
+Si \(f=((1+x)/2)^n\) y \(\lambda=(1-f)/(D^2-1)\),
+el peso del entrelazado máximo global en la mezcla
+isotrópica escrita como
+\((f-\lambda)\Phi_D+\lambda\Id\) da
+\[
+ P=f+(2D-1)\lambda,\qquad
+ P F_{\rm out}=f+(D/2-1)\lambda .
+\]
+El término perfecto siempre pasa con fidelidad
+uno. Para la identidad, cada uno de los \(D/2\)
+subespacios coincidentes contribuye traza cuatro
+y solapamiento uno. Si \(nx\to a>0\), entonces
+\[
+   DP\longrightarrow e^a+2,\qquad
+   F_{\rm out}\longrightarrow \frac{e^a+1/2}{e^a+2}.
+\]
+Para un objetivo fijo menor que uno se puede elegir
+un \(a\) finito con fidelidad estrictamente superior.
+El éxito de ese ejemplo es de orden \(2^{-n}\).
+
+\tit{Varios pares con un controlador finito}
+
+Consideramos una actualización de paridades que
+conserva \(q\) pares de memoria, con distribución
+diagonal en palabras de Bell que puede estar
+correlacionada. Al conocer la palabra oculta que
+entra y los nuevos errores de Bell, la actualización
+es un núcleo clásico de transición sobre las
+palabras conservadas y los resultados. Se permiten
+núcleos aleatorios si, al fijar el diseño del
+protocolo, son independientes del ruido de la
+fuente. Las comparaciones bilaterales de Pauli con
+marcos lógicos conocidos cumplen esta condición.
+El controlador clásico tiene a lo sumo \(M\)
+estados. Su acción y la regla de terminación sólo
+dependen de ese estado y de los datos de la
+actualización. Aquí un contador usado para decidir
+operaciones o anuncios cuenta como parte del
+controlador. El diseño completo puede escogerse
+para el \(x\) conocido del experimento.
+
+\begin{teo}[Paradas con control finito]\label{thm:forest}
+Supóngase que las actualizaciones usan a lo sumo
+\(\ell\) pares isotrópicos nuevos por paso. Empiécese
+con una memoria separable cuya distribución inicial
+se mantiene fija al comparar el protocolo con su
+referencia de ruido \(x=0\). Para cada anuncio de
+éxito se puede elegir un objetivo de Bell según su
+bandera terminal. Su fidelidad satisface
+\[
+ F\ \le\ \frac{1+\tanh(M4^q\,\ell\,\atanh x)}{2}.
+\]
+Se permite un número no acotado de pasos antes del
+anuncio. Lo mismo vale si al final se agrega una
+operación LOCC dependiente de la bandera terminal,
+incluida su selección de éxitos, sin sondas nuevas.
+\end{teo}
+
+\begin{proof}
+Un estado oculto del proceso consta del estado
+clásico y la palabra de Bell de la memoria.
+Hay a lo sumo \(D=M4^q\) estados de ese tipo.
+Las palabras crudas tienen razón de probabilidad
+respecto al borde entre \((1-x)^\ell\) y
+\((1+x)^\ell\), añadiendo sondas sin usar cuando
+conviene. Cada transición suma tales probabilidades
+con coeficientes no negativos que especifican el
+núcleo del instrumento. Así las transiciones \(p^x_{ij}\)
+y las de referencia \(p^0_{ij}\) comparten soporte
+y satisfacen
+\[
+ (1-x)^\ell p^0_{ij}\le p^x_{ij}\le(1+x)^\ell p^0_{ij}.
+\]
+Un estado terminal incluye la bandera clásica y el
+resultado teórico de comparar con el Bell elegido.
+Si se aplica al final una LOCC adicional, se incluye
+en el núcleo terminal y sigue valiendo la misma
+comparación. Una clase cerrada no terminal se
+absorbe en un fallo, porque desde ella ya no es
+posible entregar un resultado.
+
+Sean \(U\) los estados transitorios y \(R\) las
+raíces absorbentes. Un bosque dirigido elige desde
+cada \(i\in U\) un arco que conduce a una raíz de
+\(R\), sin ciclos, y su peso es el producto de sus
+\(|U|\) probabilidades de transición. La probabilidad
+de alcanzar un conjunto de raíces es el peso total
+de los bosques cuyas raíces correspondientes al
+estado inicial están en ese conjunto, dividido por
+el peso total de todos los bosques. Con una ley
+inicial mixta, se promedian los numeradores con
+esa ley \cite{bosques}.
+
+La identidad se obtiene también por la regla de
+Cramer sobre \(L=\Id-P_{UU}\).
+Por multilinealidad por filas se escoge un arco
+saliente en cada fila: a un destino transitorio le
+corresponde \(e_i-e_j\), y a una raíz \(e_i\).
+Los conjuntos con un ciclo tienen determinante
+cero por dependencia de las filas del ciclo.
+En un bosque se puede permutar triangularmente y
+el determinante es uno. En el numerador de Cramer
+se reemplaza la columna del estado inicial por
+el vector de probabilidades de absorción
+en el conjunto de raíces solicitado.
+Para cada elección de arcos, esa columna toma valor
+uno si el arco de la fila termina en una raíz del
+conjunto, y cero en caso contrario.
+Un ciclo aún aporta cero. En un bosque, el sistema
+resultante corresponde a seguir sus arcos
+deterministas. Su solución en el estado inicial es
+el indicador de que la raíz está en el conjunto,
+lo que da el numerador afirmado.
+
+Fijamos una bandera y tomamos los numeradores
+\(N_+^x,N_-^x\) del test de Bell favorable y desfavorable
+en ella. Comparar la masa de un bosque en los dos
+modelos da razones entre
+\((1-x)^{\ell |U|}\) y \((1+x)^{\ell |U|}\).
+Los pesos de la distribución inicial son idénticos.
+El denominador de bosques se cancela en los
+cocientes dentro de la bandera. Como a ruido cero
+la salida condicionada es separable,
+\(N_+^0\le N_-^0\). Se sigue que
+\[
+ \frac{F}{1-F}=\frac{N_+^x}{N_-^x}
+      \le \left(\frac{1+x}{1-x}\right)^{\ell |U|}
+      \le \left(\frac{1+x}{1-x}\right)^{\ell D},
+\]
+con las ramas nulas tratadas por separado.
+La desigualdad es uniforme en la probabilidad
+de anunciar la bandera.
+\end{proof}
+
+Para \(q,\ell\) fijos, una fidelidad fija exige
+\(M=\Omega(1/x)\) en este modelo, aunque el protocolo
+se pueda repetir arbitrariamente. Se puede comprobar
+que la dependencia lineal en el número de estados
+es natural para una comparación puramente clásica.
+Una caminata con saltos \(\pm1\) de probabilidades
+\((1\pm x)/2\), iniciada en cero y absorbida en
+\(\pm L\), alcanza \(+L\) con exceso de probabilidad
+\(\tanh(L\atanh x)\). La duración esperada es ese
+exceso multiplicado por \(L/x\), a partir de la
+identidad de esperanza para la suma de los
+incrementos detenidos. Con \(L\asymp1/x\) se obtiene
+un contraste fijo en \(\Theta(x^{-2})\) pasos.
+En una medición clásica de paridad esa decisión
+por sí sola sólo entrega una bandera.
+
+\tit{Alcance para el canal general}
+
+La preparación óptica del expediente da pares
+isotrópicos crudos de exceso \(x\asymp\delta\)
+con probabilidad uniforme, contando los fallos
+\cite{optica}. El corolario excluye sustituir sus
+grandes registros por un único par de memoria y
+alimentarlo en cada etapa con \(o(1/\delta)\)
+pares crudos, aun si el protocolo permite filtros
+no Clifford, estados de memoria que cambian de
+forma y comunicación clásica sin cota. Se conserva
+la posibilidad de etapas más grandes, de varios
+pares en memoria y de instrumentos ópticos directos.
+La conjetura cuadrática para toda LOCC permanece
+abierta. La siguiente pregunta es si dos pares
+lógicos correlacionados y un controlador cuyo
+número de estados crezca como \(1/x\) pueden
+convertir un contraste clásico de la escala crítica
+en ventaja cuántica de Bell.
+
+Los archivos adjuntos verifican los momentos locales,
+la desigualdad escalar del umbral y la fórmula
+de coincidencias. La tensorización, los filtros y
+el argumento uniforme de muchas etapas están
+demostrados en el texto.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{0pt}
+\bibitem{rains}
+E. M. Rains, \emph{Entanglement purification via separable
+superoperators}, 1997.
+\href{https://arxiv.org/abs/quant-ph/9707002}{arXiv:quant-ph/9707002}.
+\bibitem{regula}
+B. Regula, \emph{Probabilistic Transformations of Quantum Resources},
+2022. \href{https://arxiv.org/abs/2109.04481}{arXiv:2109.04481}.
+\bibitem{verstraete}
+F. Verstraete, J. Dehaene y B. De Moor,
+\emph{Local filtering operations on two qubits}, 2001.
+\href{https://arxiv.org/abs/quant-ph/0011111}{arXiv:quant-ph/0011111}.
+\bibitem{desiguales}
+Cuaderno del proyecto, \emph{Pares desiguales y ramas
+separables}, 2026.
+\bibitem{sindromes}
+Cuaderno del proyecto, \emph{Síndromes, fidelidad óptima
+y la ventana crítica de destilación}, 2026, sección 4.
+\bibitem{bosques}
+P. Chebotarev y R. Agaev, \emph{Forest matrices around the
+Laplacian matrix}, 2002.
+\href{https://arxiv.org/abs/math/0508178}{arXiv:math/0508178}.
+\bibitem{optica}
+Cuaderno del proyecto, \emph{Elección del par lógico después
+de observar los errores}, 2026, secciones 10 a 12.
+\end{thebibliography}
+\end{document}

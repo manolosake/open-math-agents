@@ -1,0 +1,610 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.73in,bottom=.77in,left=.89in,right=.89in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,fancyhdr,xcolor,booktabs}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Realimentación y memoria de un par anunciado},pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar} Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{4.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{teo}{Teorema}
+\newtheorem{cor}[teo]{Corolario}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Es}{E_{\mathrm{sq}}}
+\newcommand{\Id}{\mathbb I}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\proofname}{Demostración}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Realimentación y memoria de un par anunciado}\\[7pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[2pt]
+30 de noviembre de 2026
+\end{center}
+
+En un canal con \(k\) receptores virtuales, cada
+respuesta de Bob restringe cuáles de esos receptores
+podrían haber producido la misma historia.
+El número que queda determina una cota para
+el contraste de Bell, con todos los fracasos
+incluidos. Se obtiene una condición de información
+de vuelta para protocolos adaptativos y una cota
+conjunta de memoria e información antes de comprimir
+el registro de Alicia. En el sector crítico,
+comprimirlo a dimensión polinómica antes de recibir
+información de Bob descarta un par anunciado de
+contraste constante, aun permitiendo LOCC arbitraria
+después de ese corte.
+
+\tit{Los receptores compatibles con la historia}
+
+Un estado admite \(k\) receptores si tiene una
+extensión simétrica \(\rho_{A B_1\cdots B_k}\) cuyas
+marginales \(A B_j\) reproducen el estado
+compartido. Un canal admite \(k\) receptores
+si existe una difusión simétrica con el
+canal dado en cada marginal. Podemos
+comenzar con un estado extensible o
+separable y permitir transmisiones
+hacia Bob de canales con esa propiedad.
+La comunicación clásica puede ir en
+ambos sentidos. Los canales transmiten
+sistemas cuánticos de Alicia a Bob.
+\cite{gauss,unextend,memoria}
+
+Trabajamos primero con protocolos
+finitos. Un mensaje de Bob incluye
+cualquier decisión de parada o instante
+de envío que comunique información.
+La programación de los pasos está
+determinada por el historial público,
+incluido el azar compartido.
+Un resultado local que se usa en
+Bob junto a su memoria local puede
+permanecer privado.
+
+Elegimos un índice \(J\) uniformemente
+entre los \(k\) receptores. Sólo su
+respuesta se entrega a Alicia.
+Para analizar el protocolo, cada
+transmisión se difunde y todas las
+copias aún compatibles reciben los
+mensajes de Alicia. En cada respuesta
+se ejecuta simultáneamente el instrumento
+de Bob en los receptores compatibles.
+Se conservan los que producen la misma
+respuesta que \(J\) y se descartan los
+demás. Sea \(M\) el tamaño actual de
+esta colección, inicialmente \(k\).
+Los resultados ajenos al receptor
+elegido sólo se guardan en un registro
+virtual, que el protocolo real
+no consulta.
+
+La marginal del receptor elegido sigue
+el protocolo real. Para verificarlo,
+se puede fijar \(J\), ignorar el
+registro virtual y trazar los otros
+sistemas. Sumar sus instrumentos
+locales preserva esa marginal.
+Las decisiones de Alicia dependen de
+la respuesta real y cada canal usado
+tiene la marginal correcta.
+
+\begin{teo}\label{th:compat}
+Condicionado en el registro virtual
+hasta un corte, \(J\) es uniforme
+en la colección de \(M\) receptores
+compatibles e independiente de
+su estado cuántico conjunto.
+El estado de Alicia y de esos
+receptores es simétrico en la
+colección. En particular el estado
+condicional de Alicia con el receptor
+real admite \(M\) receptores.
+\end{teo}
+
+\begin{proof}
+La afirmación vale al principio.
+La operación de Alicia, incluida
+una medición local, se elige con
+su historial real. El condicionamiento
+en esa medición conserva la simetría
+y la independencia de \(J\).
+La difusión de una señal y la
+copia de mensajes hacia delante
+tienen la misma propiedad.
+Antes de la siguiente respuesta
+de Bob, sus instrumentos se aplican
+a todos los receptores compatibles,
+sin usar el índice elegido.
+Condicionado en el vector de
+respuestas, dicho índice sigue
+uniforme. Una vez que se anuncia
+la respuesta elegida, queda
+uniforme en la celda que la produjo.
+Las permutaciones dentro de esa
+celda preservan cada uno de los
+resultados condicionados, y por
+ello preservan el estado restante.
+Al descartar las otras celdas se
+obtiene la afirmación inductiva.
+\end{proof}
+
+\tit{Información de vuelta y probabilidad de un par}
+
+Antes de cada respuesta elijamos una
+distribución predictiva \(p_j\)
+sobre los símbolos de Bob a partir
+del historial público. Se puede
+usar la distribución condicional
+del protocolo real. Si Bob ha
+dicho \(j_1,\ldots,j_s\), definimos
+la información de sorpresa de la
+secuencia, en bits, por
+\[
+ I_s=-\sum_{r=1}^{s}\log_2 p_{j_r}.
+\]
+Se da valor infinito a un resultado
+al que se asignó probabilidad cero.
+Si el vector virtual de respuestas
+divide los \(M\) receptores en grupos
+de tamaños \(M_j\), la probabilidad
+condicional de que se elija \(j\) es
+\(q_j=M_j/M\).
+El cociente acumulado
+\begin{equation}\label{eq:lambda}
+ \Lambda_s=\prod_{r=1}^{s}\frac{p_{j_r}}{q_{j_r}}
+          =\frac{k}{M_s}\,2^{-I_s}
+\end{equation}
+tiene esperanza a lo sumo uno.
+En cada paso, después de fijar el
+vector de respuestas, el factor
+nuevo tiene media
+\(\sum_{j:q_j>0}q_jp_j/q_j\le1\).
+Por ello \(\Lambda_s\) es una
+supermartingala no negativa,
+con valor inicial uno.
+Para cortes aleatorios delimitados
+por el historial se aplica la
+misma cota al detener el proceso.
+Un horizonte fijo se obtiene
+rellenando después de la parada
+con símbolos deterministas.
+Las fórmulas también valen en
+protocolos numerables que se
+truncan y convergen al resultado
+terminal.
+
+Sea \(P\) la probabilidad de éxito
+y \(F\) su fidelidad condicional.
+Para una salida de dimensión local
+\(D\ge2\), definamos
+\[
+ W_D=P\frac{DF-1}{D-1}.
+\]
+En un par de qubits esto es
+\(W_2=P(2F-1)\). Los eventos de
+fracaso aportan cero.
+
+\begin{teo}\label{th:feedback}
+Sea \(M_f\) el número de receptores
+compatibles al terminar y \(I_f\)
+la información acumulada en las
+respuestas. Para todo \(b\ge0\),
+\begin{equation}\label{eq:main}
+ W_D\le \E\frac1{M_f}
+      \le \frac{2^b}{k}+\Prb(I_f>b).
+\end{equation}
+Si las probabilidades predictivas
+son las del protocolo real, sea
+\(H_{\leftarrow}=\E I_f\), la suma
+de las entropías condicionales
+de los mensajes de Bob.
+Para \(k\ge2\) también se tiene
+\begin{equation}\label{eq:entropic}
+ W_D\le \frac1k+
+          \left(1-\frac1k\right)
+          \frac{H_{\leftarrow}}{\log_2 k}.
+\end{equation}
+\end{teo}
+
+\begin{proof}
+Al terminar hay un solo sistema de
+Alicia. En una rama se pueden medir
+también todas las banderas locales
+de éxito de los receptores compatibles.
+Si una bandera informa una decisión
+que cambia una operación posterior
+de Alicia, se cuenta como respuesta
+en la historia anterior. Las banderas
+de salida que ya no cambian sus
+operaciones se pueden condicionar
+después de fijar \(M_f\), sin volver
+a seleccionar \(J\).
+
+Para \(r\ge1\) receptores exitosos,
+\[
+ \left\|\sum_{j=1}^r\Phi_{A B_j}\right\|_\infty
+ \le 1+(r-1)/D .
+\]
+Para probarlo, se consideran las
+isometrías que insertan el par
+de Bell en \(A B_j\) y dejan libre
+el resto. La matriz de Gram tiene
+identidad en la diagonal y fuera
+de ella contracciones de norma
+\(1/D\), por contracción de un
+índice de Bell. Se acota por la
+suma de normas en cada fila.
+Así la suma de los contrastes
+normalizados de esos \(r\)
+receptores es a lo sumo uno.
+Por el Teorema~\ref{th:compat},
+el receptor real es uniforme
+entre los \(M_f\), incluidos los
+fracasos. Promediar da
+\(W_D\le\E(1/M_f)\).
+
+En \(I_f\le b\), la identidad
+\eqref{eq:lambda} da
+\(1/M_f=2^{I_f}\Lambda_f/k\le
+2^b\Lambda_f/k\).
+En el resto \(1/M_f\le1\).
+Esto prueba \eqref{eq:main}.
+
+Para \eqref{eq:entropic} ponemos
+\(R=\log_2(k/M_f)\).
+Si \(\E I_f\) es finita, Jensen
+aplicado a \eqref{eq:lambda}
+da \(\E R\le\E I_f\).
+Con entropía infinita la cota
+es trivial.
+Para \(0\le R\le\log_2 k\),
+el gráfico convexo de \(2^R/k\)
+queda debajo de la cuerda
+entre sus dos extremos.
+Se toma la esperanza de esa
+cota afín.
+\end{proof}
+
+La estimación por sorpresa también
+permite comparar fuentes cercanas.
+Supongamos que la fuente física
+difiere en norma de traza a lo
+sumo \(\varepsilon\) de una fuente
+con \(k\) receptores.
+Se elige como predictor la ley
+del protocolo sobre la fuente
+física y se usa el proceso virtual
+sobre la segunda fuente.
+El contraste difiere a lo sumo
+\(\varepsilon\). La probabilidad del
+evento \(I_f>b\) difiere a lo sumo
+\(\varepsilon/2\).
+Por tanto \eqref{eq:main} sigue
+dando la cota sobre el contraste
+físico al añadir \(3\varepsilon/2\)
+y usar su distribución de
+\(I_f\) en la cola.
+Esto evita comparar directamente
+entropías de alfabetos grandes.
+
+\tit{Comprimir la memoria antes de recibir más datos}
+
+Consideremos un corte después de la
+última transmisión cuántica.
+Puede estar antes de otros mensajes
+clásicos o de operaciones locales.
+Sean \(M_c\) e \(I_c\) los datos hasta
+ese corte. Sea \(m\) una cota de
+la entropía media del registro
+cuántico de Alicia, condicionada
+a sus datos clásicos allí.
+En particular puede tomarse
+\(m=\log_2 r\) si cada rama retiene
+un registro de dimensión a lo
+sumo \(r\). Para la cota aproximada
+por extensiones basta que este
+límite por dimensión también rija
+sobre la fuente aproximante.
+
+\begin{teo}\label{th:memory}
+Sea \(\gamma=36\ln 2\).
+Sin limitar la LOCC posterior al
+corte, para un par de qubits
+anunciado se cumple
+\begin{equation}\label{eq:memory}
+ W_2\le\sqrt{\gamma m\,2^b/k}
+           +\Prb(I_c>b),\qquad b\ge0.
+\end{equation}
+En particular, sin realimentación
+antes de comprimir,
+\(W_2\le\sqrt{\gamma m/k}\).
+Una fuente aproximante con error
+de traza \(\varepsilon\) añade
+\(3\varepsilon/2\) cuando \(m\)
+también es válido para ella.
+\end{teo}
+
+\begin{proof}
+Condicionemos en el registro virtual
+del corte. Por el Teorema~\ref{th:compat},
+el estado de Alicia con Bob
+admite \(M_c\) receptores.
+Por monogamia,
+\[
+ \Es(A:B)\le S(A)/M_c .
+\]
+La monotonía bajo LOCC conserva
+esta cota para el estado de
+salida con banderas, en promedio
+sobre los éxitos y fracasos.
+Para registros de Bob de dimensión
+infinita, se puede aplicar una
+misma truncación local de dimensión
+finita a cada receptor condicional.
+Se mantiene la extensión, el
+registro de Alicia no cambia
+y el error tiende a cero en
+la marginal y en el contraste.
+Basta aplicar la cota finita
+y pasar al límite.
+\cite{cw}
+
+Para ver la relación con el
+contraste de salida, se elige
+uno de los tres ejes de Pauli
+y se comparan las lecturas
+locales con signos conjugados.
+Su efecto de aceptación es
+\(E=(\Id+2\Phi_2)/3\).
+Sobre un estado de fidelidad
+\(F\ge1/2\), la aceptación supera
+el máximo separable por
+\((2F-1)/3\).
+El resultado binario está a
+distancia \(\ell^1\) al menos
+\(2(2F-1)/3\) del resultado de
+cualquier estado separable.
+La cota de Brandão, Christandl
+y Yard para el entrelazamiento
+\emph{squashed} da
+\(\Es(\rho_{\mathrm{éxito}})\ge
+(2F-1)^2/\gamma\).
+Contabilizando la probabilidad
+de éxito, el contraste positivo
+en la rama del corte es a lo
+sumo \(\sqrt{\gamma S(A)/M_c}\).
+Si el contraste de esa rama
+es negativo también satisface
+la cota. \cite{bcy}
+
+Sobre \(I_c\le b\) usamos
+\(M_c^{-1}\le2^b\Lambda_c/k\)
+y Cauchy--Schwarz:
+\[
+ \E\bigl[\sqrt{S(A)\Lambda_c}\,
+                \mathbf 1_{\{I_c\le b\}}\bigr]
+ \le (\E S(A)\,\E\Lambda_c)^{1/2}
+ \le\sqrt m .
+\]
+El promedio de la entropía
+condicionado en el registro
+virtual es a lo sumo la
+entropía media con los
+registros reales de Alicia,
+por concavidad.
+En el evento restante se
+usa contraste a lo sumo uno.
+La extensión a fuentes cercanas
+usa el mismo predictor y la
+misma comparación de colas
+que en \eqref{eq:main}.
+\end{proof}
+
+En el caso exacto, si se alcanza
+\(W_2\ge w>0\), con
+\(w^2 k>4\gamma m\), podemos
+elegir
+\(b=\log_2(w^2 k/(4\gamma m))\).
+Entonces
+\begin{equation}\label{eq:need}
+ \Prb(I_c>b)\ge w/2 .
+\end{equation}
+Para el predictor condicional
+real, la entropía de vuelta
+antes de comprimir es al
+menos \(wb/2\) bits.
+Se exige esta información
+antes del corte aun cuando se
+permita un número ilimitado de
+mensajes clásicos después.
+
+\tit{Canal gaussiano y sector crítico}
+
+En nuestras unidades, el canal
+\(\mathcal Z_{1-\delta}\) admite
+\(k=\lfloor1/\delta\rfloor\)
+receptores.
+Una realización amplifica una
+entrada con ganancia cuántica
+limitada \(k\) y la divide
+uniformemente entre \(k\) puertos.
+La ganancia de cada rama es
+uno. Por cuadratura, su ruido
+adicional es la suma de dos
+varianzas \((1-1/k)/2\), la del
+amplificador referida a cada
+salida y la de los puertos
+de vacío del divisor.
+Se añade ruido si hace falta
+para llegar a \(1-\delta\).
+La región exacta de extensibilidad
+también se conoce.
+\cite[ec. S63]{gauss}
+
+Así \eqref{eq:main} y
+\eqref{eq:entropic} son cotas
+directas para protocolos ópticos
+adaptativos, sin una cota
+de energía ni un número
+máximo de usos en la desigualdad.
+En particular, obtener un
+contraste constante requiere
+\(\Omega(\log(1/\delta))\)
+bits de entropía de vuelta.
+Si se reduce la memoria tras
+la última transmisión, la
+información previa debe además
+satisfacer \eqref{eq:need}.
+
+Para el sector igual
+\(\rho_{d,d,d}(v/\sqrt d)\)
+con \(v>0\) fijo, se parte
+de la fuente gaussiana
+\(\omega_{s,M}\) que prepara el
+sector con \(d\) copias.
+Se toma \(M=1+O(\ln d/\sqrt d)\)
+un poco por encima de uno y
+\(s\asymp d^{-1/2}\).
+Su ocupación \(N\) queda
+separada de cero y su correlación
+es \(N+s/2\).
+Repartir un vacío comprimido
+de media \(kN\) por lado
+da marginales de correlación
+\(\sqrt{N(N+1/k)}\).
+Con \(1/k\ge s+s^2/(4N)\)
+esa correlación se baja a
+\(N+s/2\) con pérdidas
+térmicas locales.
+Así se obtiene una fuente
+con \(k\asymp\sqrt d\)
+receptores.
+Cada receptor ejecuta la misma
+operación local de conteo y
+descarte. El estado sectorial
+aproximante está a error
+\(O_v(\ln d/\sqrt d)\).
+\cite{sectores,descarte}
+
+En particular, si la primera
+medición de Alicia deja un
+registro de dimensión polinómica
+en \(d\) antes de recibir
+información de Bob, y se usa
+sólo ese bloque con LOCC
+posterior, \eqref{eq:memory}
+da \(W_2=O_v(d^{-1/4}\sqrt{\ln d})\).
+Esto cubre el contraste completo
+a \(v\) fijo, con cualquier
+déficit en el borde.
+Para sostener el contraste
+sin realimentación antes
+del corte hace falta memoria
+de \(\Omega(\sqrt d)\) qubits
+en esa clase de procesamientos.
+
+\tit{Un modelo de selección con etiquetas}
+
+La escala memoria--realimentación
+se puede alcanzar con un
+recurso extensible diferente,
+que permite comprobar la
+contabilidad. Alicia tiene
+\(k\) qubits \(A_1,\ldots,A_k\).
+En una extensión, cada
+\(A_i\) forma un par perfecto
+con un receptor, y los
+receptores se permutan
+uniformemente. Cada uno
+recibe la etiqueta clásica
+\(i\) de su par. La marginal
+de Alicia con un solo
+receptor admite \(k\)
+receptores por construcción.
+
+Para \(m\) divisor de \(k\),
+Bob primero comunica cuál
+de los \(k/m\) grupos de
+tamaño \(m\) contiene su
+etiqueta. Alicia conserva
+sólo los \(m\) qubits
+de ese grupo. Al comunicar
+Bob la posición restante,
+Alicia identifica el par
+sin perturbarlo.
+La memoria en el corte
+es \(m\), el número de
+receptores compatibles
+también es \(m\), y la
+información previa es
+\(\log_2(k/m)\) bits.
+Si Alicia guarda primero
+\(m\) qubits de posiciones
+fijas, la probabilidad de
+entregar el par perfecto
+es sólo \(m/k\).
+En el sector óptico se
+necesita obtener información
+análoga a la etiqueta
+preservando el qubit que
+permite usarla. La cota
+cuadrática general sigue
+abierta.
+
+\tit{Comprobaciones reproducibles}
+
+El verificador enumera
+particiones de receptores
+para predictores no uniformes.
+Comprueba en fracciones el
+factor de \eqref{eq:lambda}
+y la cota sobre el evento
+de baja sorpresa.
+También compara las matrices
+de Gram de las isometrías
+de Bell para dos y tres
+niveles y verifica
+los recuentos del ejemplo
+con etiquetas.
+Lean comprueba las identidades
+escalares de renormalización
+y de suma en una celda.
+Las afirmaciones adaptativas
+se demuestran en el texto.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{gauss} L. Lami, S. Khatri, G. Adesso y M. M. Wilde,
+\emph{Extendibility of Bosonic Gaussian States},
+\href{https://arxiv.org/abs/1904.02692}{Physical Review Letters 123, 050501} (2019).
+\bibitem{unextend} E. Kaur, S. Das, M. M. Wilde y A. Winter,
+\emph{Extendibility Limits the Performance of Quantum Processors},
+\href{https://doi.org/10.1103/PhysRevLett.123.070502}{Physical Review Letters 123, 070502} (2019).
+\bibitem{cw} M. Christandl y A. Winter,
+\emph{Squashed entanglement},
+\href{https://arxiv.org/abs/quant-ph/0308088}{Journal of Mathematical Physics 45, 829--840} (2004).
+\bibitem{bcy} F. G. S. L. Brandão, M. Christandl y J. Yard,
+\emph{Faithful Squashed Entanglement},
+\href{https://arxiv.org/abs/1010.1750}{versión corregida de arXiv:1010.1750}.
+\bibitem{memoria} M. A. Ponce Martínez,
+\emph{Memoria cuántica entre respuestas y destilación},
+cuaderno de investigación (2026).
+\bibitem{sectores} M. A. Ponce Martínez,
+\emph{Sectores fotónicos iguales en la ventana crítica},
+cuaderno de investigación (2026).
+\bibitem{descarte} M. A. Ponce Martínez,
+\emph{Descarte de fotones y simulación adaptativa},
+cuaderno de investigación (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,472 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.78in,bottom=.77in,left=.91in,right=.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,fancyhdr,xcolor}
+\definecolor{mar}{HTML}{174A56}
+\usepackage[colorlinks=true,linkcolor=mar,citecolor=mar,urlcolor=mar]{hyperref}
+\hypersetup{pdftitle={Devolución de una reserva pura en la destilación óptica},
+  pdfauthor={Cuaderno de Manuel Alejandro Ponce Martínez},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{mar}Capacidad cuántica bidireccional}
+\rhead{\small Cuaderno de investigación}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\I}{\mathbb I}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\fin}{\hfill\(\square\)}
+\newcommand{\tit}[1]{\section[#1]{\color{mar}#1}}
+\renewcommand{\refname}{Referencias}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Devolución de una reserva pura\\[2pt] en la destilación óptica}\\[8pt]
+Cuaderno de Manuel Alejandro Ponce Martínez\\
+Investigador independiente\\[3pt]
+30 de noviembre de 2026
+\end{center}
+
+La conjetura pregunta si \(Q_2(\mathcal Z_{1-\delta})\ge c\delta^2\)
+cerca del umbral gaussiano, con operaciones locales y mensajes
+clásicos en ambos sentidos (LOCC) y partiendo sin
+entrelazamiento. El instrumento separable del cuaderno
+alcanza esa escala \cite{sep}. Una posible forma de ejecutarlo
+consiste en tomar prestada una reserva pura y recuperarla
+en las ramas de éxito.
+
+Para una entrada de soporte completo demostramos que cualquier
+instrumento LOCC que devuelve exactamente esa reserva en el éxito
+puede reproducirse en su salida de datos partiendo de dos
+registros auxiliares locales independientes. Se conserva la
+probabilidad y el estado de cada resultado de éxito.
+La devolución puede fallar en todas las otras ramas.
+Supongamos que la reserva inicial es máximamente entrelazada
+de rango \(d\) y que se devuelve un estado puro según la
+transcripción, con infidelidad media \(\varepsilon\) en el éxito.
+Al quitar la asistencia, se pierde a lo sumo la fracción
+\(d\varepsilon\) de la probabilidad de éxito. La reducción se traslada a un número
+prefijado de usos adaptativos del canal óptico. Sigue abierta
+la tasa cuadrática bajo LOCC general.
+
+\tit{Eliminar la reserva de las ramas anunciadas}
+
+Sea \(\omega\) una densidad de soporte completo sobre
+\(A B\). La reserva inicial es un estado puro
+\(|c\rangle\) de rango de Schmidt finito \(d\). Un
+instrumento registra cada resultado aceptado \(s\), y
+su reserva devuelta en dicho resultado es un estado puro
+conocido \(|c_s\rangle\). Se comprueba esta condición
+sólo en la entrada \(\omega\).
+Si las probabilidades de Schmidt de un vector puro
+\(|v\rangle\) de rango a lo sumo \(d\) son
+\(\lambda_1,\ldots,\lambda_d\), completadas con ceros,
+usamos la concurrencia geométrica \cite{gour}
+\[
+ G_d(v)=d\left(\prod_{i=1}^d\lambda_i\right)^{1/d}.
+\]
+Denotamos por \(\mathcal M_s\) el mapa de datos inducido
+en el resultado \(s\) con la reserva inicial \(c\),
+trazando la reserva de salida.
+
+\textbf{Teorema 1.}
+Un resultado con devolución pura de rango mayor que \(d\)
+tiene probabilidad cero. Los resultados con devolución pura
+de rango \(d\) admiten un instrumento LOCC sin reserva compartida
+cuyos mapas de datos de éxito son
+\begin{equation}\label{eq:thinning}
+   \widetilde{\mathcal M}_s
+       =\frac{G_d(c_s)}{G_d(c)}\,\mathcal M_s .
+\end{equation}
+Los resultados de rango menor se descartan en este
+instrumento. Si \(c_s=c\) para todos los éxitos,
+los mapas de datos son los mismos, incluso cuando el
+instrumento asistido pierde la reserva en el fracaso.
+La igualdad es de mapas completamente positivos y vale
+con referencias arbitrarias.
+
+\textit{Devolución y soporte.}
+Refinemos las ramas hasta obtener un operador producto
+\(A_s\otimes B_s\) en cada hoja. Se puede guardar la
+refinación local y comunicarla al terminar. Por
+positividad, una reserva pura para una bandera original
+da la misma reserva pura en todas sus hojas de peso positivo.
+Escribamos \(J_c\) para la isometría
+\(v\mapsto v\otimes|c\rangle\) y \(P_s\) para el
+proyector sobre \(|c_s\rangle\) en la reserva devuelta.
+La condición de devolución da, con la identidad
+implícita en los datos,
+\[
+  \|(\I-P_s)(A_s\otimes B_s)J_c\,\omega^{1/2}\|_2=0.
+\]
+Aquí \(\|\cdot\|_2\) es la norma de Hilbert--Schmidt. Como \(\omega^{1/2}\)
+tiene imagen densa en el espacio de entrada, el mapa
+\((A_s\otimes B_s)J_c\) tiene su salida en los datos
+tensor \(|c_s\rangle\) para cualquier entrada.
+Se obtiene un operador de datos \(M_s\) tal que
+\begin{equation}\label{eq:catalytic-map}
+   (A_s\otimes B_s)(v\otimes|c\rangle)
+       =(M_s v)\otimes|c_s\rangle .
+\end{equation}
+Este paso usa el soporte de \(\omega\) y permite examinar
+la misma rama sobre una entrada de prueba local.
+
+\textit{Factorización local.}
+Anexemos dos referencias locales \(R_A,R_B\).
+Cada laboratorio prepara una purificación local fiel de
+su espacio de entrada, \(|e_A\rangle_{R_A A}\) y
+\(|e_B\rangle_{R_B B}\). En dimensión finita sirven
+vectores máximamente entrelazados dentro de cada
+laboratorio. La entrada de prueba sobre el corte entre
+laboratorios es producto salvo por la reserva y tiene
+rango de Schmidt \(d\).
+Si \(M_s\ne0\), el vector de datos y referencias de
+salida \((\I_R\otimes M_s)|e_Ae_B\rangle\) es distinto
+de cero, pues ambas purificaciones son fieles. Por
+\eqref{eq:catalytic-map}, el rango de Schmidt total es
+el producto del rango de ese vector por el de \(c_s\).
+Un operador producto sólo puede disminuir el rango.
+Así, si \(\rg_{\rm Sch}(c_s)=d\), el vector de datos y
+referencias es producto.
+
+En el soporte de Schmidt de la reserva inicial,
+consideremos las dos aplicaciones locales
+\[
+ V_{A,s}|i\rangle=(\I_{R_A}\otimes A_s)
+                        (|e_A\rangle\otimes|i\rangle),
+ \qquad
+ V_{B,s}|i\rangle=(\I_{R_B}\otimes B_s)
+                        (|e_B\rangle\otimes|i\rangle).
+\]
+Ambas tienen rango \(d\), pues producen conjuntamente
+un vector de ese rango. Por ello la imagen de cada una
+es el soporte marginal del vector de salida en su
+laboratorio. Como los datos con referencias forman un
+producto y la reserva se separa en \eqref{eq:catalytic-map},
+esa imagen es una línea en datos y referencia local
+tensor el soporte de Schmidt final de la reserva.
+Tomar las componentes en las bases de las referencias
+fieles da, sobre los soportes iniciales,
+\begin{equation}\label{eq:factor}
+  A_s=A_s^0\otimes L_s,qquad B_s=B_s^0\otimes R_s,
+\end{equation}
+donde \(L_s,R_s\) son matrices invertibles de orden \(d\)
+entre los soportes respectivos.
+Los factores pueden normalizarse de cualquier modo
+consistente. Escribimos
+\((L_s\otimes R_s)|c\rangle=\gamma_s|c_s\rangle\).
+
+\textit{Ejecutar sin entrelazamiento inicial.}
+Cada laboratorio sustituye su mitad inicial de la reserva
+por el estado máximamente mezclado en su soporte.
+Ejecutan las mismas operaciones y retienen el historial.
+La rama \(s\) con \(M_s\ne0\) y rango conservado
+aplica el mismo operador producto de datos
+\(A_s^0\otimes B_s^0\).
+El peso escalar es
+\[
+ a_s b_s,qquad
+ a_s=\Tr(L_s^\dagger L_s)/d,qquad
+ b_s=\Tr(R_s^\dagger R_s)/d.
+\]
+El peso del protocolo asistido es \(|\gamma_s|^2\).
+Si \(D,D_s\) son las matrices de coeficientes de
+\(c,c_s\) en sus bases de Schmidt, entonces
+\(L_s D R_s^{\mathsf T}=\gamma_s D_s\).
+Tomar determinantes y aplicar la desigualdad entre
+medias aritmética y geométrica a
+\(L_s^\dagger L_s,R_s^\dagger R_s\) da
+\begin{equation}\label{eq:det}
+   a_s b_s\ge
+   |\det L_s\det R_s|^{2/d}
+     =|\gamma_s|^2\frac{G_d(c_s)}{G_d(c)}.
+\end{equation}
+En ese resultado se acepta con probabilidad igual al
+cociente entre el último término y \(a_s b_s\).
+Las hojas de peso original cero se clasifican como fallos,
+pues podrían aparecer bajo la sustitución. La decisión
+final usa sólo el historial. Al olvidar la reserva local
+se obtiene \eqref{eq:thinning}. Ramas con la misma bandera
+original pueden reagruparse después del muestreo. \fin
+
+\clearpage
+\tit{Cuánto se pierde si cambia la reserva devuelta}
+
+\textbf{Teorema 2.}
+La reserva inicial es \(\Phi_d\), de rango \(d\ge2\).
+Se mantiene la hipótesis de pureza de la reserva devuelta
+en cada resultado de éxito \(s\), admitiendo estados
+diferentes y rangos menores. Sean \(p_s\) los pesos reales,
+\(p=\sum_s p_s\) y \(F_{C,s}=\langle\Phi_d|c_s|\Phi_d\rangle\),
+donde en este solapamiento \(c_s\) denota su proyector.
+Si \(\sum_s p_s(1-F_{C,s})\le p\varepsilon\), el
+instrumento del teorema 1 sin reserva prestada tiene
+\begin{equation}\label{eq:loss}
+    p'\ge p(1-d\varepsilon),\qquad
+    0\le \sigma_{\rm datos}-\sigma'_{\rm datos},\qquad
+    \Tr(\sigma_{\rm datos}-\sigma'_{\rm datos})\le d\varepsilon p.
+\end{equation}
+Las matrices de datos son subnormalizadas y pueden incluir
+las banderas de éxito. Para un par de datos de fidelidad
+media \(F>1/2+d\varepsilon/2\), el resultado sin reserva
+tiene fidelidad media al menos \(F-d\varepsilon/2\).
+
+\textit{Una desigualdad para los coeficientes de Schmidt.}
+Para \(b_i\ge0\), \(i=1,\ldots,d\), se cumple
+\begin{equation}\label{eq:amgm}
+  \left(\sum_i b_i\right)^2
+     \le (d-1)\sum_i b_i^2+d\left(\prod_i b_i\right)^{2/d}.
+\end{equation}
+Para probarla, denotemos por \(a\) y \(v\) la media
+y la varianza de los \(b_i\). Basta ver que la media
+geométrica al cuadrado es al menos
+\(a^2-(d-1)v\). Si ese valor es positivo, todas las entradas
+son positivas, pues \(b_i\ge a-\sqrt{(d-1)v}\) por
+Cauchy--Schwarz. Para \(v>0\) minimicemos la suma de sus
+logaritmos con media y varianza fijas. Los multiplicadores
+de Lagrange dan a lo sumo dos valores \(u<w\), porque
+\(1/b_i=\lambda+2\mu b_i\). Si el menor se repite al
+menos dos veces, variar esas dos coordenadas en sentidos
+opuestos da un vector tangente con segunda variación
+negativa, ya que \(-1/u^2-2\mu=-1/u^2+1/(uw)<0\).
+En el mínimo el menor aparece una sola vez. Si
+\(z=\sqrt{(d-1)v}/a\), los valores son \(a(1-z)\) y
+\(a(1+z/(d-1))\) repetido \(d-1\) veces.
+La desigualdad de Bernoulli da
+\((1-z)(1+z/(d-1))^{d-1}\ge 1-z^2\).
+Elevar a \(2/d\) conserva la cota inferior \(1-z^2\).
+El caso de varianza cero y el de término derecho no
+positivo son inmediatos. Esto prueba \eqref{eq:amgm}.
+
+Para los \(b_i\) iguales a las raíces de las probabilidades
+de Schmidt de \(c_s\), con ceros si corresponde, la suma
+de sus cuadrados es uno. El mayor solapamiento posible
+con \(\Phi_d\) bajo cambios de bases locales es
+\((\sum b_i)^2/d\), por la desigualdad de traza para
+valores singulares. De \eqref{eq:amgm} se sigue
+\begin{equation}\label{eq:G-F}
+   G_d(c_s)\ge 1-d(1-F_{C,s}).
+\end{equation}
+La constante \(d\) es necesaria en esta comparación;
+el vector uniforme de rango \(d-1\) tiene
+\(G_d=0\) y fidelidad \((d-1)/d\).
+Como \(G_d(\Phi_d)=1\), la fórmula \eqref{eq:thinning}
+pondera la rama original por \(G_d(c_s)\in[0,1]\).
+Esto prueba \eqref{eq:loss}. El test centrado de Bell
+para los datos tiene norma \(1/2\), de modo que su
+esperanza subnormalizada decrece a lo sumo
+\(d\varepsilon p/2\). Dividir por \(p'\le p\) cuando
+el exceso resultante es positivo da la fidelidad
+anunciada. \fin
+
+\tit{El presupuesto se conserva en el canal gaussiano}
+
+\textbf{Teorema 3.}
+Fijemos ruido aditivo \(t>0\) y un presupuesto máximo
+de \(n\) usos. Supongamos que una arquitectura LOCC
+asistida por una reserva pura de rango finito produce
+datos de dimensión finita en el éxito y satisface la
+condición de devolución del teorema 1.
+Entonces la salida de datos ponderada de
+\eqref{eq:thinning}, incluida la bandera, se aproxima
+arbitrariamente bien con \(n\) usos del mismo canal
+y sin entrelazamiento inicial.
+Con devolución exacta de la reserva inicial, la clausura
+de las parejas alcanzables de probabilidad y fidelidad
+coincide con la del caso LOCC sin reserva.
+
+\begin{samepage}
+\textit{Simulación de referencia.}
+Medimos las cuadraturas con \([Q,P]=i\), de modo que
+el vacío tiene varianza \(1/2\).
+Un estado de dos modos obtenido comprimiendo dos
+térmicos de covarianza \(\nu\I\), con \(\nu>1/2\),
+es fiel. Elegimos la compresión \(s\) con
+\(2\nu e^{-2s}=t\), tomando \(2\nu>t\).
+Las dos cuadraturas de Einstein, Podolsky y Rosen
+\(Q_B-Q_A\) y \(P_B+P_A\) conmutan y tienen
+varianzas \(t\), con covarianza cruzada cero.
+Su ley conjunta es gaussiana.
+La teleportación de Braunstein y Kimble a ganancia uno
+añade esos desplazamientos y simula exactamente
+\(\mathcal Z_t\), también sobre señales con referencia
+\cite{liuzzo,tserkis}.
+El recurso \(\omega_t\) tiene soporte completo, pues
+es unitariamente equivalente al producto de dos
+térmicos de ocupación estrictamente positiva.
+\par\end{samepage}
+
+Reemplacemos cada uso por el mismo puerto de
+teleportación con una copia independiente de
+\(\omega_t\). Todo el circuito adaptativo es ahora
+un instrumento LOCC sobre \(\omega_t^{\otimes n}\).
+Las copias que no se piden se pueden descartar.
+El efecto del evento «éxito con componente ortogonal
+a la devolución prescrita» es un operador positivo
+acotado sobre el espacio de los recursos.
+Su esperanza en \(\omega_t^{\otimes n}\) es cero,
+luego el efecto es cero.
+Así la devolución pura sobrevive al sustituir
+los recursos, aun cuando las probabilidades y el
+contenido de los mensajes dependan de ellos.
+
+\textit{Ejecutar con los usos físicos.}
+Alicia prepara \(n\) vacíos comprimidos de dos modos
+de parámetro \(r\) y transmite una mitad de cada
+uno por \(\mathcal Z_t\).
+El puerto anterior, con estos nuevos recursos,
+simula \(\mathcal Z_{t+e^{-2r}}\).
+En efecto, el estado puro inicial tiene varianza
+\(e^{-2r}\) en las dos cuadraturas de error y
+el canal agrega \(t\) independientemente a cada una.
+Para una densidad de desplazamiento
+\(g_t(z)=(\pi t)^{-1}e^{-|z|^2/t}\),
+\[
+ \|\mathcal Z_{t+\eta}-\mathcal Z_t\|_{\diamond}
+ \le \int_{\mathbb C}|g_{t+\eta}(z)-g_t(z)|\,\mathrm dz
+ \le \frac{2}{e}\ln(1+\eta/t).
+\]
+La primera desigualdad compara las distribuciones
+que controlan la misma familia de unitarias. Para
+la segunda, \(|z|^2/t\) tiene ley exponencial de media
+uno y \(\|\partial_tg_t\|_1=2/(e t)\).
+La diferencia del resultado de cualquier circuito
+adaptativo con un máximo de \(n\) usos se acota
+telescópicamente por \((2n/e)\ln(1+e^{-2r}/t)\).
+Se puede aplicar esta cota al resultado con peso
+\(G_d(c_s)/G_d(c)\) cuando dicho peso puede superar uno
+multiplicando la cota por \(1/G_d(c)\), que es finito
+para cada protocolo de rango finito.
+Para devolución igual, o para reserva inicial \(\Phi_d\),
+ese factor no interviene.
+
+Ahora se truncan los recursos preparados mediante
+proyecciones locales de Fock y se anuncia fracaso al
+salir del corte. Para \(r,n\) fijos, el recurso
+subnormalizado proyectado converge en norma de traza
+al preparado al crecer el corte.
+En todo corte la condición de devolución del
+instrumento estirado sigue siendo exacta por el
+argumento de soporte. Los datos de entrada al
+instrumento son de dimensión finita. Podemos
+eliminar la reserva por el teorema 1.
+El error de la proyección tiende a cero por
+contractividad del instrumento ponderado, que es
+LOCC sin la reserva sobre ese corte.
+Equivalentemente se puede comparar antes de la
+ponderación con el factor fijo \(1/G_d(c)\).
+Se elige primero \(r\) para controlar el cambio
+de canal y después el corte para el error de recurso.
+Se han hecho sólo \(n\) transmisiones. \fin
+
+\textbf{Historias con resultados continuos.}
+Se consideran instrumentos normales con resultados
+clásicos en espacios estándar y éxitos anunciados
+tras un número finito de operaciones.
+Sobre el corte, cada mapa local acumulado en una
+historia refinada tiene imagen de dimensión finita.
+Al actuar de nuevo sobre esa imagen, la medida de
+Choi de un instrumento local se puede dominar
+por su propia medida de traza.
+Las derivadas de sus entradas en una base numerable
+definen casi en todas partes una matriz positiva de
+traza uno. En efecto, las diagonales suman uno por
+convergencia monótona y la positividad se comprueba
+en los menores finitos.
+Las columnas de su raíz cuadrada dan un
+refinamiento de Kraus numerable que depende del
+resultado clásico. Se puede comunicar esa
+refinación sin afectar las instrucciones originales.
+Con ella, la factorización y el muestreo del
+teorema 1 se hacen casi en todas las transcripciones,
+incluidas las lecturas de la teleportación.
+Si las longitudes de las historias de éxito no están
+acotadas, se declara fracaso fuera de un corte de
+rondas y se aumenta ese corte. La masa de los
+éxitos omitidos tiende a cero.
+Los pesos y los datos en la rama anunciada son los
+que se comparan en el teorema.
+
+\tit{Qué queda abierto para la tasa cuadrática}
+
+La fuente cruda de qubits en el cuaderno es
+\[
+ \rho_x=\frac{1+x}{2}\Phi_2+
+             \frac{1-x}{6}(\I-\Phi_2),
+ \qquad x\asymp\delta.
+\]
+Tiene soporte completo incluso para \(x=0\).
+En particular, comprobar una devolución pura exacta
+en la fuente separable del umbral ya permite sustituir
+la reserva en el circuito cuando se usa \(\rho_x\)
+para cualquier margen, si el circuito probado es el mismo.
+El teorema 3 lleva la eliminación a circuitos ópticos
+sin pasar por pares crudos.
+
+Para producir la tasa buscada bastaría un
+instrumento que entregue un par de fidelidad media
+fija mayor que \(1/2\), con probabilidad fija, tras
+\(O(\delta^{-2})\) usos. Se repiten intentos
+a ruido fijo, se agrupan los éxitos y se aplica
+destilación ordinaria \cite{arranque}.
+Ahora sabemos que una implementación con
+devolución exacta de un préstamo puro, incluso
+cuando se destruye en la rama de fracaso, ya
+proporcionaría tal instrumento ordinario.
+Con una reserva inicial \(\Phi_d\) y devoluciones
+puras dependientes del historial, también sería
+suficiente que \(d\varepsilon\) quede por debajo de
+\(2F-1\) por un margen fijo en los éxitos.
+Las devoluciones mixtas, las reservas correlacionadas
+con los datos y los intentos que consumen parte
+del rango merecen un análisis diferente.
+
+Gour introdujo la concurrencia geométrica
+\cite{gour}. Liu, Sun y Tong estudian catalizadores
+puros devueltos en el éxito en el problema de
+purificación universal \cite{liu}.
+Ao, Philip y Streltsov comparan la devolución
+marginal exacta con tasas asintóticas
+\cite{ao}. La afirmación de esta nota es
+de instrumentación por rama y conserva el
+presupuesto del bloque. La prioridad de esa
+afirmación requiere una revisión bibliográfica
+independiente.
+
+El verificador adjunto comprueba con fracciones
+la comparación de determinantes y el muestreo
+en 18 ramas, así como la desigualdad \eqref{eq:G-F}
+en 19\,520 listas de coeficientes de Schmidt.
+Lean comprueba las identidades escalares del
+caso de un par de Bell y del descuento.
+La factorización, la desigualdad general y
+el argumento óptico están demostrados en el texto.
+
+\begin{thebibliography}{10}
+\bibitem{sep} Cuaderno de Manuel Alejandro Ponce Martínez.
+\emph{Destilación cuadrática con operaciones separables y pérdida de entrelazamiento al contar} (2026).
+\href{instrumento-separable-y-conteo.pdf}{Construcción del instrumento}.
+\bibitem{gour} G. Gour.
+\emph{Family of Concurrence Monotones and its Applications}.
+Phys. Rev. A 71, 012318 (2005).
+\href{https://arxiv.org/abs/quant-ph/0410148}{Prepublicación}.
+\bibitem{liuzzo} P. Liuzzo-Scorpo, A. Mari, V. Giovannetti y G. Adesso.
+\emph{Optimal Continuous Variable Quantum Teleportation with Limited Resources}.
+Phys. Rev. Lett. 119, 120503 (2017).
+\href{https://arxiv.org/abs/1705.03017}{Prepublicación}.
+\bibitem{tserkis} S. Tserkis, J. Dias y T. C. Ralph.
+\emph{Simulation of Gaussian channels via teleportation and error correction of Gaussian states}.
+Phys. Rev. A 98, 052335 (2018).
+\href{https://arxiv.org/abs/1803.03516}{Prepublicación}.
+\bibitem{arranque} Cuaderno de Manuel Alejandro Ponce Martínez.
+\emph{Destilación desde pares crudos con un presupuesto finito} (2026).
+\href{arranque-desde-crudos.pdf}{Nota de los bloques críticos}.
+\bibitem{liu} C.-L. Liu, B. Sun y D. M. Tong.
+\emph{No universal LOCC entanglement purification} (2026).
+\href{https://arxiv.org/abs/2611.17809}{Prepublicación}.
+\bibitem{ao} J. Ao, A. Philip y A. Streltsov.
+\emph{Equivalence of Correlated Catalytic and Marginal Asymptotic Transformations in Quantum Resource Theories} (2026).
+\href{https://arxiv.org/abs/2611.06573}{Prepublicación}.
+\end{thebibliography}
+\end{document}
