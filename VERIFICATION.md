@@ -1,6 +1,21 @@
-# Verification record for the December 3, 2026 update
+# Verification record for the optical capacity results
 
 Manuel Alejandro Ponce Martínez, independent researcher. OpenAI Codex assisted with derivations, programming, formalization, drafting, and the local checks below. The manuscripts are working notes. Independent review of the arguments and priority is pending.
+
+## Finite blocks and the revised rate certificate
+
+Run these commands from the root of the collection with Python 3.10 or later and assertions enabled.
+
+```sh
+cd capacidad-termica-critica
+python3 verify_family.py
+python3 verify_profile_bound.py
+python3 verify_joint_fidelity.py rate-59167-16384.json --characters
+```
+
+The [membership check](verification/verify_family.txt) matches all 163 instances against 121 distinct templates by input indices, frames and decision programs. The [profile check](verification/verify_profile_bound.txt) covers 429 templates and 9,872 positive rows. The [construction check](verification/verify_rate_59167.txt) verifies 1,084 positive balances and recomputes the physical rules in two representations. The release includes the [proof note](capacidad-termica-critica/bell-distillation.pdf) and a [standalone reproduction archive](capacidad-termica-critica/bell-distillation-sources.zip).
+
+These finite checks establish the inequalities in the specified model. The equality theorem for correlated outputs and the asymptotic transfer from a strict flow to a channel rate are written proofs awaiting independent review.
 
 ## Publication checks on December 6
 

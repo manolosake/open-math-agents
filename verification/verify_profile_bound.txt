@@ -1,0 +1,8 @@
+{
+  "rules": 429,
+  "columns": 1716,
+  "records": 9872,
+  "max_at_one_display": 0.30592005539866907,
+  "max_at_18_over_5_display": 0.9992763517913215,
+  "strict_uniform_bound": "9993/10000"
+}

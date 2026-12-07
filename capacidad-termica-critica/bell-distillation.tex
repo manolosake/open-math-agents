@@ -1,0 +1,183 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.88in,bottom=.86in,left=.94in,right=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153D52}
+\definecolor{deep}{HTML}{00675D}
+\usepackage[colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep]{hyperref}
+\hypersetup{pdftitle={When can Bell-pair distillation preserve the full marginal bound?},pdfauthor={Manuel Alejandro Ponce Martínez},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Quantum information \quad / \quad Two-way optical capacity}\rhead{\small\color{ink}6 December 2026}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{deep}#1}\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+{\small\bfseries\color{deep} RESEARCH NOTE \quad / \quad FINITE BLOCKS AND RATE CERTIFICATES}\par\medskip
+{\LARGE\bfseries\color{ink} When can Bell-pair distillation preserve\\[3pt] the full marginal bound?}\par\smallskip
+Manuel Alejandro Ponce Martínez \quad $\cdot$ \quad Independent researcher
+
+\subt{The question}
+Let $\mathcal Z_{1-\delta}$ add complex Gaussian displacement noise of variance $1-\delta$ to each optical mode. Can Alice and Bob transmit at least $c\delta^2$ reliable qubits per mode for every sufficiently small $\delta>0$, using local operations and two-way classical communication (LOCC)? The known upper bound is $[-\delta-\ln(1-\delta)]/\ln 2$. The lower bound of the same order remains open.
+
+One route is to distill weak qubit pairs. Write $\Phi$ for the standard two-qubit Bell projector and let
+\[
+ U_x=\frac{1+x}{2}\Phi+\frac{1-x}{6}(I-\Phi),\qquad
+ d(x)=\frac{1+x}{2}\ln(1+x)+\frac{1-x}{2}\ln(1-x).
+\]
+Here $x=2F-1$ is the Bell advantage, $U_0$ is separable, and $d(x)$ is the binary relative entropy from a fair coin, in nats. In particular $d(x)=x^2/2+O(x^4)$.
+
+\subt{Two results with different scopes}
+\textbf{Finite-block rigidity.} Start with $n$ independent copies of $U_x$. Sum $d(h)$ over the positive marginal advantages $h$ of the output pairs and average over all public outcomes. This quantity is at most $n d(x)$. Equality at even one $0<x<1$ forces exactly $n$ positive marginals on every nonzero record. They recover the entire isotropic input family after independent local twirls. Pages 2--3 give a proof and an explicit deficit for compression, allowing correlated outputs.
+
+\textbf{The restricted rate calculation.} Consider the 429 measurement templates specified on page 4. For the infimum $s_*$ of their feasible strict flow exponents $s\ge2$, the certificates give
+\[
+ \boxed{\quad 3.6\ \le\ s_*\ \le\ 59167/16384=3.61126708984375.\quad}
+\]
+The obstruction covers arbitrary choices of the four input amplitudes. The constructive endpoint improves the previous project exponent by $3/32768$. Page 5 explains the separate argument that transfers a certificate to a rate per physical use.
+
+\textbf{What is left.} Quadratic scaling only requires a positive fraction of the available information. Exact preservation is a much stronger demand. A sufficient next target is a growing block of $O(x^{-2})$ weak pairs that yields one pair of fidelity at least $0.9$ with probability bounded away from zero, by ordinary LOCC.
+
+\newpage
+\sect{1 \quad A deficit for correlated outputs}
+Fix $n$ and $0<x<1$. A finite quantum instrument returns a public record $r$ with probability $p_x(r)$ and a finite list of disjoint qubit pairs. Count aborts as empty lists. Assume each record effect $M_r$ has positive partial transpose (PPT) across the laboratories, and each conditional output on $U_0^{\otimes n}$ is PPT. Separable instruments, including LOCC, satisfy both conditions. The instrument used for comparison at zero is held fixed. Omit null records.
+
+Test each output against its specified Bell projector, after record-dependent local corrections. This joint test is only a mathematical device. Put $Y_j=+1$ for a pass and $-1$ otherwise. Write $h_{rj}=\max\{0,\E_x[Y_j\mid r]\}$. Define
+\[
+ a=(1-x)^n,\qquad b_r=\prod_j(1-h_{rj}),\qquad
+ \ph(u,v)=u\ln(u/v)-u+v .
+\]
+\textbf{Theorem 1.} The following inequality holds even if the output pairs are correlated.
+\begin{equation}
+ n d(x)-\sum_r p_x(r)\sum_j d(h_{rj})
+ \ \ge\ 4^{-n}\sum_r p_0(r)\,\ph\big(a,\max\{a,b_r\}\big).
+ \tag{1}
+\end{equation}
+
+\textbf{Proof.} Sample the input Bell labels and subsequently the instrument and the output tests. Under the boundary law the input signs $X_i$ for ideal versus erroneous labels are independent fair signs. The change of input law has likelihood $L=\prod_i(1+xX_i)$. Use $T=\prod_j(1+h_{rj}Y_j)$ on the observed record. No $h_{rj}$ can equal one, since both input states have full rank and every boundary marginal passes with probability at most $1/2$.
+
+Every subset of $k$ output tests passes jointly at the boundary with conditional probability at most $2^{-k}$. Indeed the corresponding Bell projector has partial transpose of operator norm $2^{-k}$, and the transposed state is positive. Expanding $T$ in the pass indicators using factors $(1-h)+2h\,{\bf1}_{\rm pass}$ proves $\E_0[T\mid r]\le1$. The left side of (1) is therefore
+\[
+ \E_0[L\ln(L/T)]=\E_0\ph(L,T)+1-\E_0 T\ \ge\ \E_0\ph(L,T).
+\]
+The event $A$ of all erroneous input labels has unnormalized single-site state $E=(I-\Phi)/6$. With $V$ the swap and $\Gamma$ partial transpose,
+\[
+ E^\Gamma=(I-V/2)/6\ \succeq\ U_0^\Gamma/4=(I+V)/24.
+\]
+Tensoring and testing against $M_r^\Gamma\succeq0$ gives $\Prob_0(A\mid r)\ge4^{-n}$. On $A$, $L=a$ and $T\ge b_r$. Minimizing $\ph(a,v)$ over $v\ge b_r$ proves (1). \hfill$\square$
+
+\newpage
+\sect{2 \quad Equality and compression}
+\textbf{Theorem 2.} If the left side of (1) vanishes at one $0<x<1$, each nonzero record has exactly $n$ positive advantages, all equal to $x$. Freeze the selected positions and corrections. For every $0\le u<1$, the record law on $U_u^{\otimes n}$ is $p_0$, and independently twirling the selected pairs returns $U_u^{\otimes n}$ conditional on that record.
+
+\textbf{Proof.} Equality requires $L=T$ almost surely and $\E_0[T\mid r]=1$ for every record. In the pass-indicator expansion every coefficient on subsets of positive-advantage positions is positive. Each joint pass bound must therefore be tight. By inclusion-exclusion the active $Y_j$ are independent fair signs conditional on $r$ under the boundary law.
+
+Let $\lambda=\operatorname{arctanh}x$ and $S=\sum_i X_i$. Then
+\[
+ \ln L=c+\lambda S,\qquad c=\tfrac n2\ln(1-x^2).
+\]
+Given $r$, the minimum of $\ln T$ is $c-n\lambda$ because all input errors occur with positive conditional probability. Its maximum is at most $c+n\lambda$. The signs are fair and independent, so its conditional mean is the midpoint of its extreme values, at most $c$. The unconditional mean is $c$. Hence each record also attains the upper extreme.
+
+Put $k_j=\operatorname{arctanh}(h_{rj})/\lambda$ on the active positions. Flipping one sign changes $\ln T$ by $2\lambda k_j$. Both values lie in the input lattice of spacing $2\lambda$, so each $k_j$ is a positive integer. The range gives $\sum_j k_j=n$. The conditional variance is $\lambda^2\sum_j k_j^2\ge n\lambda^2$. The unconditional variance is precisely $n\lambda^2$, forcing every $k_j=1$. Thus $S=\sum_jY_j$ on these positions.
+
+For any new $u$ the likelihood is consequently $\prod_j(1+uY_j)$. Its conditional expectation is one and it tilts the signs independently. Independent bilateral isotropic twirls erase all within-sector information and produce the claimed product, also after discarding all other registers. \hfill$\square$
+
+\subt{A uniform consequence for fixed input size}
+If at most $m<n$ pairs are returned, even with instruments chosen afresh for each $x$, then
+\[
+ \limsup_{x\downarrow0}\frac{\sum_r p_x(r)\sum_j h_{rj}^2}{n x^2}
+ \ \le\ 1-4^{-n}(\sqrt n-\sqrt m)^2 .
+\]
+Indeed $p_x/p_0=1+O_n(x)$ and $h=O_n(x)$ uniformly by the likelihood bounds and $\E_0[Y_j\mid r]\le0$. Write $B_x=\E_0\sum_j(h_{rj}/x)^2$. In (1), $2\ph(a,\max\{a,b_r\})/x^2=(n-\sum_j h_{rj}/x)_+^2+O_{n,m}(x)$. Jensen and Cauchy--Schwarz give $n-B_x\ge4^{-n}(n-\sqrt{m B_x})_+^2+o(1)$. Use $B_x\le n+o(1)$. The guaranteed deficit tends to zero with growing $n$.
+
+\textbf{Example.} For two inputs and at most one output, the retained fraction is at most $1-(\sqrt2-1)^2/16\approx0.98928$. This is a uniform upper bound. It need not be attainable.
+
+\newpage
+\sect{3 \quad A uniform obstruction for 429 templates}
+An input at scale $t$ has Bell probabilities $((1+at)/2,(1-at)z/2)$ with sorted error proportions $z=(z_1,z_2,z_3)$ summing to one. Write $u(z)=z_1$, $v(z)=z_1+z_2$. A template fixes four input profiles $z_i$, their Pauli frames and the decision program. The included catalogue defines 412 templates, and the earlier joint-fidelity certificate supplies 17 more. Allow arbitrary nonnegative amplitudes $a_i$. Each site consumes $1/4$ per starting pair.
+
+A retained boundary record $\ell$ has limiting count $p_\ell$, profile $w_\ell$ and advantage $g_\ell t+O(t^2)$. Count retained sides of a split separately and charge two successes when pairing identical posterior registers. Products and conditioning on positive mass make $g_\ell=\sum_i M_{\ell i}a_i$ linear. The checker keeps all boundary ties at fidelity $1/2$, including zero slopes, before differencing the responses at $\mathbf1+e_i$ and $\mathbf1$. It checks $M_{\ell i}\ge0$ and $\sum_i M_{\ell i}=g_\ell(\mathbf1)$. Zero rows can be dropped. Strictly subthreshold leaves have no positive first-order advantage.
+
+\subt{The profile potential}
+Put $X=u-13/50$, $Y=v-14/25$ and define
+\[
+ H=1+\tfrac25(X+Y)-\tfrac92 X^2+XY-\tfrac35Y^2,\qquad
+ V_s(a,z)=a^s/H(z)^{s-1}.
+\]
+The Hessian has first diagonal entry $-9$ and determinant $49/5$, hence $H$ is concave. The checker verifies positivity on all relevant profiles and nonnegative slopes and intercept for every tangent plane at a catalogue target.
+
+For each template choose positive integers $b_i$ and let $d_\ell=\sum_i M_{\ell i}b_i$. For each column the verifier proves, at $s=1$ and $s=18/5$,
+\[
+ C_i(s)=4\sum_{\ell}p_\ell M_{\ell i}
+ \left(\frac{d_\ell H(z_i)}{b_iH(w_\ell)}\right)^{s-1}
+ <\rho,\qquad \rho=9993/10000 .
+\]
+Each summand is convex in $s$, so the endpoint checks suffice throughout. Jensen's inequality with weights $M_{\ell i}b_i/d_\ell$ gives
+\[
+ g_\ell^s\le d_\ell^{s-1}\sum_i M_{\ell i}a_i^s/b_i^{s-1},
+ \qquad
+ \sum_\ell p_\ell V_s(g_\ell,w_\ell)\le \frac{\rho}{4}\sum_i V_s(a_i,z_i).
+ \tag{2}
+\]
+There are 1,716 columns and 9,872 positive rows before grouping. The maximum certified column bounds are below $0.31$ and $0.9993$, respectively. Floating point only proposes the $b_i$. For a positive rational ratio $R$, the upper endpoint $B$ used at $18/5$ satisfies $B^5\ge R^{13}$ by integer comparison.
+
+\newpage
+\sect{4 \quad Pooling and the optical rate}
+For each rule instance $r$ let $f_r$ be its frequency. Split each leaf among targets $j$ and nominal multipliers $k>0$ with weights $f_{r\ell jk}\ge0$ summing to at most $f_r$ per leaf. Write $i(r,l)$ for the type at input slot $l$. Define demand for type $j$ and each allocated contribution by
+\[
+ D_j=\sum_{r,l:\, i(r,l)=j} f_r a_{rl}^{s}/4,\qquad
+ Y_{r\ell jk}=f_{r\ell jk}p_\ell g_\ell^s k^{s-1}.
+\]
+The four strict balances require $\sum Y>D_j$, $\sum kY<\sum Y$ and $\sum kY q(w_\ell)<q(z_j)\sum Y$ for $q=u,v$, summing over assignments to $j$. Each used assignment must advance in fixed positive type units $U_j$, meaning $kg_\ell/U_j>\max_l a_{rl}/U_{i(r,l)}$.
+
+\textbf{Why pooling cannot remove (2).} The tangent bound at $z_j$ and the last three balances imply $\sum kY H(w_\ell)\le H(z_j)\sum Y$. Apply Jensen to the decreasing convex function $x^{1-s}$ with weights proportional to $Y$ and arguments $kH(w_\ell)$. This gives
+\[
+ \frac{D_j}{H(z_j)^{s-1}}<\frac{\sum Y}{H(z_j)^{s-1}}
+ \le\sum_{r,\ell,k} f_{r\ell jk}p_\ell V_s(g_\ell,w_\ell).
+\]
+Summing over active targets contradicts (2) for $2\le s\le18/5$. This rules out strict flows using these profiles and programs. It imposes no such bound on arbitrary LOCC.
+
+\subt{The constructive endpoint}
+At $s=59167/16384$ the integer certificate uses 163 instances of 121 templates, 271 active types and 1,861 assignments from 1,269 output classes. All 1,084 balances are strictly positive. The minimum advance is $5457574968698401/5457574400000000>1$. Bell-word and Pauli-character calculations agree on every used rule.
+
+The rate implication uses the flow proposition in the accompanying \emph{Pooling unequal Bell fidelities in optical distillation}, pp.\ 2--4. Strict advance permits a sufficiently fine geometric grid of advantages. The balances absorb rounding and sampling losses. For fixed initial advantage $x$, a finite number of levels supplies a fixed terminal advantage with yield $\Omega(x^s)$ by taking batch size to infinity first. Recurrence and hashing then have positive yield.
+
+A one-photon qubit across two modes succeeds with probability $(1+2t^2)/(1+t)^4$ and gives $x=(1-t^2)/(1+2t^2)$ for $t=1-\delta$. Charging both uses, the prefactor tends to $3/32$ and $x\sim2\delta/3$. Under the flow proposition this yields $\Omega(\delta^s)$. Since $s>2$, the guarantee is $o(\delta^2)$.
+
+\newpage
+\sect{5 \quad Reproduction and open direction}
+\subt{What to run}
+Extract the accompanying archive. From the directory containing the three JSON files, run the following commands with Python 3.10 or later, using the standard library and leaving assertions enabled.
+
+\begin{quote}\small\ttfamily
+python3 verify\_family.py\\
+python3 verify\_profile\_bound.py\\
+python3 verify\_joint\_fidelity.py rate-59167-16384.json --characters
+\end{quote}
+\begin{center}
+\begin{tabular}{@{}p{.29\linewidth}p{.66\linewidth}@{}}
+\toprule
+Check & Expected result\\\midrule
+Template membership & 163 instances match 121 distinct templates by input indices, frames and full decision program.\\[3pt]
+Uniform obstruction & 429 templates, 1,716 columns and 9,872 positive rows. The endpoint maxima round to 0.305920 and 0.999276.\\[3pt]
+Constructive certificate & 1,084 positive balances. The floors of their four minima are 1,296,466,133 and three copies of 12,964,661 in the integer flow units.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The certificate stores the final integer frequencies and allocations. No optimization package is required to check feasibility. The constructive verifier bounds dyadic powers by successive outward-rounded square roots. The independent character calculation checks the same physical programs. Theorems 1 and 2 and the transfer from a flow to asymptotic capacity are mathematical arguments. The scripts do not formally verify these arguments in Lean.
+
+\subt{What would move the general problem forward?}
+A useful test is to retain several output registers coherently while the input size grows. For $n$ of order $x^{-2}$, a success probability bounded below for one fixed high-fidelity pair would suffice. Repeated independent successful blocks followed by hashing yield a constant times $1/n$ per weak pair. The factor $4^{-n}$ in (1) cannot rule this out. The 429-template obstruction also leaves such programs outside its scope.
+
+\subt{Sources and relation to earlier work}
+\small
+\href{https://arxiv.org/abs/1510.08863}{Pirandola, Laurenza, Ottaviani and Banchi (2017)} give the channel upper bound.
+\href{https://arxiv.org/abs/2303.12867}{Mele, Lami and Giovannetti} establish positivity below threshold.
+\href{https://arxiv.org/abs/quant-ph/9604024}{Bennett, DiVincenzo, Smolin and Wootters (1996)} give the distillation background.
+
+The \href{https://github.com/manolosake/open-math-agents/tree/07fecb0a8d883b4eb935cf2c5ea8edc491a40a1b/capacidad-termica-critica}{project archive} contains the earlier joint-fidelity flow proof, the subset test in \emph{Finding likely Bell labels near the optical noise threshold}, and the score calculation in \emph{Flujos de pares de Bell y señal óptica en el umbral}. The finite-noise remainder and equality argument here use the all-error event in each record. These results await independent review.
+\end{document}
