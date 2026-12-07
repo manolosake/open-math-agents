@@ -2,11 +2,11 @@
 
 ## Reading guide
 
-The general lower bound under ordinary two-way local operations and classical communication (LOCC) remains open. The working manuscripts describe a protocol with exponent $118337/32768 = 3.611358642578125$. The [rate certificate](capacidad-termica-critica/joint-fidelity-certificate.json) checks the finite inequalities used by the protocol. The operational argument is in the [manuscript](capacidad-termica-critica/joint-fidelity-distillation.pdf). See the [verification record](VERIFICATION.md) for the scope of the computational checks.
+The quadratic lower bound for ordinary two-way local operations and classical communication (LOCC) remains open. The [December 6 note](capacidad-termica-critica/bell-distillation.pdf) proves a finite-block equality condition for isotropic qubit pairs and gives a [new certificate](capacidad-termica-critica/rate-59167-16384.json) at exponent $59167/16384 = 3.61126708984375$. The rate argument uses the [earlier flow proposition](capacidad-termica-critica/joint-fidelity-distillation.pdf). Within the 429 specified templates, no strict four-balance flow can attain an exponent from 2 through 3.6. See the [verification record](VERIFICATION.md) for the scope of the checks.
 
 ## Publication and review
 
-The [community catalogue](https://lefttosolve.com/p/quadratic-two-way-capacity-additive-gaussian-noise) credits Manuel Alejandro Ponce Martínez (@manolosake) as proposer. The [Lean submission](https://github.com/lefttosolve2/open-math-agents/pull/211651) defines operational capacity. The separate [dyadic lemma](capacidad-termica-critica/DyadicMargins.lean) derives the factor-of-four interpolation loss from monotonicity and a grid bound. The dated sections below record the evolution of the results.
+The [Lean batch](https://github.com/lefttosolve2/open-math-agents/pull/218737) by @manolosake proposes four steps for the [catalogue problem](https://lefttosolve.com/p/quadratic-two-way-capacity-additive-gaussian-noise). The first step proves that a dyadic cost bound of C times the inverse squared margin and a yield of one quarter of a reliable pair per block give a uniform coefficient of 1/(16C), assuming monotonicity. The reduction and the first proof passed the local Lean 4.33.1 kernel audit. The remaining steps require a proof of channel degradation, a coding theorem for fidelity 0.9 and a construction of a single sufficiently reliable pair within the dyadic cost bound. The general conjecture remains open.
 
 ## Current research
 

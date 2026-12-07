@@ -1,0 +1,5 @@
+{
+  "instances": 163,
+  "distinct_templates_used": 121,
+  "catalogue_profiles": 412
+}

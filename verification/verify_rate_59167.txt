@@ -1,0 +1,17 @@
+{
+  "exponent": "59167/16384",
+  "decimal": 3.61126708984375,
+  "types": 271,
+  "rules": 163,
+  "output_classes": 1269,
+  "assignments": 1861,
+  "nominal_above_native": 328,
+  "strict_balances": 1084,
+  "least_advance": "5457574968698401/5457574400000000",
+  "floors_of_minimum_balances": [
+    1296466133,
+    12964661,
+    12964661,
+    12964661
+  ]
+}
